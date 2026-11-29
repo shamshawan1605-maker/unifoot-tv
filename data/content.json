@@ -1,14 +1,56 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T19:55:11.126Z",
+  "generatedAt": "2026-11-29T10:39:59.312Z",
   "channel": {
     "id": "UCEQftXZgbdrecbiPb_yM_hQ",
     "title": "UNIFOOT TV",
     "handle": "@unifoottv",
     "subscriberCount": 18100,
-    "videoCount": 1601
+    "videoCount": 1602
   },
   "videos": [
+    {
+      "id": "TUb0q-zeiz4",
+      "slug": "telethon-la-fff-donne-par-but-marque-shorts",
+      "title": "Téléthon : la FFF donne par but marqué #shorts",
+      "description": "Téléthon : la FFF donne… une poussière. 💸\n\n🎙️ « 28 000 euros pour la Fédération française de foot, c'est une poussière. »\n\nLes chroniqueurs s'opposent sur le don de la FFF par but marqué aux 7e et 8e tours de la Coupe de France pour les 40 ans du Téléthon.\n\nBeau geste ou opération de com ? 👇",
+      "publishedAt": "2026-11-29T10:07:45Z",
+      "durationSec": 80,
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/TUb0q-zeiz4/mqdefault.jpg",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TUb0q-zeiz4/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TUb0q-zeiz4/sddefault.jpg",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TUb0q-zeiz4/maxresdefault.jpg",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "kind": "short",
+      "show": "kick-in-the-foot",
+      "playlists": [],
+      "chapters": [],
+      "themes": [
+        "vie-des-clubs"
+      ],
+      "tags": [],
+      "thin": false,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 8,
+      "commentCount": 0
+    },
     {
       "id": "DOgRI9Sbhyw",
       "slug": "une-arbitre-agressee-en-coupe-de-france-shorts",
@@ -47,8 +89,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 8,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 179,
       "commentCount": 0
     },
     {
@@ -89,8 +131,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 12,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 141,
       "commentCount": 0
     },
     {
@@ -131,8 +173,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 140,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 751,
       "commentCount": 0
     },
     {
@@ -171,8 +213,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 62,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 167,
       "commentCount": 0
     },
     {
@@ -213,8 +255,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 257,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 343,
       "commentCount": 0
     },
     {
@@ -253,8 +295,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 141,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 156,
       "commentCount": 1,
       "comments": [
         {
@@ -305,8 +347,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 263,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 281,
       "commentCount": 0
     },
     {
@@ -347,8 +389,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 177,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 194,
       "commentCount": 0
     },
     {
@@ -387,8 +429,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1109,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1363,
       "commentCount": 1,
       "comments": [
         {
@@ -439,8 +481,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 498,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 550,
       "commentCount": 0
     },
     {
@@ -482,8 +524,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 368,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 383,
       "commentCount": 0
     },
     {
@@ -522,8 +564,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 637,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 668,
       "commentCount": 0
     },
     {
@@ -562,8 +604,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1510,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1541,
       "commentCount": 0
     },
     {
@@ -604,8 +646,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 561,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 584,
       "commentCount": 0
     },
     {
@@ -646,8 +688,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 879,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 936,
       "commentCount": 0
     },
     {
@@ -690,8 +732,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 338,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 343,
       "commentCount": 0
     },
     {
@@ -732,8 +774,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 783,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 800,
       "commentCount": 0
     },
     {
@@ -774,8 +816,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 268,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 272,
       "commentCount": 0
     },
     {
@@ -814,8 +856,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 2127,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 2210,
       "commentCount": 1,
       "comments": [
         {
@@ -866,8 +908,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 730,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 741,
       "commentCount": 1,
       "comments": [
         {
@@ -916,8 +958,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 289,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 293,
       "commentCount": 0
     },
     {
@@ -959,8 +1001,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1228,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1233,
       "commentCount": 0
     },
     {
@@ -1002,8 +1044,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 286,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 290,
       "commentCount": 0
     },
     {
@@ -1042,8 +1084,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 963,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 968,
       "commentCount": 0
     },
     {
@@ -1084,8 +1126,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1088,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1090,
       "commentCount": 0
     },
     {
@@ -1126,8 +1168,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 434,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 435,
       "commentCount": 0
     },
     {
@@ -1169,8 +1211,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 755,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 760,
       "commentCount": 1,
       "comments": [
         {
@@ -1222,8 +1264,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 999,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1027,
       "commentCount": 1,
       "comments": [
         {
@@ -1272,8 +1314,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1410,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1413,
       "commentCount": 0
     },
     {
@@ -1312,8 +1354,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 292,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 294,
       "commentCount": 0
     },
     {
@@ -1355,8 +1397,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1301,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1319,
       "commentCount": 1,
       "comments": [
         {
@@ -1408,8 +1450,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 261,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 262,
       "commentCount": 0
     },
     {
@@ -1450,8 +1492,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1148,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1149,
       "commentCount": 0
     },
     {
@@ -1490,8 +1532,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 261,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 263,
       "commentCount": 0
     },
     {
@@ -1530,8 +1572,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 3104,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 3132,
       "commentCount": 0
     },
     {
@@ -1576,8 +1618,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 7818,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 7924,
       "commentCount": 9,
       "podcast": {
         "guid": "1eaad513-ed41-449f-89d6-3b308a550ac6",
@@ -1628,7 +1670,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 700,
       "commentCount": 0
     },
@@ -1670,8 +1712,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 2452,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 2458,
       "commentCount": 0
     },
     {
@@ -1710,8 +1752,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 330,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 331,
       "commentCount": 0
     },
     {
@@ -1752,7 +1794,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 563,
       "commentCount": 0
     },
@@ -1794,8 +1836,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 852,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 853,
       "commentCount": 0
     },
     {
@@ -1836,7 +1878,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 745,
       "commentCount": 0
     },
@@ -1879,8 +1921,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 311,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 312,
       "commentCount": 1,
       "comments": [
         {
@@ -1935,8 +1977,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 3895,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 3945,
       "commentCount": 10,
       "podcast": {
         "guid": "61ecde7f-b27d-45d7-94bc-c2aa508dea43",
@@ -1986,8 +2028,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1057,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1058,
       "commentCount": 0
     },
     {
@@ -2026,8 +2068,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 2728,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 2737,
       "commentCount": 0
     },
     {
@@ -2066,8 +2108,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1485,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1486,
       "commentCount": 0
     },
     {
@@ -2108,8 +2150,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 7469,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 7473,
       "commentCount": 18,
       "comments": [
         {
@@ -2237,8 +2279,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 5766,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 5810,
       "commentCount": 17,
       "guest": "Kévin Gallou",
       "podcast": {
@@ -2289,7 +2331,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1075,
       "commentCount": 0
     },
@@ -2332,7 +2374,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1010,
       "commentCount": 0
     },
@@ -2376,7 +2418,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1311,
       "commentCount": 0,
       "guest": "CARTON ROUGE"
@@ -2417,7 +2459,7 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1510,
       "commentCount": 0
     },
@@ -2457,8 +2499,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1658,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1659,
       "commentCount": 1,
       "comments": [
         {
@@ -2507,8 +2549,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1587,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1591,
       "commentCount": 0
     },
     {
@@ -2549,8 +2591,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 1968,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1976,
       "commentCount": 0
     },
     {
@@ -2591,8 +2633,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 834,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 835,
       "commentCount": 1,
       "comments": [
         {
@@ -2641,8 +2683,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-28T19:55:11.126Z",
-      "viewCount": 2206,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 2209,
       "commentCount": 0
     },
     {
@@ -3231,8 +3273,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
-      "viewCount": 337,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 342,
       "commentCount": 0
     },
     {
@@ -4352,8 +4394,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
-      "viewCount": 1349,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1351,
       "commentCount": 0
     },
     {
@@ -5852,7 +5894,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 455,
       "commentCount": 0
     },
@@ -65017,8 +65059,8 @@
         "formation football"
       ],
       "thin": false,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
-      "viewCount": 4200,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 4204,
       "previousPaths": [
         "/emissions/hors-serie/entre-espoir-et-realite-le-parcours-de-dampha-brama-forme-au-paris-fc/"
       ],
@@ -65062,7 +65104,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1198,
       "commentCount": 1
     },
@@ -65102,7 +65144,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 680,
       "commentCount": 1
     },
@@ -65142,7 +65184,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 764,
       "commentCount": 0
     },
@@ -65182,7 +65224,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 767,
       "commentCount": 0
     },
@@ -65224,8 +65266,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
-      "viewCount": 1954,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1955,
       "commentCount": 2
     },
     {
@@ -65319,8 +65361,8 @@
         "Vision du football"
       ],
       "thin": false,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
-      "viewCount": 5768,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 5774,
       "previousPaths": [
         "/emissions/hors-serie/nicolas-ducteil-et-mady-samassa-le-role-de-l-entraineur-adjoint-u17-nat-paris/"
       ],
@@ -65362,7 +65404,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 2286,
       "commentCount": 0
     },
@@ -65404,7 +65446,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 2570,
       "commentCount": 0
     },
@@ -65447,7 +65489,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1776,
       "commentCount": 2
     },
@@ -65490,7 +65532,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1074,
       "commentCount": 0
     },
@@ -65532,8 +65574,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
-      "viewCount": 2257,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 2261,
       "commentCount": 0
     },
     {
@@ -65574,7 +65616,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1249,
       "commentCount": 0
     },
@@ -65616,8 +65658,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
-      "viewCount": 3033,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 3043,
       "commentCount": 0
     },
     {
@@ -65659,7 +65701,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1505,
       "commentCount": 1
     },
@@ -65740,8 +65782,8 @@
         "etre footballeut au etat-unis"
       ],
       "thin": false,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
-      "viewCount": 4507,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 4511,
       "podcast": {
         "guid": "cdce077866b2477711fff64e86a337d65c7a1ad0",
         "title": "COMMENT PARTIR JOUER AUX ÉTATS-UNIS ? : LE PARCOURS INSPIRANT DE TAMMAR CHÉRIF !",
@@ -65795,7 +65837,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1513,
       "commentCount": 0
     },
@@ -65838,7 +65880,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 961,
       "commentCount": 0
     },
@@ -65880,7 +65922,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 999,
       "commentCount": 0
     },
@@ -65922,7 +65964,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 4366,
       "commentCount": 1
     },
@@ -65962,7 +66004,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1537,
       "commentCount": 0
     },
@@ -66004,7 +66046,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 530,
       "commentCount": 0
     },
@@ -66044,7 +66086,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 471,
       "commentCount": 0
     },
@@ -66086,8 +66128,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
-      "viewCount": 3135,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 3137,
       "commentCount": 0
     },
     {
@@ -66126,7 +66168,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 455,
       "commentCount": 0
     },
@@ -66168,7 +66210,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 790,
       "previousPaths": [
         "/emissions/hors-serie/zoom-sur-l-arbitrage-dans-le-football-amateur-avec-rayan-arbitre-et-createur-de/"
@@ -66213,7 +66255,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 945,
       "commentCount": 0
     },
@@ -66253,8 +66295,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
-      "viewCount": 1742,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1744,
       "commentCount": 0
     },
     {
@@ -66293,7 +66335,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1786,
       "commentCount": 0
     },
@@ -66333,8 +66375,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
-      "viewCount": 1268,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 1270,
       "commentCount": 0
     },
     {
@@ -66373,7 +66415,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T19:00:00.049Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 955,
       "commentCount": 2
     },
@@ -66413,7 +66455,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 2802,
       "commentCount": 0
     },
@@ -66453,7 +66495,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 2557,
       "commentCount": 0
     },
@@ -66496,7 +66538,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 2277,
       "commentCount": 0
     },
@@ -66538,8 +66580,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
-      "viewCount": 2445,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 2483,
       "commentCount": 0
     },
     {
@@ -66578,8 +66620,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
-      "viewCount": 3354,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 3356,
       "commentCount": 1
     },
     {
@@ -66699,8 +66741,8 @@
         "football amateur"
       ],
       "thin": false,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
-      "viewCount": 8450,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 8482,
       "previousPaths": [
         "/emissions/hors-serie/debat-sur-le-football-amateur-licences-educateurs-reponses-aux-videos-de/"
       ],
@@ -66744,8 +66786,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
-      "viewCount": 727867,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 727922,
       "commentCount": 663
     },
     {
@@ -66786,7 +66828,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 3028,
       "commentCount": 0
     },
@@ -66826,8 +66868,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
-      "viewCount": 63160,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 63171,
       "commentCount": 45
     },
     {
@@ -66920,8 +66962,8 @@
         "Histoires inspirantes"
       ],
       "thin": false,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
-      "viewCount": 13471,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 13474,
       "previousPaths": [
         "/emissions/hors-serie/samy-mandessi-bell-entraineur-des-u17-nat-et-responsable-formation-au-club-de/"
       ],
@@ -66965,7 +67007,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 123144,
       "commentCount": 36
     },
@@ -67005,7 +67047,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 580,
       "commentCount": 0
     },
@@ -67045,7 +67087,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 393,
       "commentCount": 0
     },
@@ -67087,7 +67129,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 1067,
       "commentCount": 0
     },
@@ -67127,8 +67169,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
-      "viewCount": 585103,
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
+      "viewCount": 585105,
       "commentCount": 1207
     },
     {
@@ -67179,7 +67221,7 @@
         "national 2"
       ],
       "thin": false,
-      "refreshedAt": "2026-11-24T20:04:53.596Z",
+      "refreshedAt": "2026-11-29T10:39:59.312Z",
       "viewCount": 802,
       "previousPaths": [
         "/emissions/hors-serie/miser-sur-une-carriere-de-footballeur-professionnel-plutot-que-sur-les-etudes/"
@@ -76687,7 +76729,7 @@
   "removed": [],
   "podcast": {
     "title": "Kick in the Foot",
-    "fetchedAt": "2026-11-28T19:55:11.126Z",
+    "fetchedAt": "2026-11-29T10:39:59.312Z",
     "items": [
       {
         "guid": "1eaad513-ed41-449f-89d6-3b308a550ac6",
