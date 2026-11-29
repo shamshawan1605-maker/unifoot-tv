@@ -3,7 +3,7 @@ import Base from '~/layouts/Base.astro';
 import Listing from '~/components/Listing.astro';
 import ShortCard from '~/components/ShortCard.astro';
 import ShortsDialog from '~/components/ShortsDialog.astro';
-import { activeThemes, contentOfTheme, paginate } from '~/lib/content';
+import { activeThemes, contentOfTheme, paginate, clip } from '~/lib/content';
 import NewsCard from '~/components/NewsCard.astro';
 import { getNews } from '~/lib/news';
 import SponsorSlot from '~/components/SponsorSlot.astro';
@@ -18,7 +18,7 @@ const others = activeThemes.filter((t) => t.slug !== theme.slug);
 const themeNews = (await getNews()).filter((n) => n.data.themes.includes(theme.slug)).slice(0, 6);
 const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Thèmes', href: '/themes/' }, { name: theme.name }];
 ---
-<Base title={`${theme.heading} : émissions et extraits`} description={theme.intro.slice(0, 158)} breadcrumbs={crumbs} noindex={c.episodes.length + c.shorts.length < 2}>
+<Base title={`${theme.heading} : émissions et extraits`} description={clip(theme.intro)} breadcrumbs={crumbs} noindex={c.episodes.length + c.shorts.length < 2}>
   <header class="wrap page-head">
     <h1>{theme.heading}</h1>
     <p>{theme.intro}</p>

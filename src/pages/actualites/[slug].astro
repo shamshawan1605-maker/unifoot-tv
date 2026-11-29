@@ -9,7 +9,7 @@ import Share from '~/components/Share.astro';
 import Newsletter from '~/components/Newsletter.astro';
 import { render } from 'astro:content';
 import { getNews, newsPath } from '~/lib/news';
-import { themeBySlug, videos, episodes, formatDate, fr } from '~/lib/content';
+import { themeBySlug, videos, episodes, formatDate, fr, clip } from '~/lib/content';
 import { abs } from '~/lib/seo';
 import { site } from '@config/site';
 import SponsorSlot from '~/components/SponsorSlot.astro';
@@ -51,7 +51,7 @@ const ld = {
   ...(d.themes.length ? { articleSection: nThemes.map((t) => t!.name).join(', ') } : {}),
 };
 ---
-<Base title={d.titre} description={d.chapo.slice(0, 160)} path={newsPath(news)} image={d.image.startsWith('/actualites/') ? d.image.replace(/^\/actualites\/(.+)\.(webp|png|jpe?g)$/i, '/actualites/og/$1.jpg') : d.image} imageAlt={d.imageAlt} ogType="article" breadcrumbs={crumbs} jsonLd={[ld]}>
+<Base title={d.titre} description={clip(d.chapo)} path={newsPath(news)} image={d.image.startsWith('/actualites/') ? d.image.replace(/^\/actualites\/(.+)\.(webp|png|jpe?g)$/i, '/actualites/og/$1.jpg') : d.image} imageAlt={d.imageAlt} ogType="article" breadcrumbs={crumbs} jsonLd={[ld]}>
   <article class="wrap art">
     <header class="art__head">
       <p class="meta">

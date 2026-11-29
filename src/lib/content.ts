@@ -113,7 +113,20 @@ export function metaDescription(v: Video): string {
   const ex = excerpt(v, 120);
   const base = ex || `${v.title}.`;
   const suffix = ` ${show}, ${formatDate(v.publishedAt)}.`;
-  return (base + suffix).slice(0, 160);
+  return clip(base + suffix);
+}
+
+/** Coupe un texte à `max` caractères sans couper un mot (ajoute « … » si besoin). */
+export function clip(s: string, max = 158): string {
+  const t = s.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const i = cut.lastIndexOf(' ');
+  let r = i > 60 ? cut.slice(0, i) : cut;
+  // pas de citation ouverte et jamais fermée : on coupe avant le « orphelin
+  const q = r.lastIndexOf('«');
+  if (q > 60 && r.indexOf('»', q) === -1) return r.slice(0, q).replace(/[,;:\s(]+$/, '');
+  return r.replace(/[,;:.\s«(]+$/, '') + '…';
 }
 
 /**
