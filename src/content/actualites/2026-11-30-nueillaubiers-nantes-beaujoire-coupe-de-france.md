@@ -1,6 +1,6 @@
 ---
 titre: "Coupe de France : Nueillaubiers (R1) a marqué à la Beaujoire avant de tomber face à Nantes"
-date: 2026-11-30T11:08:00+01:00
+date: 2026-11-30T10:48:00+01:00
 chapo: "Les amateurs des Deux-Sèvres ont tenu 42 minutes face au FC Nantes avant de s'incliner 3-1. Leur but, signé Lavaud à la 79e, restera dans l'histoire du club."
 image: /actualites/2026-11-30-nueillaubiers-nantes.webp
 imageAlt: "Un joueur amateur en maillot rouge lève les bras vers une immense tribune au crépuscule après avoir marqué dans un grand stade professionnel"

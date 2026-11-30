@@ -1,6 +1,6 @@
 ---
 titre: "Coupe de France : La Tamponnaise (R1, La Réunion) fait tomber Angoulême, leader de National 1"
-date: 2026-11-30T11:00:00+01:00
+date: 2026-11-30T10:40:00+01:00
 chapo: "Un lob de soixante mètres, une reprise de volée et une qualification historique : le club réunionnais de Régional 1 a battu Angoulême, invaincu en National 1, au 8e tour (2-1)."
 image: /actualites/2026-11-30-tamponnaise-angouleme.webp
 imageAlt: "Un joueur en maillot blanc à manches rouges célèbre un but bras écartés devant une tribune grillagée pleine de supporters, sous le soleil réunionnais"

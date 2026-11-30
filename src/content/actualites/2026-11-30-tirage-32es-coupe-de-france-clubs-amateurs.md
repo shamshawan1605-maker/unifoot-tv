@@ -1,6 +1,6 @@
 ---
 titre: "Tirage des 32es de la Coupe de France ce soir : les 10 clubs régionaux qui rêvent d'un gros"
-date: 2026-11-30T11:10:00+01:00
+date: 2026-11-30T10:50:00+01:00
 chapo: "Le tirage des 32es de finale a lieu ce lundi 30 novembre à 19h à Lens, en direct sur beIN Sports. Dix clubs de niveau régional attendent l'arrivée des 18 clubs de Ligue 1."
 image: /actualites/2026-11-30-tirage-32es.webp
 imageAlt: "Une main sort une boule numérotée d'une vasque en verre, à côté d'un trophée de coupe argenté, lors d'un tirage au sort"

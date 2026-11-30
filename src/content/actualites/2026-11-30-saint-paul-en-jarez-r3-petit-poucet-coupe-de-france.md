@@ -1,6 +1,6 @@
 ---
 titre: "Coupe de France : Saint-Paul-en-Jarez (R3) devient le petit poucet de la compétition"
-date: 2026-11-30T11:02:00+01:00
+date: 2026-11-30T10:42:00+01:00
 chapo: "Le club ligérien de Régional 3 a battu Chassieu-Décines (R1) 1-0 devant environ 2 000 personnes. Il est le seul club de ce niveau encore qualifié pour les 32es de finale."
 image: /actualites/2026-11-30-saint-paul-en-jarez.webp
 imageAlt: "Des joueurs amateurs se prennent dans les bras au coup de sifflet final pendant que des supporters entrent sur le terrain, collines boisées en arrière-plan"

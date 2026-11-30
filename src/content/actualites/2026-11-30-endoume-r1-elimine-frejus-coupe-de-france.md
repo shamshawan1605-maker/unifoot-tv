@@ -1,6 +1,6 @@
 ---
 titre: "Coupe de France : Endoume (R1), le club de quartier marseillais, sort Fréjus (N1)"
-date: 2026-11-30T11:04:00+01:00
+date: 2026-11-30T10:44:00+01:00
 chapo: "Après Toulon, l'US Marseille Endoume Catalans a fait tomber une deuxième équipe de National 1 : 2-1 face à Fréjus Saint-Raphaël, au stade Malpassé. Le club rêve maintenant de l'OM."
 image: /actualites/2026-11-30-endoume-frejus.webp
 imageAlt: "Des joueurs amateurs s'empilent pour célébrer un but près du poteau de corner, devant une tribune pleine, immeubles et collines de Marseille au fond"

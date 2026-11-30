@@ -1,6 +1,6 @@
 ---
 titre: "Coupe de France : Les Ulis (R1) sortent Linas-Montlhéry (N2) et entrent dans l'histoire"
-date: 2026-11-30T11:06:00+01:00
+date: 2026-11-30T10:46:00+01:00
 chapo: "Grâce à un but de son capitaine Coumada Dole, le CO Les Ulis a battu Linas-Montlhéry 1-0 dans le derby de l'Essonne. Le club se qualifie pour les 32es de finale pour la première fois."
 image: /actualites/2026-11-30-les-ulis-linas.webp
 imageAlt: "Un capitaine amateur au brassard crie de joie après avoir marqué, ses coéquipiers courent vers lui, immeubles de banlieue et arbres en arrière-plan"
