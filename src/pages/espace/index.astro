@@ -642,6 +642,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         const u = q({ action: 'candidature_fichier', id: x.id, quoi: 'photo' });
         li.append(el('a', { href: u, target: '_blank', className: 'es__cand-photo' }, el('img', { src: u, alt: 'Photo envoyée', loading: 'lazy' })));
       }
+      if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Avis : ' + x.avis }));
       (x.reponses || []).forEach((r: any) => li.append(el('p', { className: 'es__cand-rep', textContent: `↩️ Répondu le ${date(r.date)} : ${r.texte}` })));
       const post = async (params: Record<string, string>) => {
         const fd = new FormData(); if (cle) fd.append('k', cle); Object.entries(params).forEach(([k, v]) => fd.append(k, v));
@@ -935,6 +936,10 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__cand-liens { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
   .es__cand-lien { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--t-s); font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 999px; background: #eef1f6; color: #0b1230; text-decoration: none; max-width: 100%; overflow-wrap: anywhere; }
   a.es__cand-lien:hover { background: #dfe4ee; text-decoration: underline; }
+  .es__cand-avis { margin: 0.2rem 0 0; padding: 0.55rem 0.8rem; border-radius: var(--r-s); font-size: var(--t-s); font-weight: 600; }
+  .es__cand-avis--ok { background: #e3f7e8; color: #0d5a26; }
+  .es__cand-avis--info { background: #fff1d6; color: #6b4400; }
+  .es__cand-avis--non { background: #fde4e4; color: #8a1414; }
   .es__cand-type { font-size: var(--t-s); font-weight: 600; color: #333; }
   .es__cand-media { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.4rem; font-weight: 600; font-size: var(--t-s); }
   .es__cand-audio { flex: 1; min-width: 0; height: 40px; }

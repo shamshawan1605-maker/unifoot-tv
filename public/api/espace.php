@@ -275,6 +275,7 @@ if ($admin && $action === 'brouillon') {
     $f = "$data/candidatures/$id.json"; $x = lire($f);
     if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
     $x['brouillon'] = trim(str_replace(["\r\n", "\r"], "\n", mb_substr((string) ($_POST['texte'] ?? ''), 0, 5000)));
+    if (isset($_POST['avis'])) $x['avis'] = mb_substr(trim((string) $_POST['avis']), 0, 600);
     ecrire($f, $x);
     sortie(['ok' => true]);
 }
