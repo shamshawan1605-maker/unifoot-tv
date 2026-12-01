@@ -162,7 +162,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 if ($admin && $action === 'moi') {
     $e = strtolower(trim((string) ($_GET['as'] ?? '')));
@@ -237,6 +237,35 @@ if ($admin && $action === 'repondre') {
     if (($x['statut'] ?? '') === 'nouvelle' && ($x['type'] ?? 'contributeur') !== 'contributeur') $x['statut'] = 'traitee';
     ecrire($f, $x);
     sortie(['ok' => true, 'candidature' => $x]);
+}
+// Reprise d'une ancienne demande reçue par e-mail (avant l'enregistrement sur le site), avec son vocal
+if ($admin && $action === 'importer') {
+    $src = preg_replace('/[^0-9]/', '', (string) ($_POST['source'] ?? ''));
+    if ($src === '') sortie(['ok' => false, 'message' => 'source'], 422);
+    $champsOk = ['type', 'nom', 'email', 'telephone', 'ville', 'region', 'club', 'role', 'profil', 'sujet', 'message', 'lien', 'disponibilite', 'participation', 'propose', 'invite_contact', 'concerne', 'accord_paris'];
+    $c = [];
+    foreach ($champsOk as $k) if (isset($_POST[$k]) && trim((string) $_POST[$k]) !== '') $c[$k] = mb_substr(trim((string) $_POST[$k]), 0, 5000);
+    $cible = null;
+    foreach (glob("$data/candidatures/*.json") ?: [] as $f) {
+        $x = lire($f);
+        if (($x['source'] ?? '') === $src) { $cible = $f; break; }
+        if (($c['type'] ?? '') === 'contributeur' && !empty($c['email']) && strtolower($x['email'] ?? '') === strtolower($c['email'])) { $cible = $f; break; }
+    }
+    if ($cible) { $x = lire($cible); $id = $x['id']; }
+    else {
+        $t = strtotime((string) ($_POST['date'] ?? '')) ?: time();
+        $id = date('Ymd-His', $t) . '-' . bin2hex(random_bytes(3));
+        $x = ['id' => $id, 'date' => date('c', $t), 'statut' => 'nouvelle'] + $c;
+        $cible = "$data/candidatures/$id.json";
+    }
+    $x['source'] = $src;
+    $v = $_FILES['vocal'] ?? null;
+    if (is_array($v) && ($v['error'] ?? 1) === UPLOAD_ERR_OK && $v['size'] < 15 * 1024 * 1024 && empty($x['vocal'])) {
+        $ext = preg_match('/\.(webm|ogg|m4a|mp4)$/i', (string) $v['name'], $m) ? strtolower($m[1]) : 'webm';
+        if (@move_uploaded_file($v['tmp_name'], "$data/candidatures/$id.$ext")) { $x['vocal'] = "$id.$ext"; $x['vocal_type'] = ($ext === 'm4a' || $ext === 'mp4') ? 'audio/mp4' : ($ext === 'ogg' ? 'audio/ogg' : 'audio/webm'); }
+    }
+    ecrire($cible, $x);
+    sortie(['ok' => true, 'id' => $id, 'vocal' => !empty($x['vocal'])]);
 }
 // Demande hors contributeur marquée comme traitée (sans réponse)
 if ($admin && $action === 'candidature' && ($_REQUEST['decision'] ?? '') === 'traiter') {
