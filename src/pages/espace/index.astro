@@ -659,9 +659,11 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         const zone = el('div', { className: 'es__cand-repondre' + (x.brouillon ? ' is-prete' : ''), hidden: !x.brouillon });
         const ta = el('textarea', { rows: 6, placeholder: `Ta réponse à ${x.nom || 'cette personne'}… (ta signature est ajoutée automatiquement)` }) as HTMLTextAreaElement;
         ta.value = x.brouillon || `Salut ${x.nom || ''},\n\n`;
-        if (x.brouillon) zone.prepend(el('p', { className: 'es__cand-astuce', textContent: '📝 Réponse préparée : relis-la, modifie si tu veux, puis clique sur « Envoyer la réponse ». Rien ne part sans ton clic (ta signature est ajoutée toute seule).' }));
+        const dejaEnv = (x.reponses || []).length ? (x.reponses[x.reponses.length - 1]) : null;
+        if (dejaEnv) zone.prepend(el('p', { className: 'es__cand-envoye', textContent: `✅ Réponse déjà envoyée le ${date(dejaEnv.date)}` + (type === 'contributeur' && x.statut === 'nouvelle' ? ' : pense à cliquer sur « Accepter » pour lui envoyer le mail de bienvenue (si l’avis est ✅).' : '.') }));
+        else if (x.brouillon) zone.prepend(el('p', { className: 'es__cand-astuce', textContent: '📝 Réponse préparée : relis-la, modifie si tu veux, puis clique sur « Envoyer la réponse ». Rien ne part sans ton clic (ta signature est ajoutée toute seule).' }));
         zone.append(ta, el('div', { className: 'es__soum-act' },
-          el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Envoyer la réponse', onclick: async () => { if (await post({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Ta demande à UNIFOOT TV' })) alert('Réponse envoyée à ' + x.email); } }),
+          el('button', { type: 'button', className: 'btn btn--menthe', textContent: (x.reponses || []).length ? 'Renvoyer cette réponse' : 'Envoyer la réponse', onclick: async () => { if ((x.reponses || []).length && !confirm('Tu as déjà répondu à cette personne. Renvoyer quand même ?')) return; if (await post({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Ta demande à UNIFOOT TV' })) alert('Réponse envoyée à ' + x.email); } }),
           el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
         act.append(el('button', { type: 'button', className: 'btn', textContent: x.brouillon ? '✉️ Masquer / afficher la réponse' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
         li.append(act, zone);
@@ -945,6 +947,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__cand-audio { flex: 1; min-width: 0; height: 40px; }
   .es__cand-photo img { display: block; max-width: min(100%, 360px); max-height: 260px; border-radius: var(--r-s); margin-top: 0.4rem; object-fit: cover; }
   .es__cand-rep { margin: 0.2rem 0 0; padding: 0.6rem 0.8rem; border-radius: var(--r-s); background: #e6f8f6; color: #0b4a45; font-size: var(--t-s); white-space: pre-line; }
+  .es__cand-envoye { margin: 0; font-size: var(--t-s); font-weight: 700; color: #0d5a26; }
   .es__cand-astuce { margin: 0; font-size: var(--t-s); color: #555; }
   .es__cand-repondre.is-prete { padding: 0.8rem; border-radius: var(--r-s); background: #eef9f7; border: 1px solid #bfe9e3; }
   .es__cand-repondre { display: grid; gap: 0.5rem; margin-top: 0.4rem; }

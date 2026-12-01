@@ -234,8 +234,7 @@ if ($admin && $action === 'repondre') {
     $sujet = trim((string) ($_POST['sujet'] ?? '')) ?: 'Ta demande à UNIFOOT TV';
     envoyerMail($e, mb_substr($sujet, 0, 150), $texte . "\n\nShamsh Awan\nUNIFOOTTV\n" . SITE);
     $x['reponses'][] = ['date' => date('c'), 'texte' => $texte];
-    unset($x['brouillon']);
-    if (($x['statut'] ?? '') === 'nouvelle' && ($x['type'] ?? 'contributeur') !== 'contributeur') $x['statut'] = 'traitee';
+    $x['brouillon'] = $texte;
     ecrire($f, $x);
     sortie(['ok' => true, 'candidature' => $x]);
 }
@@ -280,6 +279,11 @@ if ($admin && $action === 'brouillon') {
     sortie(['ok' => true]);
 }
 // Demande hors contributeur marquée comme traitée (sans réponse)
+if ($admin && $action === 'candidature' && ($_REQUEST['decision'] ?? '') === 'rouvrir') {
+    $id = basename((string) ($_REQUEST['id'] ?? '')); $f = "$data/candidatures/$id.json"; $x = lire($f);
+    if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $x['statut'] = 'nouvelle'; ecrire($f, $x); sortie(['ok' => true, 'candidature' => $x]);
+}
 if ($admin && $action === 'candidature' && ($_REQUEST['decision'] ?? '') === 'traiter') {
     $id = basename((string) ($_REQUEST['id'] ?? '')); $f = "$data/candidatures/$id.json"; $x = lire($f);
     if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
