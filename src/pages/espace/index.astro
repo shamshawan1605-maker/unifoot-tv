@@ -590,26 +590,25 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.es__adm-soum-vide').hidden = liste.length > 0;
     const c = await (await fetch(q({ action: 'candidatures' }))).json();
     const cands = (c.candidatures || []).sort((a: any, b: any) => (a.statut === 'nouvelle' ? 0 : 1) - (b.statut === 'nouvelle' ? 0 : 1));
-    const TYPES: Record<string, string> = { contributeur: '✍️ Candidature contributeur', chroniqueur: '🎙️ Candidature chroniqueur', sujet: '💡 Proposition de sujet', invite: '🎤 Proposition d’invité', temoignage: '💬 Témoignage', topbut: '⚽ Top but', photo: '📸 Photo pour les actus' };
+    const TYPES: Record<string, string> = { sujet: '💡 J’ai un sujet', temoignage: '🎙️ Je veux témoigner', topbut: '⚽ J’ai un top but', photo: '📷 J’ai une photo', invite: '🙋 Je propose un invité', contributeur: '✍️ Je veux écrire pour le site', chroniqueur: '🤝 Je veux rejoindre l’équipe' };
     const FILTRES: [string, string, (x: any) => boolean][] = [
       ['nouvelle', '🔔 À traiter', (x) => x.statut === 'nouvelle'],
       ['tout', 'Tout', () => true],
-      ['contributeur', '✍️ Contributeurs', (x) => (x.type || 'contributeur') === 'contributeur'],
-      ['chroniqueur', '🎙️ Chroniqueurs', (x) => x.type === 'chroniqueur'],
-      ['sujet', '💡 Sujets', (x) => x.type === 'sujet'],
-      ['temoignage', '💬 Témoignages', (x) => x.type === 'temoignage'],
-      ['topbut', '⚽ Vidéos (top buts)', (x) => x.type === 'topbut'],
-      ['invite', '🎤 Invités', (x) => x.type === 'invite'],
-      ['photo', '📸 Photos', (x) => x.type === 'photo' || !!x.photo],
-      ['vocal', '🔊 Avec vocal', (x) => !!x.vocal],
-      ['lien', '🔗 Avec lien', (x) => !!x.lien],
+      ['sujet', '💡 J’ai un sujet', (x) => x.type === 'sujet'],
+      ['temoignage', '🎙️ Je veux témoigner', (x) => x.type === 'temoignage'],
+      ['topbut', '⚽ J’ai un top but', (x) => x.type === 'topbut'],
+      ['photo', '📷 J’ai une photo', (x) => x.type === 'photo'],
+      ['invite', '🙋 Je propose un invité', (x) => x.type === 'invite'],
+      ['contributeur', '✍️ Je veux écrire pour le site', (x) => (x.type || 'contributeur') === 'contributeur'],
+      ['chroniqueur', '🤝 Je veux rejoindre l’équipe', (x) => x.type === 'chroniqueur'],
+      ['vocal', '🔊 Avec un vocal', (x) => !!x.vocal],
     ];
     const chips = $('.es__cand-chips');
     chips.replaceChildren(...FILTRES.map(([k, lab, f]) => {
       const n = cands.filter(f).length;
       const b = el('button', { type: 'button', className: 'es__chip' + (k === filtreCand ? ' is-on' : ''), textContent: `${lab} ${n}`, onclick: () => { filtreCand = k; admin(); } });
       b.setAttribute('aria-pressed', String(k === filtreCand));
-      if (!n && k !== filtreCand && k !== 'tout' && k !== 'nouvelle') b.hidden = true;
+      if (!n && k === 'vocal' && k !== filtreCand) b.hidden = true;
       return b;
     }));
     const fsel = (FILTRES.find(([k]) => k === filtreCand) || FILTRES[0])[2];
@@ -660,7 +659,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         const ta = el('textarea', { rows: 6, placeholder: `Ta réponse à ${x.nom || 'cette personne'}… (ta signature est ajoutée automatiquement)` }) as HTMLTextAreaElement;
         ta.value = `Salut ${x.nom || ''},\n\n`;
         zone.append(ta, el('div', { className: 'es__soum-act' },
-          el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Envoyer la réponse', onclick: async () => { if (await post({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Re : ' + (TYPES[type] || 'ta demande').replace(/^\S+ /, '') + ' UNIFOOT TV' })) alert('Réponse envoyée à ' + x.email); } }),
+          el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Envoyer la réponse', onclick: async () => { if (await post({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Ta demande à UNIFOOT TV' })) alert('Réponse envoyée à ' + x.email); } }),
           el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
         act.append(el('button', { type: 'button', className: 'btn', textContent: '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
         li.append(act, zone);
