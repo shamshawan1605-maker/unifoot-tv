@@ -60,9 +60,12 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <h2>Contributeurs</h2>
         <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th class="num">Vues</th><th class="num">Cagnotte</th><th class="num">À relire</th><th></th></tr></thead><tbody></tbody></table></div>
         <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
-        <h2>Candidatures</h2>
+        <div class="es__cand-head"><h2>Candidatures et demandes du site</h2>
+          <select class="es__cand-filtre" aria-label="Filtrer les demandes">
+            <option value="nouvelle">À traiter</option><option value="tout">Tout</option><option value="contributeur">Contributeurs</option><option value="chroniqueur">Chroniqueurs</option><option value="sujet">Sujets</option><option value="invite">Invités</option><option value="temoignage">Témoignages</option><option value="topbut">Top buts</option><option value="photo">Photos</option>
+          </select></div>
         <ul class="es__soum es__adm-cand"></ul>
-        <p class="es__vide es__adm-cand-vide" hidden>Aucune candidature pour l'instant.</p>
+        <p class="es__vide es__adm-cand-vide" hidden>Rien à afficher ici pour l'instant.</p>
         <h2>Articles reçus</h2>
         <ul class="es__soum es__adm-soum"></ul>
         <p class="es__vide es__adm-soum-vide" hidden>Aucun article reçu pour l'instant.</p>
@@ -566,6 +569,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   });
 
   // ---------- Admin ----------
+  document.querySelector('.es__cand-filtre')?.addEventListener('change', () => admin());
   async function admin() {
     const r = await fetch(q({ action: 'liste' }), { credentials: 'same-origin' });
     if (!r.ok) { try { sessionStorage.removeItem('uftv_cle'); } catch {} cle = ''; return show('admin-cle'); }
@@ -588,28 +592,53 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.es__adm-soum-vide').hidden = liste.length > 0;
     const c = await (await fetch(q({ action: 'candidatures' }))).json();
     const cands = (c.candidatures || []).sort((a: any, b: any) => (a.statut === 'nouvelle' ? 0 : 1) - (b.statut === 'nouvelle' ? 0 : 1));
-    $('.es__adm-cand').replaceChildren(...cands.map((x: any) => {
-      const st = { nouvelle: 'envoye', acceptee: 'publie', refusee: 'refuse' }[x.statut as string] || 'brouillon';
-      const lab = { nouvelle: 'Nouvelle', acceptee: 'Acceptée', refusee: 'Refusée' }[x.statut as string] || x.statut;
+    const TYPES: Record<string, string> = { contributeur: '✍️ Candidature contributeur', chroniqueur: '🎙️ Candidature chroniqueur', sujet: '💡 Proposition de sujet', invite: '🎤 Proposition d’invité', temoignage: '💬 Témoignage', topbut: '⚽ Top but', photo: '📸 Photo pour les actus' };
+    const filtre = $<HTMLSelectElement>('.es__cand-filtre').value;
+    const vis = cands.filter((x: any) => filtre === 'tout' || (filtre === 'nouvelle' ? x.statut === 'nouvelle' : (x.type || 'contributeur') === filtre));
+    $('.es__adm-cand').replaceChildren(...vis.map((x: any) => {
+      const type = x.type || 'contributeur';
+      const st = { nouvelle: 'envoye', acceptee: 'publie', refusee: 'refuse', traitee: 'publie' }[x.statut as string] || 'brouillon';
+      const lab = { nouvelle: 'Nouvelle', acceptee: 'Acceptée', refusee: 'Refusée', traitee: 'Traitée' }[x.statut as string] || x.statut;
       const li = el('li', { className: 'es__soum-item' },
-        el('div', { className: 'es__soum-top' }, el('span', { className: `es__badge es__badge--${st}`, textContent: lab }), el('span', { className: 'es__soum-date', textContent: date(x.date) })),
-        el('strong', { textContent: `${x.nom || '?'} · ${x.region || 'région ?'}` }),
-        el('span', { className: 'es__soum-meta', textContent: [x.role, x.club, x.email || x.telephone, x.lien].filter(Boolean).join(' · ') }));
-      if (x.sujet || x.message) li.append(el('p', { className: 'es__soum-retour', textContent: [x.sujet, x.message].filter(Boolean).join(' · ') }));
-      if (x.statut === 'nouvelle') {
-        const dec = async (decision: string) => {
-          const fd = new FormData(); fd.append('k', cle); fd.append('action', 'candidature'); fd.append('id', x.id); fd.append('decision', decision);
-          const d2 = await (await fetch(api, { method: 'POST', body: fd })).json();
-          if (!d2.ok) return alert(d2.message || 'Erreur');
-          admin();
-        };
-        li.append(el('div', { className: 'es__soum-act' },
-          el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Accepter (crée son compte et lui envoie le mail de bienvenue)', onclick: () => dec('accepter') }),
-          el('button', { type: 'button', className: 'btn', textContent: 'Refuser', onclick: () => dec('refuser') })));
+        el('div', { className: 'es__soum-top' }, el('span', { className: `es__badge es__badge--${st}`, textContent: lab }), el('span', { className: 'es__cand-type', textContent: TYPES[type] || type }), el('span', { className: 'es__soum-date', textContent: date(x.date) })),
+        el('strong', { textContent: `${x.nom || '?'} · ${x.region || x.ville || ''}` }),
+        el('span', { className: 'es__soum-meta', textContent: [x.role || x.profil, x.club, x.disponibilite, x.email || x.telephone, x.lien].filter(Boolean).join(' · ') }));
+      const txt = [x.sujet, x.message].filter(Boolean).join(' · ');
+      if (txt) li.append(el('p', { className: 'es__soum-retour', textContent: txt }));
+      if (x.vocal) {
+        const au = el('audio', { controls: true, preload: 'none', className: 'es__cand-audio' }) as HTMLAudioElement;
+        au.src = q({ action: 'candidature_fichier', id: x.id, quoi: 'vocal' });
+        li.append(el('div', { className: 'es__cand-media' }, el('span', { textContent: '🎤 Vocal' }), au));
       }
+      if (x.photo) {
+        const u = q({ action: 'candidature_fichier', id: x.id, quoi: 'photo' });
+        li.append(el('a', { href: u, target: '_blank', className: 'es__cand-photo' }, el('img', { src: u, alt: 'Photo envoyée', loading: 'lazy' })));
+      }
+      (x.reponses || []).forEach((r: any) => li.append(el('p', { className: 'es__cand-rep', textContent: `↩️ Répondu le ${date(r.date)} : ${r.texte}` })));
+      const post = async (params: Record<string, string>) => {
+        const fd = new FormData(); if (cle) fd.append('k', cle); Object.entries(params).forEach(([k, v]) => fd.append(k, v));
+        const d2 = await (await fetch(api, { method: 'POST', body: fd, credentials: 'same-origin' })).json();
+        if (!d2.ok) { alert(d2.message || 'Erreur'); return false; }
+        admin(); return true;
+      };
+      const act = el('div', { className: 'es__soum-act' });
+      if (x.statut === 'nouvelle' && type === 'contributeur') act.append(
+        el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Accepter (crée son compte et lui envoie le mail de bienvenue)', onclick: () => post({ action: 'candidature', id: x.id, decision: 'accepter' }) }),
+        el('button', { type: 'button', className: 'btn', textContent: 'Refuser', onclick: () => post({ action: 'candidature', id: x.id, decision: 'refuser' }) }));
+      if (x.statut === 'nouvelle' && type !== 'contributeur') act.append(el('button', { type: 'button', className: 'btn', textContent: 'Marquer comme traité', onclick: () => post({ action: 'candidature', id: x.id, decision: 'traiter' }) }));
+      if (x.email) {
+        const zone = el('div', { className: 'es__cand-repondre', hidden: true });
+        const ta = el('textarea', { rows: 6, placeholder: `Ta réponse à ${x.nom || 'cette personne'}… (ta signature est ajoutée automatiquement)` }) as HTMLTextAreaElement;
+        ta.value = `Salut ${x.nom || ''},\n\n`;
+        zone.append(ta, el('div', { className: 'es__soum-act' },
+          el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Envoyer la réponse', onclick: async () => { if (await post({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Re : ' + (TYPES[type] || 'ta demande').replace(/^\S+ /, '') + ' UNIFOOT TV' })) alert('Réponse envoyée à ' + x.email); } }),
+          el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
+        act.append(el('button', { type: 'button', className: 'btn', textContent: '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
+        li.append(act, zone);
+      } else li.append(act);
       return li;
     }));
-    $('.es__adm-cand-vide').hidden = cands.length > 0;
+    $('.es__adm-cand-vide').hidden = vis.length > 0;
     show('admin');
   }
   let lu: any = null;
@@ -869,6 +898,15 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__soum-item { display: grid; gap: 0.4rem; padding: 1rem 1.1rem; border-radius: var(--r-m); background: var(--fond); border: 1px solid var(--trait); }
   .es__soum-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
   .es__soum-date, .es__soum-meta { font-size: var(--t-s); color: var(--texte-2); }
+  .es__cand-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .es__cand-filtre { font: inherit; padding: 0.45rem 0.7rem; border-radius: var(--r-s); border: 1px solid #d5d9e0; background: #fff; }
+  .es__cand-type { font-size: var(--t-s); font-weight: 600; color: #333; }
+  .es__cand-media { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.4rem; font-weight: 600; font-size: var(--t-s); }
+  .es__cand-audio { flex: 1; min-width: 0; height: 40px; }
+  .es__cand-photo img { display: block; max-width: min(100%, 360px); max-height: 260px; border-radius: var(--r-s); margin-top: 0.4rem; object-fit: cover; }
+  .es__cand-rep { margin: 0.2rem 0 0; padding: 0.6rem 0.8rem; border-radius: var(--r-s); background: #e6f8f6; color: #0b4a45; font-size: var(--t-s); white-space: pre-line; }
+  .es__cand-repondre { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+  .es__cand-repondre textarea { font: inherit; width: 100%; padding: 0.7rem; border-radius: var(--r-s); border: 1px solid #d5d9e0; resize: vertical; }
   .es__soum-retour { margin: 0.2rem 0 0; padding: 0.6rem 0.8rem; border-radius: var(--r-s); background: #fff4d6; color: #5a4300; font-size: var(--t-s); }
   .es__soum-act { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.3rem; }
   .es__badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font: 800 0.72rem/1.4 var(--f-info); text-transform: uppercase; letter-spacing: 0.04em; background: var(--trait); color: var(--texte); }

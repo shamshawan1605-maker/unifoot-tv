@@ -71,14 +71,6 @@ if ($n >= MAX_ENVOIS_PAR_HEURE) repondre(false, 'Trop d’envois, réessaie dans
 @file_put_contents($compteur, (string) ($n + 1));
 foreach (glob("$dataDir/rate-*") ?: [] as $f) if (filemtime($f) < time() - 7200) @unlink($f);
 
-// Candidature contributeur : enregistrée pour le mode admin de l'espace contributeur
-if ($nomForm === 'participer' && ($champs['type'] ?? '') === 'contributeur') {
-    if (!is_dir("$dataDir/candidatures")) @mkdir("$dataDir/candidatures", 0750, true);
-    $cid = date('Ymd-His') . '-' . bin2hex(random_bytes(3));
-    $cand = $champs; unset($cand['consentement']);
-    @file_put_contents("$dataDir/candidatures/$cid.json", json_encode(['id' => $cid, 'date' => date('c'), 'statut' => 'nouvelle'] + $cand, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
-}
-
 // Newsletter : enregistrement dans un CSV
 if ($nomForm === 'newsletter') {
     $fh = @fopen("$dataDir/newsletter.csv", 'a');
@@ -119,6 +111,18 @@ if ($nomForm === 'participer' && ($champs['type'] ?? '') === 'photo') {
     $photo = ['data' => (string) file_get_contents($f['tmp_name']), 'nom' => $nomPhoto, 'type' => $mime];
 }
 $piece = $vocal ?? $photo;
+
+// Toutes les demandes « Participer » (contributeur, chroniqueur, sujet, invité, témoignage…) sont rangées
+// pour l'espace admin, avec le vocal et la photo s'il y en a (lecture et réponse depuis le site)
+if ($nomForm === 'participer' && ($champs['type'] ?? '') !== '') {
+    if (!is_dir("$dataDir/candidatures")) @mkdir("$dataDir/candidatures", 0750, true);
+    $cid = date('Ymd-His') . '-' . bin2hex(random_bytes(3));
+    $cand = $champs; unset($cand['consentement']);
+    $extra = [];
+    if ($vocal) { $fv = $cid . '.' . pathinfo($vocal['nom'], PATHINFO_EXTENSION); @file_put_contents("$dataDir/candidatures/$fv", $vocal['data']); $extra['vocal'] = $fv; $extra['vocal_type'] = $vocal['type']; }
+    if ($photo) $extra['photo'] = $photo['nom'];
+    @file_put_contents("$dataDir/candidatures/$cid.json", json_encode(['id' => $cid, 'date' => date('c'), 'statut' => 'nouvelle'] + $cand + $extra, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+}
 
 // E-mail
 $typesParticiper = ['sujet' => 'Proposition de sujet', 'temoignage' => 'Témoignage', 'topbut' => 'Top but', 'invite' => 'Proposition d’invité', 'chroniqueur' => 'Candidature chroniqueur', 'photo' => 'Photo pour les actus', 'contributeur' => 'Candidature contributeur'];

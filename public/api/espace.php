@@ -162,7 +162,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 if ($admin && $action === 'moi') {
     $e = strtolower(trim((string) ($_GET['as'] ?? '')));
@@ -204,8 +204,45 @@ L'équipe UNIFOOT TV");
 if ($admin && $action === 'candidatures') {
     $l = [];
     foreach (glob("$data/candidatures/*.json") ?: [] as $f) $l[] = lire($f);
+    $l = array_values(array_filter($l, fn($c) => ($c['type'] ?? 'contributeur') !== 'photo' || !empty($c['photo'])));
     usort($l, fn($a, $b) => strcmp((string) $b['date'], (string) $a['date']));
     sortie(['ok' => true, 'candidatures' => $l]);
+}
+// Fichier joint à une demande (vocal ou photo), écouté / affiché dans l'espace admin
+if ($admin && $action === 'candidature_fichier') {
+    $id = (string) ($_GET['id'] ?? '');
+    if (!preg_match('/^\d{8}-\d{6}-[a-f0-9]{6}$/', $id)) sortie(['ok' => false], 404);
+    $x = lire("$data/candidatures/$id.json");
+    $quoi = (string) ($_GET['quoi'] ?? 'vocal');
+    if ($quoi === 'photo' && !empty($x['photo'])) { $f = "$data/photos/" . basename((string) $x['photo']); $type = function_exists('mime_content_type') ? (string) @mime_content_type($f) : 'image/jpeg'; }
+    elseif ($quoi === 'vocal' && !empty($x['vocal'])) { $f = "$data/candidatures/" . basename((string) $x['vocal']); $type = (string) ($x['vocal_type'] ?? 'audio/webm'); }
+    else sortie(['ok' => false], 404);
+    if (!is_file($f)) sortie(['ok' => false], 404);
+    header('Content-Type: ' . $type); header('Content-Length: ' . filesize($f)); header('Cache-Control: private, max-age=3600');
+    readfile($f); exit;
+}
+// Réponse directe à une demande, envoyée par e-mail (réponse du destinataire sur contact@)
+if ($admin && $action === 'repondre') {
+    $id = (string) ($_POST['id'] ?? '');
+    if (!preg_match('/^\d{8}-\d{6}-[a-f0-9]{6}$/', $id)) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $f = "$data/candidatures/$id.json"; $x = lire($f);
+    if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $e = filter_var($x['email'] ?? '', FILTER_VALIDATE_EMAIL);
+    if (!$e) sortie(['ok' => false, 'message' => 'Pas d\'e-mail dans cette demande (seulement un téléphone)'], 422);
+    $texte = trim(str_replace(["\r\n", "\r"], "\n", mb_substr((string) ($_POST['texte'] ?? ''), 0, 5000)));
+    if (mb_strlen($texte) < 5) sortie(['ok' => false, 'message' => 'Message vide'], 422);
+    $sujet = trim((string) ($_POST['sujet'] ?? '')) ?: 'Ta demande à UNIFOOT TV';
+    envoyerMail($e, mb_substr($sujet, 0, 150), $texte . "\n\nShamsh Awan\nUNIFOOTTV\n" . SITE);
+    $x['reponses'][] = ['date' => date('c'), 'texte' => $texte];
+    if (($x['statut'] ?? '') === 'nouvelle' && ($x['type'] ?? 'contributeur') !== 'contributeur') $x['statut'] = 'traitee';
+    ecrire($f, $x);
+    sortie(['ok' => true, 'candidature' => $x]);
+}
+// Demande hors contributeur marquée comme traitée (sans réponse)
+if ($admin && $action === 'candidature' && ($_REQUEST['decision'] ?? '') === 'traiter') {
+    $id = basename((string) ($_REQUEST['id'] ?? '')); $f = "$data/candidatures/$id.json"; $x = lire($f);
+    if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $x['statut'] = 'traitee'; ecrire($f, $x); sortie(['ok' => true, 'candidature' => $x]);
 }
 if ($admin && $action === 'candidature') {
     $id = basename((string) ($_REQUEST['id'] ?? ''));
