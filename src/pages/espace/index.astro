@@ -655,14 +655,14 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         el('button', { type: 'button', className: 'btn', textContent: 'Refuser', onclick: () => post({ action: 'candidature', id: x.id, decision: 'refuser' }) }));
       if (x.statut === 'nouvelle' && type !== 'contributeur') act.append(el('button', { type: 'button', className: 'btn', textContent: 'Marquer comme traité', onclick: () => post({ action: 'candidature', id: x.id, decision: 'traiter' }) }));
       if (x.email) {
-        const zone = el('div', { className: 'es__cand-repondre', hidden: true });
+        const zone = el('div', { className: 'es__cand-repondre' + (x.brouillon ? ' is-prete' : ''), hidden: !x.brouillon });
         const ta = el('textarea', { rows: 6, placeholder: `Ta réponse à ${x.nom || 'cette personne'}… (ta signature est ajoutée automatiquement)` }) as HTMLTextAreaElement;
         ta.value = x.brouillon || `Salut ${x.nom || ''},\n\n`;
-        if (x.brouillon) zone.append(el('p', { className: 'es__cand-astuce', textContent: '📝 Réponse préparée : relis-la, modifie si besoin, puis clique sur « Envoyer » (ta signature est ajoutée toute seule).' }));
+        if (x.brouillon) zone.prepend(el('p', { className: 'es__cand-astuce', textContent: '📝 Réponse préparée : relis-la, modifie si tu veux, puis clique sur « Envoyer la réponse ». Rien ne part sans ton clic (ta signature est ajoutée toute seule).' }));
         zone.append(ta, el('div', { className: 'es__soum-act' },
           el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Envoyer la réponse', onclick: async () => { if (await post({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Ta demande à UNIFOOT TV' })) alert('Réponse envoyée à ' + x.email); } }),
           el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
-        act.append(el('button', { type: 'button', className: 'btn', textContent: x.brouillon ? '✉️ Répondre (réponse prête)' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
+        act.append(el('button', { type: 'button', className: 'btn', textContent: x.brouillon ? '✉️ Masquer / afficher la réponse' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
         li.append(act, zone);
       } else li.append(act);
       return li;
@@ -941,6 +941,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__cand-photo img { display: block; max-width: min(100%, 360px); max-height: 260px; border-radius: var(--r-s); margin-top: 0.4rem; object-fit: cover; }
   .es__cand-rep { margin: 0.2rem 0 0; padding: 0.6rem 0.8rem; border-radius: var(--r-s); background: #e6f8f6; color: #0b4a45; font-size: var(--t-s); white-space: pre-line; }
   .es__cand-astuce { margin: 0; font-size: var(--t-s); color: #555; }
+  .es__cand-repondre.is-prete { padding: 0.8rem; border-radius: var(--r-s); background: #eef9f7; border: 1px solid #bfe9e3; }
   .es__cand-repondre { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
   .es__cand-repondre textarea { font: inherit; width: 100%; padding: 0.7rem; border-radius: var(--r-s); border: 1px solid #d5d9e0; resize: vertical; }
   .es__soum-retour { margin: 0.2rem 0 0; padding: 0.6rem 0.8rem; border-radius: var(--r-s); background: #fff4d6; color: #5a4300; font-size: var(--t-s); }
