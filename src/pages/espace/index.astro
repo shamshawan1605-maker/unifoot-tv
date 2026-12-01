@@ -621,7 +621,17 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       const li = el('li', { className: 'es__soum-item' },
         el('div', { className: 'es__soum-top' }, el('span', { className: `es__badge es__badge--${st}`, textContent: lab }), el('span', { className: 'es__cand-type', textContent: TYPES[type] || type }), el('span', { className: 'es__soum-date', textContent: date(x.date) })),
         el('strong', { textContent: `${x.nom || '?'} · ${x.region || x.ville || ''}` }),
-        el('span', { className: 'es__soum-meta', textContent: [x.role || x.profil, x.club, x.disponibilite, x.email || x.telephone, x.lien].filter(Boolean).join(' · ') }));
+        el('span', { className: 'es__soum-meta', textContent: [x.role || x.profil, x.club, x.disponibilite].filter(Boolean).join(' · ') }));
+      const liens = el('div', { className: 'es__cand-liens' });
+      if (x.lien && /^https?:\/\//i.test(x.lien)) {
+        let hote = ''; try { hote = new URL(x.lien).hostname.replace(/^www\./, ''); } catch {}
+        const ic = /instagram/.test(hote) ? '📷' : /tiktok/.test(hote) ? '🎵' : /youtu/.test(hote) ? '▶️' : /drive\.google|wetransfer|dropbox/.test(hote) ? '🎬' : '🔗';
+        liens.append(el('a', { href: x.lien, target: '_blank', rel: 'noopener noreferrer', className: 'es__cand-lien', textContent: `${ic} Ouvrir le lien (${hote || 'lien'})` }));
+      }
+      if (x.email) liens.append(el('a', { href: 'mailto:' + x.email, className: 'es__cand-lien', textContent: '✉️ ' + x.email }));
+      if (x.telephone) liens.append(el('a', { href: 'tel:' + String(x.telephone).replace(/[^+\d]/g, ''), className: 'es__cand-lien', textContent: '📞 ' + x.telephone }));
+      if (x.invite_contact) liens.append(el('span', { className: 'es__cand-lien', textContent: '👤 Contact invité : ' + x.invite_contact }));
+      if (liens.childNodes.length) li.append(liens);
       const txt = [x.sujet, x.message].filter(Boolean).join(' · ');
       if (txt) li.append(el('p', { className: 'es__soum-retour', textContent: txt }));
       if (x.vocal) {
@@ -922,6 +932,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__chip { font: inherit; font-size: var(--t-s); font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid #d5d9e0; background: #fff; color: #111; cursor: pointer; }
   .es__chip:hover { border-color: #111; }
   .es__chip.is-on { background: #0b1230; border-color: #0b1230; color: #fff; }
+  .es__cand-liens { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
+  .es__cand-lien { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--t-s); font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 999px; background: #eef1f6; color: #0b1230; text-decoration: none; max-width: 100%; overflow-wrap: anywhere; }
+  a.es__cand-lien:hover { background: #dfe4ee; text-decoration: underline; }
   .es__cand-type { font-size: var(--t-s); font-weight: 600; color: #333; }
   .es__cand-media { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.4rem; font-weight: 600; font-size: var(--t-s); }
   .es__cand-audio { flex: 1; min-width: 0; height: 40px; }
