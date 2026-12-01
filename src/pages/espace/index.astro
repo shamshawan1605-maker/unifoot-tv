@@ -60,10 +60,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <h2>Contributeurs</h2>
         <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th class="num">Vues</th><th class="num">Cagnotte</th><th class="num">À relire</th><th></th></tr></thead><tbody></tbody></table></div>
         <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
-        <div class="es__cand-head"><h2>Candidatures et demandes du site</h2>
-          <select class="es__cand-filtre" aria-label="Filtrer les demandes">
-            <option value="nouvelle">À traiter</option><option value="tout">Tout</option><option value="contributeur">Contributeurs</option><option value="chroniqueur">Chroniqueurs</option><option value="sujet">Sujets</option><option value="invite">Invités</option><option value="temoignage">Témoignages</option><option value="topbut">Top buts</option><option value="photo">Photos</option>
-          </select></div>
+        <div class="es__cand-head"><h2>Candidatures et demandes du site</h2></div>
+        <div class="es__cand-chips" aria-label="Filtrer les demandes"></div>
         <ul class="es__soum es__adm-cand"></ul>
         <p class="es__vide es__adm-cand-vide" hidden>Rien à afficher ici pour l'instant.</p>
         <h2>Articles reçus</h2>
@@ -569,7 +567,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   });
 
   // ---------- Admin ----------
-  document.querySelector('.es__cand-filtre')?.addEventListener('change', () => admin());
+  let filtreCand = 'nouvelle';
   async function admin() {
     const r = await fetch(q({ action: 'liste' }), { credentials: 'same-origin' });
     if (!r.ok) { try { sessionStorage.removeItem('uftv_cle'); } catch {} cle = ''; return show('admin-cle'); }
@@ -593,8 +591,29 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const c = await (await fetch(q({ action: 'candidatures' }))).json();
     const cands = (c.candidatures || []).sort((a: any, b: any) => (a.statut === 'nouvelle' ? 0 : 1) - (b.statut === 'nouvelle' ? 0 : 1));
     const TYPES: Record<string, string> = { contributeur: '✍️ Candidature contributeur', chroniqueur: '🎙️ Candidature chroniqueur', sujet: '💡 Proposition de sujet', invite: '🎤 Proposition d’invité', temoignage: '💬 Témoignage', topbut: '⚽ Top but', photo: '📸 Photo pour les actus' };
-    const filtre = $<HTMLSelectElement>('.es__cand-filtre').value;
-    const vis = cands.filter((x: any) => filtre === 'tout' || (filtre === 'nouvelle' ? x.statut === 'nouvelle' : (x.type || 'contributeur') === filtre));
+    const FILTRES: [string, string, (x: any) => boolean][] = [
+      ['nouvelle', '🔔 À traiter', (x) => x.statut === 'nouvelle'],
+      ['tout', 'Tout', () => true],
+      ['contributeur', '✍️ Contributeurs', (x) => (x.type || 'contributeur') === 'contributeur'],
+      ['chroniqueur', '🎙️ Chroniqueurs', (x) => x.type === 'chroniqueur'],
+      ['sujet', '💡 Sujets', (x) => x.type === 'sujet'],
+      ['temoignage', '💬 Témoignages', (x) => x.type === 'temoignage'],
+      ['topbut', '⚽ Vidéos (top buts)', (x) => x.type === 'topbut'],
+      ['invite', '🎤 Invités', (x) => x.type === 'invite'],
+      ['photo', '📸 Photos', (x) => x.type === 'photo' || !!x.photo],
+      ['vocal', '🔊 Avec vocal', (x) => !!x.vocal],
+      ['lien', '🔗 Avec lien', (x) => !!x.lien],
+    ];
+    const chips = $('.es__cand-chips');
+    chips.replaceChildren(...FILTRES.map(([k, lab, f]) => {
+      const n = cands.filter(f).length;
+      const b = el('button', { type: 'button', className: 'es__chip' + (k === filtreCand ? ' is-on' : ''), textContent: `${lab} ${n}`, onclick: () => { filtreCand = k; admin(); } });
+      b.setAttribute('aria-pressed', String(k === filtreCand));
+      if (!n && k !== filtreCand && k !== 'tout' && k !== 'nouvelle') b.hidden = true;
+      return b;
+    }));
+    const fsel = (FILTRES.find(([k]) => k === filtreCand) || FILTRES[0])[2];
+    const vis = cands.filter(fsel);
     $('.es__adm-cand').replaceChildren(...vis.map((x: any) => {
       const type = x.type || 'contributeur';
       const st = { nouvelle: 'envoye', acceptee: 'publie', refusee: 'refuse', traitee: 'publie' }[x.statut as string] || 'brouillon';
@@ -899,7 +918,10 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__soum-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
   .es__soum-date, .es__soum-meta { font-size: var(--t-s); color: var(--texte-2); }
   .es__cand-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .es__cand-filtre { font: inherit; padding: 0.45rem 0.7rem; border-radius: var(--r-s); border: 1px solid #d5d9e0; background: #fff; }
+  .es__cand-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+  .es__chip { font: inherit; font-size: var(--t-s); font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid #d5d9e0; background: #fff; color: #111; cursor: pointer; }
+  .es__chip:hover { border-color: #111; }
+  .es__chip.is-on { background: #0b1230; border-color: #0b1230; color: #fff; }
   .es__cand-type { font-size: var(--t-s); font-weight: 600; color: #333; }
   .es__cand-media { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.4rem; font-weight: 600; font-size: var(--t-s); }
   .es__cand-audio { flex: 1; min-width: 0; height: 40px; }
