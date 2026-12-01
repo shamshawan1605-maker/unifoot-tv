@@ -162,7 +162,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 if ($admin && $action === 'moi') {
     $e = strtolower(trim((string) ($_GET['as'] ?? '')));
@@ -234,6 +234,7 @@ if ($admin && $action === 'repondre') {
     $sujet = trim((string) ($_POST['sujet'] ?? '')) ?: 'Ta demande à UNIFOOT TV';
     envoyerMail($e, mb_substr($sujet, 0, 150), $texte . "\n\nShamsh Awan\nUNIFOOTTV\n" . SITE);
     $x['reponses'][] = ['date' => date('c'), 'texte' => $texte];
+    unset($x['brouillon']);
     if (($x['statut'] ?? '') === 'nouvelle' && ($x['type'] ?? 'contributeur') !== 'contributeur') $x['statut'] = 'traitee';
     ecrire($f, $x);
     sortie(['ok' => true, 'candidature' => $x]);
@@ -266,6 +267,16 @@ if ($admin && $action === 'importer') {
     }
     ecrire($cible, $x);
     sortie(['ok' => true, 'id' => $id, 'vocal' => !empty($x['vocal'])]);
+}
+// Brouillon de réponse préparé pour une demande (pré-rempli dans « Répondre », envoyé seulement par l'admin)
+if ($admin && $action === 'brouillon') {
+    $id = (string) ($_POST['id'] ?? '');
+    if (!preg_match('/^\d{8}-\d{6}-[a-f0-9]{6}$/', $id)) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $f = "$data/candidatures/$id.json"; $x = lire($f);
+    if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $x['brouillon'] = trim(str_replace(["\r\n", "\r"], "\n", mb_substr((string) ($_POST['texte'] ?? ''), 0, 5000)));
+    ecrire($f, $x);
+    sortie(['ok' => true]);
 }
 // Demande hors contributeur marquée comme traitée (sans réponse)
 if ($admin && $action === 'candidature' && ($_REQUEST['decision'] ?? '') === 'traiter') {
