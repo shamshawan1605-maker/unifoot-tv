@@ -26,7 +26,7 @@ for a in nouveaux:
         'story': f"https://unifoottv.fr/promo/contributeurs/{a['slug']}/story.jpg",
         'image': f"https://unifoottv.fr/promo/contributeurs/{a['slug']}/post.jpg",
         'ajoute': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'instagram': False, 'facebook_story': False, 'snapchat': False, 'facebook_post': False,
+        'instagram': False, 'facebook_story': False, 'snapchat': False, 'facebook_post': False, 'x_post': False,
     })
     print('Story prête :', a['slug'])
 json.dump(file, open(f, 'w'), ensure_ascii=False, indent=1)
