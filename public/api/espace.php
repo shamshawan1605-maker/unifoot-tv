@@ -187,7 +187,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot', 'github_config', 'publier_maintenant'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot', 'github_config', 'publier_maintenant', 'candidature_suppr'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 // Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
 if ($admin) require __DIR__ . '/messages.inc.php';
@@ -325,6 +325,16 @@ if ($admin && $action === 'candidatures') {
     sortie(['ok' => true, 'candidatures' => $l]);
 }
 // Fichier joint à une demande (vocal ou photo), écouté / affiché dans l'espace admin
+// Supprimer une demande (doublon, spam…) avec son vocal et sa photo
+if ($admin && $action === 'candidature_suppr' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $id = (string) ($_POST['id'] ?? '');
+    if (!preg_match('/^\d{8}-\d{6}-[a-f0-9]{6}$/', $id)) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $x = lire("$data/candidatures/$id.json");
+    if (!empty($x['vocal'])) @unlink("$data/candidatures/" . basename((string) $x['vocal']));
+    if (!empty($x['photo'])) @unlink("$data/photos/" . basename((string) $x['photo']));
+    @unlink("$data/candidatures/$id.json");
+    sortie(['ok' => true]);
+}
 if ($admin && $action === 'candidature_fichier') {
     $id = (string) ($_GET['id'] ?? '');
     if (!preg_match('/^\d{8}-\d{6}-[a-f0-9]{6}$/', $id)) sortie(['ok' => false], 404);

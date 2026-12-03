@@ -1016,6 +1016,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       if (x.statut === 'nouvelle' && type === 'contributeur') act.append(
         el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Accepter sans message', onclick: () => post({ action: 'candidature', id: x.id, decision: 'accepter' }) }),
         el('button', { type: 'button', className: 'btn', textContent: 'Refuser (mail de refus automatique)', onclick: () => { if (confirm('Refuser et envoyer le mail de refus automatique ?')) post({ action: 'candidature', id: x.id, decision: 'refuser' }); } }));
+      const suppr = el('button', { type: 'button', className: 'btn es__cand-suppr', textContent: '🗑️ Supprimer', title: 'Supprimer cette demande (doublon, spam…)', onclick: async () => { if (!confirm(`Supprimer définitivement la demande de ${x.nom || 'cette personne'} ? Ça ne peut pas être annulé.`)) return; await post({ action: 'candidature_suppr', id: x.id }); } });
       if (aRep(x)) act.append(el('button', { type: 'button', className: 'btn', textContent: '✔️ Lu, pas besoin de répondre', onclick: () => post({ action: 'candidature', id: x.id, decision: 'vu' }) }));
       if (x.statut === 'nouvelle' && type !== 'contributeur') act.append(el('button', { type: 'button', className: 'btn', textContent: 'Marquer comme traité', onclick: () => post({ action: 'candidature', id: x.id, decision: 'traiter' }) }));
       if (x.email) {
@@ -1044,8 +1045,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           ...(x.statut === 'nouvelle' && type !== 'contributeur' ? [el('button', { type: 'button', className: 'btn', textContent: '✔️ Envoyer et terminer', title: 'Envoie ta réponse et range la demande dans « Terminées »', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'traiter' }); } })] : []),
           el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
         act.append(el('button', { type: 'button', className: 'btn', textContent: attente ? '✉️ Lui écrire un nouveau message' : x.brouillon ? '✉️ Masquer / afficher la réponse' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
-        li.append(act, zone);
-      } else li.append(act);
+        act.append(suppr); li.append(act, zone);
+      } else { act.append(suppr); li.append(act); }
       return li;
     }));
     $('.es__adm-cand-vide').hidden = vis.length > 0;
@@ -2105,4 +2106,5 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .rc__reglages label { display: grid; gap: 0.2rem; font-size: 0.85rem; font-weight: 700; }
   .rc__reglages input { accent-color: var(--vx-encre); }
   .ed__astuce--regle { background: #fff8eb; color: #5a3d00; border: 1px solid #f3d49a; }
+  .es__cand-suppr { margin-left: auto; --fg: #a3231f !important; --bd: #f0c2c0 !important; }
 </style>
