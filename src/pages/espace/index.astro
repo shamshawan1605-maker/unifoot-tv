@@ -123,7 +123,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         </form>
         <form class="es__decision">
           <h2>Décision</h2>
-          <label class="fld"><span>Message au contributeur (envoyé par mail et visible dans son espace)</span><textarea name="retour" rows="5"></textarea></label>
+          <label class="fld"><span>✉️ Message au contributeur : il part par mail avec ta décision (valider, à corriger ou refuser) et reste visible dans son espace. Relis-le, modifie-le si tu veux.</span><textarea name="retour" rows="5"></textarea></label>
           <input type="hidden" name="lien" />
           <div class="es__btns">
             <button class="btn btn--menthe" type="button" data-st="valide">✅ Valider et publier</button>
@@ -650,7 +650,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         el('div', { className: 'es__soum-top' }, badge(x.statut), el('span', { className: 'es__cand-type', textContent: (s.noms?.[x.email] || x.email) }), el('span', { className: 'es__soum-date', textContent: date(x.envoye || x.maj) })),
         el('strong', { textContent: x.titre || 'Sans titre' }),
         el('small', { className: 'es__soum-meta', textContent: [x.region, x.club, `${(String(x.texte || '').match(/\S+/g) || []).length} mots`, `${(x.photos || []).length} photo${(x.photos || []).length > 1 ? 's' : ''}`, x.propre_club ? 'son propre club' : ''].filter(Boolean).join(' · ') }));
-      if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Avis : ' + x.avis }));
+      if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Mon avis (pour toi seulement) : ' + x.avis }));
+      if (x.retour_prepare && ['envoye', 'en_relecture'].includes(x.statut)) li.append(el('details', { className: 'es__soum-msg' }, el('summary', { textContent: '✉️ Message prêt pour le contributeur (envoyé quand tu décides)' }), el('div', { textContent: x.retour_prepare })));
+      else if (x.retour && ['a_corriger', 'refuse'].includes(x.statut)) li.append(el('details', { className: 'es__soum-msg' }, el('summary', { textContent: '✉️ Message envoyé au contributeur' }), el('div', { textContent: x.retour })));
       if (x.statut === 'publie' && x.lien) li.append(el('a', { href: x.lien, target: '_blank', className: 'es__cand-lien', textContent: '🔗 Voir l’article en ligne' }));
       li.append(el('div', { className: 'es__soum-act' }, el('button', { type: 'button', className: 'btn btn--menthe', textContent: ['envoye', 'en_relecture'].includes(x.statut) ? 'Lire et décider' : 'Ouvrir', onclick: () => lire(x) })));
       return li;
@@ -895,7 +897,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     lu = x;
     $('.es__badge-l').replaceChildren(badge(x.statut));
     $('.lc__meta').textContent = [nomsAdmin[x.email] || x.email, x.type === 'photos' ? '📸 Envoi de photos : l\'article est à écrire par la rédaction' : '', x.region, x.club, x.propre_club ? 'écrit par un membre du club' : '', `${(String(x.texte || '').match(/\S+/g) || []).length} mots`].filter(Boolean).join(' · ');
-    const av = $('.lc__avis'); av.hidden = !x.avis; av.textContent = '🧭 Avis : ' + (x.avis || ''); av.className = 'es__cand-avis lc__avis es__cand-avis--' + (/^✅/.test(x.avis || '') ? 'ok' : /^❌/.test(x.avis || '') ? 'non' : 'info');
+    const av = $('.lc__avis'); av.hidden = !x.avis; av.textContent = '🧭 Mon avis (pour toi seulement) : ' + (x.avis || ''); av.className = 'es__cand-avis lc__avis es__cand-avis--' + (/^✅/.test(x.avis || '') ? 'ok' : /^❌/.test(x.avis || '') ? 'non' : 'info');
     const e = $<HTMLFormElement>('.lc__edit'); const g = (n: string) => e.elements.namedItem(n) as HTMLInputElement;
     g('titre').value = x.titre || ''; g('chapo').value = x.chapo || ''; g('texte').value = x.texte || ''; g('photo').value = '';
     $('.lc__photos').replaceChildren(...(x.photos || []).map((p: any, i: number) => el('figure', {}, el('a', { href: photoUrl(x.id, p.f), target: '_blank' }, el('img', { src: photoUrl(x.id, p.f), alt: '' })),
@@ -1178,6 +1180,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__onglet-n:not(:empty) { background: #ff7a1a; color: #fff; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.8em; }
   .es__onglet-n[data-n=contributeurs]:not(:empty) { background: #e3e6ec; color: #0b1230; }
   .es__soum-meta { color: #555; }
+  .es__soum-msg { font-size: var(--t-s); padding: 0.55rem 0.8rem; border-radius: var(--r-s); background: #eef9f7; border: 1px solid #bfe9e3; }
+  .es__soum-msg summary { cursor: pointer; font-weight: 700; color: #0b4a45; }
+  .es__soum-msg > div { white-space: pre-line; margin-top: 0.5rem; line-height: 1.5; }
   .lc__edit { display: grid; gap: 0.8rem; margin: 1rem 0 1.5rem; }
   .lc__edit input, .lc__edit textarea { font: inherit; width: 100%; padding: 0.7rem; border-radius: var(--r-s); border: 1px solid #d5d9e0; resize: vertical; }
   .lc__edit [name=titre] { font-weight: 800; font-size: 1.2rem; }
