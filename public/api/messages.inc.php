@@ -101,7 +101,7 @@ function categorie(string $email, string $sujet, array $q): string {
     return 'autre';
 }
 function listeMessages($m, int $page, int $parPage = 40): array {
-    $uids = imap_sort($m, SORTARRIVAL, 1, SE_UID) ?: [];
+    $uids = imap_sort($m, SORTARRIVAL, true, SE_UID) ?: [];
     $total = count($uids);
     $sel = array_slice($uids, ($page - 1) * $parPage, $parPage);
     $l = [];
