@@ -3,35 +3,42 @@
 import Base from '~/layouts/Base.astro';
 import { accord, ACCORD_DATE } from '~/lib/accord';
 import { charte, refus } from '~/lib/charte';
+import '@fontsource/big-shoulders-display/latin-800';
+import '@fontsource/big-shoulders-display/latin-900';
 const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }];
 ---
 <Base title="Espace contributeur" description="Tes articles, leurs vues et ta part des revenus." breadcrumbs={crumbs} fond="gris" noindex>
   <div class="papier es">
     <section class="wrap es__wrap">
-      <p class="es__kicker"><span class="es__dot"></span>Espace contributeur</p>
 
       <!-- Chargement -->
       <p class="es__etat" data-vue="charge">Chargement…</p>
 
       <!-- Connexion -->
-      <div class="es__login" data-vue="login" hidden>
-        <h1>Ton espace contributeur</h1>
-        <p class="es__lead">Tes articles, leurs vues et ce qu'ils te rapportent.</p>
+      <div class="es__login lg" data-vue="login" hidden>
+        <div class="vx vx--login">
+          <p class="vx__role">Le vestiaire des correspondants</p>
+          <h1 class="vx__h1">Ton espace contributeur</h1>
+          <p class="vx__intro">Écris sur le foot de ton coin, suis tes vues, touche ta part. Tout se passe ici.</p>
+        </div>
+        <div class="lg__carte">
+          <h2 class="lg__titre">Connexion</h2>
         <form class="es__form es__mdp-form">
-          <label class="fld"><span>Ton e-mail</span><input name="email" type="email" inputmode="email" autocomplete="username" required /></label>
-          <label class="fld"><span>Ton mot de passe</span><input name="mdp" type="password" autocomplete="current-password" required /></label>
-          <button class="btn btn--menthe" type="submit">Se connecter</button>
-        </form>
-        <p class="es__msg es__mdp-msg" role="status" hidden></p>
-        <details class="es__sans-mdp">
-          <summary>Pas de mot de passe ou oublié ? Recevoir un lien de connexion par e-mail</summary>
-          <form class="es__form es__lien-form">
-            <label class="fld"><span>Ton e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required /></label>
-            <button class="btn" type="submit">Recevoir mon lien</button>
+            <label class="fld"><span>Ton e-mail</span><input name="email" type="email" inputmode="email" autocomplete="username" required /></label>
+            <label class="fld"><span>Ton mot de passe</span><input name="mdp" type="password" autocomplete="current-password" required /></label>
+            <button class="btn btn--menthe" type="submit">Se connecter</button>
           </form>
-          <p class="es__msg es__lien-msg" role="status" hidden></p>
-        </details>
-        <p class="es__note">Pas encore contributeur ? <a href="/contributeurs/">Découvre le programme</a>.</p>
+          <p class="es__msg es__mdp-msg" role="status" hidden></p>
+          <details class="es__sans-mdp">
+            <summary>Pas de mot de passe ou oublié ? Recevoir un lien de connexion par e-mail</summary>
+            <form class="es__form es__lien-form">
+              <label class="fld"><span>Ton e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required /></label>
+              <button class="btn" type="submit">Recevoir mon lien</button>
+            </form>
+            <p class="es__msg es__lien-msg" role="status" hidden></p>
+          </details>
+          <p class="es__note">Pas encore contributeur ? <a href="/contributeurs/">Découvre le programme</a>.</p>
+        </div>
       </div>
 
       <!-- Accord de contribution (première connexion) -->
@@ -57,13 +64,15 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
 
       <!-- Admin : vue d'ensemble -->
       <div data-vue="admin" hidden>
-        <div class="es__head"><h1>Rédaction · admin</h1><button type="button" class="es__out es__admin-out">Quitter le mode admin</button></div>
-        <nav class="es__onglets" aria-label="Rubriques de l'espace admin">
-          <button type="button" class="es__onglet" data-onglet="demandes">📥 Demandes <b class="es__onglet-n" data-n="demandes"></b></button>
-          <button type="button" class="es__onglet" data-onglet="articles">📝 Articles <b class="es__onglet-n" data-n="articles"></b></button>
-          <button type="button" class="es__onglet" data-onglet="contributeurs">👥 Mes contributeurs <b class="es__onglet-n" data-n="contributeurs"></b></button>
-          <button type="button" class="es__onglet" data-onglet="mails">📬 Autres mails <b class="es__onglet-n" data-n="mails"></b></button>
-        </nav>
+        <header class="vx vx--redac">
+          <div class="es__head vx__ligne"><div><p class="vx__role">UNIFOOT TV</p><h1 class="vx__h1">La rédaction</h1></div><button type="button" class="es__out es__admin-out">Quitter le mode admin</button></div>
+          <nav class="es__onglets" aria-label="Rubriques de l'espace admin">
+            <button type="button" class="es__onglet" data-onglet="demandes"><b class="es__onglet-n" data-n="demandes"></b><span class="es__onglet-t">📥 Demandes</span><small class="es__onglet-s">à traiter</small></button>
+            <button type="button" class="es__onglet" data-onglet="articles"><b class="es__onglet-n" data-n="articles"></b><span class="es__onglet-t">📝 Articles</span><small class="es__onglet-s">à relire</small></button>
+            <button type="button" class="es__onglet" data-onglet="contributeurs"><b class="es__onglet-n" data-n="contributeurs"></b><span class="es__onglet-t">👥 Mes contributeurs</span><small class="es__onglet-s es__onglet-s--contrib">vérifiés</small></button>
+            <button type="button" class="es__onglet" data-onglet="mails"><b class="es__onglet-n" data-n="mails"></b><span class="es__onglet-t">📬 Autres mails</span><small class="es__onglet-s">contact@unifoottv.fr</small></button>
+          </nav>
+        </header>
         <div class="es__panneau" data-panneau="demandes">
           <p class="es__cand-astuce">Chaque demande est rangée selon ce que la personne a choisi sur la page Participer. Quand elle te répond par mail, sa réponse arrive ici, dans sa demande (💬), et tu lui réponds directement. Une fois finie, la demande part dans « 🗂️ Terminées ».</p>
           <div class="es__cand-chips" aria-label="Filtrer les demandes"></div>
@@ -168,11 +177,28 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       <!-- Tableau de bord -->
       <div class="es__tb" data-vue="tb" hidden>
         <p class="es__adminbar" hidden>Mode admin : tu vois l'espace de <b data-k="nomcomplet"></b> exactement comme lui. <button type="button" class="es__back es__back-adm">← Retour à la rédaction</button></p>
-        <div class="es__head">
-          <h1>Salut <span data-k="nom"></span> 👋</h1>
-          <a class="btn es__vers-admin" href="/espace/?admin" hidden>Rédaction (admin)</a>
-          <button type="button" class="es__out es__logout">Se déconnecter</button>
-        </div>
+        <header class="vx vx--moi">
+          <div class="es__head vx__ligne">
+            <div class="vx__licence">
+              <img class="vx__photo" alt="" />
+              <div>
+                <p class="vx__role">Correspondant UNIFOOT TV</p>
+                <h1 class="vx__h1">Salut <span data-k="nom"></span></h1>
+                <p class="vx__meta"><span class="vx__statut"></span><span class="vx__palier" data-k="palier"></span></p>
+              </div>
+            </div>
+            <div class="vx__actions">
+              <a class="btn es__vers-admin" href="/espace/?admin" hidden>Rédaction (admin)</a>
+              <button type="button" class="es__out es__logout">Se déconnecter</button>
+            </div>
+          </div>
+          <div class="es__tiles vx__score">
+            <div class="es__tile"><span>Vues au total</span><strong data-k="vues"></strong></div>
+            <div class="es__tile"><span>Vues ce mois-ci</span><strong data-k="vues_mois"></strong></div>
+            <div class="es__tile"><span>Revenus générés</span><strong data-k="revenus"></strong></div>
+            <div class="es__tile es__tile--main"><span>Ta part (<b data-k="pourcent"></b> %)</span><strong data-k="part"></strong></div>
+          </div>
+        </header>
 
         <nav class="es__tabs" role="tablist">
           <button type="button" role="tab" data-tab="stats" aria-selected="true">Tableau de bord</button>
@@ -285,12 +311,6 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <ol class="es__todo-l"></ol>
         </section>
         <div class="es__palier"><span class="es__palier-n" data-k="palier"></span><span data-k="palier_txt"></span></div>
-        <div class="es__tiles">
-          <div class="es__tile"><span>Vues au total</span><strong data-k="vues"></strong></div>
-          <div class="es__tile"><span>Vues ce mois-ci</span><strong data-k="vues_mois"></strong></div>
-          <div class="es__tile"><span>Revenus générés</span><strong data-k="revenus"></strong></div>
-          <div class="es__tile es__tile--main"><span>Ta part (<b data-k="pourcent"></b> %)</span><strong data-k="part"></strong></div>
-        </div>
 
         <div class="es__cagnotte">
           <div class="es__cag-head"><span>Ta cagnotte</span><strong data-k="solde"></strong></div>
@@ -470,6 +490,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $<HTMLAnchorElement>('.pr__lien').href = `/auteurs/${pf.slug}/`;
     $('.pr__dispo').hidden = !(pf.articles > 0); $('.pr__bientot').hidden = pf.articles > 0;
     $<HTMLImageElement>('.pr__img').src = pf.photo ? `${api}?action=auteur_photo&slug=${pf.slug}&v=${Date.now()}` : '/brand/logo-480.png';
+    $<HTMLImageElement>('.vx__photo').src = $<HTMLImageElement>('.pr__img').src;
+    { const st = (d.identite || {}).statut; const vs = $('.vx__statut'); vs.textContent = st === 'verifiee' ? '✅ Identité vérifiée' : st === 'a_verifier' ? '⏳ Vérification en cours' : '⚠️ Identité à vérifier'; vs.className = 'vx__statut' + (st === 'verifiee' ? ' is-ok' : ''); }
+    $('.vx__score').classList.toggle('es__cache', redac); $('.vx__meta').classList.toggle('es__cache', redac);
     (window as any).__moi = d; window.dispatchEvent(new CustomEvent('uftv-moi', { detail: d }));
     prf.querySelectorAll<HTMLInputElement>('input, textarea, button').forEach((i) => (i.disabled = !!as));
     const cm = d.classement;
@@ -691,7 +714,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
     const d = await post({ action: 'profil_photo' }, f);
     const m = $('.pr__msg'); m.hidden = false; m.textContent = d.ok ? 'Photo mise à jour.' : d.message || 'Erreur';
-    if (d.ok) $<HTMLImageElement>('.pr__img').src = `${api}?action=auteur_photo&slug=${d.profil.slug}&v=${Date.now()}`;
+    if (d.ok) { $<HTMLImageElement>('.pr__img').src = `${api}?action=auteur_photo&slug=${d.profil.slug}&v=${Date.now()}`; $<HTMLImageElement>('.vx__photo').src = $<HTMLImageElement>('.pr__img').src; }
   });
 
   // ---------- Mot de passe ----------
@@ -757,7 +780,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.sv').hidden = !aVerif.length; $('.sv__n').textContent = `(${aVerif.length})`;
     $('.sv__liste').replaceChildren(...aVerif.map(([email, c]) => carteSelfie(email, c, nbRel(email))));
     const nVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier').length;
-    $('[data-n=contributeurs]').textContent = nVerif ? `🪪 ${nVerif}` : String(okE.length);
+    $('[data-n=contributeurs]').textContent = String(okE.length);
+    $('.es__onglet-s--contrib').textContent = nVerif ? `🪪 ${nVerif} selfie${nVerif > 1 ? 's' : ''} à vérifier` : 'vérifiés';
     $('[data-n=contributeurs]').classList.toggle('is-alerte', nVerif > 0);
     // Articles reçus, par étape
     const FS: [string, string, (x: any) => boolean][] = [
@@ -1583,4 +1607,128 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__admin-note { margin-top: 1rem; padding: 1rem 1.2rem; border-radius: var(--r-m); background: #fff4d6; color: #5a4300; line-height: 1.5; }
   .es__admin-note a { color: inherit; font-weight: 700; }
   .es__calc { padding-left: 1.2rem; display: grid; gap: 0.5rem; color: var(--texte-2); max-width: 44rem; }
+
+  /* ================= Design « vestiaire » ================= */
+  .es {
+    --vx-nuit: #070a26; --vx-marine: #0f1446; --vx-turq: #22c3d3; --vx-pelouse: #1fbf6b; --vx-ambre: #ff8a1f;
+    --vx-craie: #eef1f7; --vx-carte: #ffffff; --vx-trait: #dde2ec; --vx-encre: #0a0c2c; --vx-gris: #5b6180;
+    --vx-score: 'Big Shoulders Display', 'Plus Jakarta Sans', sans-serif;
+    --vx-r1: 22px; --vx-r2: 14px; --vx-r3: 9px;
+    background: var(--vx-craie);
+  }
+  .es__wrap { max-width: 68rem; }
+  .es h2 { letter-spacing: -0.01em; }
+
+  /* Le tableau d'affichage (en-têtes) */
+  .vx { position: relative; isolation: isolate; overflow: hidden; color: #fff; border-radius: var(--vx-r1); padding: clamp(1.25rem, 3vw, 2rem); margin: 0 0 1.25rem;
+    background:
+      radial-gradient(60rem 22rem at 100% -10%, rgba(34, 195, 211, 0.28), transparent 60%),
+      radial-gradient(30rem 18rem at -10% 120%, rgba(31, 191, 107, 0.18), transparent 65%),
+      linear-gradient(160deg, var(--vx-marine), var(--vx-nuit));
+    box-shadow: 0 18px 40px -24px rgba(7, 10, 38, 0.7); }
+  .vx::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0.16; pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 5.6rem, var(--vx-turq) 5.6rem, var(--vx-turq) calc(5.6rem + 2px), transparent calc(5.6rem + 2px)) center / 100% 100% no-repeat,
+      linear-gradient(90deg, transparent calc(50% - 1px), var(--vx-turq) calc(50% - 1px), var(--vx-turq) calc(50% + 1px), transparent calc(50% + 1px)),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.0) 0 80px, rgba(255,255,255,0.35) 80px 81px); }
+  .vx::after { content: ''; position: absolute; inset: 10px; z-index: -1; border: 2px solid rgba(34, 195, 211, 0.22); border-radius: calc(var(--vx-r1) - 8px); pointer-events: none; }
+  .vx__ligne { align-items: flex-start; }
+  .vx__role { margin: 0 0 0.25rem; font-size: 0.95rem; font-weight: 700; color: var(--vx-turq); }
+  .es .vx__h1 { font-family: var(--vx-score); font-weight: 900; font-size: clamp(2.4rem, 1.6rem + 3.6vw, 4rem); line-height: 0.95; letter-spacing: 0.01em; margin: 0; color: #fff; text-transform: uppercase; }
+  .vx__intro { margin: 0.9rem 0 0; max-width: 30rem; font-size: 1.05rem; line-height: 1.5; color: #c9cff0; }
+  .vx .es__out { border-color: rgba(255, 255, 255, 0.28); color: #e6e9ff; background: rgba(255, 255, 255, 0.06); }
+  .vx .es__out:hover { background: rgba(255, 255, 255, 0.14); }
+  .vx__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+  .vx__licence { display: flex; gap: 1rem; align-items: center; }
+  .vx__photo { width: clamp(72px, 12vw, 104px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none; background: var(--vx-marine); border: 3px solid var(--vx-turq); box-shadow: 0 0 0 6px rgba(34, 195, 211, 0.15); }
+  .vx__meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0; }
+  .vx__statut, .vx__palier { padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .vx__statut.is-ok { background: rgba(31, 191, 107, 0.2); color: #8ff0bb; }
+  .vx__palier:empty { display: none; }
+
+  /* Les chiffres, façon tableau d'affichage */
+  .vx__score { margin-top: 1.5rem; gap: 0.6rem; }
+  .vx .es__tile { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--vx-r2); padding: 0.85rem 1rem; }
+  .vx .es__tile span { color: #aab2e0; font-size: 0.85rem; font-weight: 600; }
+  .vx .es__tile strong { font-family: var(--vx-score); font-weight: 800; font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem); line-height: 1; color: #fff; }
+  .vx .es__tile--main { background: var(--vx-turq); border-color: var(--vx-turq); }
+  .vx .es__tile--main span { color: #04313a; }
+  .vx .es__tile--main strong { color: var(--vx-nuit); }
+
+  /* Les rubriques de la rédaction : chaque compteur ouvre sa rubrique */
+  .vx .es__onglets { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.6rem; margin: 1.5rem 0 0; padding: 0; border: 0; }
+  .vx .es__onglet { display: grid; justify-items: start; gap: 0.15rem; text-align: left; padding: 0.9rem 1rem 0.85rem; border-radius: var(--vx-r2); border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.06); color: #fff; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+  .vx .es__onglet:hover { background: rgba(255, 255, 255, 0.12); }
+  .vx .es__onglet:focus-visible { outline: 3px solid var(--vx-turq); outline-offset: 2px; }
+  .vx .es__onglet.is-on { background: #fff; color: var(--vx-encre); border-color: #fff; transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.6); }
+  .vx .es__onglet-n, .vx .es__onglet-n:not(:empty), .vx .es__onglet-n[data-n=contributeurs]:not(:empty) { all: unset; font-family: var(--vx-score); font-weight: 900; font-size: clamp(2.2rem, 1.8rem + 1.4vw, 3rem); line-height: 1; color: inherit; font-variant-numeric: tabular-nums; }
+  .vx .es__onglet-n:empty::before { content: '0'; opacity: 0.35; }
+  .vx .es__onglet-n[data-n=mails]:empty::before { content: '✉'; opacity: 0.6; font-size: 0.8em; }
+  .vx .es__onglet:not(.is-on) .es__onglet-n:not(:empty):not([data-n=contributeurs]):not([data-n=mails]) { color: var(--vx-ambre); }
+  .es__onglet-t { font-weight: 800; font-size: 0.98rem; }
+  .es__onglet-s { font-size: 0.8rem; font-weight: 600; opacity: 0.7; }
+  .es__onglet-s--contrib:not(:is(:empty)) { opacity: 1; }
+  .vx .es__onglet:not(.is-on) .es__onglet-s--contrib { color: inherit; }
+
+  /* Connexion */
+  .lg { display: grid; gap: 1.25rem; }
+  @media (min-width: 860px) { .lg { grid-template-columns: 1.05fr 1fr; align-items: stretch; } .lg .vx { margin: 0; display: flex; flex-direction: column; justify-content: flex-end; min-height: 26rem; } }
+  .lg__carte { background: var(--vx-carte); border-radius: var(--vx-r1); padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--vx-trait); }
+  .es .lg__titre { margin: 0 0 0.25rem; font-family: var(--vx-score); font-weight: 800; font-size: 2rem; text-transform: uppercase; }
+  .lg .es__form { flex-direction: column; align-items: stretch; max-width: none; }
+  .lg .es__form .fld { flex: none; }
+  .lg .es__form .btn { justify-content: center; padding-block: 0.85rem; }
+
+  /* Onglets du contributeur */
+  .es__tabs { gap: 0.35rem; padding: 0.35rem; margin: 0 0 1rem; border: 1px solid var(--vx-trait); border-radius: 999px; background: var(--vx-carte); width: fit-content; max-width: 100%; }
+  .es__tabs button { border: 0; border-radius: 999px; padding: 0.6rem 1.1rem; color: var(--vx-gris); }
+  .es__tabs button:hover { color: var(--vx-encre); background: var(--vx-craie); }
+  .es__tabs button[aria-selected='true'] { background: var(--vx-encre); color: #fff; }
+  .es__tabs button[aria-selected='true'] .es__count { color: var(--vx-turq); }
+  .es__tabs button:focus-visible { outline: 3px solid var(--vx-turq); outline-offset: 2px; }
+
+  /* Surfaces : une seule famille de cartes, bordure fine, pas d'ombre grise partout */
+  .es__soum-item, .es__decision, .es__fac, .es__table, .ac__txt, .lc__edit, .eq__carte, .sv__carte, .att { border-radius: var(--vx-r2); }
+  .es__soum-item { border-color: var(--vx-trait); padding: 1.05rem 1.2rem; }
+  .es__soum-item:hover { border-color: #c5ccdc; }
+  .eq__carte, .sv__carte { box-shadow: none; border: 1px solid var(--vx-trait); }
+  .es__table { border: 1px solid var(--vx-trait); }
+  .es__table th { text-transform: none; letter-spacing: 0; font-size: 0.82rem; font-weight: 700; background: #f7f8fb; }
+  .es__badge { text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 0.78rem; }
+  .es__chip { border-color: var(--vx-trait); }
+  .es__chip.is-on { background: var(--vx-encre); border-color: var(--vx-encre); }
+  .es__cand-astuce { color: var(--vx-gris); line-height: 1.5; }
+  .es__panneau > .es__cand-astuce:first-child { margin-bottom: 0.9rem; }
+
+  /* Le reste du tableau de bord */
+  .es__palier { margin: 0 0 1rem; background: var(--vx-carte); color: var(--vx-encre); border: 1px solid var(--vx-trait); }
+  .es__palier-n { background: var(--vx-encre); color: #fff; text-transform: none; letter-spacing: 0; }
+  .es__cagnotte { border: 0; background: var(--vx-carte); outline: 1px solid var(--vx-trait); border-radius: var(--vx-r2); padding: 1.3rem 1.4rem; }
+  .es__cag-head span { font-weight: 800; }
+  .es__cag-head strong { font-family: var(--vx-score); font-weight: 900; font-size: 2.6rem; line-height: 1; }
+  .es__bar { height: 14px; background: var(--vx-craie); }
+  .es__fill { background: linear-gradient(90deg, var(--vx-turq), var(--vx-pelouse)); }
+  .cl { border-radius: var(--vx-r2); background: linear-gradient(160deg, var(--vx-marine), var(--vx-nuit)); }
+  .cl h2 { font-family: var(--vx-score); font-weight: 900; text-transform: uppercase; font-size: 1.9rem; letter-spacing: 0.01em; }
+  .cl__r { font-family: var(--vx-score); font-size: 1.3rem; }
+  .cl__v { font-family: var(--vx-score); font-size: 1.25rem; font-weight: 800; }
+  .es__todo { background: var(--vx-carte); border: 1px solid var(--vx-trait); border-left: 6px solid var(--vx-turq); border-radius: var(--vx-r2); }
+  .es__todo-l li { background: var(--vx-craie); }
+
+  /* Équipe, selfies, carte */
+  .es .eq__titre, .es .sv__titre { font-family: var(--vx-score); font-weight: 900; text-transform: uppercase; font-size: 1.9rem; letter-spacing: 0.01em; }
+  .eq__region h3 { font-size: 0.95rem; color: var(--vx-gris); }
+  .eq__photo { border: 2px solid var(--vx-turq); }
+  .ct { padding: 1.25rem; background: var(--vx-carte); border: 1px solid var(--vx-trait); border-radius: var(--vx-r2); }
+  .ct__carte img { filter: saturate(1.1); }
+  .ct__g.is-ok circle { fill: var(--vx-pelouse); }
+  .ct__pt--ok { background: var(--vx-pelouse); }
+  .sv { border-color: var(--vx-ambre); border-radius: var(--vx-r2); }
+
+  @media (max-width: 640px) {
+    .vx__licence { align-items: flex-start; }
+    .vx .es__onglets { grid-template-columns: 1fr 1fr; }
+    .es__tabs { width: 100%; overflow-x: auto; border-radius: var(--vx-r2); }
+  }
+  @media (prefers-reduced-motion: reduce) { .vx .es__onglet, .es__fill { transition: none; } .vx .es__onglet.is-on { transform: none; } }
 </style>
