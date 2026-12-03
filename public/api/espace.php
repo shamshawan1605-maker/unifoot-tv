@@ -677,6 +677,9 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
         if (trim($x['source'] ?? '') === '') $manque[] = 'ta source (club, district, témoin…)';
         foreach ($x['photos'] as $p) if (trim($p['credit'] ?? '') === '') { $manque[] = 'le nom du photographe pour chaque photo'; break; }
         if ($x['photos'] && empty($x['accord_photo'])) $manque[] = 'cocher l\'accord pour les photos';
+        // Profil complet obligatoire : photo (petit rond sous chaque article) et courte bio
+        if (!is_file("$data/profils/" . hash('sha256', $email) . '.jpg')) $manque[] = 'ta photo de profil (onglet « Mon profil »), elle s\'affiche avec ta signature sous chaque article';
+        if (mb_strlen(trim((string) ($contributeurs[$email]['profil']['bio'] ?? ''))) < 20) $manque[] = 'une courte bio dans « Mon profil » (qui tu es, ce que tu suis)';
         if (($_POST['engagement'] ?? '') !== '1') $manque[] = 'cocher la case « Je certifie être l\'auteur… »';
         if ($manque) sortie(['ok' => false, 'message' => 'Il manque : ' . implode(', ', $manque) . '.'], 422);
         // Engagement du contributeur et données d'identification de l'envoi (conservées 1 an, obligation légale de l'hébergeur de contenus)
