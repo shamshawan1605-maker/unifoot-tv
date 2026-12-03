@@ -111,6 +111,7 @@ function classement(string $mois, array $contributeurs): array {
         $l[] = ['email' => $e, 'nom' => $c['nom'], 'slug' => $slug, 'region' => $c['profil']['region'] ?? '', 'vues' => $v, 'articles' => $n,
             'publies' => $pub, 'publies_mois' => $pubMois, 'vues_total' => $tot, 'verifie' => identite($e, $c)['statut'] === 'verifiee', 'photo' => is_file("$data/profils/" . hash('sha256', $e) . '.jpg')];
     }
+    $l = array_values(array_filter($l, fn($x) => $x['verifie'] || $x['vues'] > 0)); // le classement : les contributeurs vérifiés (et ceux qui ont déjà des lecteurs)
     usort($l, fn($a, $b) => $b['vues'] <=> $a['vues'] ?: $b['publies_mois'] <=> $a['publies_mois'] ?: $b['vues_total'] <=> $a['vues_total'] ?: strcmp($a['nom'], $b['nom']));
     foreach ($l as $i => &$x) $x['rang'] = $i + 1;
     return $l;
