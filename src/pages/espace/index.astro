@@ -77,6 +77,11 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <p class="es__vide es__adm-soum-vide" hidden>Aucun article ici.</p>
         </div>
         <div class="es__panneau" data-panneau="contributeurs" hidden>
+          <section class="sv" aria-label="Selfies à vérifier" hidden>
+            <h2 class="sv__titre">🪪 Selfies à vérifier <span class="sv__n"></span></h2>
+            <p class="es__cand-astuce">Compare le visage de la photo de profil avec celui du selfie, et vérifie que le code écrit sur la feuille est le bon. Même personne et bon code : « C'est bien lui ». Un doute : « Refuser », il reçoit un mail pour recommencer.</p>
+            <div class="sv__liste"></div>
+          </section>
           <p class="es__cand-astuce">Tous les contributeurs validés : leurs articles, leurs vues et leur cagnotte. « Voir son espace » te montre exactement ce qu'il voit.</p>
           <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th>Identité</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
           <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
@@ -705,6 +710,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       el('td', { className: 'num', textContent: nb(c.totaux.vues) }), el('td', { className: 'num', textContent: euros(c.solde) }),
       el('td', {}, el('button', { type: 'button', className: 'btn', textContent: 'Voir son espace', onclick: () => charger(email) })))));
     $('.es__adm-vide').hidden = ents.length > 0;
+    const aVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier');
+    $('.sv').hidden = !aVerif.length; $('.sv__n').textContent = `(${aVerif.length})`;
+    $('.sv__liste').replaceChildren(...aVerif.map(([email, c]) => carteSelfie(email, c, nbRel(email))));
     const nVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier').length;
     $('[data-n=contributeurs]').textContent = nVerif ? `🪪 ${nVerif}` : String(ents.length);
     $('[data-n=contributeurs]').classList.toggle('is-alerte', nVerif > 0);
@@ -969,32 +977,36 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     if (!r.ok) return alert(r.message || 'Erreur'); alert('Message envoyé à ' + r.a); f.reset(); f.hidden = true; messagerie();
   });
   // ---------- Vérification d'identité des contributeurs ----------
+  const deciderIdentite = async (email: string, c: any, decision: string) => {
+    let note = '';
+    if (decision === 'refusee') { note = prompt('Pourquoi ? (envoyé au contributeur)', 'Le visage ne correspond pas à ta photo de profil, ou le code n’est pas lisible') || ''; if (!note) return; }
+    if (decision === 'appel' && !confirm(`Tu as vu ${c.nom} en appel vidéo et c'est bien la personne de la photo de profil ?`)) return;
+    const r = await mpost({ action: 'identite_decision', email, decision, note });
+    if (!r.ok) return alert(r.message || 'Erreur'); admin();
+  };
+  function carteSelfie(email: string, c: any, nArticles: number) {
+    const i = c.identite;
+    return el('article', { className: 'sv__carte' },
+      el('div', { className: 'sv__tete' }, el('strong', { textContent: c.nom }), el('small', { textContent: [c.profil?.region, email].filter(Boolean).join(' · ') }),
+        nArticles ? el('span', { className: 'es__badge es__badge--alerte', textContent: `🔔 ${nArticles} article${nArticles > 1 ? 's' : ''} en attente` }) : el('span')),
+      el('div', { className: 'sv__photos' },
+        el('figure', {}, el('img', { src: `${api}?action=auteur_photo&slug=${encodeURIComponent(c.profil?.slug || '')}&v=${Date.now()}`, alt: 'Photo de profil' }), el('figcaption', { textContent: '1. Sa photo de profil' })),
+        el('figure', {}, el('a', { href: q({ action: 'identite_voir', email }), target: '_blank', title: 'Ouvrir en grand' }, el('img', { src: q({ action: 'identite_voir', email }) + '&v=' + Date.now(), alt: 'Selfie de vérification' })), el('figcaption', {}, '2. Son selfie · code attendu : ', el('strong', { textContent: i.code })))),
+      el('div', { className: 'sv__act' },
+        el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✅ C’est bien lui', onclick: () => deciderIdentite(email, c, 'verifiee') }),
+        el('button', { type: 'button', className: 'btn', textContent: '❌ Refuser', onclick: () => deciderIdentite(email, c, 'refusee') })));
+  }
   function celluleIdentite(email: string, c: any) {
     const i = c.identite || { statut: 'aucune' };
     const box = el('div', { className: 'idv' });
-    const lab: Record<string, string> = { verifiee: `✅ Vérifiée${i.methode ? ' (' + i.methode + ')' : ''}`, a_verifier: '⏳ Selfie à vérifier', aucune: '⚠️ Pas encore faite' };
+    const lab: Record<string, string> = { verifiee: `✅ Vérifiée${i.methode ? ' (' + i.methode + ')' : ''}`, a_verifier: '⏳ Selfie à vérifier (en haut)', aucune: '⚠️ Pas encore faite' };
     box.append(el('span', { className: 'es__badge es__badge--' + (i.statut === 'verifiee' ? 'publie' : i.statut === 'a_verifier' ? 'alerte' : 'brouillon'), textContent: lab[i.statut] || i.statut }));
     if (i.note && i.statut !== 'verifiee') box.append(el('small', { textContent: ' ' + i.note }));
     if (i.statut === 'verifiee') return box;
     const zone = el('div', { className: 'idv__zone', hidden: true });
-    const decider = async (decision: string) => {
-      let note = '';
-      if (decision === 'refusee') { note = prompt('Pourquoi ? (envoyé au contributeur)', 'Le visage ne correspond pas à ta photo de profil, ou le code n’est pas lisible') || ''; if (!note) return; }
-      if (decision === 'appel' && !confirm(`Tu as vu ${c.nom} en appel vidéo et c'est bien la personne de la photo de profil ?`)) return;
-      const r = await mpost({ action: 'identite_decision', email, decision, note });
-      if (!r.ok) return alert(r.message || 'Erreur'); admin();
-    };
-    if (i.statut === 'a_verifier') {
-      zone.append(el('p', { className: 'es__cand-astuce', textContent: `Compare les deux visages, et vérifie que la feuille porte bien le code ${i.code}.` }),
-        el('div', { className: 'idv__photos' },
-          el('figure', {}, el('img', { src: `${api}?action=auteur_photo&slug=${encodeURIComponent(c.profil?.slug || '')}&v=${Date.now()}`, alt: 'Photo de profil' }), el('figcaption', { textContent: 'Photo de profil (publique)' })),
-          el('figure', {}, el('a', { href: q({ action: 'identite_voir', email }), target: '_blank' }, el('img', { src: q({ action: 'identite_voir', email }) + '&v=' + Date.now(), alt: 'Selfie de vérification' })), el('figcaption', { textContent: `Selfie avec le code ${i.code}` }))),
-        el('div', { className: 'es__soum-act' },
-          el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✅ C’est bien lui', onclick: () => decider('verifiee') }),
-          el('button', { type: 'button', className: 'btn', textContent: '❌ Refuser', onclick: () => decider('refusee') })));
-    }
+    const decider = (decision: string) => deciderIdentite(email, c, decision);
     zone.append(el('button', { type: 'button', className: 'btn', textContent: '📞 Vérifié par appel vidéo', onclick: () => decider('appel') }));
-    box.append(el('button', { type: 'button', className: 'es__cand-lien idv__ouvrir', textContent: i.statut === 'a_verifier' ? '🔍 Vérifier' : 'Options', onclick: () => { zone.hidden = !zone.hidden; } }), zone);
+    box.append(el('button', { type: 'button', className: 'es__cand-lien idv__ouvrir', textContent: 'Options', onclick: () => { zone.hidden = !zone.hidden; } }), zone);
     return box;
   }
   let lu: any = null;
@@ -1317,6 +1329,20 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__plus { margin: 1.25rem 0 0; border-top: 1px solid #e3e6ec; padding-top: 0.9rem; }
   .es__plus > summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; }
   .es__onglet-n.is-alerte { background: #ff7a1a !important; color: #fff !important; }
+  .sv { display: grid; gap: 0.75rem; margin-bottom: 1.5rem; padding: 1rem; border: 2px solid #f59e0b; border-radius: var(--r-m, 14px); background: #fffbeb; }
+  .sv__titre { margin: 0; font-size: 1.25rem; }
+  .sv__liste { display: grid; gap: 1rem; }
+  .sv__carte { display: grid; gap: 0.75rem; padding: 1rem; border-radius: var(--r-s); background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .sv__tete { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+  .sv__tete strong { font-size: 1.1rem; }
+  .sv__tete small { color: #555; }
+  .sv__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .sv__photos figure { margin: 0; display: grid; gap: 0.35rem; }
+  .sv__photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-s); background: #ddd; display: block; }
+  .sv__photos figcaption { font-size: 0.85rem; color: #333; }
+  .sv__act { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .sv__act .btn { flex: 1 1 160px; justify-content: center; }
+  @media (min-width: 760px) { .sv__photos { max-width: 640px; } }
   .idv { display: grid; gap: 0.35rem; min-width: 180px; }
   .idv__ouvrir { border: 0; cursor: pointer; font: inherit; font-size: var(--t-s); font-weight: 700; justify-self: start; }
   .idv__zone { display: grid; gap: 0.5rem; padding: 0.6rem; border-radius: var(--r-s); background: #f6f7fa; }
