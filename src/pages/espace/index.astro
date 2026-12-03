@@ -178,6 +178,17 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <label class="fld"><span>Titre</span><input name="titre" maxlength="120" /></label>
           <label class="fld"><span>Chapô (1 à 2 phrases, 220 caractères max)</span><textarea name="chapo" rows="3" maxlength="220"></textarea></label>
           <div class="lc__photos"></div>
+          <div class="rc" hidden>
+            <p class="rc__titre">✂️ Recadrer la photo : enlève les signatures et logos écrits dessus (le nom du photographe reste affiché sous la photo).</p>
+            <canvas class="rc__c"></canvas>
+            <div class="rc__reglages">
+              <label>En haut <input type="range" min="0" max="40" value="0" data-c="h" /></label>
+              <label>En bas <input type="range" min="0" max="40" value="0" data-c="b" /></label>
+              <label>À gauche <input type="range" min="0" max="40" value="0" data-c="g" /></label>
+              <label>À droite <input type="range" min="0" max="40" value="0" data-c="d" /></label>
+            </div>
+            <div class="es__soum-act"><button type="button" class="btn rc__bas">Couper le bas (signatures)</button><button type="button" class="btn btn--menthe rc__ok">✅ Enregistrer la photo recadrée</button><button type="button" class="btn rc__x">Annuler</button></div>
+          </div>
           <label class="fld lc__ajout"><span>📷 Ajouter une photo (elle devient la photo principale)</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></label>
           <label class="fld"><span>Texte (« ## » pour un intertitre)</span><textarea name="texte" rows="18"></textarea></label>
           <p class="lc__source"></p>
@@ -314,6 +325,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
               <label class="btn ed__add">+ Ajouter des photos<input type="file" accept="image/*" multiple hidden /></label>
             </div>
             <label class="ed__chk"><input type="checkbox" name="accord_photo" /> Ce sont de vraies photos (pas des images faites par une IA), prises par moi ou avec l'accord écrit du photographe, dont j'indique le nom. Pour un mineur reconnaissable, j'ai l'accord des parents.</label>
+            <p class="ed__astuce">🧼 Envoie la photo <strong>sans signature ni logo écrit dessus</strong> (nom du photographe, @compte…) : son nom s’affiche déjà sous la photo, dans le crédit. Demande au club ou au photographe la version « propre ».</p>
             <p class="ed__astuce">📸 Pas de photo ? Demande-la au club ou au photographe du match : la plupart acceptent avec un simple message, en échange de leur nom sous la photo. Un article avec une vraie photo est beaucoup plus lu.</p>
             <label class="ed__chk ed__illu"><input type="checkbox" name="demande_illustration" /> Je n'ai vraiment aucune photo possible : la rédaction ajoutera une illustration (marquée « Illustration générée par IA »). À éviter : seulement en dernier recours.</label>
 
@@ -1165,6 +1177,30 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     m.textContent = r.ok ? '✅ Activé ! Les articles validés partent maintenant en ligne tout de suite.' : '❌ ' + (r.message || 'Erreur');
     if (r.ok) { f.reset(); setTimeout(admin, 1500); }
   });
+  // ---------- Recadrage d'une photo (enlever signatures et logos incrustés) ----------
+  let rcImg: HTMLImageElement | null = null, rcCible: { x: any; p: any } | null = null;
+  const rcVal = (k: string) => Number($<HTMLInputElement>(`.rc [data-c=${k}]`).value) / 100;
+  function rcDessiner() {
+    if (!rcImg) return; const W = rcImg.naturalWidth, H = rcImg.naturalHeight;
+    const sx = W * rcVal('g'), sy = H * rcVal('h'), sw = W * (1 - rcVal('g') - rcVal('d')), sh = H * (1 - rcVal('h') - rcVal('b'));
+    const c = $<HTMLCanvasElement>('.rc__c'); c.width = Math.round(sw); c.height = Math.round(sh);
+    c.getContext('2d')!.drawImage(rcImg, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  }
+  function recadrer(x: any, p: any) {
+    rcCible = { x, p }; $('.rc').hidden = false; document.querySelectorAll<HTMLInputElement>('.rc input[type=range]').forEach((i) => (i.value = '0'));
+    rcImg = new Image(); rcImg.onload = rcDessiner; rcImg.src = photoUrl(x.id, p.f);
+    $('.rc').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.querySelectorAll<HTMLInputElement>('.rc input[type=range]').forEach((i) => i.addEventListener('input', rcDessiner));
+  $('.rc__bas').addEventListener('click', () => { $<HTMLInputElement>('.rc [data-c=b]').value = '12'; rcDessiner(); });
+  $('.rc__x').addEventListener('click', () => { $('.rc').hidden = true; });
+  $('.rc__ok').addEventListener('click', async () => {
+    if (!rcCible) return; const c = $<HTMLCanvasElement>('.rc__c');
+    const blob: Blob | null = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.92)); if (!blob) return;
+    const fd = new FormData(); if (cle) fd.append('k', cle); fd.append('action', 'soum_photo'); fd.append('id', rcCible.x.id); fd.append('remplace', rcCible.p.f); fd.append('photo', new File([blob], 'recadree.jpg', { type: 'image/jpeg' }));
+    const r = await (await fetch(api, { method: 'POST', body: fd, credentials: 'same-origin' })).json().catch(() => ({ ok: false }));
+    if (!r.ok) return alert(r.message || 'Erreur'); $('.rc').hidden = true; lire(r.soumission);
+  });
   // ---------- Classement (rédaction) ----------
   let moisCa = new Date().toISOString().slice(0, 7);
   async function classementAdmin() {
@@ -1270,7 +1306,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     g('titre').value = x.titre || ''; g('chapo').value = x.chapo || ''; g('texte').value = x.texte || ''; g('photo').value = '';
     $('.lc__photos').replaceChildren(...(x.photos || []).map((p: any, i: number) => el('figure', {}, el('a', { href: photoUrl(x.id, p.f), target: '_blank' }, el('img', { src: photoUrl(x.id, p.f), alt: '' })),
       el('figcaption', { textContent: (i === 0 ? '⭐ Photo principale · ' : '') + 'Photo : ' + (p.credit || '?') }),
-      el('button', { type: 'button', className: 'es__cand-lien', textContent: '🗑️ Retirer', onclick: async () => { const r = await mpost({ action: 'soum_photo_suppr', id: x.id, f: p.f }); if (r.ok) lire(r.soumission); } }))));
+      el('div', { className: 'lc__ph-act' },
+        el('button', { type: 'button', className: 'es__cand-lien', textContent: '✂️ Recadrer', onclick: () => recadrer(x, p) }),
+        el('button', { type: 'button', className: 'es__cand-lien', textContent: '🗑️ Retirer', onclick: async () => { const r = await mpost({ action: 'soum_photo_suppr', id: x.id, f: p.f }); if (r.ok) lire(r.soumission); } })))));
     if (!(x.photos || []).length) $('.lc__photos').replaceChildren(el('p', { className: 'es__cand-avis es__cand-avis--info', textContent: '⚠️ Pas de photo : impossible de publier sans photo. Ajoute-en une ci-dessous, demande-la au contributeur (bouton « À corriger »), ou demande à Claude d’en faire une.' }));
     $('.lc__source').textContent = 'Source indiquée : ' + (x.source || '?') + (x.photos?.length ? ` · Vraies photos avec accord du photographe : ${x.accord_photo ? 'oui' : 'non'}` : '') + (x.demande_illustration && !(x.photos || []).length ? ' · 🎨 Le contributeur demande une illustration (aucune photo possible)' : '');
     $('.lc__edit-msg').hidden = true;
@@ -2057,4 +2095,12 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .ca__s small { font-size: 0.68rem; color: #b9c0e6; white-space: nowrap; }
   .ca__s--main b { color: var(--vx-turq); font-size: 1.55rem; }
   @media (max-width: 640px) { .ca__l { grid-template-columns: 2rem 2.4rem minmax(0, 1fr); row-gap: 0.15rem; } .ca__s { grid-column: 3; display: flex; gap: 0.35rem; align-items: baseline; } .ca__s b, .ca__s--main b { font-size: 1.1rem; } }
+
+  .lc__ph-act { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  .rc { display: grid; gap: 0.7rem; padding: 1rem; border-radius: var(--vx-r2); background: #f4f8ff; border: 1px solid #c9dafc; }
+  .rc__titre { margin: 0; font-weight: 700; }
+  .rc__c { max-width: 100%; max-height: 26rem; border-radius: var(--vx-r3); justify-self: start; background: #ddd; }
+  .rc__reglages { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.5rem 1rem; }
+  .rc__reglages label { display: grid; gap: 0.2rem; font-size: 0.85rem; font-weight: 700; }
+  .rc__reglages input { accent-color: var(--vx-encre); }
 </style>

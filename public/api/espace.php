@@ -264,7 +264,10 @@ if ($admin && $action === 'soum_photo') {
     $dir = "$data/soumissions/{$x['id']}"; if (!is_dir($dir)) @mkdir($dir, 0750, true);
     $nom = substr(bin2hex(random_bytes(6)), 0, 12) . '.' . $exts[$mime];
     if (!move_uploaded_file($f['tmp_name'], "$dir/$nom")) sortie(['ok' => false, 'message' => 'Enregistrement impossible'], 500);
-    array_unshift($x['photos'], ['f' => $nom, 'credit' => mb_substr(trim((string) ($_POST['credit'] ?? '')), 0, 120) ?: 'UNIFOOT TV', 'redaction' => true]);
+    // Photo recadrée par la rédaction : elle remplace l'originale à la même place, avec le même crédit
+    $rempl = (string) ($_POST['remplace'] ?? ''); $idx = $rempl !== '' ? array_search($rempl, array_column($x['photos'] ?? [], 'f'), true) : false;
+    if ($idx !== false) { $old = $x['photos'][$idx]; $x['photos'][$idx] = ['f' => $nom, 'credit' => $old['credit'] ?? '', 'recadree' => true]; @unlink("$dir/" . basename((string) $old['f'])); }
+    else array_unshift($x['photos'], ['f' => $nom, 'credit' => mb_substr(trim((string) ($_POST['credit'] ?? '')), 0, 120) ?: 'UNIFOOT TV', 'redaction' => true]);
     ecrire("$data/soumissions/{$x['id']}.json", $x); sortie(['ok' => true, 'soumission' => $x]);
 }
 if ($admin && $action === 'soum_photo_suppr') {
