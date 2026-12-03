@@ -202,6 +202,7 @@ const profils = ['Éducateur', 'Entraîneur', 'Joueur', 'Ancien pro', 'Dirigeant
 
           <!-- ===== Contributeur ===== -->
           <section class="st" data-step="ctb-profil" data-path="contributeur">
+            <p class="st__aide">Avant de candidater, découvre <a href="/contributeurs/" target="_blank">le programme contributeurs</a> : ce que tu y gagnes et les règles pour être publié.</p>
             <h2 class="st__q">Tu es…</h2>
             <div class="chips">{profilsContrib.map((r) => <label class="pchip"><input type="radio" name="role" value={r} required /><span>{r}</span></label>)}</div>
           </section>
@@ -449,6 +450,8 @@ const profils = ['Éducateur', 'Entraîneur', 'Joueur', 'Ancien pro', 'Dirigeant
   @media (prefers-reduced-motion: reduce) {
     .st.is-on, .merci__burst, .pa__dot, .rec__wave i, .rec.is-rec .rec__btn { animation: none; }
   }
+  .st__aide { margin: 0 0 1rem; font-size: 0.95rem; opacity: 0.85; }
+  .st__aide a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
 </style>
 
 <script>

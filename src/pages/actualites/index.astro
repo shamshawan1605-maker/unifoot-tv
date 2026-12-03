@@ -16,6 +16,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités' }];
   <header class="wrap page-head">
     <h1>L'actu du foot amateur</h1>
     <p>Ce qui se passe dans les clubs, et ce que ça change sur le terrain.</p>
+    <p class="ac__ecrire"><a href="/contributeurs/">✍️ Tu veux écrire sur le foot amateur de ta région ? Deviens contributeur</a></p>
   </header>
   <section class="wrap section" style="padding-top:0" aria-label="Actualités">
     {lead ? (
@@ -32,4 +33,6 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités' }];
   .lead { padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: var(--ligne); }
   @media (max-width: 40rem) { .lead { padding-bottom: 1.5rem; margin-bottom: 1.5rem; } }
   .empty { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .ac__ecrire { margin: 0.5rem 0 0; font-weight: 700; }
+  .ac__ecrire a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 </style>
