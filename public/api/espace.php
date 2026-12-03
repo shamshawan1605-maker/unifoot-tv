@@ -193,7 +193,9 @@ if ($admin && $action === 'statut') {
 {$x['lien']}" : '') . "
 
 Partage-le à ton club et à tes potes : chaque lecture compte dans ta cagnotte.",
-        'refuse' => "On ne va pas publier « {$x['titre']} » cette fois. Le pourquoi est dans ton espace. Propose-nous vite un autre sujet !",
+        'refuse' => ($x['retour'] ?? '') !== '' ? "On ne va pas publier « {$x['titre']} ».
+
+" . $x['retour'] : "On ne va pas publier « {$x['titre']} » cette fois. Le pourquoi est dans ton espace. Propose-nous vite un autre sujet !",
     ];
     // Plusieurs articles du même contributeur traités d'un coup : un seul mail par décision et par demi-heure
     $dm = lire("$data/derniers_mails.json"); $cleDm = $x['email'] . '|' . $st;
