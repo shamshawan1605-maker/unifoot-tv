@@ -139,6 +139,8 @@ function noterDansFiche(string $email, string $texte): void {
 }
 
 // ----- Actions -----
+set_exception_handler(function (Throwable $t) { sortie(['ok' => false, 'message' => 'Erreur boîte mail : ' . $t->getMessage() . ' (ligne ' . $t->getLine() . ')'], 500); });
+register_shutdown_function(function () { $e = error_get_last(); if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true) && !headers_sent()) { http_response_code(500); echo json_encode(['ok' => false, 'message' => 'Erreur boîte mail : ' . $e['message'] . ' (ligne ' . $e['line'] . ')'], JSON_UNESCAPED_UNICODE); } });
 if ($action === 'mail_etat') {
     $c = mailCfg(); $ok = false; $nonlus = 0;
     if ($c && ($m = mailOuvrir())) { $ok = true; $nonlus = count(imap_search($m, 'UNSEEN') ?: []); imap_close($m); }
