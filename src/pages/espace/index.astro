@@ -82,9 +82,28 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <p class="es__cand-astuce">Compare le visage de la photo de profil avec celui du selfie, et vérifie que le code écrit sur la feuille est le bon. Même personne et bon code : « C'est bien lui ». Un doute : « Refuser », il reçoit un mail pour recommencer.</p>
             <div class="sv__liste"></div>
           </section>
-          <p class="es__cand-astuce">Ici, uniquement les contributeurs UNIFOOT TV que tu as acceptés (les candidatures restent dans « Demandes »). ✅ Identité vérifiée = ses articles peuvent être publiés. « Voir son espace » te montre exactement ce qu'il voit.</p>
-          <p class="mc__resume"></p>
-          <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th>Identité</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
+          <section class="ct" aria-label="Carte des contributeurs">
+            <h2 class="eq__titre">🗺️ Où sont mes contributeurs</h2>
+            <div class="ct__corps">
+              <div class="ct__carte"><img src="/carte-france.svg" alt="" /><svg class="ct__pts" role="img" aria-label="Carte de France des contributeurs"></svg></div>
+              <div class="ct__cote">
+                <p class="ct__legende"><span class="ct__pt ct__pt--ok"></span> vérifié <span class="ct__pt"></span> pas encore vérifié</p>
+                <p class="es__cand-astuce ct__aide">Clique sur un point pour voir qui est là.</p>
+                <div class="ct__info"></div>
+                <p class="ct__autres"></p>
+              </div>
+            </div>
+          </section>
+          <section class="eq" aria-label="Mon équipe">
+            <h2 class="eq__titre">✅ Mon équipe <span class="eq__n"></span></h2>
+            <p class="es__cand-astuce">Tes contributeurs UNIFOOT TV vérifiés (identité contrôlée), classés par région. Leurs articles peuvent être publiés. Les candidatures restent dans « Demandes ».</p>
+            <div class="eq__regions"></div>
+            <p class="es__vide eq__vide" hidden>Personne n'est encore vérifié. Dès que tu valides un selfie, le contributeur arrive ici.</p>
+          </section>
+          <details class="att">
+            <summary class="att__titre">⏳ Pas encore vérifiés <span class="att__n"></span> <small>acceptés, mais il leur manque une étape (selfie, photo, bio…)</small></summary>
+            <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th>Identité</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
+          </details>
           <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
         </div>
         <div class="es__panneau" data-panneau="mails" hidden>
@@ -347,6 +366,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
 </Base>
 
 <script>
+  import CARTE from '~/lib/carte-france.json';
   const api = '/api/espace.php';
   const euros = (n: number) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
   const nb = (n: number) => n.toLocaleString('fr-FR');
@@ -704,7 +724,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const nbRel = (e: string) => soums.filter((x: any) => x.email === e && ['envoye', 'en_relecture'].includes(x.statut)).length;
     const ver = (c: any) => (c.identite?.statut === 'verifiee' ? 0 : 1);
     ents.sort((x, y) => ver(x[1]) - ver(y[1]) || nbRel(y[0]) - nbRel(x[0]) || nbPub(y[0]) - nbPub(x[0]) || String(x[1].nom).localeCompare(String(y[1].nom)));
-    $('.es__adm-contrib tbody').replaceChildren(...ents.map(([email, c]) => el('tr', {},
+    const okE = ents.filter(([, c]) => c.identite?.statut === 'verifiee');
+    const attE = ents.filter(([, c]) => c.identite?.statut !== 'verifiee');
+    $('.es__adm-contrib tbody').replaceChildren(...attE.map(([email, c]) => el('tr', {},
       el('td', {}, el('strong', { textContent: c.nom }), el('br'), el('small', { textContent: [c.profil?.region, email].filter(Boolean).join(' · ') })),
       el('td', {}, celluleIdentite(email, c)),
       el('td', { className: 'num', textContent: String(nbPub(email)) }),
@@ -712,13 +734,30 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       el('td', { className: 'num', textContent: nb(c.totaux.vues) }), el('td', { className: 'num', textContent: euros(c.solde) }),
       el('td', {}, el('button', { type: 'button', className: 'btn', textContent: 'Voir son espace', onclick: () => charger(email) })))));
     $('.es__adm-vide').hidden = ents.length > 0;
-    const nOk = ents.filter(([, c]) => c.identite?.statut === 'verifiee').length;
-    $('.mc__resume').textContent = `${ents.length} contributeurs · ✅ ${nOk} vérifiés, prêts à publier · ⏳ ${ents.length - nOk} pas encore vérifiés`;
+    $('.att__n').textContent = `(${attE.length})`; ($('.att') as HTMLElement).hidden = !attE.length;
+    $('.eq__n').textContent = `(${okE.length})`; $('.eq__vide').hidden = okE.length > 0;
+    const nomRegion = (r: string) => { const s = String(r || '').trim(); if (!s) return 'Région non renseignée'; return s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, (m) => m.toUpperCase()); };
+    const parRegion: Record<string, [string, any][]> = {};
+    okE.forEach((x) => { (parRegion[nomRegion(x[1].profil?.region)] ||= []).push(x); });
+    const regions = Object.keys(parRegion).sort((a, b) => (a === 'Région non renseignée' ? 1 : b === 'Région non renseignée' ? -1 : a.localeCompare(b, 'fr')));
+    $('.eq__regions').replaceChildren(...regions.map((r) => el('div', { className: 'eq__region' },
+      el('h3', { textContent: `📍 ${r} (${parRegion[r].length})` }),
+      el('div', { className: 'eq__grille' }, ...parRegion[r].sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom), 'fr')).map(([email, c]) => el('article', { className: 'eq__carte' },
+        el('img', { className: 'eq__photo', src: `${api}?action=auteur_photo&slug=${encodeURIComponent(c.profil?.slug || '')}`, alt: '', loading: 'lazy' }),
+        el('div', { className: 'eq__infos' },
+          el('strong', { textContent: c.nom }),
+          el('small', { textContent: email }),
+          c.profil?.bio ? el('p', { className: 'eq__bio', textContent: c.profil.bio }) : el('span'),
+          el('p', { className: 'eq__chiffres', textContent: `🟢 ${nbPub(email)} publié${nbPub(email) > 1 ? 's' : ''}${nbRel(email) ? ' · 🔔 ' + nbRel(email) + ' à relire' : ''} · 👁 ${nb(c.totaux.vues)} vues · 💰 ${euros(c.solde)}` }),
+          el('div', { className: 'eq__act' },
+            el('button', { type: 'button', className: 'es__cand-lien', textContent: 'Voir son espace', onclick: () => charger(email) }),
+            el('a', { className: 'es__cand-lien', href: `mailto:${email}`, textContent: '✉️ Lui écrire' })))))))));
+    carteContributeurs(ents);
     const aVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier');
     $('.sv').hidden = !aVerif.length; $('.sv__n').textContent = `(${aVerif.length})`;
     $('.sv__liste').replaceChildren(...aVerif.map(([email, c]) => carteSelfie(email, c, nbRel(email))));
     const nVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier').length;
-    $('[data-n=contributeurs]').textContent = nVerif ? `🪪 ${nVerif}` : String(ents.length);
+    $('[data-n=contributeurs]').textContent = nVerif ? `🪪 ${nVerif}` : String(okE.length);
     $('[data-n=contributeurs]').classList.toggle('is-alerte', nVerif > 0);
     // Articles reçus, par étape
     const FS: [string, string, (x: any) => boolean][] = [
@@ -980,6 +1019,47 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const r = await mpost({ action: 'message_ecrire', a: g('a'), sujet: g('sujet'), texte: g('texte') });
     if (!r.ok) return alert(r.message || 'Erreur'); alert('Message envoyé à ' + r.a); f.reset(); f.hidden = true; messagerie();
   });
+  // ---------- Carte de France des contributeurs ----------
+  const normLieu = (s: string) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const NOMS_CARTE = Object.keys((CARTE as any).noms).sort((a, b) => b.length - a.length);
+  function situer(txt: string): { xy?: number[]; lieu: string } {
+    const n = ' ' + normLieu(txt) + ' ';
+    if (!n.trim()) return { lieu: '' };
+    for (const [k, v] of Object.entries((CARTE as any).outre as Record<string, string>)) if (n.includes(' ' + k + ' ')) return { lieu: v };
+    const num = n.match(/ (2a|2b|\d{2}) /);
+    if (num && (CARTE as any).codes[num[1]]) return { xy: (CARTE as any).codes[num[1]], lieu: num[1] };
+    for (const k of NOMS_CARTE) if (n.includes(' ' + k + ' ')) return { xy: (CARTE as any).noms[k], lieu: k };
+    return { lieu: '' };
+  }
+  function carteContributeurs(ents: [string, any][]) {
+    const C = CARTE as any, svg = $('.ct__pts') as unknown as SVGSVGElement, NS = 'http://www.w3.org/2000/svg';
+    svg.setAttribute('viewBox', `0 0 ${C.w} ${C.h}`);
+    const groupes: Record<string, { xy: number[]; gens: [string, any][] }> = {}; const ailleurs: string[] = []; const inconnus: string[] = [];
+    for (const x of ents) {
+      const s = situer(x[1].profil?.region || '');
+      if (s.xy) (groupes[s.xy.join(',')] ||= { xy: s.xy, gens: [] }).gens.push(x);
+      else if (s.lieu) ailleurs.push(`${x[1].nom} (${s.lieu})`);
+      else inconnus.push(x[1].nom);
+    }
+    const info = $('.ct__info');
+    const montrer = (g: { gens: [string, any][] }) => {
+      info.replaceChildren(el('p', { className: 'ct__lieu', textContent: `📍 ${nomRegionCarte(g.gens[0][1].profil?.region)} (${g.gens.length})` }),
+        el('ul', {}, ...g.gens.map(([, c]) => el('li', { textContent: `${c.identite?.statut === 'verifiee' ? '✅' : '⏳'} ${c.nom}` }))));
+    };
+    svg.replaceChildren(...Object.values(groupes).sort((a, b) => b.gens.length - a.gens.length).map((g) => {
+      const ok = g.gens.some(([, c]) => c.identite?.statut === 'verifiee');
+      const r = 13 + Math.min(g.gens.length - 1, 5) * 4;
+      const gr = document.createElementNS(NS, 'g'); gr.setAttribute('class', 'ct__g' + (ok ? ' is-ok' : '')); gr.setAttribute('tabindex', '0');
+      const ci = document.createElementNS(NS, 'circle'); ci.setAttribute('cx', String(g.xy[0])); ci.setAttribute('cy', String(g.xy[1])); ci.setAttribute('r', String(r));
+      const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', String(g.xy[0])); tx.setAttribute('y', String(g.xy[1])); tx.textContent = String(g.gens.length);
+      const ti = document.createElementNS(NS, 'title'); ti.textContent = g.gens.map(([, c]) => c.nom).join(', ');
+      gr.append(ti, ci, tx); gr.addEventListener('click', () => montrer(g)); gr.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter') montrer(g); });
+      return gr;
+    }));
+    info.replaceChildren();
+    $('.ct__autres').textContent = [ailleurs.length ? `🌍 Outre-mer : ${ailleurs.join(', ')}` : '', inconnus.length ? `❓ Lieu non renseigné ou pas reconnu : ${inconnus.join(', ')}` : ''].filter(Boolean).join(' · ');
+  }
+  const nomRegionCarte = (r: string) => String(r || '').trim() || 'Lieu inconnu';
   // ---------- Vérification d'identité des contributeurs ----------
   const deciderIdentite = async (email: string, c: any, decision: string) => {
     let note = '';
@@ -1333,6 +1413,38 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__plus { margin: 1.25rem 0 0; border-top: 1px solid #e3e6ec; padding-top: 0.9rem; }
   .es__plus > summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; }
   .es__onglet-n.is-alerte { background: #ff7a1a !important; color: #fff !important; }
+  .ct { display: grid; gap: 0.6rem; margin-bottom: 1.25rem; }
+  .ct__corps { display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .ct__corps { grid-template-columns: minmax(0, 480px) 1fr; align-items: start; } }
+  .ct__carte { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1000 / 965; }
+  .ct__carte img, .ct__pts { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ct__g { cursor: pointer; }
+  .ct__g circle { fill: #9aa3b2; stroke: #fff; stroke-width: 3; opacity: 0.92; }
+  .ct__g.is-ok circle { fill: #16a34a; }
+  .ct__g:hover circle, .ct__g:focus circle { stroke: #0b1230; stroke-width: 4; }
+  .ct__g text { fill: #fff; font-size: 17px; font-weight: 800; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .ct__legende { margin: 0; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+  .ct__pt { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #9aa3b2; margin-left: 0.4rem; }
+  .ct__pt--ok { background: #16a34a; margin-left: 0; }
+  .ct__info ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+  .ct__lieu { margin: 0; font-weight: 800; }
+  .ct__autres { font-size: 0.85rem; color: #555; margin: 0; }
+  .eq { display: grid; gap: 0.6rem; margin-bottom: 1.25rem; }
+  .eq__titre, .sv__titre { margin: 0; font-size: 1.25rem; }
+  .eq__regions { display: grid; gap: 1rem; }
+  .eq__region h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+  .eq__grille { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .eq__carte { display: flex; gap: 0.75rem; padding: 0.8rem; border-radius: var(--r-s); background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .eq__photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #ddd; flex: none; }
+  .eq__infos { display: grid; gap: 0.2rem; min-width: 0; }
+  .eq__infos small { color: #666; overflow-wrap: anywhere; }
+  .eq__bio { margin: 0; font-size: 0.85rem; color: #333; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .eq__chiffres { margin: 0; font-size: 0.8rem; font-weight: 600; }
+  .eq__act { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .att { margin-top: 0.5rem; padding: 0.75rem 1rem; border-radius: var(--r-s); background: #f6f7fa; }
+  .att__titre { cursor: pointer; font-weight: 800; font-size: 1.05rem; }
+  .att__titre small { font-weight: 400; color: #555; }
+  .att .es__scroll { margin-top: 0.75rem; }
   .mc__resume { margin: 0 0 0.75rem; font-weight: 700; }
   .sv { display: grid; gap: 0.75rem; margin-bottom: 1.5rem; padding: 1rem; border: 2px solid #f59e0b; border-radius: var(--r-m, 14px); background: #fffbeb; }
   .sv__titre { margin: 0; font-size: 1.25rem; }
