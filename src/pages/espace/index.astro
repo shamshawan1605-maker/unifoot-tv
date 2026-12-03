@@ -226,7 +226,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <label class="fld"><span>Ta source (club, district, témoin direct, lien…)</span><input name="source" maxlength="300" /></label>
             <label class="ed__chk"><input type="checkbox" name="propre_club" /> J'écris sur mon propre club</label>
 
-            <div class="fld"><span>Photos (1 à 5, 12 Mo max chacune)</span>
+            <div class="fld"><span>Photos : au moins 1 obligatoire (5 max, 12 Mo chacune). La 1re sera la photo principale de l'article. Toujours le nom du photographe.</span>
               <div class="ed__photos"></div>
               <label class="btn ed__add">+ Ajouter des photos<input type="file" accept="image/*" multiple hidden /></label>
             </div>
@@ -976,7 +976,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.lc__photos').replaceChildren(...(x.photos || []).map((p: any, i: number) => el('figure', {}, el('a', { href: photoUrl(x.id, p.f), target: '_blank' }, el('img', { src: photoUrl(x.id, p.f), alt: '' })),
       el('figcaption', { textContent: (i === 0 ? '⭐ Photo principale · ' : '') + 'Photo : ' + (p.credit || '?') }),
       el('button', { type: 'button', className: 'es__cand-lien', textContent: '🗑️ Retirer', onclick: async () => { const r = await mpost({ action: 'soum_photo_suppr', id: x.id, f: p.f }); if (r.ok) lire(r.soumission); } }))));
-    if (!(x.photos || []).length) $('.lc__photos').replaceChildren(el('p', { className: 'es__cand-avis es__cand-avis--info', textContent: '⚠️ Pas de photo : ajoute-en une ci-dessous (ou demande à Claude d’en faire une), sinon l’article sortira sans image.' }));
+    if (!(x.photos || []).length) $('.lc__photos').replaceChildren(el('p', { className: 'es__cand-avis es__cand-avis--info', textContent: '⚠️ Pas de photo : impossible de publier sans photo. Ajoute-en une ci-dessous, demande-la au contributeur (bouton « À corriger »), ou demande à Claude d’en faire une.' }));
     $('.lc__source').textContent = 'Source indiquée : ' + (x.source || '?') + (x.photos?.length ? ` · Accord pour les photos : ${x.accord_photo ? 'oui' : 'non'}` : '');
     $('.lc__edit-msg').hidden = true;
     // Points sensibles : phrases à relire de près avant de publier (accusations, justice, insultes, mineurs…)
@@ -1019,7 +1019,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     if (st === 'valide') {
       const e = $<HTMLFormElement>('.lc__edit'); const g = (n: string) => (e.elements.namedItem(n) as HTMLInputElement).value;
       if (g('titre') !== lu.titre || g('chapo') !== (lu.chapo || '') || g('texte') !== lu.texte) { const r0 = await mpost({ action: 'soum_modifier', id: lu.id, titre: g('titre'), chapo: g('chapo'), texte: g('texte') }); if (r0.ok) lu = r0.soumission; }
-      if (!(lu.photos || []).length && !confirm('Cet article n’a pas de photo. Le publier quand même sans image ?')) return;
+      if (!(lu.photos || []).length) { alert('Pas de photo : ajoute une photo à l’article avant de le publier (bouton « Ajouter une photo »), ou demande à Claude d’en faire une.'); return; }
     }
     if (st === 'refuse' && !confirm('Refuser cet article ? Le contributeur sera prévenu par mail.')) return;
     if (st === 'retire' && !confirm('Retirer cet article du site ? Il disparaît dans le quart d’heure (la page n’existera plus).')) return;

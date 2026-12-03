@@ -185,6 +185,7 @@ if ($admin && $action === 'statut') {
     $x = soumission((string) ($_REQUEST['id'] ?? ''));
     $st = (string) ($_REQUEST['statut'] ?? '');
     if (!$x || !in_array($st, STATUTS, true)) sortie(['ok' => false, 'message' => 'id ou statut'], 422);
+    if ($st === 'valide' && !($x['photos'] ?? [])) sortie(['ok' => false, 'message' => 'Pas de photo : ajoute une photo à l\'article avant de le publier (ou demande à Claude d\'en faire une).'], 422);
     if ($st === 'valide' && isset($contributeurs[$x['email']]) && identite($x['email'], $contributeurs[$x['email']])['statut'] !== 'verifiee') sortie(['ok' => false, 'message' => 'Identité du contributeur pas encore vérifiée : vérifie-la d\'abord dans l\'onglet « Contributeurs » (selfie avec code, ou appel vidéo).'], 422);
     $x['statut'] = $st;
     if ($st === 'valide') { $x['slug'] = $x['slug'] ?? (date('Y-m-d') . '-' . substr(slugNom((string) $x['titre']), 0, 70)); $x['valide_le'] = date('c'); }
@@ -729,7 +730,10 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
         if ($photosSeules) {
             if (!$x['photos']) $manque[] = 'au moins une photo';
             if (nbMots($x['texte'] ?? '') < 20) $manque[] = 'quelques infos sur le match (au moins 20 mots : qui, score, moment fort)';
-        } elseif (nbMots($x['texte'] ?? '') < 150) $manque[] = 'un texte d\'au moins 150 mots';
+        } else {
+            if (nbMots($x['texte'] ?? '') < 150) $manque[] = 'un texte d\'au moins 150 mots';
+            if (!$x['photos']) $manque[] = 'au moins une photo (du match, du club, du stade ou des personnes dont tu parles, avec l\'accord du photographe)';
+        }
         if (trim($x['source'] ?? '') === '') $manque[] = 'ta source (club, district, témoin…)';
         foreach ($x['photos'] as $p) if (trim($p['credit'] ?? '') === '') { $manque[] = 'le nom du photographe pour chaque photo'; break; }
         if ($x['photos'] && empty($x['accord_photo'])) $manque[] = 'cocher l\'accord pour les photos';
