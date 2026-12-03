@@ -9,7 +9,7 @@ source:
   nom: "Foot National"
   url: "https://www.foot-national.com/foot-amateur/foot-amateur-ancien-pro-teddy-chevalier-rebondit-en-regional-2-967237"
 themes: [vie-des-clubs]
-brouillon: true
+brouillon: false
 ---
 
 À **39 ans**, **Teddy Chevalier** n'a toujours pas envie de ranger les crampons. Encore sous contrat avec l'**AC Cambrai (Régional 1)** il y a quelques jours, il a choisi de partir et a officiellement signé le **mardi 1er décembre** à l'**US Hordain**, promu en **Régional 2**.

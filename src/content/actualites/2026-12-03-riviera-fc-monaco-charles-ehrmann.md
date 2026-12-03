@@ -3,13 +3,13 @@ titre: "Coupe de France : le Riviera FC (N2) recevra Monaco au stade Charles-Ehr
 date: 2026-12-03T12:24:00+01:00
 chapo: "L'Allianz Riviera et le stade Marcel-Volot coûtaient trop cher. Le club de National 2 jouera son 32e de finale le dimanche 20 décembre à 17h30 dans un stade oublié depuis des années."
 image: /actualites/2026-12-03-riviera.webp
-imageAlt: "Un vieux stade municipal de la Côte d'Azur avec une tribune en béton, des pins et les collines au loin, sous un ciel d'hiver dégagé"
+imageAlt: "Un vieux stade municipal avec piste d'athlétisme et tribune en béton, des agents préparent la pelouse, collines et immeubles au loin"
 credit: "Illustration générée par IA"
 source:
   nom: "Foot National / Nice-Matin"
   url: "https://www.foot-national.com/coupe-de-france/coupe-de-france-le-lieu-du-match-entre-le-riviera-fc-et-monaco-connu-la-capitale-azureenne-choisie-967234"
 themes: [vie-des-clubs]
-brouillon: true
+brouillon: false
 ---
 
 Pour son entrée en Coupe de France, l'**AS Monaco** affronte le **Riviera FC**, club de **National 2**. Le match aura lieu le **dimanche 20 décembre à 17h30**. Restait à trouver le stade.

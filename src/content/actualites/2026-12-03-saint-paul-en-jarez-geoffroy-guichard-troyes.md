@@ -3,13 +3,13 @@ titre: "C'est confirmé : Saint-Paul-en-Jarez (R3) affrontera Troyes à Geoffroy
 date: 2026-12-03T12:20:00+01:00
 chapo: "Le Petit Poucet de la Coupe de France recevra l'ESTAC le samedi 19 décembre à 18h dans le Chaudron. Pour ne pas perdre d'argent, il faudra au moins 15 000 spectateurs."
 image: /actualites/2026-12-03-saint-paul-gg.webp
-imageAlt: "Des joueurs amateurs découvrent, émerveillés, la pelouse et les grandes tribunes vertes d'un grand stade vide"
+imageAlt: "Un grand stade à l'anglaise plein de supporters en écharpes bleues et blanches, un soir de Coupe de France sous les projecteurs"
 credit: "Illustration générée par IA"
 source:
   nom: "Foot National / Le Progrès"
   url: "https://www.foot-national.com/coupe-de-france/lidee-est-de-proposer-une-grande-fete-du-foot-saint-paul-en-jarez-veut-marquer-lhistoire-a-geoffroy-guichard-contre-troyes-en-coupe-de-france-967250"
 themes: [vie-des-clubs]
-brouillon: true
+brouillon: false
 ---
 
 Le rêve devient réalité. Le **FC Saint-Paul-en-Jarez**, club de **Régional 3** et **Petit Poucet** de ces 32es de finale, recevra l'**ESTAC Troyes (Ligue 1)** au **stade Geoffroy-Guichard** de Saint-Étienne.

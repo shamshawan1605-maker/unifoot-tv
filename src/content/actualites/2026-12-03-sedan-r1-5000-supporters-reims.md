@@ -9,7 +9,7 @@ source:
   nom: "Foot National"
   url: "https://www.foot-national.com/foot-amateur/regional-1-sedan-souhaite-5-000-supporters-face-a-reims-pour-le-choc-du-championnat-967214"
 themes: [vie-des-clubs]
-brouillon: true
+brouillon: false
 ---
 
 **Dix matchs, dix victoires** : en Régional 1 dans le Grand Est, le **CS Sedan Ardennes** fait la course en tête. Mais le club vient de connaître sa première désillusion de la saison.

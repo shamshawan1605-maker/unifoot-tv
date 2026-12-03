@@ -3,13 +3,13 @@ titre: "Coupe de France : le Sablé FC recevra le Stade Rennais chez lui, 14 ans
 date: 2026-12-03T12:16:00+01:00
 chapo: "Le club de National 2 jouera son 32e de finale dans son propre stade, le dimanche 20 décembre à 14h45. Environ 4 400 supporters sont attendus."
 image: /actualites/2026-12-03-sable.webp
-imageAlt: "Un stade municipal plein de supporters, des drapeaux agités dans une petite tribune, un après-midi d'hiver"
+imageAlt: "Un stade municipal plein de supporters en écharpes vertes, une tribune provisoire derrière le but, joueurs à l'échauffement un après-midi d'hiver"
 credit: "Illustration générée par IA"
 source:
   nom: "Foot National"
   url: "https://www.foot-national.com/coupe-de-france/lhistoire-va-secrire-a-nouveau-dans-notre-stade-le-sable-fc-previent-le-stade-rennais-avant-le-32e-de-finale-de-coupe-de-france-967278"
 themes: [vie-des-clubs]
-brouillon: true
+brouillon: false
 ---
 
 C'est officiel : le **Sablé FC**, club de la Sarthe qui joue en **National 2** (l'ancien National 3), affrontera le **Stade Rennais** à domicile, le **dimanche 20 décembre à 14h45**.

@@ -3,13 +3,13 @@ titre: "Régional 1 : les Girondins de Bordeaux vont retrouver le stade Chaban-D
 date: 2026-12-03T12:32:00+01:00
 chapo: "Le Matmut Atlantique étant pris par le rugby, le match contre les Croisés de Bayonne du 19 décembre devrait se jouer dans l'ancien stade mythique du club."
 image: /actualites/2026-12-03-chaban.webp
-imageAlt: "La grande tribune ancienne en béton et ses arches d'un vieux stade de Bordeaux, un soir d'hiver sous les projecteurs"
+imageAlt: "La grande tribune ancienne en béton d'un stade historique de Bordeaux, avec son toit courbe, sous un ciel d'hiver nuageux"
 credit: "Illustration générée par IA"
 source:
   nom: "Foot National / Sud Ouest"
   url: "https://www.foot-national.com/foot-amateur/bordeaux-les-girondins-sur-le-point-de-retrouver-chaban-delmas-967288"
 themes: [vie-des-clubs]
-brouillon: true
+brouillon: false
 ---
 
 Un retour aux sources pour les **Girondins de Bordeaux**. Le **samedi 19 décembre à 19h**, le club au scapulaire reçoit les **Croisés de Bayonne** pour la **13e journée de Régional 1**.
