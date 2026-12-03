@@ -157,11 +157,29 @@ if ($action === 'mail_config' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') 
     }
     sortie(['ok' => false, 'message' => 'Connexion refusée : vérifie le mot de passe de la boîte ' . $user], 422);
 }
-if (in_array($action, ['messages', 'message', 'message_pj', 'messages_de', 'message_repondre', 'message_ecrire', 'message_classer'], true)) {
+if (in_array($action, ['messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer'], true)) {
     $dossier = dossierOk((string) ($_REQUEST['dossier'] ?? 'INBOX'));
     $m = mailOuvrir($dossier);
     if (!$m) sortie(['ok' => false, 'config' => true, 'message' => 'Boîte mail non connectée'], 409);
 
+    if ($action === 'fils') {
+        // Pour chaque expéditeur : ses derniers mails reçus (pour savoir qui nous a répondu)
+        $uids = imap_sort($m, SORTARRIVAL, true, SE_UID) ?: [];
+        $sel = array_slice($uids, 0, 800);
+        $f = [];
+        if ($sel) foreach (imap_fetch_overview($m, implode(',', $sel), FT_UID) ?: [] as $o) {
+            if (!preg_match('/[\w.+\'-]+@[\w-]+(\.[\w-]+)+/', (string) ($o->from ?? ''), $x)) continue;
+            $e = strtolower($x[0]);
+            if ($e === EXPEDITEUR || $e === DESTINATAIRE) continue;
+            $d = date('c', (int) ($o->udate ?? 0));
+            $g = $f[$e] ?? ['nb' => 0, 'nonlus' => 0, 'dernier' => '', 'uid' => 0, 'sujet' => ''];
+            $g['nb']++; if (empty($o->seen)) $g['nonlus']++;
+            if ($d > $g['dernier']) { $g['dernier'] = $d; $g['uid'] = (int) $o->uid; $g['sujet'] = entete($o->subject ?? ''); }
+            $f[$e] = $g;
+        }
+        imap_close($m);
+        sortie(['ok' => true, 'fils' => $f]);
+    }
     if ($action === 'messages') {
         $r = listeMessages($m, max(1, (int) ($_GET['page'] ?? 1)));
         imap_close($m);

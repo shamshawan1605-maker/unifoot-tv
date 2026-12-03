@@ -57,8 +57,16 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       <!-- Admin : vue d'ensemble -->
       <div data-vue="admin" hidden>
         <div class="es__head"><h1>Rédaction · admin</h1><button type="button" class="es__out es__admin-out">Quitter le mode admin</button></div>
+        <div class="es__cand-head"><h2>📥 Demandes du site et échanges</h2></div>
+        <p class="es__cand-astuce">Chaque demande est rangée selon ce que la personne a choisi sur la page Participer. Quand elle te répond par mail, sa réponse arrive ici, dans sa demande (💬), et tu lui réponds directement.</p>
+        <div class="es__cand-chips" aria-label="Filtrer les demandes"></div>
+        <ul class="es__soum es__adm-cand"></ul>
+        <p class="es__vide es__adm-cand-vide" hidden>Rien à afficher ici pour l'instant.</p>
+        <h2>Articles reçus</h2>
+        <ul class="es__soum es__adm-soum"></ul>
+        <p class="es__vide es__adm-soum-vide" hidden>Aucun article reçu pour l'instant.</p>
         <section class="es__mail" aria-label="Messages reçus sur contact@unifoottv.fr">
-          <div class="es__cand-head"><h2>📬 Messages <small class="es__mail-compte"></small></h2>
+          <div class="es__cand-head"><h2>📬 Autres mails <small class="es__mail-compte"></small></h2>
             <div class="es__mail-outils"><select class="es__mail-dossier" aria-label="Dossier"></select><button type="button" class="btn es__mail-ecrire">✏️ Écrire</button><button type="button" class="btn es__mail-maj">↻</button></div></div>
           <form class="es__mail-config" hidden>
             <p>Connecte la boîte <b class="es__mail-user">contact@unifoottv.fr</b> une seule fois : tu tapes son mot de passe (celui de ta boîte mail o2switch), il reste enregistré sur le serveur du site, jamais affiché.</p>
@@ -66,6 +74,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <button class="btn btn--menthe" type="submit">Connecter la boîte mail</button>
             <p class="es__mail-msg" hidden></p>
           </form>
+          <p class="es__cand-astuce es__mail-intro">Les mails des personnes qui ont fait une demande sur le site sont rangés directement dans leur demande, plus haut. Ici : tout le reste (partenaires, contributeurs, prospection…).</p>
           <div class="es__cand-chips es__mail-chips" aria-label="Filtrer les messages"></div>
           <form class="es__mail-nouveau es__cand-repondre is-prete" hidden>
             <label class="fld"><span>À (e-mail)</span><input name="a" type="email" required /></label>
@@ -80,13 +89,6 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <h2>Contributeurs</h2>
         <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th class="num">Vues</th><th class="num">Cagnotte</th><th class="num">À relire</th><th></th></tr></thead><tbody></tbody></table></div>
         <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
-        <div class="es__cand-head"><h2>Candidatures et demandes du site</h2></div>
-        <div class="es__cand-chips" aria-label="Filtrer les demandes"></div>
-        <ul class="es__soum es__adm-cand"></ul>
-        <p class="es__vide es__adm-cand-vide" hidden>Rien à afficher ici pour l'instant.</p>
-        <h2>Articles reçus</h2>
-        <ul class="es__soum es__adm-soum"></ul>
-        <p class="es__vide es__adm-soum-vide" hidden>Aucun article reçu pour l'instant.</p>
       </div>
 
       <!-- Admin : lecture d'un article -->
@@ -609,11 +611,18 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       el('div', { className: 'es__soum-act' }, el('button', { type: 'button', className: 'btn', textContent: 'Lire et décider', onclick: () => lire(x) })))));
     $('.es__adm-soum-vide').hidden = liste.length > 0;
     if (!mailOk) { const me = await (await fetch(q({ action: 'mail_etat' }), { credentials: 'same-origin' })).json().catch(() => ({})); mailOk = !!me.connecte; }
+    let fils: Record<string, any> = {};
+    if (mailOk) { const fr = await (await fetch(q({ action: 'fils' }), { credentials: 'same-origin' })).json().catch(() => ({})); fils = fr.fils || {}; }
+    const derniereRep = (x: any) => (x.reponses || []).reduce((m: string, r: any) => (r.date > m ? r.date : m), '');
+    const fil = (x: any) => fils[String(x.email || '').toLowerCase().trim()];
+    const aRep = (x: any) => { const f = fil(x); return !!f && f.dernier > derniereRep(x) && (x.reponses || []).length > 0; };
     const c = await (await fetch(q({ action: 'candidatures' }))).json();
-    const cands = (c.candidatures || []).sort((a: any, b: any) => (a.statut === 'nouvelle' ? 0 : 1) - (b.statut === 'nouvelle' ? 0 : 1));
+    const cands = (c.candidatures || []).sort((a: any, b: any) => (aRep(b) ? 1 : 0) - (aRep(a) ? 1 : 0) || (a.statut === 'nouvelle' ? 0 : 1) - (b.statut === 'nouvelle' ? 0 : 1));
     const TYPES: Record<string, string> = { sujet: '💡 J’ai un sujet', temoignage: '🎙️ Je veux témoigner', topbut: '⚽ J’ai un top but', photo: '📷 J’ai une photo', invite: '🙋 Je propose un invité', contributeur: '✍️ Je veux écrire pour le site', chroniqueur: '🤝 Je veux rejoindre l’équipe' };
     const FILTRES: [string, string, (x: any) => boolean][] = [
-      ['nouvelle', '🔔 À traiter', (x) => x.statut === 'nouvelle'],
+      ['nouvelle', '🔔 À traiter', (x) => x.statut === 'nouvelle' || aRep(x)],
+      ['repondu', '💬 T’ont répondu', (x) => aRep(x)],
+      ['attente', '⏳ En attente de leur réponse', (x) => (x.reponses || []).length > 0 && !aRep(x) && x.statut !== 'refusee' && x.statut !== 'traitee'],
       ['tout', 'Tout', () => true],
       ['sujet', '💡 J’ai un sujet', (x) => x.type === 'sujet'],
       ['temoignage', '🎙️ Je veux témoigner', (x) => x.type === 'temoignage'],
@@ -629,7 +638,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       const n = cands.filter(f).length;
       const b = el('button', { type: 'button', className: 'es__chip' + (k === filtreCand ? ' is-on' : ''), textContent: `${lab} ${n}`, onclick: () => { filtreCand = k; admin(); } });
       b.setAttribute('aria-pressed', String(k === filtreCand));
-      if (!n && k === 'vocal' && k !== filtreCand) b.hidden = true;
+      if (!n && (k === 'vocal' || k === 'repondu') && k !== filtreCand) b.hidden = true;
+      if (k === 'repondu' && n) b.classList.add('es__chip--alerte');
       return b;
     }));
     const fsel = (FILTRES.find(([k]) => k === filtreCand) || FILTRES[0])[2];
@@ -639,7 +649,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       const st = { nouvelle: 'envoye', acceptee: 'publie', refusee: 'refuse', traitee: 'publie' }[x.statut as string] || 'brouillon';
       const lab = { nouvelle: 'Nouvelle', acceptee: 'Acceptée', refusee: 'Refusée', traitee: 'Traitée' }[x.statut as string] || x.statut;
       const li = el('li', { className: 'es__soum-item' },
-        el('div', { className: 'es__soum-top' }, el('span', { className: `es__badge es__badge--${st}`, textContent: lab }), el('span', { className: 'es__cand-type', textContent: TYPES[type] || type }), el('span', { className: 'es__soum-date', textContent: date(x.date) })),
+        el('div', { className: 'es__soum-top' }, el('span', { className: `es__badge es__badge--${st}`, textContent: lab }), el('span', { className: 'es__cand-type', textContent: TYPES[type] || type }), el('span', { className: 'es__soum-date', textContent: date(x.date) }), aRep(x) ? el('span', { className: 'es__badge es__badge--alerte', textContent: '💬 Nouvelle réponse' }) : ''),
         el('strong', { textContent: `${x.nom || '?'} · ${x.region || x.ville || ''}` }),
         el('span', { className: 'es__soum-meta', textContent: [x.role || x.profil, x.club, x.disponibilite].filter(Boolean).join(' · ') }));
       const liens = el('div', { className: 'es__cand-liens' });
@@ -665,7 +675,12 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       }
       if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Avis : ' + x.avis }));
       (x.reponses || []).forEach((r: any) => li.append(el('p', { className: 'es__cand-rep', textContent: `↩️ Répondu le ${date(r.date)} : ${r.texte}` })));
-      if (x.email && mailOk) { const fil = el('div', { className: 'es__mail-fil' }); const bt = el('button', { type: 'button', className: 'es__cand-lien es__mail-voir', textContent: '📬 Voir nos échanges par mail' }); bt.onclick = async () => { bt.disabled = true; bt.textContent = '⏳ Chargement…'; await filMail(x.email, fil); bt.remove(); }; li.append(bt, fil); }
+      if (x.email && mailOk && fil(x)) {
+        const box = el('div', { className: 'es__mail-fil' });
+        const f = fil(x);
+        if (aRep(x)) { li.append(el('p', { className: 'es__cand-astuce', textContent: `💬 ${x.nom || 'Cette personne'} t’a répondu le ${date(f.dernier)} :` }), box); filMail(x.email, box); }
+        else { const bt = el('button', { type: 'button', className: 'es__cand-lien es__mail-voir', textContent: `📬 Voir nos échanges par mail (${f.nb} reçu${f.nb > 1 ? 's' : ''})` }); bt.onclick = async () => { bt.disabled = true; bt.textContent = '⏳ Chargement…'; await filMail(x.email, box); bt.remove(); }; li.append(bt, box); }
+      }
       const post = async (params: Record<string, string>) => {
         const fd = new FormData(); if (cle) fd.append('k', cle); Object.entries(params).forEach(([k, v]) => fd.append(k, v));
         const d2 = await (await fetch(api, { method: 'POST', body: fd, credentials: 'same-origin' })).json();
@@ -678,14 +693,15 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         el('button', { type: 'button', className: 'btn', textContent: 'Refuser', onclick: () => post({ action: 'candidature', id: x.id, decision: 'refuser' }) }));
       if (x.statut === 'nouvelle' && type !== 'contributeur') act.append(el('button', { type: 'button', className: 'btn', textContent: 'Marquer comme traité', onclick: () => post({ action: 'candidature', id: x.id, decision: 'traiter' }) }));
       if (x.email) {
-        const zone = el('div', { className: 'es__cand-repondre' + (x.brouillon ? ' is-prete' : ''), hidden: !x.brouillon });
+        const zone = el('div', { className: 'es__cand-repondre' + (x.brouillon || aRep(x) ? ' is-prete' : ''), hidden: !x.brouillon && !aRep(x) });
         const ta = el('textarea', { rows: 6, placeholder: `Ta réponse à ${x.nom || 'cette personne'}… (ta signature est ajoutée automatiquement)` }) as HTMLTextAreaElement;
-        ta.value = x.brouillon || `Salut ${x.nom || ''},\n\n`;
+        const derTxt = (x.reponses || []).length ? x.reponses[x.reponses.length - 1].texte : ''; const brou = aRep(x) && x.brouillon === derTxt ? '' : x.brouillon; ta.value = brou || `Salut ${x.nom || ''},\n\n`;
         const dejaEnv = (x.reponses || []).length ? (x.reponses[x.reponses.length - 1]) : null;
-        if (dejaEnv) zone.prepend(el('p', { className: 'es__cand-envoye', textContent: `✅ Réponse déjà envoyée le ${date(dejaEnv.date)}` + (type === 'contributeur' && x.statut === 'nouvelle' ? ' : pense à cliquer sur « Accepter » pour lui envoyer le mail de bienvenue (si l’avis est ✅).' : '.') }));
+        if (aRep(x)) zone.prepend(el('p', { className: 'es__cand-astuce', textContent: '✉️ Réponds-lui ici : ta réponse part dans le même fil de discussion (ta signature est ajoutée toute seule).' }));
+        else if (dejaEnv) zone.prepend(el('p', { className: 'es__cand-envoye', textContent: `✅ Réponse déjà envoyée le ${date(dejaEnv.date)}` + (type === 'contributeur' && x.statut === 'nouvelle' ? ' : pense à cliquer sur « Accepter » pour lui envoyer le mail de bienvenue (si l’avis est ✅).' : '.') }));
         else if (x.brouillon) zone.prepend(el('p', { className: 'es__cand-astuce', textContent: '📝 Réponse préparée : relis-la, modifie si tu veux, puis clique sur « Envoyer la réponse ». Rien ne part sans ton clic (ta signature est ajoutée toute seule).' }));
         zone.append(ta, el('div', { className: 'es__soum-act' },
-          el('button', { type: 'button', className: 'btn btn--menthe', textContent: (x.reponses || []).length ? 'Renvoyer cette réponse' : 'Envoyer la réponse', onclick: async () => { if ((x.reponses || []).length && !confirm('Tu as déjà répondu à cette personne. Renvoyer quand même ?')) return; if (await post({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Ta demande à UNIFOOT TV' })) alert('Réponse envoyée à ' + x.email); } }),
+          el('button', { type: 'button', className: 'btn btn--menthe', textContent: aRep(x) ? 'Envoyer ma réponse' : (x.reponses || []).length ? 'Renvoyer cette réponse' : 'Envoyer la réponse', onclick: async () => { if (!aRep(x) && (x.reponses || []).length && !confirm('Tu as déjà répondu à cette personne. Renvoyer quand même ?')) return; const f = fil(x); if (f?.uid) { const r = await mpost({ action: 'message_repondre', uid: String(f.uid), texte: ta.value }); if (!r.ok) return alert(r.message || 'Erreur'); await mpost({ action: 'brouillon', id: x.id, texte: '' }); alert('Réponse envoyée à ' + r.a); admin(); } else if (await post({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Ta demande à UNIFOOT TV' })) alert('Réponse envoyée à ' + x.email); } }),
           el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
         act.append(el('button', { type: 'button', className: 'btn', textContent: x.brouillon ? '✉️ Masquer / afficher la réponse' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
         li.append(act, zone);
@@ -700,11 +716,12 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   // ---------- Messages (boîte contact@ en IMAP) ----------
   let mailOk = false, dossierMail = 'INBOX', filtreMsg = 'nonlus', pageMsg = 1;
   const CATS: [string, string, (m: any) => boolean][] = [
-    ['nonlus', '🔔 Non lus', (m) => !m.lu && m.cat !== 'site' && m.cat !== 'pub'],
-    ['equipe', '🙋 Candidats et contributeurs', (m) => m.cat === 'equipe'],
+    ['nonlus', '🔔 Non lus', (m) => !m.lu && m.cat !== 'site' && m.cat !== 'pub' && !m.qui?.demandes?.length],
+    ['equipe', '✍️ Contributeurs', (m) => !!m.qui?.contributeur && !m.qui?.demandes?.length],
     ['autre', '✉️ Autres', (m) => m.cat === 'autre'],
     ['suivi', '⭐ À suivre', (m) => m.suivi],
     ['tout', 'Tout (sans les alertes du site)', (m) => m.cat !== 'site'],
+    ['demandes', '📥 Liés à une demande', (m) => !!m.qui?.demandes?.length],
     ['pub', '🗑️ Pubs et prospection', (m) => m.cat === 'pub'],
     ['site', '🤖 Alertes du site', (m) => m.cat === 'site'],
   ];
@@ -1065,7 +1082,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__soum-item { display: grid; gap: 0.4rem; padding: 1rem 1.1rem; border-radius: var(--r-m); background: var(--fond); border: 1px solid var(--trait); }
   .es__soum-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
   .es__soum-date, .es__soum-meta { font-size: var(--t-s); color: var(--texte-2); }
-  .es__mail { margin-bottom: 2rem; }
+  .es__mail { margin: 2rem 0; }
+  .es__badge--alerte { background: #ffe1c2; color: #7a3300; }
+  .es__chip--alerte { background: #ffe1c2 !important; color: #7a3300 !important; font-weight: 800; }
   .es__mail-outils { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
   .es__mail-outils select { font: inherit; padding: 0.45rem 0.6rem; border-radius: var(--r-s); border: 1px solid #d5d9e0; background: #fff; }
   .es__mail-compte { font-size: var(--t-s); font-weight: 600; color: #555; }
