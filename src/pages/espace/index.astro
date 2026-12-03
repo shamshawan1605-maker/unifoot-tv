@@ -86,6 +86,19 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         </div>
         <div class="es__panneau" data-panneau="articles" hidden>
           <p class="es__cand-astuce">Les articles envoyés par les contributeurs. Ouvre un article, corrige-le si besoin, puis « ✅ Valider et publier » : il est mis en ligne tout seul dans le quart d'heure et le contributeur est prévenu par mail.</p>
+          <div class="pub pub--ok" hidden><span>⚡ Mise en ligne immédiate activée : un article validé est en ligne en 3 minutes environ.</span><button type="button" class="btn pub__go">🚀 Mettre en ligne maintenant</button></div>
+          <details class="pub pub--config" hidden>
+            <summary>⚡ Activer la mise en ligne immédiate (sinon : passage automatique, parfois lent)</summary>
+            <ol>
+              <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (connecté à ton compte GitHub).</li>
+              <li>Nom : « UNIFOOT TV publication ». Expiration : 1 an.</li>
+              <li>« Repository access » : « Only select repositories » puis choisis <b>unifoot-tv</b>.</li>
+              <li>« Permissions » : « Actions » sur <b>Read and write</b>. Rien d'autre.</li>
+              <li>Clique « Generate token », copie la clé (elle commence par github_pat_) et colle-la ici. Elle reste sur le serveur, jamais affichée.</li>
+            </ol>
+            <form class="pub__form"><input name="token" type="password" autocomplete="off" placeholder="github_pat_…" required /><button class="btn btn--menthe" type="submit">Activer</button></form>
+            <p class="pub__msg" hidden></p>
+          </details>
           <div class="es__cand-chips es__soum-chips" aria-label="Filtrer les articles"></div>
           <ul class="es__soum es__adm-soum"></ul>
           <p class="es__vide es__adm-soum-vide" hidden>Aucun article ici.</p>
@@ -825,6 +838,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const d = await r.json();
     const s = await (await fetch(q({ action: 'soumissions' }))).json();
     nomsAdmin = s.noms || {};
+    ($('.pub--ok') as HTMLElement).hidden = !s.github; ($('.pub--config') as HTMLElement).hidden = !!s.github;
     contribsAdmin = d.contributeurs || {};
     const ents = (Object.entries(d.contributeurs || {}) as [string, any][]).filter(([e]) => !(d.admins || []).includes(e));
     const soums = s.soumissions || [];
@@ -1139,6 +1153,17 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     ev.preventDefault(); const f = ev.currentTarget as HTMLFormElement; const g = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
     const r = await mpost({ action: 'message_ecrire', a: g('a'), sujet: g('sujet'), texte: g('texte') });
     if (!r.ok) return alert(r.message || 'Erreur'); alert('Message envoyé à ' + r.a); f.reset(); f.hidden = true; messagerie();
+  });
+  // ---------- Mise en ligne immédiate (clé GitHub) ----------
+  $('.pub__go').addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement; b.disabled = true; const r = await mpost({ action: 'publier_maintenant' });
+    b.textContent = r.ok ? '✅ Lancé : en ligne dans 3 minutes environ' : '⚠️ ' + (r.message || 'Erreur'); setTimeout(() => { b.disabled = false; b.textContent = '🚀 Mettre en ligne maintenant'; }, 8000);
+  });
+  $<HTMLFormElement>('.pub__form').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.currentTarget as HTMLFormElement; const m = $('.pub__msg'); m.hidden = false; m.textContent = '⏳ Vérification…';
+    const r = await mpost({ action: 'github_config', token: (f.elements.namedItem('token') as HTMLInputElement).value });
+    m.textContent = r.ok ? '✅ Activé ! Les articles validés partent maintenant en ligne tout de suite.' : '❌ ' + (r.message || 'Erreur');
+    if (r.ok) { f.reset(); setTimeout(admin, 1500); }
   });
   // ---------- Classement (rédaction) ----------
   let moisCa = new Date().toISOString().slice(0, 7);
@@ -2011,4 +2036,15 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .ca__v { white-space: nowrap; color: #b9c0e6; }
   .ca__v b { font-family: var(--vx-score); font-size: 1.4rem; color: #fff; }
   .ca__vide { color: #b9c0e6; margin: 0; }
+
+  .pub { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: var(--vx-r2); border: 1px solid var(--vx-trait); background: var(--vx-carte); }
+  .pub--ok { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; font-weight: 600; font-size: 0.92rem; border-left: 5px solid var(--vx-pelouse); }
+  .pub--ok[hidden] { display: none; }
+  .pub--config { border-left: 5px solid var(--vx-ambre); }
+  .pub--config summary { cursor: pointer; font-weight: 800; }
+  .pub--config ol { margin: 0.7rem 0; padding-left: 1.2rem; line-height: 1.6; font-size: 0.92rem; }
+  .pub--config a { color: var(--accent); font-weight: 700; }
+  .pub__form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .pub__form input { flex: 1 1 16rem; padding: 0.7rem 0.9rem; border: 1px solid #cfd5e3; border-radius: var(--vx-r3); font: inherit; }
+  .pub__msg { margin: 0.6rem 0 0; font-weight: 600; }
 </style>

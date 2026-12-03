@@ -114,6 +114,18 @@ function classement(string $mois, array $contributeurs): array {
     return $l;
 }
 
+/** Lance tout de suite la mise en ligne (workflow GitHub « Articles des contributeurs ») au lieu d'attendre le prochain passage automatique */
+function declencherPublication(): bool {
+    global $data;
+    $g = lire("$data/github.json");
+    if (empty($g['token']) || !function_exists('curl_init')) return false;
+    $ch = curl_init('https://api.github.com/repos/shamshawan1605-maker/unifoot-tv/actions/workflows/publier.yml/dispatches');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => '{"ref":"main"}', CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,
+        CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $g['token'], 'Accept: application/vnd.github+json', 'User-Agent: unifoottv', 'Content-Type: application/json']]);
+    curl_exec($ch); $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    return $code === 204;
+}
+
 /** Statistiques d'un contributeur : vues par article, revenus estimés mois par mois, sa part */
 /** Vérification d'identité : selfie avec un code écrit à la main, contrôlé par la rédaction avant le 1er article publié */
 function codeIdentite(string $email): string { return 'UFTV-' . strtoupper(substr(hash('sha256', $email . '|identite'), 0, 4)); }
@@ -172,7 +184,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot', 'github_config', 'publier_maintenant'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 // Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
 if ($admin) require __DIR__ . '/messages.inc.php';
@@ -181,7 +193,16 @@ if ($admin && $action === 'moi') {
     if (!isset($contributeurs[$e])) sortie(['ok' => false, 'message' => 'contributeur inconnu'], 404);
     sortie(['ok' => true, 'admin' => true, 'email' => $e] + stats($e, $contributeurs[$e]) + ['soumissions' => soumissions($e)]);
 }
-if ($admin && $action === 'soumissions') sortie(['ok' => true, 'soumissions' => soumissions(), 'noms' => array_map(fn($c) => $c['nom'], $contributeurs)]);
+if ($admin && $action === 'soumissions') sortie(['ok' => true, 'soumissions' => soumissions(), 'noms' => array_map(fn($c) => $c['nom'], $contributeurs), 'github' => !empty(lire("$data/github.json")['token'])]);
+// Clé GitHub (saisie une fois par l'admin) : permet de mettre en ligne tout de suite après « Valider »
+if ($admin && $action === 'github_config' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $tok = trim((string) ($_POST['token'] ?? ''));
+    if (!preg_match('/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/', $tok)) sortie(['ok' => false, 'message' => 'Ce n’est pas une clé GitHub valide (elle commence par github_pat_).'], 422);
+    ecrire("$data/github.json", ['token' => $tok, 'date' => date('c')]);
+    if (!declencherPublication()) { ecrire("$data/github.json", []); sortie(['ok' => false, 'message' => 'GitHub refuse cette clé. Vérifie qu’elle donne bien l’accès « Actions : lecture et écriture » au dépôt unifoot-tv.'], 422); }
+    sortie(['ok' => true]);
+}
+if ($admin && $action === 'publier_maintenant') sortie(['ok' => declencherPublication(), 'message' => 'Impossible de lancer la mise en ligne (clé GitHub manquante ou refusée).']);
 if ($admin && $action === 'statut') {
     $x = soumission((string) ($_REQUEST['id'] ?? ''));
     $st = (string) ($_REQUEST['statut'] ?? '');
@@ -194,6 +215,7 @@ if ($admin && $action === 'statut') {
     if (!empty($_REQUEST['lien'])) $x['lien'] = (string) $_REQUEST['lien'];
     $x['historique'][] = ['date' => date('c'), 'statut' => $st];
     sauverSoumission($x);
+    if (in_array($st, ['valide', 'retire'], true)) declencherPublication();
     $nom = $contributeurs[$x['email']]['nom'] ?? '';
     $msgs = [
         'en_relecture' => "Ton article « {$x['titre']} » est en cours de relecture. On revient vers toi très vite.",

@@ -3,7 +3,7 @@ name: Articles des contributeurs
 # Met en ligne les articles validés dans l'espace admin (statut « Validé »), toutes les 15 minutes.
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '4,19,34,49 * * * *'
   workflow_dispatch:
 
 permissions:
