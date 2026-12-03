@@ -690,7 +690,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           if (/^\s+$/.test(prop) || /^[\s  ]+$/.test(mot)) continue; // espaces fines : gérées par le site
           if (/\d/.test(mot) || /…|\.\.\./.test(mot + prop) || /ordinal|apostrophe|guillemet|espace/i.test(m.message || '')) continue; // 6e, 32es, points de suspension : le site s'en occupe
           // « Sûre » (cochée d'office) : une faute de frappe sur un mot en minuscules, avec une correction très proche (accent, lettre oubliée…)
-          const sure = m.rule?.issueType === 'misspelling' && !/\s/.test(mot) && dist(mot.toLowerCase(), prop.toLowerCase()) <= 2 && mot.length > 3;
+          const sansAcc = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+          const nbFois = c.value.split(mot).length - 1;
+          const sure = m.rule?.issueType === 'misspelling' && !/\s/.test(mot) && mot.length > 3 && nbFois < 3 && (mot === mot.toLowerCase()) === (prop === prop.toLowerCase()) && (sansAcc(mot) === sansAcc(prop) || dist(mot.toLowerCase(), prop.toLowerCase()) <= 1);
           fautes.push({ c, o: m.offset, l: m.length, mot, prop, msg: m.message || '', sure });
         }
       }
