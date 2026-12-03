@@ -644,7 +644,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.es__soum-chips').replaceChildren(...FS.map(([k, lab, f]) => { const n = recus.filter(f).length; const bt = el('button', { type: 'button', className: 'es__chip' + (k === filtreSoum ? ' is-on' : ''), textContent: `${lab} ${n}`, onclick: () => { filtreSoum = k; admin(); } }); bt.setAttribute('aria-pressed', String(k === filtreSoum)); return bt; }));
     const aRelire = recus.filter(FS[0][2]).length;
     $('[data-n=articles]').textContent = aRelire ? String(aRelire) : '';
-    const visS = recus.filter((FS.find(([k]) => k === filtreSoum) || FS[0])[2]).sort((x: any, y: any) => String(x.envoye || x.maj).localeCompare(String(y.envoye || y.maj)));
+    const visS = recus.filter((FS.find(([k]) => k === filtreSoum) || FS[0])[2]).sort((x: any, y: any) => { const rg = (a: any) => /^✅/.test(a.avis || '') ? 0 : /^(🟡|✏️)/.test(a.avis || '') ? 1 : /^❌/.test(a.avis || '') ? 3 : 2; return rg(x) - rg(y) || String(x.envoye || x.maj).localeCompare(String(y.envoye || y.maj)); });
     $('.es__adm-soum').replaceChildren(...visS.map((x: any) => {
       const li = el('li', { className: 'es__soum-item' },
         el('div', { className: 'es__soum-top' }, badge(x.statut), el('span', { className: 'es__cand-type', textContent: (s.noms?.[x.email] || x.email) }), el('span', { className: 'es__soum-date', textContent: date(x.envoye || x.maj) })),
@@ -1176,6 +1176,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__onglet { font: inherit; font-weight: 700; cursor: pointer; padding: 0.6rem 1rem; border-radius: 999px; border: 1px solid #d5d9e0; background: #fff; color: #0b1230; display: inline-flex; gap: 0.4rem; align-items: center; }
   .es__onglet.is-on { background: #0b1230; color: #fff; border-color: #0b1230; }
   .es__onglet-n:not(:empty) { background: #ff7a1a; color: #fff; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.8em; }
+  .es__onglet-n[data-n=contributeurs]:not(:empty) { background: #e3e6ec; color: #0b1230; }
   .es__soum-meta { color: #555; }
   .lc__edit { display: grid; gap: 0.8rem; margin: 1rem 0 1.5rem; }
   .lc__edit input, .lc__edit textarea { font: inherit; width: 100%; padding: 0.7rem; border-radius: var(--r-s); border: 1px solid #d5d9e0; resize: vertical; }
