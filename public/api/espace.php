@@ -195,6 +195,11 @@ if ($admin && $action === 'statut') {
 Partage-le à ton club et à tes potes : chaque lecture compte dans ta cagnotte.",
         'refuse' => "On ne va pas publier « {$x['titre']} » cette fois. Le pourquoi est dans ton espace. Propose-nous vite un autre sujet !",
     ];
+    // Plusieurs articles du même contributeur traités d'un coup : un seul mail par décision et par demi-heure
+    $dm = lire("$data/derniers_mails.json"); $cleDm = $x['email'] . '|' . $st;
+    $dejaPrevenu = in_array($st, ['refuse', 'a_corriger', 'en_relecture'], true) && (time() - (int) ($dm[$cleDm] ?? 0)) < 1800;
+    if (isset($msgs[$st]) && !$dejaPrevenu) { $dm[$cleDm] = time(); ecrire("$data/derniers_mails.json", $dm); }
+    if (isset($msgs[$st]) && $dejaPrevenu) $msgs = [];
     if (isset($msgs[$st])) envoyerMail($x['email'], 'UNIFOOT TV : ton article', "Salut $nom,
 
 {$msgs[$st]}
