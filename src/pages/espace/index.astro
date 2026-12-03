@@ -147,9 +147,10 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
 
       <!-- Admin : lecture d'un article -->
       <div data-vue="lecture" hidden>
-        <button type="button" class="es__back">← Retour aux articles</button>
-        <p class="es__badge-l"></p>
-        <p class="lc__meta"></p>
+        <header class="lc__tete">
+          <button type="button" class="es__back">← Retour aux articles</button>
+          <div class="lc__tete-l"><p class="es__badge-l"></p><p class="lc__meta"></p></div>
+        </header>
         <p class="es__cand-avis lc__avis" hidden></p>
         <div class="lc__alerte" hidden></div>
         <p class="lc__engage es__cand-astuce"></p>
@@ -262,19 +263,22 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
               <ul class="ed__refus">{refus.map((r) => <li>❌ {r}</li>)}</ul>
             </details>
             <div class="ed__retour" hidden><strong>À corriger :</strong> <span></span></div>
-            <div class="fld"><span>Qu'est-ce que tu envoies ?</span>
+            <h3 class="ed__etape"><b>1</b>Ce que tu envoies</h3>
+            <div class="fld"><span class="ed__cache-lab">Qu'est-ce que tu envoies ?</span>
               <div class="ed__type" role="radiogroup" aria-label="Ce que tu envoies">
                 <label><input type="radio" name="type" value="article" checked /><span><strong>✍️ Un article</strong><small>Tu écris le texte (150 mots minimum)</small></span></label>
                 <label><input type="radio" name="type" value="photos" /><span><strong>📸 Des photos d'un match</strong><small>Tu envoies tes photos et quelques infos, on écrit l'article</small></span></label>
               </div>
             </div>
             <p class="ed__type-aide" hidden>Envoie tes photos avec quelques infos (qui jouait, le score, le moment fort). La rédaction écrit l'article et te crédite comme photographe.</p>
+            <h3 class="ed__etape"><b>2</b>Ton article</h3>
             <label class="fld"><span>Titre</span><input name="titre" maxlength="160" placeholder="Ex. : Le FC Machin s'offre le leader au bout du suspense" /></label>
             <label class="fld"><span>Chapô (1 à 2 phrases qui résument)</span><textarea name="chapo" rows="2" maxlength="400"></textarea></label>
             <div class="fld"><span class="ed__texte-lab">Ton article</span>
               <div class="ed__tool"><button type="button" data-ins="h">Intertitre (en gras)</button><button type="button" data-ins="b"><b>Gras</b></button><span class="ed__mots"></span></div>
               <textarea name="texte" rows="16" placeholder="Qui, quoi, où, quand. Des faits, des citations. 250 à 600 mots."></textarea>
             </div>
+            <h3 class="ed__etape"><b>3</b>Les infos</h3>
             <div class="ed__grid">
               <label class="fld"><span>Région</span><input name="region" maxlength="80" /></label>
               <label class="fld"><span>Club(s) concerné(s)</span><input name="club" maxlength="120" /></label>
@@ -282,7 +286,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <label class="fld"><span>Ta source (club, district, témoin direct, lien…)</span><input name="source" maxlength="300" /></label>
             <label class="ed__chk"><input type="checkbox" name="propre_club" /> J'écris sur mon propre club</label>
 
-            <div class="fld"><span>Photos : au moins 1 obligatoire (5 max, 12 Mo chacune). La 1re sera la photo principale de l'article. Toujours le nom du photographe.</span>
+            <h3 class="ed__etape"><b>4</b>Tes photos</h3>
+            <div class="fld ed__zone-photos"><span>Photos : au moins 1 obligatoire (5 max, 12 Mo chacune). La 1re sera la photo principale de l'article. Toujours le nom du photographe.</span>
               <div class="ed__photos"></div>
               <label class="btn ed__add">+ Ajouter des photos<input type="file" accept="image/*" multiple hidden /></label>
             </div>
@@ -290,6 +295,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <p class="ed__astuce">📸 Pas de photo ? Demande-la au club ou au photographe du match : la plupart acceptent avec un simple message, en échange de leur nom sous la photo. Un article avec une vraie photo est beaucoup plus lu.</p>
             <label class="ed__chk ed__illu"><input type="checkbox" name="demande_illustration" /> Je n'ai vraiment aucune photo possible : la rédaction ajoutera une illustration (marquée « Illustration générée par IA »). À éviter : seulement en dernier recours.</label>
 
+            <h3 class="ed__etape"><b>5</b>Vérifie et envoie</h3>
             <label class="ed__chk ed__engage"><input type="checkbox" name="engagement" /> <span>Je certifie être l'auteur de ce texte, écrit avec mes mots. Les faits sont vérifiés, et il ne contient ni accusation sans décision officielle, ni insulte, ni attaque contre une personne ou un club. <strong>Je suis responsable de ce que j'écris.</strong></span></label>
             <div class="es__btns">
               <button class="btn ed__apercu" type="button">👁 Aperçu sur le site</button>
@@ -705,7 +711,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     if (!i) return;
     $('.pr__code').textContent = i.code;
     const t: Record<string, string> = { verifiee: `✅ Identité vérifiée le ${date(i.verifie_le)}. Merci !`, a_verifier: '⏳ Selfie reçu : la rédaction va vérifier.', aucune: i.note ? `❌ À refaire : ${i.note}` : '⚠️ Pas encore faite : obligatoire avant d’envoyer ton premier article.' };
-    const e = $('.pr__id-etat'); e.textContent = t[i.statut] || ''; e.dataset.st = i.statut;
+    const e = $('.pr__id-etat'); e.textContent = t[i.statut] || ''; e.dataset.st = i.statut; $('.pr__id').classList.toggle('is-ok', i.statut === 'verifiee');
   };
   window.addEventListener('uftv-moi', (ev: any) => etatId(ev.detail?.identite));
   etatId((window as any).__moi?.identite);
@@ -881,7 +887,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         li.append(el('a', { href: u, target: '_blank', className: 'es__cand-photo' }, el('img', { src: u, alt: 'Photo envoyée', loading: 'lazy' })));
       }
       if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Avis : ' + x.avis }));
-      (x.reponses || []).forEach((r: any) => li.append(el('p', { className: 'es__cand-rep', textContent: `↩️ Répondu le ${date(r.date)} : ${r.texte}` })));
+      (x.reponses || []).forEach((r: any) => { const pr = el('p', { className: 'es__cand-rep', title: 'Cliquer pour lire en entier', textContent: `↩️ Répondu le ${date(r.date)} : ${r.texte}` }); pr.onclick = () => pr.classList.toggle('is-open'); li.append(pr); });
       if (x.email && mailOk && fil(x)) {
         const box = el('div', { className: 'es__mail-fil' });
         const f = fil(x);
@@ -1756,4 +1762,70 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     .es__tabs { width: 100%; overflow-x: auto; border-radius: var(--vx-r2); }
   }
   @media (prefers-reduced-motion: reduce) { .vx .es__onglet, .es__fill { transition: none; } .vx .es__onglet.is-on { transform: none; } }
+
+  /* ===== Finitions : listes, lecture, écriture ===== */
+  .es__soum-item > * { max-width: none; }
+  .es__soum-top { justify-content: flex-start; gap: 0.5rem; }
+  .es__soum-top .es__soum-date { margin-left: auto; }
+  .es__soum-top .es__cand-type { padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--vx-craie); font-size: 0.82rem; }
+  .es__soum-item > strong { font-size: 1.12rem; line-height: 1.3; }
+  .es__adm-cand .es__soum-item > strong { order: -1; font-size: 1.2rem; }
+  .es__adm-cand .es__soum-top { order: -1; }
+  .es__adm-cand .es__soum-item > strong { order: -2; }
+  .es__cand-rep { cursor: pointer; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; border-left: 3px solid #12b5a3; }
+  .es__cand-rep.is-open { display: block; -webkit-line-clamp: unset; }
+  .es__soum-retour { border-left: 3px solid #e0b44a; }
+  .es__cand-avis { border-left: 3px solid currentColor; }
+  .es__soum-act { padding-top: 0.2rem; }
+  .es__mail-bulle { border-radius: var(--vx-r2); }
+
+  .lc__tete { display: grid; gap: 0.5rem; padding: 1rem 1.2rem; margin: 0 0 1rem; background: var(--vx-carte); border: 1px solid var(--vx-trait); border-radius: var(--vx-r2); }
+  .lc__tete-l { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; }
+  .lc__tete-l p { margin: 0; }
+  .lc__edit { padding: clamp(1rem, 3vw, 1.6rem); background: var(--vx-carte); border: 1px solid var(--vx-trait); }
+  .lc__edit input, .lc__edit textarea { border-color: #cfd5e3; border-radius: var(--vx-r3); }
+  .lc__edit input:focus, .lc__edit textarea:focus, .es__decision textarea:focus, .es__cand-repondre textarea:focus { outline: none; border-color: var(--vx-turq); box-shadow: 0 0 0 3px rgba(34, 195, 211, 0.25); }
+  .lc__edit [name=texte] { min-height: 30rem; }
+  .lc__photos figure { padding: 0.5rem; border: 1px solid var(--vx-trait); border-radius: var(--vx-r2); background: #fff; }
+  .lc__photos img { border-radius: var(--vx-r3); aspect-ratio: 16 / 10; object-fit: cover; height: auto; }
+  .lc__photos .es__cand-lien { justify-self: start; border: 0; cursor: pointer; font: inherit; font-size: 0.82rem; }
+  .lc__alerte, .lc__avis { border-radius: var(--vx-r2) !important; }
+  .es__decision { background: var(--vx-carte); border: 1px solid var(--vx-trait); border-top: 6px solid var(--vx-turq); border-radius: var(--vx-r2); }
+  .es__decision .es__btns .btn[data-st=valide] { font-size: 1.02rem; padding: 0.8rem 1.4rem; }
+  .es__decision .es__btns .btn[data-st=refuse], .es__decision .es__btns .btn[data-st=retire], .es__decision .lc__suppr { background: #fff; color: #a3231f; border: 1px solid #f0c2c0; }
+  .es__decision .lc__suppr { margin-left: auto; }
+
+  .es input[type=file] { font: inherit; font-size: 0.9rem; color: var(--vx-gris); padding: 0.6rem; border: 2px dashed #c8d0e0; border-radius: var(--vx-r2); background: #f8fafc; width: 100%; box-sizing: border-box; cursor: pointer; }
+  .es input[type=file]::file-selector-button { font: inherit; font-weight: 700; margin-right: 0.8rem; padding: 0.5rem 0.9rem; border: 0; border-radius: 999px; background: var(--vx-encre); color: #fff; cursor: pointer; }
+
+  .ed__etape { display: flex; align-items: center; gap: 0.6rem; margin: 1rem 0 -0.2rem !important; padding-top: 1.1rem; border-top: 1px solid var(--vx-trait); font-family: var(--f-texte) !important; font-size: 1.1rem !important; font-weight: 800 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--vx-encre); }
+  .ed__form > .ed__etape:first-of-type { border-top: 0; padding-top: 0.2rem; }
+  .ed__etape b { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--vx-encre); color: #fff; font-family: var(--vx-score); font-size: 1.15rem; font-weight: 900; }
+  .ed__cache-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ed__chk { padding: 0.75rem 0.9rem; border-radius: var(--vx-r2); border: 1px solid var(--vx-trait); background: #fff; color: var(--vx-encre); line-height: 1.45; cursor: pointer; }
+  .ed__chk:has(input:checked) { border-color: var(--vx-turq); background: #effbfc; }
+  .ed__chk input, .ac__chk input { width: 1.15rem; height: 1.15rem; accent-color: var(--vx-encre); flex: none; }
+  .ed__engage { background: #fff8eb; border-color: #f3d49a; }
+  .ed__illu { opacity: 1; color: var(--vx-gris); }
+  .ed__zone-photos .ed__add { padding: 0.75rem 1.2rem; }
+  .ed__zone-photos { padding: 1rem; border: 2px dashed #c8d0e0; border-radius: var(--vx-r2); background: #f8fafc; }
+  .ed__ph { padding: 0.4rem; background: #fff; border: 1px solid var(--vx-trait); border-radius: var(--vx-r2); }
+  .ed__ph img { border-radius: var(--vx-r3); }
+  .ed__tool button { border-radius: 999px; padding: 0.4rem 0.85rem; }
+  .ed__type label { border-radius: var(--vx-r2); }
+  .ed__type label:has(input:checked) { border-color: var(--vx-encre); background: #f3f5fa; box-shadow: inset 0 0 0 1px var(--vx-encre); }
+  .ed__charte { border-radius: var(--vx-r2); }
+  .ed__btns-envoi, .ed__form > .es__btns { padding-top: 0.5rem; }
+
+  .pr__id { border-radius: var(--vx-r2); }
+  .pr__id.is-ok { background: #edfbf3; border-color: #b6e9cb; }
+  .pr__id.is-ok ol, .pr__id.is-ok > label, .pr__id.is-ok > .es__cand-astuce { display: none; }
+  .pr__photo { padding: 0.8rem; border-radius: var(--vx-r2); background: var(--vx-craie); }
+  .pr .es__lead { font-size: 1rem; max-width: none; }
+
+  @media (max-width: 640px) {
+    .es__soum-top .es__soum-date { margin-left: 0; width: 100%; order: 9; }
+    .es__decision .lc__suppr { margin-left: 0; }
+    .es__btns .btn { flex: 1 1 100%; justify-content: center; }
+  }
 </style>
