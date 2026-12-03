@@ -999,7 +999,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         li.append(el('a', { href: u, target: '_blank', className: 'es__cand-photo' }, el('img', { src: u, alt: 'Photo envoyée', loading: 'lazy' })));
       }
       if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Avis : ' + x.avis }));
-      (x.reponses || []).forEach((r: any) => { const pr = el('p', { className: 'es__cand-rep', title: 'Cliquer pour lire en entier', textContent: `↩️ Répondu le ${date(r.date)} : ${r.texte}` }); pr.onclick = () => pr.classList.toggle('is-open'); li.append(pr); });
+      (x.reponses || []).filter((r: any, i: number, a: any[]) => a.findIndex((z: any) => z.texte === r.texte && String(z.date).slice(0, 10) === String(r.date).slice(0, 10)) === i).forEach((r: any) => { const pr = el('p', { className: 'es__cand-rep', title: 'Cliquer pour lire en entier', textContent: `↩️ Répondu le ${date(r.date)} : ${r.texte}` }); pr.onclick = () => pr.classList.toggle('is-open'); li.append(pr); });
       if (x.email && mailOk && fil(x)) {
         const box = el('div', { className: 'es__mail-fil' });
         const f = fil(x);
@@ -1019,30 +1019,31 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       if (aRep(x)) act.append(el('button', { type: 'button', className: 'btn', textContent: '✔️ Lu, pas besoin de répondre', onclick: () => post({ action: 'candidature', id: x.id, decision: 'vu' }) }));
       if (x.statut === 'nouvelle' && type !== 'contributeur') act.append(el('button', { type: 'button', className: 'btn', textContent: 'Marquer comme traité', onclick: () => post({ action: 'candidature', id: x.id, decision: 'traiter' }) }));
       if (x.email) {
-        const zone = el('div', { className: 'es__cand-repondre' + (x.brouillon || aRep(x) ? ' is-prete' : ''), hidden: !x.brouillon && !aRep(x) });
+        const attente = (x.reponses || []).length > 0 && !aRep(x);
+        const zone = el('div', { className: 'es__cand-repondre' + ((x.brouillon && !attente) || aRep(x) ? ' is-prete' : ''), hidden: attente || (!x.brouillon && !aRep(x)) });
         const ta = el('textarea', { rows: 6, placeholder: `Ta réponse à ${x.nom || 'cette personne'}… (ta signature est ajoutée automatiquement)` }) as HTMLTextAreaElement;
-        const derTxt = (x.reponses || []).length ? x.reponses[x.reponses.length - 1].texte : ''; const brou = aRep(x) && x.brouillon === derTxt ? '' : x.brouillon; ta.value = brou || `Salut ${x.nom || ''},\n\n`;
+        const derTxt = (x.reponses || []).length ? x.reponses[x.reponses.length - 1].texte : ''; const brou = (attente || (aRep(x) && x.brouillon === derTxt)) ? '' : x.brouillon; ta.value = brou || `Salut ${x.nom || ''},\n\n`;
         const dejaEnv = (x.reponses || []).length ? (x.reponses[x.reponses.length - 1]) : null;
         const envoyer = async (seul: boolean) => {
-          if (!aRep(x) && (x.reponses || []).length && !confirm('Tu as déjà répondu à cette personne. Renvoyer quand même ?')) return false;
+
           const f = fil(x);
           const r = f?.uid ? await mpost({ action: 'message_repondre', uid: String(f.uid), texte: ta.value }) : await mpost({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Ta demande à UNIFOOT TV' });
           if (!r.ok) { alert(r.message || 'Erreur'); return false; }
-          if (f?.uid) await mpost({ action: 'brouillon', id: x.id, texte: '' });
+          await mpost({ action: 'brouillon', id: x.id, texte: '' }); // réponse partie : on vide le brouillon, plus rien à renvoyer
           if (seul) alert('Réponse envoyée à ' + (r.a || x.email));
           return true;
         };
         if (aRep(x)) zone.prepend(el('p', { className: 'es__cand-astuce', textContent: '✉️ Réponds-lui ici : ta réponse part dans le même fil de discussion (ta signature est ajoutée toute seule).' }));
-        else if (dejaEnv) zone.prepend(el('p', { className: 'es__cand-envoye', textContent: `✅ Réponse déjà envoyée le ${date(dejaEnv.date)}` + (type === 'contributeur' && x.statut === 'nouvelle' ? ' : pense à cliquer sur « Accepter » pour lui envoyer le mail de bienvenue (si l’avis est ✅).' : '.') }));
+        else if (attente) li.append(el('p', { className: 'es__cand-envoye', textContent: `✅ Tu as répondu le ${date(dejaEnv.date)}. ⏳ On attend sa réponse : elle arrivera ici toute seule.` + (type === 'contributeur' && x.statut === 'nouvelle' ? ' Si l’avis est ✅, clique sur « Accepter » pour lui envoyer le mail de bienvenue.' : '') }));
         else if (x.brouillon) zone.prepend(el('p', { className: 'es__cand-astuce', textContent: '📝 Réponse préparée : relis-la, modifie si tu veux, puis clique sur « Envoyer la réponse ». Rien ne part sans ton clic (ta signature est ajoutée toute seule).' }));
         zone.append(ta, el('div', { className: 'es__soum-act' },
-          el('button', { type: 'button', className: 'btn btn--menthe', textContent: aRep(x) ? 'Envoyer ma réponse' : (x.reponses || []).length ? 'Renvoyer cette réponse' : 'Envoyer la réponse', onclick: async () => { if (await envoyer(true)) admin(); } }),
+          el('button', { type: 'button', className: 'btn btn--menthe', textContent: aRep(x) ? 'Envoyer ma réponse' : attente ? 'Envoyer ce nouveau message' : 'Envoyer la réponse', onclick: async () => { if (await envoyer(true)) admin(); } }),
           ...(x.statut === 'nouvelle' && type === 'contributeur' ? [
             el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✅ Envoyer et accepter', title: 'Envoie ta réponse, crée son compte et lui envoie le mail de bienvenue', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'accepter' }); } }),
             el('button', { type: 'button', className: 'btn', textContent: '❌ Envoyer et refuser', title: 'Envoie ta réponse et classe la candidature comme refusée (sans autre mail)', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'refuser', prevenir: '0' }); } })] : []),
           ...(x.statut === 'nouvelle' && type !== 'contributeur' ? [el('button', { type: 'button', className: 'btn', textContent: '✔️ Envoyer et terminer', title: 'Envoie ta réponse et range la demande dans « Terminées »', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'traiter' }); } })] : []),
           el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
-        act.append(el('button', { type: 'button', className: 'btn', textContent: x.brouillon ? '✉️ Masquer / afficher la réponse' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
+        act.append(el('button', { type: 'button', className: 'btn', textContent: attente ? '✉️ Lui écrire un nouveau message' : x.brouillon ? '✉️ Masquer / afficher la réponse' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
         li.append(act, zone);
       } else li.append(act);
       return li;
