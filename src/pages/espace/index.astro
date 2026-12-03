@@ -324,8 +324,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
               <div class="ed__photos"></div>
               <label class="btn ed__add">+ Ajouter des photos<input type="file" accept="image/*" multiple hidden /></label>
             </div>
-            <label class="ed__chk"><input type="checkbox" name="accord_photo" /> Ce sont de vraies photos (pas des images faites par une IA), prises par moi ou avec l'accord écrit du photographe, dont j'indique le nom. Pour un mineur reconnaissable, j'ai l'accord des parents.</label>
-            <p class="ed__astuce">🧼 Envoie la photo <strong>sans signature ni logo écrit dessus</strong> (nom du photographe, @compte…) : son nom s’affiche déjà sous la photo, dans le crédit. Demande au club ou au photographe la version « propre ».</p>
+            <label class="ed__chk"><input type="checkbox" name="accord_photo" /> Ce sont de vraies photos (pas des images faites par une IA), prises par moi ou avec l'accord écrit du photographe, dont j'indique le nom. Elles sont en version propre, sans signature ni logo écrit dessus. Pour un mineur reconnaissable, j'ai l'accord des parents.</label>
+            <p class="ed__astuce ed__astuce--regle">🧼 <strong>Obligatoire : la photo en version propre</strong>, sans signature ni logo écrit dessus (nom du photographe, @compte…). Le photographe est toujours crédité : son nom s’affiche sous la photo. Demande-lui, ou au club, la version sans signature.</p>
             <p class="ed__astuce">📸 Pas de photo ? Demande-la au club ou au photographe du match : la plupart acceptent avec un simple message, en échange de leur nom sous la photo. Un article avec une vraie photo est beaucoup plus lu.</p>
             <label class="ed__chk ed__illu"><input type="checkbox" name="demande_illustration" /> Je n'ai vraiment aucune photo possible : la rédaction ajoutera une illustration (marquée « Illustration générée par IA »). À éviter : seulement en dernier recours.</label>
 
@@ -2103,4 +2103,5 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .rc__reglages { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.5rem 1rem; }
   .rc__reglages label { display: grid; gap: 0.2rem; font-size: 0.85rem; font-weight: 700; }
   .rc__reglages input { accent-color: var(--vx-encre); }
+  .ed__astuce--regle { background: #fff8eb; color: #5a3d00; border: 1px solid #f3d49a; }
 </style>

@@ -8,7 +8,7 @@ export const charte: { e: string; t: string; d: string }[] = [
   { e: '🤝', t: 'Aucune attaque', d: 'Pas d’accusation, pas d’insulte, pas de règlement de comptes. Une affaire (violence, triche, conflit) seulement avec une décision officielle (district, ligue, justice) ou un communiqué, et en donnant la parole à chacun.' },
   { e: '🧒', t: 'Les mineurs protégés', d: 'Jamais le nom d’un mineur dans une affaire. Pas de photo d’un mineur reconnaissable sans l’accord de ses parents.' },
   { e: '🔍', t: 'La transparence', d: 'Tu dis si tu écris sur ton propre club. Aucun cadeau ni argent d’un club pour un article.' },
-  { e: '📐', t: 'Le bon format', d: 'Un titre clair, un chapô d’une ou deux phrases, 250 à 600 mots, au moins une photo avec le nom du photographe. Un article à la fois.' },
+  { e: '📐', t: 'Le bon format', d: 'Un titre clair, un chapô d’une ou deux phrases, 250 à 600 mots, au moins une vraie photo, en version propre (sans signature ni logo écrit dessus), avec le nom du photographe en crédit : il s’affiche sous la photo. Un article à la fois.' },
 ];
 export const refus: string[] = [
   'Un sujet de foot pro, ou sans lien avec le foot amateur.',
