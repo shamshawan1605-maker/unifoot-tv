@@ -57,16 +57,32 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       <!-- Admin : vue d'ensemble -->
       <div data-vue="admin" hidden>
         <div class="es__head"><h1>Rédaction · admin</h1><button type="button" class="es__out es__admin-out">Quitter le mode admin</button></div>
-        <div class="es__cand-head"><h2>📥 Demandes du site et échanges</h2></div>
-        <p class="es__cand-astuce">Chaque demande est rangée selon ce que la personne a choisi sur la page Participer. Quand elle te répond par mail, sa réponse arrive ici, dans sa demande (💬), et tu lui réponds directement.</p>
-        <div class="es__cand-chips" aria-label="Filtrer les demandes"></div>
-        <ul class="es__soum es__adm-cand"></ul>
-        <p class="es__vide es__adm-cand-vide" hidden>Rien à afficher ici pour l'instant.</p>
-        <h2>Articles reçus</h2>
-        <ul class="es__soum es__adm-soum"></ul>
-        <p class="es__vide es__adm-soum-vide" hidden>Aucun article reçu pour l'instant.</p>
-        <section class="es__mail" aria-label="Messages reçus sur contact@unifoottv.fr">
-          <div class="es__cand-head"><h2>📬 Autres mails <small class="es__mail-compte"></small></h2>
+        <nav class="es__onglets" aria-label="Rubriques de l'espace admin">
+          <button type="button" class="es__onglet" data-onglet="demandes">📥 Demandes <b class="es__onglet-n" data-n="demandes"></b></button>
+          <button type="button" class="es__onglet" data-onglet="articles">📝 Articles <b class="es__onglet-n" data-n="articles"></b></button>
+          <button type="button" class="es__onglet" data-onglet="contributeurs">✍️ Contributeurs <b class="es__onglet-n" data-n="contributeurs"></b></button>
+          <button type="button" class="es__onglet" data-onglet="mails">📬 Autres mails <b class="es__onglet-n" data-n="mails"></b></button>
+        </nav>
+        <div class="es__panneau" data-panneau="demandes">
+          <p class="es__cand-astuce">Chaque demande est rangée selon ce que la personne a choisi sur la page Participer. Quand elle te répond par mail, sa réponse arrive ici, dans sa demande (💬), et tu lui réponds directement. Une fois finie, la demande part dans « 🗂️ Terminées ».</p>
+          <div class="es__cand-chips" aria-label="Filtrer les demandes"></div>
+          <ul class="es__soum es__adm-cand"></ul>
+          <p class="es__vide es__adm-cand-vide" hidden>Rien à afficher ici pour l'instant.</p>
+        </div>
+        <div class="es__panneau" data-panneau="articles" hidden>
+          <p class="es__cand-astuce">Les articles envoyés par les contributeurs. Ouvre un article, corrige-le si besoin, puis « ✅ Valider et publier » : il est mis en ligne tout seul dans le quart d'heure et le contributeur est prévenu par mail.</p>
+          <div class="es__cand-chips es__soum-chips" aria-label="Filtrer les articles"></div>
+          <ul class="es__soum es__adm-soum"></ul>
+          <p class="es__vide es__adm-soum-vide" hidden>Aucun article ici.</p>
+        </div>
+        <div class="es__panneau" data-panneau="contributeurs" hidden>
+          <p class="es__cand-astuce">Tous les contributeurs validés : leurs articles, leurs vues et leur cagnotte. « Voir son espace » te montre exactement ce qu'il voit.</p>
+          <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
+          <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
+        </div>
+        <div class="es__panneau" data-panneau="mails" hidden>
+          <section class="es__mail" aria-label="Messages reçus sur contact@unifoottv.fr">
+          <div class="es__cand-head"><h2><small class="es__mail-compte"></small></h2>
             <div class="es__mail-outils"><select class="es__mail-dossier" aria-label="Dossier"></select><button type="button" class="btn es__mail-ecrire">✏️ Écrire</button><button type="button" class="btn es__mail-maj">↻</button></div></div>
           <form class="es__mail-config" hidden>
             <p>Connecte la boîte <b class="es__mail-user">contact@unifoottv.fr</b> une seule fois : tu tapes son mot de passe (celui de ta boîte mail o2switch), il reste enregistré sur le serveur du site, jamais affiché.</p>
@@ -74,7 +90,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <button class="btn btn--menthe" type="submit">Connecter la boîte mail</button>
             <p class="es__mail-msg" hidden></p>
           </form>
-          <p class="es__cand-astuce es__mail-intro">Les mails des personnes qui ont fait une demande sur le site sont rangés directement dans leur demande, plus haut. Ici : tout le reste (partenaires, contributeurs, prospection…).</p>
+          <p class="es__cand-astuce es__mail-intro">Les mails des personnes qui ont fait une demande sur le site sont rangés directement dans leur demande (onglet 📥 Demandes). Ici : tout le reste (partenaires, contributeurs, prospection…).</p>
           <div class="es__cand-chips es__mail-chips" aria-label="Filtrer les messages"></div>
           <form class="es__mail-nouveau es__cand-repondre is-prete" hidden>
             <label class="fld"><span>À (e-mail)</span><input name="a" type="email" required /></label>
@@ -86,31 +102,34 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <p class="es__vide es__mail-vide" hidden>Aucun message ici.</p>
           <div class="es__soum-act es__mail-pages"></div>
         </section>
-        <h2>Contributeurs</h2>
-        <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th class="num">Vues</th><th class="num">Cagnotte</th><th class="num">À relire</th><th></th></tr></thead><tbody></tbody></table></div>
-        <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
+        </div>
       </div>
 
       <!-- Admin : lecture d'un article -->
       <div data-vue="lecture" hidden>
-        <button type="button" class="es__back">← Retour</button>
+        <button type="button" class="es__back">← Retour aux articles</button>
         <p class="es__badge-l"></p>
-        <h1 class="lc__titre"></h1>
         <p class="lc__meta"></p>
-        <p class="lc__chapo"></p>
-        <div class="lc__photos"></div>
-        <div class="lc__texte"></div>
-        <p class="lc__source"></p>
-        <button type="button" class="btn lc__apercu">Voir l'aperçu comme sur le site</button>
+        <p class="es__cand-avis lc__avis" hidden></p>
+        <form class="lc__edit">
+          <label class="fld"><span>Titre</span><input name="titre" maxlength="120" /></label>
+          <label class="fld"><span>Chapô (1 à 2 phrases, 220 caractères max)</span><textarea name="chapo" rows="3" maxlength="220"></textarea></label>
+          <div class="lc__photos"></div>
+          <label class="fld lc__ajout"><span>📷 Ajouter une photo (elle devient la photo principale)</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+          <label class="fld"><span>Texte (« ## » pour un intertitre)</span><textarea name="texte" rows="18"></textarea></label>
+          <p class="lc__source"></p>
+          <div class="es__soum-act"><button class="btn" type="submit">💾 Enregistrer mes corrections</button><button type="button" class="btn lc__apercu">👁️ Aperçu comme sur le site</button></div>
+          <p class="es__msg lc__edit-msg" role="status" hidden></p>
+        </form>
         <form class="es__decision">
           <h2>Décision</h2>
-          <label class="fld"><span>Retour au contributeur (visible dans son espace et envoyé par mail)</span><textarea name="retour" rows="4"></textarea></label>
-          <label class="fld"><span>Lien de l'article publié (si publié)</span><input name="lien" placeholder="https://unifoottv.fr/actualites/…" /></label>
+          <label class="fld"><span>Message au contributeur (envoyé par mail et visible dans son espace)</span><textarea name="retour" rows="5"></textarea></label>
+          <input type="hidden" name="lien" />
           <div class="es__btns">
-            <button class="btn" type="button" data-st="en_relecture">En relecture</button>
-            <button class="btn" type="button" data-st="a_corriger">À corriger</button>
-            <button class="btn btn--menthe" type="button" data-st="publie">Publié</button>
-            <button class="btn" type="button" data-st="refuse">Refuser</button>
+            <button class="btn btn--menthe" type="button" data-st="valide">✅ Valider et publier</button>
+            <button class="btn" type="button" data-st="a_corriger">✏️ À corriger par le contributeur</button>
+            <button class="btn" type="button" data-st="refuse">❌ Refuser</button>
+            <button class="btn" type="button" data-st="en_relecture">⏸️ Mettre de côté</button>
           </div>
           <p class="es__msg es__dec-msg" role="status" hidden></p>
         </form>
@@ -297,7 +316,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   const set = (k: string, v: string) => document.querySelectorAll<HTMLElement>(`[data-k="${k}"]`).forEach((el) => (el.textContent = v));
   const date = (d: string) => !d ? '' : new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
   const el = (tag: string, props: Record<string, any> = {}, ...kids: (Node | string)[]) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  const STATUTS: Record<string, string> = { brouillon: 'Brouillon', envoye: 'Envoyé', en_relecture: 'En relecture', a_corriger: 'À corriger', publie: 'Publié', refuse: 'Refusé' };
+  const STATUTS: Record<string, string> = { brouillon: 'Brouillon', envoye: 'Envoyé', en_relecture: 'En relecture', a_corriger: 'À corriger', valide: 'Validé, bientôt en ligne', publie: 'Publié', refuse: 'Refusé' };
   const badge = (st: string) => el('span', { className: `es__badge es__badge--${st}`, textContent: STATUTS[st] || st });
 
   // Mode admin : clé gardée pour la session du navigateur uniquement
@@ -589,27 +608,54 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   });
 
   // ---------- Admin ----------
-  let filtreCand = 'nouvelle';
+  let filtreCand = 'nouvelle', filtreSoum = 'relire', ongletAdm = 'demandes';
+  try { ongletAdm = sessionStorage.getItem('uftv_onglet') || 'demandes'; } catch {}
+  const montrerOnglet = (o: string) => { ongletAdm = o; try { sessionStorage.setItem('uftv_onglet', o); } catch {} document.querySelectorAll<HTMLElement>('[data-panneau]').forEach((p) => { p.hidden = p.dataset.panneau !== o; }); document.querySelectorAll<HTMLElement>('[data-onglet]').forEach((b) => { b.classList.toggle('is-on', b.dataset.onglet === o); b.setAttribute('aria-pressed', String(b.dataset.onglet === o)); }); if (o === 'mails') messagerie(); };
+  document.querySelectorAll<HTMLElement>('[data-onglet]').forEach((b) => b.addEventListener('click', () => montrerOnglet(b.dataset.onglet!)));
   async function admin() {
     const r = await fetch(q({ action: 'liste' }), { credentials: 'same-origin' });
     if (!r.ok) { try { sessionStorage.removeItem('uftv_cle'); } catch {} cle = ''; return show('admin-cle'); }
     const d = await r.json();
     const s = await (await fetch(q({ action: 'soumissions' }))).json();
     nomsAdmin = s.noms || {};
-    const ents = Object.entries(d.contributeurs || {}) as [string, any][];
+    const ents = (Object.entries(d.contributeurs || {}) as [string, any][]).filter(([e]) => !(d.admins || []).includes(e));
+    const soums = s.soumissions || [];
+    const nbPub = (e: string) => soums.filter((x: any) => x.email === e && x.statut === 'publie').length;
+    const nbRel = (e: string) => soums.filter((x: any) => x.email === e && ['envoye', 'en_relecture'].includes(x.statut)).length;
+    ents.sort((x, y) => nbRel(y[0]) - nbRel(x[0]) || nbPub(y[0]) - nbPub(x[0]) || String(x[1].nom).localeCompare(String(y[1].nom)));
     $('.es__adm-contrib tbody').replaceChildren(...ents.map(([email, c]) => el('tr', {},
-      el('td', {}, el('strong', { textContent: c.nom }), el('br'), el('small', { textContent: email })),
+      el('td', {}, el('strong', { textContent: c.nom }), el('br'), el('small', { textContent: [c.profil?.region, email].filter(Boolean).join(' · ') })),
+      el('td', { className: 'num', textContent: String(nbPub(email)) }),
+      el('td', { className: 'num', textContent: nbRel(email) ? '🔔 ' + nbRel(email) : '0' }),
       el('td', { className: 'num', textContent: nb(c.totaux.vues) }), el('td', { className: 'num', textContent: euros(c.solde) }),
-      el('td', { className: 'num', textContent: String(c.a_relire || 0) }),
       el('td', {}, el('button', { type: 'button', className: 'btn', textContent: 'Voir son espace', onclick: () => charger(email) })))));
     $('.es__adm-vide').hidden = ents.length > 0;
-    const ordre = ['envoye', 'en_relecture', 'a_corriger', 'brouillon', 'publie', 'refuse'];
-    const liste = (s.soumissions || []).sort((a: any, b: any) => ordre.indexOf(a.statut) - ordre.indexOf(b.statut));
-    $('.es__adm-soum').replaceChildren(...liste.map((x: any) => el('li', { className: 'es__soum-item' },
-      el('div', { className: 'es__soum-top' }, badge(x.statut), el('span', { className: 'es__soum-date', textContent: (s.noms?.[x.email] || x.email) + ' · ' + date(x.maj) })),
-      el('strong', { textContent: x.titre || 'Sans titre' }),
-      el('div', { className: 'es__soum-act' }, el('button', { type: 'button', className: 'btn', textContent: 'Lire et décider', onclick: () => lire(x) })))));
-    $('.es__adm-soum-vide').hidden = liste.length > 0;
+    $('[data-n=contributeurs]').textContent = String(ents.length);
+    // Articles reçus, par étape
+    const FS: [string, string, (x: any) => boolean][] = [
+      ['relire', '🔔 À relire', (x) => ['envoye', 'en_relecture'].includes(x.statut)],
+      ['corriger', '✏️ Chez le contributeur (à corriger)', (x) => x.statut === 'a_corriger'],
+      ['valide', '⏳ Validés, mise en ligne', (x) => x.statut === 'valide'],
+      ['publie', '🟢 Publiés', (x) => x.statut === 'publie'],
+      ['refuse', '❌ Refusés', (x) => x.statut === 'refuse'],
+      ['brouillon', '📝 Brouillons en cours', (x) => x.statut === 'brouillon'],
+    ];
+    const recus = soums.filter((x: any) => x.statut !== 'brouillon' || x.titre);
+    $('.es__soum-chips').replaceChildren(...FS.map(([k, lab, f]) => { const n = recus.filter(f).length; const bt = el('button', { type: 'button', className: 'es__chip' + (k === filtreSoum ? ' is-on' : ''), textContent: `${lab} ${n}`, onclick: () => { filtreSoum = k; admin(); } }); bt.setAttribute('aria-pressed', String(k === filtreSoum)); return bt; }));
+    const aRelire = recus.filter(FS[0][2]).length;
+    $('[data-n=articles]').textContent = aRelire ? String(aRelire) : '';
+    const visS = recus.filter((FS.find(([k]) => k === filtreSoum) || FS[0])[2]).sort((x: any, y: any) => String(x.envoye || x.maj).localeCompare(String(y.envoye || y.maj)));
+    $('.es__adm-soum').replaceChildren(...visS.map((x: any) => {
+      const li = el('li', { className: 'es__soum-item' },
+        el('div', { className: 'es__soum-top' }, badge(x.statut), el('span', { className: 'es__cand-type', textContent: (s.noms?.[x.email] || x.email) }), el('span', { className: 'es__soum-date', textContent: date(x.envoye || x.maj) })),
+        el('strong', { textContent: x.titre || 'Sans titre' }),
+        el('small', { className: 'es__soum-meta', textContent: [x.region, x.club, `${(String(x.texte || '').match(/\S+/g) || []).length} mots`, `${(x.photos || []).length} photo${(x.photos || []).length > 1 ? 's' : ''}`, x.propre_club ? 'son propre club' : ''].filter(Boolean).join(' · ') }));
+      if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Avis : ' + x.avis }));
+      if (x.statut === 'publie' && x.lien) li.append(el('a', { href: x.lien, target: '_blank', className: 'es__cand-lien', textContent: '🔗 Voir l’article en ligne' }));
+      li.append(el('div', { className: 'es__soum-act' }, el('button', { type: 'button', className: 'btn btn--menthe', textContent: ['envoye', 'en_relecture'].includes(x.statut) ? 'Lire et décider' : 'Ouvrir', onclick: () => lire(x) })));
+      return li;
+    }));
+    $('.es__adm-soum-vide').hidden = visS.length > 0;
     if (!mailOk) { const me = await (await fetch(q({ action: 'mail_etat' }), { credentials: 'same-origin' })).json().catch(() => ({})); mailOk = !!me.connecte; }
     let fils: Record<string, any> = {};
     if (mailOk) { const fr = await (await fetch(q({ action: 'fils' }), { credentials: 'same-origin' })).json().catch(() => ({})); fils = fr.fils || {}; }
@@ -618,20 +664,22 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const aRep = (x: any) => { const f = fil(x); const ref = [derniereRep(x), x.vu_le || ''].sort().pop() || ''; return !!f && f.dernier > ref && (x.reponses || []).length > 0; };
     const c = await (await fetch(q({ action: 'candidatures' }))).json();
     const cands = (c.candidatures || []).sort((a: any, b: any) => (aRep(b) ? 1 : 0) - (aRep(a) ? 1 : 0) || (a.statut === 'nouvelle' ? 0 : 1) - (b.statut === 'nouvelle' ? 0 : 1));
+    const fini = (x: any) => ['acceptee', 'refusee', 'traitee'].includes(x.statut) && !aRep(x);
     const TYPES: Record<string, string> = { sujet: '💡 J’ai un sujet', temoignage: '🎙️ Je veux témoigner', topbut: '⚽ J’ai un top but', photo: '📷 J’ai une photo', invite: '🙋 Je propose un invité', contributeur: '✍️ Je veux écrire pour le site', chroniqueur: '🤝 Je veux rejoindre l’équipe' };
     const FILTRES: [string, string, (x: any) => boolean][] = [
       ['nouvelle', '🔔 À traiter', (x) => x.statut === 'nouvelle' || aRep(x)],
       ['repondu', '💬 T’ont répondu', (x) => aRep(x)],
       ['attente', '⏳ En attente de leur réponse', (x) => (x.reponses || []).length > 0 && !aRep(x) && x.statut !== 'refusee' && x.statut !== 'traitee'],
       ['tout', 'Tout', () => true],
-      ['sujet', '💡 J’ai un sujet', (x) => x.type === 'sujet'],
-      ['temoignage', '🎙️ Je veux témoigner', (x) => x.type === 'temoignage'],
-      ['topbut', '⚽ J’ai un top but', (x) => x.type === 'topbut'],
-      ['photo', '📷 J’ai une photo', (x) => x.type === 'photo'],
-      ['invite', '🙋 Je propose un invité', (x) => x.type === 'invite'],
-      ['contributeur', '✍️ Je veux écrire pour le site', (x) => (x.type || 'contributeur') === 'contributeur'],
-      ['chroniqueur', '🤝 Je veux rejoindre l’équipe', (x) => x.type === 'chroniqueur'],
-      ['vocal', '🔊 Avec un vocal', (x) => !!x.vocal],
+      ['terminees', '🗂️ Terminées', (x) => fini(x)],
+      ['sujet', '💡 J’ai un sujet', (x) => x.type === 'sujet' && !fini(x)],
+      ['temoignage', '🎙️ Je veux témoigner', (x) => x.type === 'temoignage' && !fini(x)],
+      ['topbut', '⚽ J’ai un top but', (x) => x.type === 'topbut' && !fini(x)],
+      ['photo', '📷 J’ai une photo', (x) => x.type === 'photo' && !fini(x)],
+      ['invite', '🙋 Je propose un invité', (x) => x.type === 'invite' && !fini(x)],
+      ['contributeur', '✍️ Je veux écrire pour le site', (x) => (x.type || 'contributeur') === 'contributeur' && !fini(x)],
+      ['chroniqueur', '🤝 Je veux rejoindre l’équipe', (x) => x.type === 'chroniqueur' && !fini(x)],
+      ['vocal', '🔊 Avec un vocal', (x) => !!x.vocal && !fini(x)],
     ];
     const chips = $('.es__cand-chips');
     chips.replaceChildren(...FILTRES.map(([k, lab, f]) => {
@@ -689,8 +737,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       };
       const act = el('div', { className: 'es__soum-act' });
       if (x.statut === 'nouvelle' && type === 'contributeur') act.append(
-        el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Accepter (crée son compte et lui envoie le mail de bienvenue)', onclick: () => post({ action: 'candidature', id: x.id, decision: 'accepter' }) }),
-        el('button', { type: 'button', className: 'btn', textContent: 'Refuser', onclick: () => post({ action: 'candidature', id: x.id, decision: 'refuser' }) }));
+        el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Accepter sans message', onclick: () => post({ action: 'candidature', id: x.id, decision: 'accepter' }) }),
+        el('button', { type: 'button', className: 'btn', textContent: 'Refuser (mail de refus automatique)', onclick: () => { if (confirm('Refuser et envoyer le mail de refus automatique ?')) post({ action: 'candidature', id: x.id, decision: 'refuser' }); } }));
       if (aRep(x)) act.append(el('button', { type: 'button', className: 'btn', textContent: '✔️ Lu, pas besoin de répondre', onclick: () => post({ action: 'candidature', id: x.id, decision: 'vu' }) }));
       if (x.statut === 'nouvelle' && type !== 'contributeur') act.append(el('button', { type: 'button', className: 'btn', textContent: 'Marquer comme traité', onclick: () => post({ action: 'candidature', id: x.id, decision: 'traiter' }) }));
       if (x.email) {
@@ -698,11 +746,24 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         const ta = el('textarea', { rows: 6, placeholder: `Ta réponse à ${x.nom || 'cette personne'}… (ta signature est ajoutée automatiquement)` }) as HTMLTextAreaElement;
         const derTxt = (x.reponses || []).length ? x.reponses[x.reponses.length - 1].texte : ''; const brou = aRep(x) && x.brouillon === derTxt ? '' : x.brouillon; ta.value = brou || `Salut ${x.nom || ''},\n\n`;
         const dejaEnv = (x.reponses || []).length ? (x.reponses[x.reponses.length - 1]) : null;
+        const envoyer = async (seul: boolean) => {
+          if (!aRep(x) && (x.reponses || []).length && !confirm('Tu as déjà répondu à cette personne. Renvoyer quand même ?')) return false;
+          const f = fil(x);
+          const r = f?.uid ? await mpost({ action: 'message_repondre', uid: String(f.uid), texte: ta.value }) : await mpost({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Ta demande à UNIFOOT TV' });
+          if (!r.ok) { alert(r.message || 'Erreur'); return false; }
+          if (f?.uid) await mpost({ action: 'brouillon', id: x.id, texte: '' });
+          if (seul) alert('Réponse envoyée à ' + (r.a || x.email));
+          return true;
+        };
         if (aRep(x)) zone.prepend(el('p', { className: 'es__cand-astuce', textContent: '✉️ Réponds-lui ici : ta réponse part dans le même fil de discussion (ta signature est ajoutée toute seule).' }));
         else if (dejaEnv) zone.prepend(el('p', { className: 'es__cand-envoye', textContent: `✅ Réponse déjà envoyée le ${date(dejaEnv.date)}` + (type === 'contributeur' && x.statut === 'nouvelle' ? ' : pense à cliquer sur « Accepter » pour lui envoyer le mail de bienvenue (si l’avis est ✅).' : '.') }));
         else if (x.brouillon) zone.prepend(el('p', { className: 'es__cand-astuce', textContent: '📝 Réponse préparée : relis-la, modifie si tu veux, puis clique sur « Envoyer la réponse ». Rien ne part sans ton clic (ta signature est ajoutée toute seule).' }));
         zone.append(ta, el('div', { className: 'es__soum-act' },
-          el('button', { type: 'button', className: 'btn btn--menthe', textContent: aRep(x) ? 'Envoyer ma réponse' : (x.reponses || []).length ? 'Renvoyer cette réponse' : 'Envoyer la réponse', onclick: async () => { if (!aRep(x) && (x.reponses || []).length && !confirm('Tu as déjà répondu à cette personne. Renvoyer quand même ?')) return; const f = fil(x); if (f?.uid) { const r = await mpost({ action: 'message_repondre', uid: String(f.uid), texte: ta.value }); if (!r.ok) return alert(r.message || 'Erreur'); await mpost({ action: 'brouillon', id: x.id, texte: '' }); alert('Réponse envoyée à ' + r.a); admin(); } else if (await post({ action: 'repondre', id: x.id, texte: ta.value, sujet: 'Ta demande à UNIFOOT TV' })) alert('Réponse envoyée à ' + x.email); } }),
+          el('button', { type: 'button', className: 'btn btn--menthe', textContent: aRep(x) ? 'Envoyer ma réponse' : (x.reponses || []).length ? 'Renvoyer cette réponse' : 'Envoyer la réponse', onclick: async () => { if (await envoyer(true)) admin(); } }),
+          ...(x.statut === 'nouvelle' && type === 'contributeur' ? [
+            el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✅ Envoyer et accepter', title: 'Envoie ta réponse, crée son compte et lui envoie le mail de bienvenue', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'accepter' }); } }),
+            el('button', { type: 'button', className: 'btn', textContent: '❌ Envoyer et refuser', title: 'Envoie ta réponse et classe la candidature comme refusée (sans autre mail)', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'refuser', prevenir: '0' }); } })] : []),
+          ...(x.statut === 'nouvelle' && type !== 'contributeur' ? [el('button', { type: 'button', className: 'btn', textContent: '✔️ Envoyer et terminer', title: 'Envoie ta réponse et range la demande dans « Terminées »', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'traiter' }); } })] : []),
           el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
         act.append(el('button', { type: 'button', className: 'btn', textContent: x.brouillon ? '✉️ Masquer / afficher la réponse' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
         li.append(act, zone);
@@ -710,8 +771,10 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       return li;
     }));
     $('.es__adm-cand-vide').hidden = vis.length > 0;
+    const nTraiter = cands.filter(FILTRES[0][2]).length;
+    $('[data-n=demandes]').textContent = nTraiter ? String(nTraiter) : '';
     show('admin');
-    messagerie();
+    montrerOnglet(ongletAdm);
   }
 
   // ---------- Messages (boîte contact@ en IMAP) ----------
@@ -831,26 +894,51 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   function lire(x: any) {
     lu = x;
     $('.es__badge-l').replaceChildren(badge(x.statut));
-    $('.lc__titre').textContent = x.titre || 'Sans titre';
-    $('.lc__meta').textContent = [x.type === 'photos' ? '📸 Envoi de photos : l\'article est à écrire par la rédaction' : '', x.region, x.club, x.propre_club ? 'écrit par un membre du club' : '', `${(x.texte.match(/\S+/g) || []).length} mots`].filter(Boolean).join(' · ');
-    $('.lc__chapo').textContent = x.chapo || '';
-    $('.lc__photos').replaceChildren(...(x.photos || []).map((p: any) => el('figure', {}, el('a', { href: photoUrl(x.id, p.f), target: '_blank' }, el('img', { src: photoUrl(x.id, p.f), alt: '' })), el('figcaption', { textContent: 'Photo : ' + (p.credit || '?') }))));
-    $('.lc__texte').replaceChildren(...(x.texte || '').split(/\n{2,}/).map((b: string) => b.startsWith('## ') ? el('h2', { textContent: b.slice(3) }) : el('p', { textContent: b.replace(/\*\*/g, '') })));
-    $('.lc__source').textContent = 'Source : ' + (x.source || '?') + (x.photos?.length ? ` · Accord photos : ${x.accord_photo ? 'oui' : 'non'}` : '');
+    $('.lc__meta').textContent = [nomsAdmin[x.email] || x.email, x.type === 'photos' ? '📸 Envoi de photos : l\'article est à écrire par la rédaction' : '', x.region, x.club, x.propre_club ? 'écrit par un membre du club' : '', `${(String(x.texte || '').match(/\S+/g) || []).length} mots`].filter(Boolean).join(' · ');
+    const av = $('.lc__avis'); av.hidden = !x.avis; av.textContent = '🧭 Avis : ' + (x.avis || ''); av.className = 'es__cand-avis lc__avis es__cand-avis--' + (/^✅/.test(x.avis || '') ? 'ok' : /^❌/.test(x.avis || '') ? 'non' : 'info');
+    const e = $<HTMLFormElement>('.lc__edit'); const g = (n: string) => e.elements.namedItem(n) as HTMLInputElement;
+    g('titre').value = x.titre || ''; g('chapo').value = x.chapo || ''; g('texte').value = x.texte || ''; g('photo').value = '';
+    $('.lc__photos').replaceChildren(...(x.photos || []).map((p: any, i: number) => el('figure', {}, el('a', { href: photoUrl(x.id, p.f), target: '_blank' }, el('img', { src: photoUrl(x.id, p.f), alt: '' })),
+      el('figcaption', { textContent: (i === 0 ? '⭐ Photo principale · ' : '') + 'Photo : ' + (p.credit || '?') }),
+      el('button', { type: 'button', className: 'es__cand-lien', textContent: '🗑️ Retirer', onclick: async () => { const r = await mpost({ action: 'soum_photo_suppr', id: x.id, f: p.f }); if (r.ok) lire(r.soumission); } }))));
+    if (!(x.photos || []).length) $('.lc__photos').replaceChildren(el('p', { className: 'es__cand-avis es__cand-avis--info', textContent: '⚠️ Pas de photo : ajoute-en une ci-dessous (ou demande à Claude d’en faire une), sinon l’article sortira sans image.' }));
+    $('.lc__source').textContent = 'Source indiquée : ' + (x.source || '?') + (x.photos?.length ? ` · Accord pour les photos : ${x.accord_photo ? 'oui' : 'non'}` : '');
+    $('.lc__edit-msg').hidden = true;
     const f = $<HTMLFormElement>('.es__decision');
-    (f.elements.namedItem('retour') as HTMLTextAreaElement).value = x.retour || '';
+    (f.elements.namedItem('retour') as HTMLTextAreaElement).value = x.retour_prepare && ['envoye', 'en_relecture'].includes(x.statut) ? x.retour_prepare : (x.retour || '');
     (f.elements.namedItem('lien') as HTMLInputElement).value = x.lien || '';
+    f.querySelectorAll<HTMLButtonElement>('[data-st]').forEach((bt) => { bt.hidden = x.statut === 'publie' && bt.dataset.st !== 'refuse'; });
     $('.es__dec-msg').hidden = true;
     show('lecture');
+    window.scrollTo(0, 0);
   }
+  $<HTMLFormElement>('.lc__edit').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const e = ev.currentTarget as HTMLFormElement; const g = (n: string) => (e.elements.namedItem(n) as HTMLInputElement).value;
+    const r = await mpost({ action: 'soum_modifier', id: lu.id, titre: g('titre'), chapo: g('chapo'), texte: g('texte') });
+    const m = $('.lc__edit-msg'); m.hidden = false; m.textContent = r.ok ? '✅ Corrections enregistrées.' : r.message || 'Erreur';
+    if (r.ok) lu = r.soumission;
+  });
+  $<HTMLInputElement>('.lc__edit [name=photo]').addEventListener('change', async (ev) => {
+    const inp = ev.currentTarget as HTMLInputElement; const fi = inp.files?.[0]; if (!fi) return;
+    const credit = prompt('Crédit de la photo (nom du photographe, ou « UNIFOOT TV ») :', 'UNIFOOT TV') ?? 'UNIFOOT TV';
+    const fd = new FormData(); if (cle) fd.append('k', cle); fd.append('action', 'soum_photo'); fd.append('id', lu.id); fd.append('credit', credit); fd.append('photo', fi);
+    const r = await (await fetch(api, { method: 'POST', body: fd, credentials: 'same-origin' })).json().catch(() => ({ ok: false }));
+    if (!r.ok) return alert(r.message || 'Erreur'); lire(r.soumission);
+  });
   document.querySelectorAll<HTMLButtonElement>('.es__decision [data-st]').forEach((b) => b.addEventListener('click', async () => {
+    const st = b.dataset.st!;
+    if (st === 'valide') {
+      const e = $<HTMLFormElement>('.lc__edit'); const g = (n: string) => (e.elements.namedItem(n) as HTMLInputElement).value;
+      if (g('titre') !== lu.titre || g('chapo') !== (lu.chapo || '') || g('texte') !== lu.texte) { const r0 = await mpost({ action: 'soum_modifier', id: lu.id, titre: g('titre'), chapo: g('chapo'), texte: g('texte') }); if (r0.ok) lu = r0.soumission; }
+      if (!(lu.photos || []).length && !confirm('Cet article n’a pas de photo. Le publier quand même sans image ?')) return;
+    }
+    if (st === 'refuse' && !confirm('Refuser cet article ? Le contributeur sera prévenu par mail.')) return;
     const f = $<HTMLFormElement>('.es__decision');
-    const fd = new FormData(); fd.append('k', cle); fd.append('action', 'statut'); fd.append('id', lu.id); fd.append('statut', b.dataset.st!);
-    fd.append('retour', (f.elements.namedItem('retour') as HTMLTextAreaElement).value); fd.append('lien', (f.elements.namedItem('lien') as HTMLInputElement).value);
-    const d = await (await fetch(api, { method: 'POST', body: fd })).json();
+    const r = await mpost({ action: 'statut', id: lu.id, statut: st, retour: (f.elements.namedItem('retour') as HTMLTextAreaElement).value, lien: (f.elements.namedItem('lien') as HTMLInputElement).value });
     const m = $('.es__dec-msg'); m.hidden = false;
-    m.textContent = d.ok ? `Statut « ${STATUTS[b.dataset.st!]} » enregistré, le contributeur est prévenu par mail.` : d.message || 'Erreur';
-    if (d.ok) { lu = d.soumission; $('.es__badge-l').replaceChildren(badge(lu.statut)); }
+    const txt: Record<string, string> = { valide: '✅ Validé ! L’article sera en ligne dans le quart d’heure, et le contributeur recevra un mail à ce moment-là.', a_corriger: '✏️ Renvoyé au contributeur avec ton message.', refuse: '❌ Refusé, le contributeur est prévenu.', en_relecture: '⏸️ Mis de côté (le contributeur voit « En relecture »).' };
+    m.textContent = r.ok ? txt[st] || 'Enregistré.' : r.message || 'Erreur';
+    if (r.ok) { lu = r.soumission; $('.es__badge-l').replaceChildren(badge(lu.statut)); }
   }));
   $('.lc__apercu').addEventListener('click', () => apercu(lu, nomsAdmin[lu.email] || ''));
   document.querySelectorAll('.es__back').forEach((b) => b.addEventListener('click', () => admin()));
@@ -1083,7 +1171,20 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__soum-item { display: grid; gap: 0.4rem; padding: 1rem 1.1rem; border-radius: var(--r-m); background: var(--fond); border: 1px solid var(--trait); }
   .es__soum-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
   .es__soum-date, .es__soum-meta { font-size: var(--t-s); color: var(--texte-2); }
-  .es__mail { margin: 2rem 0; }
+  .es__mail { margin: 0 0 2rem; }
+  .es__onglets { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0 0 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e3e6ec; }
+  .es__onglet { font: inherit; font-weight: 700; cursor: pointer; padding: 0.6rem 1rem; border-radius: 999px; border: 1px solid #d5d9e0; background: #fff; color: #0b1230; display: inline-flex; gap: 0.4rem; align-items: center; }
+  .es__onglet.is-on { background: #0b1230; color: #fff; border-color: #0b1230; }
+  .es__onglet-n:not(:empty) { background: #ff7a1a; color: #fff; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.8em; }
+  .es__soum-meta { color: #555; }
+  .lc__edit { display: grid; gap: 0.8rem; margin: 1rem 0 1.5rem; }
+  .lc__edit input, .lc__edit textarea { font: inherit; width: 100%; padding: 0.7rem; border-radius: var(--r-s); border: 1px solid #d5d9e0; resize: vertical; }
+  .lc__edit [name=titre] { font-weight: 800; font-size: 1.2rem; }
+  .lc__edit [name=texte] { line-height: 1.6; }
+  .lc__photos { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .lc__photos figure { margin: 0; display: grid; gap: 0.3rem; max-width: 220px; }
+  .lc__photos img { width: 220px; height: 140px; object-fit: cover; border-radius: var(--r-s); }
+  .lc__photos figcaption { font-size: var(--t-s); color: #555; }
   .es__badge--alerte { background: #ffe1c2; color: #7a3300; }
   .es__chip--alerte { background: #ffe1c2 !important; color: #7a3300 !important; font-weight: 800; }
   .es__mail-outils { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }

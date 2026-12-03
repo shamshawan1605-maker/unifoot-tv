@@ -23,7 +23,7 @@ const SITE = 'https://unifoottv.fr';
 const DUREE_LIEN = 1800;          // 30 minutes
 const DUREE_SESSION = 2592000;    // 30 jours
 const DESTINATAIRE = 'contact@unifoottv.fr';
-const STATUTS = ['brouillon', 'envoye', 'en_relecture', 'a_corriger', 'publie', 'refuse'];
+const STATUTS = ['brouillon', 'envoye', 'en_relecture', 'a_corriger', 'valide', 'publie', 'refuse'];
 const MAX_PHOTOS = 5;
 const PHOTO_MAX_OCTETS = 12 * 1024 * 1024;
 const ACCORD_VERSION = '1';
@@ -162,7 +162,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 // Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
 if ($admin) require __DIR__ . '/messages.inc.php';
@@ -177,6 +177,7 @@ if ($admin && $action === 'statut') {
     $st = (string) ($_REQUEST['statut'] ?? '');
     if (!$x || !in_array($st, STATUTS, true)) sortie(['ok' => false, 'message' => 'id ou statut'], 422);
     $x['statut'] = $st;
+    if ($st === 'valide') { $x['slug'] = $x['slug'] ?? (date('Y-m-d') . '-' . substr(slugNom((string) $x['titre']), 0, 70)); $x['valide_le'] = date('c'); }
     $x['retour'] = texteChamp('retour', 3000) ?: (string) ($_GET['retour'] ?? ($x['retour'] ?? ''));
     if (!empty($_REQUEST['lien'])) $x['lien'] = (string) $_REQUEST['lien'];
     $x['historique'][] = ['date' => date('c'), 'statut' => $st];
@@ -202,6 +203,45 @@ Ton espace : " . SITE . "/espace/
 
 L'équipe UNIFOOT TV");
     sortie(['ok' => true, 'soumission' => $x]);
+}
+// L'admin corrige le titre, le chapô ou le texte avant de valider
+if ($admin && $action === 'soum_modifier') {
+    $x = soumission((string) ($_POST['id'] ?? ''));
+    if (!$x) sortie(['ok' => false, 'message' => 'article introuvable'], 404);
+    foreach (['titre' => 120, 'chapo' => 220, 'texte' => 30000] as $k => $max) if (isset($_POST[$k])) $x[$k] = texteChamp($k, $max);
+    $x['historique'][] = ['date' => date('c'), 'statut' => 'modifie_par_la_redaction'];
+    sauverSoumission($x); sortie(['ok' => true, 'soumission' => $x]);
+}
+// Avis de relecture (préparé par Claude) et retour pré-rempli pour le contributeur
+if ($admin && $action === 'soum_avis') {
+    $x = soumission((string) ($_POST['id'] ?? ''));
+    if (!$x) sortie(['ok' => false, 'message' => 'article introuvable'], 404);
+    if (isset($_POST['avis'])) $x['avis'] = mb_substr(trim((string) $_POST['avis']), 0, 800);
+    if (isset($_POST['retour_prepare'])) $x['retour_prepare'] = mb_substr(trim(str_replace("\r", '', (string) $_POST['retour_prepare'])), 0, 3000);
+    if (isset($_POST['decision_proposee'])) $x['decision_proposee'] = (string) $_POST['decision_proposee'];
+    ecrire("$data/soumissions/{$x['id']}.json", $x); sortie(['ok' => true]);
+}
+// Photo ajoutée par la rédaction (quand le contributeur n'en a pas envoyé)
+if ($admin && $action === 'soum_photo') {
+    $x = soumission((string) ($_POST['id'] ?? ''));
+    if (!$x) sortie(['ok' => false, 'message' => 'article introuvable'], 404);
+    $f = $_FILES['photo'] ?? null;
+    if (!$f || ($f['error'] ?? 1) !== UPLOAD_ERR_OK || $f['size'] > PHOTO_MAX_OCTETS) sortie(['ok' => false, 'message' => 'Photo trop lourde (12 Mo maximum) ou envoi raté'], 422);
+    $mime = function_exists('mime_content_type') ? (string) @mime_content_type($f['tmp_name']) : '';
+    $exts = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    if (!isset($exts[$mime])) sortie(['ok' => false, 'message' => 'Format non reconnu (JPG, PNG ou WEBP)'], 415);
+    $dir = "$data/soumissions/{$x['id']}"; if (!is_dir($dir)) @mkdir($dir, 0750, true);
+    $nom = substr(bin2hex(random_bytes(6)), 0, 12) . '.' . $exts[$mime];
+    if (!move_uploaded_file($f['tmp_name'], "$dir/$nom")) sortie(['ok' => false, 'message' => 'Enregistrement impossible'], 500);
+    array_unshift($x['photos'], ['f' => $nom, 'credit' => mb_substr(trim((string) ($_POST['credit'] ?? '')), 0, 120) ?: 'UNIFOOT TV', 'redaction' => true]);
+    ecrire("$data/soumissions/{$x['id']}.json", $x); sortie(['ok' => true, 'soumission' => $x]);
+}
+if ($admin && $action === 'soum_photo_suppr') {
+    $x = soumission((string) ($_POST['id'] ?? ''));
+    if (!$x) sortie(['ok' => false, 'message' => 'article introuvable'], 404);
+    $f = basename((string) ($_POST['f'] ?? ''));
+    $x['photos'] = array_values(array_filter($x['photos'] ?? [], fn($p) => $p['f'] !== $f));
+    ecrire("$data/soumissions/{$x['id']}.json", $x); sortie(['ok' => true, 'soumission' => $x]);
 }
 if ($admin && $action === 'candidatures') {
     $l = [];
@@ -371,10 +411,44 @@ elseif ($admin) {
     }
     $vue = [];
     foreach ($contributeurs as $e => $c) $vue[$e] = stats($e, $c) + ['a_relire' => count(array_filter(soumissions($e), fn($x) => $x['statut'] === 'envoye'))];
-    sortie(['ok' => true, 'rpm' => lire("$data/rpm.json"), 'contributeurs' => $vue]);
+    sortie(['ok' => true, 'rpm' => lire("$data/rpm.json"), 'contributeurs' => $vue, 'admins' => ADMINS]);
 }
 
 // ===== Classement du mois (public : noms, région et vues ; l'e-mail n'est jamais renvoyé) =====
+// ===== Mise en ligne automatique des articles validés (appelé par GitHub, toutes les 15 min) =====
+// Le contenu d'un article validé est destiné à être public : pas de secret ici, et jamais d'e-mail renvoyé.
+if ($action === 'a_publier') {
+    $l = [];
+    foreach (soumissions() as $x) {
+        if (($x['statut'] ?? '') !== 'valide') continue;
+        $l[] = ['id' => $x['id'], 'slug' => $x['slug'] ?? (date('Y-m-d') . '-' . substr(slugNom((string) $x['titre']), 0, 70)), 'titre' => $x['titre'], 'chapo' => $x['chapo'] ?? '', 'texte' => $x['texte'],
+            'auteur' => $contributeurs[$x['email']]['nom'] ?? 'Rédaction', 'region' => $x['region'] ?? '', 'club' => $x['club'] ?? '', 'propre_club' => !empty($x['propre_club']),
+            'photos' => array_map(fn($p) => ['f' => $p['f'], 'credit' => $p['credit'] ?? ''], $x['photos'] ?? []), 'valide_le' => $x['valide_le'] ?? $x['maj']];
+    }
+    sortie(['ok' => true, 'articles' => $l]);
+}
+if ($action === 'photo_pub') {
+    $x = soumission((string) ($_GET['id'] ?? ''));
+    $f = basename((string) ($_GET['f'] ?? ''));
+    if (!$x || !in_array($x['statut'] ?? '', ['valide', 'publie'], true) || !in_array($f, array_column($x['photos'] ?? [], 'f'), true)) sortie(['ok' => false], 404);
+    $c = "$data/soumissions/{$x['id']}/$f";
+    if (!is_file($c)) sortie(['ok' => false], 404);
+    header('Content-Type: ' . (function_exists('mime_content_type') ? (string) @mime_content_type($c) : 'image/jpeg')); header('Content-Length: ' . filesize($c));
+    readfile($c); exit;
+}
+// Une fois la page en ligne : statut « publié » et mail au contributeur (une seule fois)
+if ($action === 'confirmer') {
+    $x = soumission((string) ($_REQUEST['id'] ?? ''));
+    if (!$x || ($x['statut'] ?? '') !== 'valide' || empty($x['slug'])) sortie(['ok' => false], 404);
+    $page = ($_SERVER['DOCUMENT_ROOT'] ?? '') . '/actualites/' . $x['slug'] . '/index.html';
+    if (!is_file($page)) sortie(['ok' => false, 'message' => 'page pas encore en ligne'], 409);
+    $x['statut'] = 'publie'; $x['lien'] = SITE . '/actualites/' . $x['slug'] . '/';
+    $x['historique'][] = ['date' => date('c'), 'statut' => 'publie'];
+    sauverSoumission($x);
+    $nom = $contributeurs[$x['email']]['nom'] ?? '';
+    envoyerMail($x['email'], 'UNIFOOT TV : ton article est en ligne !', "Salut $nom,\n\nTon article « {$x['titre']} » est en ligne !\n\n{$x['lien']}\n\nPartage-le à ton club et à tes potes : chaque lecture compte dans ta cagnotte.\n\nTon espace : " . SITE . "/espace/\n\nL'équipe UNIFOOT TV");
+    sortie(['ok' => true]);
+}
 if ($action === 'classement') {
     $mois = preg_match('/^\d{4}-\d{2}$/', (string) ($_GET['mois'] ?? '')) ? (string) $_GET['mois'] : date('Y-m');
     $prec = date('Y-m', strtotime("$mois-01 -1 month"));

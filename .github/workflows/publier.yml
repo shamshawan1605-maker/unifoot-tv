@@ -1,0 +1,65 @@
+name: Articles des contributeurs
+
+# Met en ligne les articles validés dans l'espace admin (statut « Validé »), toutes les 15 minutes.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Récupérer les articles validés
+        id: art
+        run: node scripts/publier-contributeurs.mjs
+      - name: Construire le site
+        if: steps.art.outputs.nouveaux == 'true'
+        run: npm run build
+      - name: Enregistrer les articles
+        if: steps.art.outputs.nouveaux == 'true'
+        run: |
+          git config user.name "unifoot-sync"
+          git config user.email "unifoot-sync@users.noreply.github.com"
+          git add src/content/actualites public/actualites
+          git diff --cached --quiet || git commit -m "Articles des contributeurs $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase -q && git push
+      - name: Mettre en ligne sur o2switch
+        if: ${{ steps.art.outputs.nouveaux == 'true' && env.FTP_SERVER != '' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            _headers
+            _redirects
+      - name: Prévenir les contributeurs (statut « publié » + mail)
+        if: steps.art.outputs.nouveaux == 'true'
+        run: |
+          for id in $(echo "${{ steps.art.outputs.ids }}" | tr ',' ' '); do
+            curl -fsS -X POST -d "action=confirmer&id=$id" https://unifoottv.fr/api/espace.php || echo "pas encore en ligne : $id"
+          done

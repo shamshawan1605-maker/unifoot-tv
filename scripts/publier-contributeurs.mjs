@@ -1,0 +1,58 @@
+// Met en ligne les articles des contributeurs validés dans l'espace admin (statut « valide »).
+// 1. lit https://unifoottv.fr/api/espace.php?action=a_publier
+// 2. écrit src/content/actualites/<slug>.md + la photo (public/actualites/<slug>.webp)
+// 3. sortie GitHub « nouveaux=true » si des articles ont été ajoutés (le workflow construit, enregistre et met en ligne)
+// Après la mise en ligne, le workflow appelle « confirmer » pour chaque id (statut publié + mail au contributeur).
+import { writeFile, access, mkdir, appendFile } from 'node:fs/promises';
+import sharp from 'sharp';
+
+const API = 'https://unifoottv.fr/api/espace.php';
+const r = await fetch(`${API}?action=a_publier`, { headers: { 'User-Agent': 'unifoot-publication' } });
+const d = await r.json();
+const ids = [];
+const existe = (f) => access(f).then(() => true, () => false);
+const yaml = (s) => JSON.stringify(String(s ?? ''));
+const couper = (t, max) => { t = t.replace(/\s+/g, ' ').trim(); if (t.length <= max) return t; const c = t.slice(0, max - 1); return c.slice(0, c.lastIndexOf(' ')) + '…'; };
+
+await mkdir('public/actualites', { recursive: true });
+for (const a of d.articles || []) {
+  const slug = String(a.slug).replace(/[^a-z0-9-]/g, '').slice(0, 90);
+  const md = `src/content/actualites/${slug}.md`;
+  if (await existe(md)) { ids.push(a.id); continue; } // déjà écrit : il reste à confirmer
+  const texte = String(a.texte || '').replace(/\r/g, '').replace(/^#\s+/gm, '## ').replace(/^(##\s*)\*\*(.+?)\*\*\s*$/gm, '$1$2').trim();
+  let chapo = couper(a.chapo || texte.replace(/^##.*$/gm, ''), 218);
+  if (chapo.length < 40) chapo = couper(texte.replace(/^##.*$/gm, ''), 218);
+  // Photo : la première qui se convertit (les HEIC peuvent échouer)
+  let image = '', credit = '';
+  for (const p of a.photos || []) {
+    try {
+      const b = Buffer.from(await (await fetch(`${API}?action=photo_pub&id=${a.id}&f=${encodeURIComponent(p.f)}`)).arrayBuffer());
+      await sharp(b).rotate().resize(1600, 900, { fit: 'cover', withoutEnlargement: false }).webp({ quality: 82 }).toFile(`public/actualites/${slug}.webp`);
+      image = `/actualites/${slug}.webp`; credit = p.credit || '';
+      break;
+    } catch (e) { console.log('photo ignorée', p.f, e.message); }
+  }
+  const titre = couper(a.titre, 118);
+  const fm = [
+    '---',
+    `titre: ${yaml(titre)}`,
+    `date: ${new Date().toISOString()}`,
+    `chapo: ${yaml(chapo)}`,
+    image ? `image: ${image}` : null,
+    image ? `imageAlt: ${yaml(titre)}` : null,
+    credit ? `credit: ${yaml(credit)}` : null,
+    `auteur: ${yaml(a.auteur)}`,
+    'themes: [vie-des-clubs]',
+    'brouillon: false',
+    '---',
+    '',
+    texte,
+    a.propre_club ? `\n*Article écrit par un membre du club.*` : '',
+    '',
+  ].filter((l) => l !== null).join('\n');
+  await writeFile(md, fm);
+  ids.push(a.id);
+  console.log('Article ajouté :', slug);
+}
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `ids=${ids.join(',')}\nnouveaux=${ids.length ? 'true' : 'false'}\n`);
+console.log(ids.length ? `${ids.length} article(s) à mettre en ligne` : 'Aucun article validé en attente');

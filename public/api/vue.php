@@ -5,6 +5,8 @@
 declare(strict_types=1);
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); exit; }
+require __DIR__ . '/recap.inc.php';
+register_shutdown_function('recapDuMatin');
 $slug = (string) ($_POST['slug'] ?? file_get_contents('php://input'));
 $slug = trim($slug);
 if (!preg_match('/^[a-z0-9-]{8,140}$/', $slug)) { http_response_code(400); exit; }
