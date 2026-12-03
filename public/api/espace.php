@@ -162,8 +162,10 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'message_repondre', 'message_ecrire', 'message_classer'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
+// Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
+if ($admin) require __DIR__ . '/messages.inc.php';
 if ($admin && $action === 'moi') {
     $e = strtolower(trim((string) ($_GET['as'] ?? '')));
     if (!isset($contributeurs[$e])) sortie(['ok' => false, 'message' => 'contributeur inconnu'], 404);

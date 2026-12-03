@@ -57,6 +57,26 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       <!-- Admin : vue d'ensemble -->
       <div data-vue="admin" hidden>
         <div class="es__head"><h1>Rédaction · admin</h1><button type="button" class="es__out es__admin-out">Quitter le mode admin</button></div>
+        <section class="es__mail" aria-label="Messages reçus sur contact@unifoottv.fr">
+          <div class="es__cand-head"><h2>📬 Messages <small class="es__mail-compte"></small></h2>
+            <div class="es__mail-outils"><select class="es__mail-dossier" aria-label="Dossier"></select><button type="button" class="btn es__mail-ecrire">✏️ Écrire</button><button type="button" class="btn es__mail-maj">↻</button></div></div>
+          <form class="es__mail-config" hidden>
+            <p>Connecte la boîte <b class="es__mail-user">contact@unifoottv.fr</b> une seule fois : tu tapes son mot de passe (celui de ta boîte mail o2switch), il reste enregistré sur le serveur du site, jamais affiché.</p>
+            <label class="fld"><span>Mot de passe de la boîte mail</span><input name="pass" type="password" autocomplete="off" required /></label>
+            <button class="btn btn--menthe" type="submit">Connecter la boîte mail</button>
+            <p class="es__mail-msg" hidden></p>
+          </form>
+          <div class="es__cand-chips es__mail-chips" aria-label="Filtrer les messages"></div>
+          <form class="es__mail-nouveau es__cand-repondre is-prete" hidden>
+            <label class="fld"><span>À (e-mail)</span><input name="a" type="email" required /></label>
+            <label class="fld"><span>Sujet</span><input name="sujet" required value="UNIFOOT TV" /></label>
+            <textarea name="texte" rows="6" placeholder="Ton message… (ta signature est ajoutée automatiquement)"></textarea>
+            <div class="es__soum-act"><button class="btn btn--menthe" type="submit">Envoyer</button><button class="btn es__mail-nouveau-x" type="button">Annuler</button></div>
+          </form>
+          <ul class="es__soum es__mail-liste"></ul>
+          <p class="es__vide es__mail-vide" hidden>Aucun message ici.</p>
+          <div class="es__soum-act es__mail-pages"></div>
+        </section>
         <h2>Contributeurs</h2>
         <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th class="num">Vues</th><th class="num">Cagnotte</th><th class="num">À relire</th><th></th></tr></thead><tbody></tbody></table></div>
         <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
@@ -588,6 +608,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       el('strong', { textContent: x.titre || 'Sans titre' }),
       el('div', { className: 'es__soum-act' }, el('button', { type: 'button', className: 'btn', textContent: 'Lire et décider', onclick: () => lire(x) })))));
     $('.es__adm-soum-vide').hidden = liste.length > 0;
+    if (!mailOk) { const me = await (await fetch(q({ action: 'mail_etat' }), { credentials: 'same-origin' })).json().catch(() => ({})); mailOk = !!me.connecte; }
     const c = await (await fetch(q({ action: 'candidatures' }))).json();
     const cands = (c.candidatures || []).sort((a: any, b: any) => (a.statut === 'nouvelle' ? 0 : 1) - (b.statut === 'nouvelle' ? 0 : 1));
     const TYPES: Record<string, string> = { sujet: '💡 J’ai un sujet', temoignage: '🎙️ Je veux témoigner', topbut: '⚽ J’ai un top but', photo: '📷 J’ai une photo', invite: '🙋 Je propose un invité', contributeur: '✍️ Je veux écrire pour le site', chroniqueur: '🤝 Je veux rejoindre l’équipe' };
@@ -644,6 +665,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       }
       if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Avis : ' + x.avis }));
       (x.reponses || []).forEach((r: any) => li.append(el('p', { className: 'es__cand-rep', textContent: `↩️ Répondu le ${date(r.date)} : ${r.texte}` })));
+      if (x.email && mailOk) { const fil = el('div', { className: 'es__mail-fil' }); const bt = el('button', { type: 'button', className: 'es__cand-lien es__mail-voir', textContent: '📬 Voir nos échanges par mail' }); bt.onclick = async () => { bt.disabled = true; bt.textContent = '⏳ Chargement…'; await filMail(x.email, fil); bt.remove(); }; li.append(bt, fil); }
       const post = async (params: Record<string, string>) => {
         const fd = new FormData(); if (cle) fd.append('k', cle); Object.entries(params).forEach(([k, v]) => fd.append(k, v));
         const d2 = await (await fetch(api, { method: 'POST', body: fd, credentials: 'same-origin' })).json();
@@ -672,7 +694,120 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     }));
     $('.es__adm-cand-vide').hidden = vis.length > 0;
     show('admin');
+    messagerie();
   }
+
+  // ---------- Messages (boîte contact@ en IMAP) ----------
+  let mailOk = false, dossierMail = 'INBOX', filtreMsg = 'nonlus', pageMsg = 1;
+  const CATS: [string, string, (m: any) => boolean][] = [
+    ['nonlus', '🔔 Non lus', (m) => !m.lu && m.cat !== 'site' && m.cat !== 'pub'],
+    ['equipe', '🙋 Candidats et contributeurs', (m) => m.cat === 'equipe'],
+    ['autre', '✉️ Autres', (m) => m.cat === 'autre'],
+    ['suivi', '⭐ À suivre', (m) => m.suivi],
+    ['tout', 'Tout (sans les alertes du site)', (m) => m.cat !== 'site'],
+    ['pub', '🗑️ Pubs et prospection', (m) => m.cat === 'pub'],
+    ['site', '🤖 Alertes du site', (m) => m.cat === 'site'],
+  ];
+  const mpost = async (params: Record<string, string>) => {
+    const fd = new FormData(); if (cle) fd.append('k', cle); Object.entries(params).forEach(([k, v]) => fd.append(k, v));
+    return (await fetch(api, { method: 'POST', body: fd, credentials: 'same-origin' })).json().catch(() => ({ ok: false, message: 'Erreur réseau' }));
+  };
+  const heure = (d: string) => { const x = new Date(d); const auj = new Date().toDateString() === x.toDateString(); return auj ? x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' ' + x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+  const pjLien = (dossier: string, uid: number, p: any) => el('a', { href: q({ action: 'message_pj', dossier, uid: String(uid), part: p.part }), target: '_blank', className: 'es__cand-lien', textContent: `📎 ${p.nom}` + (p.taille ? ` (${Math.max(1, Math.round(p.taille / 1024))} ko)` : '') });
+  const quiTags = (qi: any) => { const t = el('div', { className: 'es__cand-liens' }); if (qi?.contributeur) t.append(el('span', { className: 'es__cand-lien es__mail-tag', textContent: '✍️ Contributeur : ' + qi.contributeur })); (qi?.demandes || []).forEach((d: any) => t.append(el('span', { className: 'es__cand-lien es__mail-tag', textContent: `📋 Demande « ${d.type} » (${({ nouvelle: 'à traiter', acceptee: 'acceptée', refusee: 'refusée', traitee: 'traitée' } as any)[d.statut] || d.statut})` }))); return t; };
+  async function messagerie() {
+    const sec = $('.es__mail');
+    const e = await (await fetch(q({ action: 'mail_etat' }), { credentials: 'same-origin' })).json().catch(() => ({ ok: false }));
+    if (!e.ok) { sec.hidden = true; return; }
+    $('.es__mail-user').textContent = e.user;
+    const sel = $<HTMLSelectElement>('.es__mail-dossier');
+    if (!sel.options.length) { Object.entries(e.dossiers || {}).forEach(([k, v]) => sel.append(el('option', { value: k, textContent: String(v) }))); sel.onchange = () => { dossierMail = sel.value; pageMsg = 1; filtreMsg = dossierMail === 'INBOX' ? 'nonlus' : 'tout'; messagerie(); }; }
+    sel.value = dossierMail;
+    mailOk = !!e.connecte;
+    $('.es__mail-config').hidden = mailOk;
+    if (!e.imap) { const m = $('.es__mail-msg'); m.hidden = false; m.textContent = 'Le module IMAP de PHP n’est pas activé chez o2switch : à activer dans cPanel > Sélectionner une version de PHP > Extensions > imap.'; }
+    $('.es__mail-chips').hidden = $('.es__mail-liste').hidden = !mailOk;
+    $('.es__mail-compte').textContent = mailOk ? (e.nonlus ? `· ${e.nonlus} non lu${e.nonlus > 1 ? 's' : ''}` : '· tout est lu') : '';
+    if (!mailOk) return;
+    const d = await (await fetch(q({ action: 'messages', dossier: dossierMail, page: String(pageMsg) }), { credentials: 'same-origin' })).json().catch(() => ({ ok: false }));
+    if (!d.ok) { $('.es__mail-vide').hidden = false; $('.es__mail-vide').textContent = d.message || 'Erreur de lecture de la boîte'; return; }
+    const msgs = d.messages || [];
+    const cats = dossierMail === 'INBOX' ? CATS : CATS.filter(([k]) => k === 'tout');
+    if (!cats.find(([k]) => k === filtreMsg)) filtreMsg = cats[0][0];
+    $('.es__mail-chips').replaceChildren(...cats.map(([k, lab, f]) => { const n = msgs.filter(f).length; const b = el('button', { type: 'button', className: 'es__chip' + (k === filtreMsg ? ' is-on' : ''), textContent: `${lab} ${n}`, onclick: () => { filtreMsg = k; messagerie(); } }); b.setAttribute('aria-pressed', String(k === filtreMsg)); return b; }));
+    const f = cats.find(([k]) => k === filtreMsg)![2];
+    const vis = msgs.filter(f);
+    $('.es__mail-liste').replaceChildren(...vis.map((m: any) => ligneMsg(m)));
+    $('.es__mail-vide').hidden = vis.length > 0; $('.es__mail-vide').textContent = 'Aucun message ici.';
+    const pages = $('.es__mail-pages'); pages.replaceChildren();
+    if (pageMsg > 1) pages.append(el('button', { type: 'button', className: 'btn', textContent: '← Plus récents', onclick: () => { pageMsg--; messagerie(); } }));
+    if (pageMsg * 40 < d.total) pages.append(el('button', { type: 'button', className: 'btn', textContent: 'Plus anciens →', onclick: () => { pageMsg++; messagerie(); } }));
+  }
+  function ligneMsg(m: any) {
+    const li = el('li', { className: 'es__soum-item es__mail-item' + (m.lu ? '' : ' is-nonlu') });
+    const env = dossierMail === 'INBOX.Sent';
+    const qui = env ? m.a : m.de;
+    li.append(el('div', { className: 'es__soum-top' },
+      el('span', { className: 'es__badge es__badge--' + (m.repondu ? 'publie' : m.lu ? 'brouillon' : 'envoye'), textContent: m.repondu ? 'Répondu' : m.lu ? 'Lu' : 'Nouveau' }),
+      el('strong', { className: 'es__mail-de', textContent: (env ? 'À ' : '') + (qui.nom || qui.email) }), m.suivi ? el('span', { textContent: '⭐' }) : '',
+      el('span', { className: 'es__soum-date', textContent: heure(m.date) })));
+    const sujet = el('button', { type: 'button', className: 'es__mail-sujet', textContent: m.sujet || '(sans sujet)' });
+    li.append(sujet);
+    if (m.qui?.contributeur || m.qui?.demandes?.length) li.append(quiTags(m.qui));
+    const corps = el('div', { className: 'es__mail-corps', hidden: true });
+    li.append(corps);
+    sujet.onclick = async () => {
+      if (!corps.hidden) { corps.hidden = true; return; }
+      corps.hidden = false; corps.replaceChildren(el('p', { textContent: '⏳ Ouverture…' }));
+      const x = await (await fetch(q({ action: 'message', dossier: dossierMail, uid: String(m.uid) }), { credentials: 'same-origin' })).json().catch(() => ({ ok: false }));
+      if (!x.ok) { corps.replaceChildren(el('p', { textContent: x.message || 'Erreur' })); return; }
+      if (!m.lu) { m.lu = true; li.classList.remove('is-nonlu'); }
+      corps.replaceChildren(el('p', { className: 'es__mail-adr', textContent: `De : ${x.de.nom} <${x.de.email}>` }), el('div', { className: 'es__mail-texte', textContent: x.texte || '(message vide)' }));
+      if (x.cite) { const c = el('details', { className: 'es__mail-cite' }, el('summary', { textContent: 'Voir le message d’origine' }), el('div', { textContent: x.cite })); corps.append(c); }
+      if (x.pj?.length) corps.append(el('div', { className: 'es__cand-liens' }, ...x.pj.map((p: any) => pjLien(dossierMail, m.uid, p))));
+      x.pj?.filter((p: any) => /^audio\//.test(p.type)).forEach((p: any) => { const a = el('audio', { controls: true, preload: 'none', className: 'es__cand-audio' }) as HTMLAudioElement; a.src = q({ action: 'message_pj', dossier: dossierMail, uid: String(m.uid), part: p.part }); corps.append(a); });
+      x.pj?.filter((p: any) => /^image\//.test(p.type)).forEach((p: any) => { const u = q({ action: 'message_pj', dossier: dossierMail, uid: String(m.uid), part: p.part }); corps.append(el('a', { href: u, target: '_blank', className: 'es__cand-photo' }, el('img', { src: u, alt: p.nom, loading: 'lazy' }))); });
+      const act = el('div', { className: 'es__soum-act' });
+      const zone = el('div', { className: 'es__cand-repondre is-prete', hidden: true });
+      const ta = el('textarea', { rows: 6, placeholder: 'Ta réponse… (ta signature est ajoutée automatiquement)' }) as HTMLTextAreaElement;
+      ta.value = `Bonjour ${(x.de.nom || '').split(/[ @]/)[0]},\n\n`;
+      zone.append(el('p', { className: 'es__cand-astuce', textContent: `Réponse à ${x.repondre_a}. Rien ne part sans ton clic.` }), ta, el('div', { className: 'es__soum-act' },
+        el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Envoyer la réponse', onclick: async () => { const r = await mpost({ action: 'message_repondre', dossier: dossierMail, uid: String(m.uid), texte: ta.value }); if (!r.ok) return alert(r.message || 'Erreur'); alert('Réponse envoyée à ' + r.a); messagerie(); } }),
+        el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
+      const classer = (quoi: string, lab: string) => el('button', { type: 'button', className: 'btn', textContent: lab, onclick: async () => { const r = await mpost({ action: 'message_classer', dossier: dossierMail, uid: String(m.uid), quoi }); if (!r.ok) return alert(r.message || 'Erreur'); messagerie(); } });
+      if (!env) act.append(el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
+      act.append(classer(m.suivi ? 'nonsuivi' : 'suivi', m.suivi ? '☆ Retirer de « À suivre »' : '⭐ À suivre'), classer('nonlu', 'Marquer non lu'));
+      if (dossierMail === 'INBOX') act.append(classer('archiver', '🗂️ Archiver'), classer('spam', '🚫 Indésirable'), classer('corbeille', '🗑️ Supprimer'));
+      else act.append(classer('inbox', '↩️ Remettre dans la boîte'));
+      if (x.qui?.contributeur || x.qui?.demandes?.length) { const fil = el('div', { className: 'es__mail-fil' }); const bt = el('button', { type: 'button', className: 'es__cand-lien es__mail-voir', textContent: '📬 Tout l’échange avec cette personne' }); bt.onclick = async () => { bt.disabled = true; await filMail(x.de.email, fil); bt.remove(); }; corps.append(bt, fil); }
+      corps.append(act, zone);
+    };
+    return li;
+  }
+  async function filMail(email: string, box: HTMLElement) {
+    const d = await (await fetch(q({ action: 'messages_de', email }), { credentials: 'same-origin' })).json().catch(() => ({ ok: false }));
+    if (!d.ok) { box.replaceChildren(el('p', { className: 'es__cand-astuce', textContent: 'Boîte mail non connectée.' })); return; }
+    if (!d.messages.length) { box.replaceChildren(el('p', { className: 'es__cand-astuce', textContent: 'Aucun mail échangé avec cette personne.' })); return; }
+    box.replaceChildren(...d.messages.map((x: any) => {
+      const b = el('div', { className: 'es__mail-bulle ' + (x.sens === 'envoye' ? 'is-nous' : 'is-eux') }, el('small', { textContent: (x.sens === 'envoye' ? '↗️ Nous · ' : '↘️ Reçu · ') + heure(x.date) + ' · ' + x.sujet }), el('div', { textContent: x.texte }));
+      if (x.pj?.length) b.append(el('div', { className: 'es__cand-liens' }, ...x.pj.map((p: any) => pjLien(x.dossier, x.uid, p))));
+      return b;
+    }));
+  }
+  $<HTMLFormElement>('.es__mail-config').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const f = ev.currentTarget as HTMLFormElement; const m = $('.es__mail-msg'); m.hidden = false; m.textContent = '⏳ Connexion…';
+    const r = await mpost({ action: 'mail_config', pass: (f.elements.namedItem('pass') as HTMLInputElement).value });
+    m.textContent = r.ok ? '✅ Boîte mail connectée.' : r.message || 'Erreur'; if (r.ok) { f.reset(); messagerie(); admin(); }
+  });
+  $('.es__mail-maj').addEventListener('click', () => messagerie());
+  $('.es__mail-ecrire').addEventListener('click', () => { const f = $<HTMLFormElement>('.es__mail-nouveau'); f.hidden = !f.hidden; });
+  $('.es__mail-nouveau-x').addEventListener('click', () => { $<HTMLFormElement>('.es__mail-nouveau').hidden = true; });
+  $<HTMLFormElement>('.es__mail-nouveau').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const f = ev.currentTarget as HTMLFormElement; const g = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+    const r = await mpost({ action: 'message_ecrire', a: g('a'), sujet: g('sujet'), texte: g('texte') });
+    if (!r.ok) return alert(r.message || 'Erreur'); alert('Message envoyé à ' + r.a); f.reset(); f.hidden = true; messagerie();
+  });
   let lu: any = null;
   let nomsAdmin: Record<string, string> = {};
   function lire(x: any) {
@@ -930,6 +1065,30 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__soum-item { display: grid; gap: 0.4rem; padding: 1rem 1.1rem; border-radius: var(--r-m); background: var(--fond); border: 1px solid var(--trait); }
   .es__soum-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
   .es__soum-date, .es__soum-meta { font-size: var(--t-s); color: var(--texte-2); }
+  .es__mail { margin-bottom: 2rem; }
+  .es__mail-outils { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .es__mail-outils select { font: inherit; padding: 0.45rem 0.6rem; border-radius: var(--r-s); border: 1px solid #d5d9e0; background: #fff; }
+  .es__mail-compte { font-size: var(--t-s); font-weight: 600; color: #555; }
+  .es__mail-config, .es__mail-nouveau { display: grid; gap: 0.6rem; margin: 0 0 1rem; padding: 1rem; border-radius: var(--r-m); background: #eef9f7; border: 1px solid #bfe9e3; }
+  .es__mail-config p { margin: 0; }
+  .es__mail-item.is-nonlu { border-left: 4px solid #12b5a3; }
+  .es__mail-item.is-nonlu .es__mail-sujet { font-weight: 800; }
+  .es__mail-de { font-size: var(--t-s); overflow-wrap: anywhere; }
+  .es__mail-sujet { all: unset; cursor: pointer; display: block; font-weight: 600; color: #0b1230; overflow-wrap: anywhere; }
+  .es__mail-sujet:hover, .es__mail-sujet:focus-visible { text-decoration: underline; }
+  .es__mail-corps { display: grid; gap: 0.6rem; margin-top: 0.4rem; }
+  .es__mail-adr { margin: 0; font-size: var(--t-s); color: #555; overflow-wrap: anywhere; }
+  .es__mail-texte { white-space: pre-line; line-height: 1.55; padding: 0.8rem; border-radius: var(--r-s); background: #f6f7fa; overflow-wrap: anywhere; }
+  .es__mail-cite { font-size: var(--t-s); color: #555; }
+  .es__mail-cite > div { white-space: pre-line; margin-top: 0.4rem; padding-left: 0.8rem; border-left: 3px solid #d5d9e0; overflow-wrap: anywhere; }
+  .es__mail-voir { border: 0; cursor: pointer; font: inherit; font-size: var(--t-s); font-weight: 600; justify-self: start; margin-top: 0.3rem; }
+  .es__mail-fil { display: grid; gap: 0.5rem; margin-top: 0.3rem; }
+  .es__mail-bulle { padding: 0.6rem 0.8rem; border-radius: var(--r-s); font-size: var(--t-s); white-space: pre-line; overflow-wrap: anywhere; max-width: 92%; }
+  .es__mail-bulle small { display: block; font-weight: 700; color: #555; margin-bottom: 0.25rem; white-space: normal; }
+  .es__mail-bulle.is-eux { background: #f1f3f7; justify-self: start; }
+  .es__mail-bulle.is-nous { background: #e6f8f6; justify-self: end; }
+  .es__mail-tag { background: #e9e6ff; }
+  .es__mail-pages { justify-content: center; }
   .es__cand-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .es__cand-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
   .es__chip { font: inherit; font-size: var(--t-s); font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid #d5d9e0; background: #fff; color: #111; cursor: pointer; }
