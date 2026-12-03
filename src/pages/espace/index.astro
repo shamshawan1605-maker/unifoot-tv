@@ -671,9 +671,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   $('.ed__new').addEventListener('click', async () => { await enregistrer(); edOuvrir(null); });
 
   // ---------- Aperçu comme sur le site ----------
-  function apercu(x: any, auteur: string) {
+  function apercu(x: any, auteur: string, slug = '', fondateur = false) {
     const ph = (x.photos || [])[0];
-    const data = { titre: x.titre, chapo: x.chapo, texte: x.texte, auteur, source: x.source,
+    const data = { titre: x.titre, chapo: x.chapo, texte: x.texte, auteur, slug, fondateur, source: x.source,
       photo: ph ? new URL(photoUrl(x.id, ph.f), location.origin).href : '', credit: ph?.credit || '', date: new Date().toISOString() };
     try { localStorage.setItem('uftv_apercu', JSON.stringify(data)); } catch {}
     window.open('/espace/apercu/', '_blank');
@@ -682,7 +682,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     if (modifiable()) await enregistrer();
     const x = cur || { id: '', photos: [] };
     for (const k of CHAMPS) x[k] = champ(k).value;
-    apercu(x, moiNom);
+    const moi = (window as any).__moi || {}; apercu(x, moiNom, moi.profil?.slug || '', !!moi.est_admin && $('.es__adminbar').hidden);
   });
 
   // ---------- Accord ----------
@@ -1189,7 +1189,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     m.textContent = r.ok ? txt[st] || 'Enregistré.' : r.message || 'Erreur';
     if (r.ok) { lu = r.soumission; $('.es__badge-l').replaceChildren(badge(lu.statut)); }
   }));
-  $('.lc__apercu').addEventListener('click', () => apercu(lu, nomsAdmin[lu.email] || ''));
+  $('.lc__apercu').addEventListener('click', () => apercu(lu, nomsAdmin[lu.email] || '', contribsAdmin[lu.email]?.profil?.slug || '', !contribsAdmin[lu.email]));
   document.querySelectorAll('.es__back').forEach((b) => b.addEventListener('click', () => admin()));
   $('.es__admin-out').addEventListener('click', () => { try { sessionStorage.removeItem('uftv_cle'); } catch {} cle = ''; location.href = '/espace/'; });
   $('.es__admin-out').textContent = 'Retour à mon espace';

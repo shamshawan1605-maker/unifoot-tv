@@ -21,7 +21,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
       <p class="meta"><a href="/actualites/">Actualités</a> <time class="ap__date"></time></p>
       <h1 class="ap__titre">Ton titre</h1>
       <p class="art__chapo ap__chapo"></p>
-      <p class="art__auteur">Par <strong class="ap__auteur"></strong>, UNIFOOT TV</p>
+      <p class="art__auteur"><img class="art__mini" data-auteur-photo src="/brand/logo-480.png" alt="" width="32" height="32" />Par <strong class="ap__auteur"></strong>, UNIFOOT TV</p>
       <div class="art__share"><Share url="https://unifoottv.fr/actualites/" title="Aperçu" /></div>
     </header>
     <figure class="art__fig ap__fig" hidden>
@@ -34,6 +34,14 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
       <ul>{lire.map((n) => <li><a href={newsPath(n)}>{fr(n.data.titre)}</a></li>)}</ul>
     </aside>
     <p class="art__source ap__source" hidden></p>
+    <aside class="art__bio" aria-label="À propos de l'auteur">
+      <img class="art__bio-photo" data-auteur-photo src="/brand/logo-480.png" alt="" width="96" height="96" />
+      <div>
+        <p class="art__bio-k">À propos de l'auteur</p>
+        <p class="art__bio-nom"><span class="ap__bio-nom"></span><span class="art__bio-region"></span></p>
+        <p class="art__bio-txt"></p>
+      </div>
+    </aside>
     <p class="art__cta"><Icon name="mic" size={18} /><span>Tu as vécu une situation similaire&nbsp;? <a href="/participer/?type=temoignage">Raconte-la-nous</a>.</span></p>
   </article>
 
@@ -48,6 +56,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
 </Base>
 
 <script>
+  import { slugNom } from '~/lib/slug';
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const inline = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   // Même typographie que les actus publiées (apostrophes et espaces fines avant ? ! : ;)
@@ -58,6 +67,20 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
   $('.ap__titre').textContent = fr(d.titre || 'Ton titre');
   $('.ap__chapo').textContent = fr(d.chapo || '');
   $('.ap__auteur').textContent = d.auteur || '';
+  $('.ap__bio-nom').textContent = d.auteur || '';
+  // Photo et bio de l'auteur, comme sur l'article publié
+  const slugA = d.slug || slugNom(d.auteur || '');
+  if (d.fondateur) {
+    document.querySelectorAll<HTMLImageElement>('[data-auteur-photo]').forEach((i) => { i.src = '/equipe/shamsh.webp'; });
+    $('.art__bio-txt').textContent = "Fondateur d'UNIFOOT TV et présentateur de Kick in the Foot. Responsable de l'école de foot de l'Académie Club Asnières, il participe aussi au développement du club. Il donne la parole à celles et ceux qui font vivre le foot amateur.";
+  } else if (slugA) {
+    fetch(`/api/espace.php?action=auteur&slug=${encodeURIComponent(slugA)}`).then((r) => (r.ok ? r.json() : null)).then((p) => {
+      if (!p?.ok) return;
+      if (p.photo) document.querySelectorAll<HTMLImageElement>('[data-auteur-photo]').forEach((i) => { i.src = `/api/espace.php?action=auteur_photo&slug=${encodeURIComponent(slugA)}`; });
+      if (p.bio) $('.art__bio-txt').textContent = p.bio;
+      if (p.region) $('.art__bio-region').textContent = ` · ${p.region}`;
+    }).catch(() => {});
+  }
   $('.ap__date').textContent = new Date(d.date || Date.now()).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   if (d.photo) {
     $('.ap__fig').hidden = false;
@@ -90,6 +113,16 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
   .art__text { margin-top: 2rem; }
   .art__auteur { margin: 0.9rem 0 0; font: 600 0.9375rem/1.3 var(--f-info); color: var(--texte-2); }
   .art__auteur strong { color: var(--texte); }
+  .art__auteur { display: flex; align-items: center; gap: 0.5rem; }
+  .art__mini { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--marine); flex: none; }
+  .art__bio { display: flex; gap: 1rem; align-items: flex-start; margin: 2rem 0 1rem; padding: 1.25rem; border-top: 1px solid #e3e6ec; border-bottom: 1px solid #e3e6ec; }
+  .art__bio-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--marine); flex: none; }
+  .art__bio-k { margin: 0; font: 700 0.75rem/1.2 var(--f-info); text-transform: uppercase; letter-spacing: 0.06em; color: var(--texte-2); }
+  .art__bio-nom { margin: 0.2rem 0 0.35rem; font-weight: 800; font-size: 1.15rem; }
+  .art__bio-region { font-weight: 600; font-size: 0.95rem; color: var(--texte-2); }
+  .art__bio-txt { margin: 0 0 0.4rem; line-height: 1.55; color: var(--texte-2); }
+  .art__bio-txt:empty { display: none; }
+  @media (max-width: 520px) { .art__bio { flex-direction: column; } }
   .art__source { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--trait); font: 700 1rem/1.3 var(--f-info); color: var(--texte-2); }
   .lire { margin: 1.75rem 0; padding: 1rem 1.1rem; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--r-s) var(--r-s) 0; }
   .lire__t { margin: 0 0 0.5rem; font: 800 0.75rem/1 var(--f-info); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
