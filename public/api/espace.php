@@ -23,10 +23,10 @@ const SITE = 'https://unifoottv.fr';
 const DUREE_LIEN = 1800;          // 30 minutes
 const DUREE_SESSION = 2592000;    // 30 jours
 const DESTINATAIRE = 'contact@unifoottv.fr';
-const STATUTS = ['brouillon', 'envoye', 'en_relecture', 'a_corriger', 'valide', 'publie', 'refuse'];
+const STATUTS = ['brouillon', 'envoye', 'en_relecture', 'a_corriger', 'valide', 'publie', 'refuse', 'retire'];
 const MAX_PHOTOS = 5;
 const PHOTO_MAX_OCTETS = 12 * 1024 * 1024;
-const ACCORD_VERSION = '1';
+const ACCORD_VERSION = '2';
 const DUREE_LIEN_BIENVENUE = 604800; // 7 jours
 // Comptes qui ont aussi le mode admin quand ils sont connectés par lien e-mail (sans clé)
 const ADMINS = ['shamshawan1605@gmail.com'];
@@ -432,7 +432,9 @@ if ($action === 'a_publier') {
             'auteur' => $contributeurs[$x['email']]['nom'] ?? 'Rédaction', 'region' => $x['region'] ?? '', 'club' => $x['club'] ?? '', 'propre_club' => !empty($x['propre_club']),
             'photos' => array_map(fn($p) => ['f' => $p['f'], 'credit' => $p['credit'] ?? ''], $x['photos'] ?? []), 'valide_le' => $x['valide_le'] ?? $x['maj']];
     }
-    sortie(['ok' => true, 'articles' => $l]);
+    $ret = [];
+    foreach (soumissions() as $x) if (($x['statut'] ?? '') === 'retire' && !empty($x['slug']) && empty($x['retire_fait'])) $ret[] = ['id' => $x['id'], 'slug' => $x['slug']];
+    sortie(['ok' => true, 'articles' => $l, 'retirer' => $ret]);
 }
 if ($action === 'photo_pub') {
     $x = soumission((string) ($_GET['id'] ?? ''));
@@ -442,6 +444,13 @@ if ($action === 'photo_pub') {
     if (!is_file($c)) sortie(['ok' => false], 404);
     header('Content-Type: ' . (function_exists('mime_content_type') ? (string) @mime_content_type($c) : 'image/jpeg')); header('Content-Length: ' . filesize($c));
     readfile($c); exit;
+}
+// Article retiré du site : le workflow confirme une fois la page supprimée
+if ($action === 'confirmer_retrait') {
+    $x = soumission((string) ($_REQUEST['id'] ?? ''));
+    if (!$x || ($x['statut'] ?? '') !== 'retire' || empty($x['slug'])) sortie(['ok' => false], 404);
+    if (is_file(($_SERVER['DOCUMENT_ROOT'] ?? '') . '/actualites/' . $x['slug'] . '/index.html')) sortie(['ok' => false, 'message' => 'page encore en ligne'], 409);
+    $x['retire_fait'] = date('c'); sauverSoumission($x); sortie(['ok' => true]);
 }
 // Une fois la page en ligne : statut « publié » et mail au contributeur (une seule fois)
 if ($action === 'confirmer') {
@@ -668,7 +677,10 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
         if (trim($x['source'] ?? '') === '') $manque[] = 'ta source (club, district, témoin…)';
         foreach ($x['photos'] as $p) if (trim($p['credit'] ?? '') === '') { $manque[] = 'le nom du photographe pour chaque photo'; break; }
         if ($x['photos'] && empty($x['accord_photo'])) $manque[] = 'cocher l\'accord pour les photos';
+        if (($_POST['engagement'] ?? '') !== '1') $manque[] = 'cocher la case « Je certifie être l\'auteur… »';
         if ($manque) sortie(['ok' => false, 'message' => 'Il manque : ' . implode(', ', $manque) . '.'], 422);
+        // Engagement du contributeur et données d'identification de l'envoi (conservées 1 an, obligation légale de l'hébergeur de contenus)
+        $x['engagements'][] = ['date' => date('c'), 'ip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''), 'navigateur' => mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 200), 'texte_mots' => nbMots($x['texte'] ?? ''), 'empreinte' => hash('sha256', ($x['titre'] ?? '') . "\n" . ($x['chapo'] ?? '') . "\n" . ($x['texte'] ?? ''))];
         $deja = $x['statut'] === 'a_corriger';
         $x['statut'] = 'envoye';
         $x['envoye'] = date('c');

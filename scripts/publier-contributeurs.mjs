@@ -3,7 +3,7 @@
 // 2. écrit src/content/actualites/<slug>.md + la photo (public/actualites/<slug>.webp)
 // 3. sortie GitHub « nouveaux=true » si des articles ont été ajoutés (le workflow construit, enregistre et met en ligne)
 // Après la mise en ligne, le workflow appelle « confirmer » pour chaque id (statut publié + mail au contributeur).
-import { writeFile, access, mkdir, appendFile } from 'node:fs/promises';
+import { writeFile, access, mkdir, appendFile, rm } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const API = 'https://unifoottv.fr/api/espace.php';
@@ -54,5 +54,14 @@ for (const a of d.articles || []) {
   ids.push(a.id);
   console.log('Article ajouté :', slug);
 }
-if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `ids=${ids.join(',')}\nnouveaux=${ids.length ? 'true' : 'false'}\n`);
+// Articles retirés du site depuis l'espace admin
+const retires = [];
+for (const a of d.retirer || []) {
+  const slug = String(a.slug).replace(/[^a-z0-9-]/g, '').slice(0, 90);
+  for (const f of [`src/content/actualites/${slug}.md`, `public/actualites/${slug}.webp`, `public/actualites/og/${slug}.jpg`]) await rm(f, { force: true });
+  retires.push(a.id);
+  console.log('Article retiré :', slug);
+}
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `retires=${retires.join(',')}\n`);
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `ids=${ids.join(',')}\nnouveaux=${ids.length || retires.length ? 'true' : 'false'}\n`);
 console.log(ids.length ? `${ids.length} article(s) à mettre en ligne` : 'Aucun article validé en attente');

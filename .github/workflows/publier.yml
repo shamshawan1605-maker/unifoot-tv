@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "unifoot-sync"
           git config user.email "unifoot-sync@users.noreply.github.com"
-          git add src/content/actualites public/actualites
+          git add -A src/content/actualites public/actualites
           git diff --cached --quiet || git commit -m "Articles des contributeurs $(date -u +'%Y-%m-%d %H:%M') UTC"
           git pull --rebase -q && git push
       - name: Mettre en ligne sur o2switch
@@ -62,4 +62,7 @@ jobs:
         run: |
           for id in $(echo "${{ steps.art.outputs.ids }}" | tr ',' ' '); do
             curl -fsS -X POST -d "action=confirmer&id=$id" https://unifoottv.fr/api/espace.php || echo "pas encore en ligne : $id"
+          done
+          for id in $(echo "${{ steps.art.outputs.retires }}" | tr ',' ' '); do
+            curl -fsS -X POST -d "action=confirmer_retrait&id=$id" https://unifoottv.fr/api/espace.php || echo "pas encore retiré : $id"
           done

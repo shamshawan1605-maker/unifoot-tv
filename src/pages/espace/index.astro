@@ -2,6 +2,7 @@
 // Espace contributeur : connexion par lien e-mail, vues et part des revenus de chaque article (données : /api/espace.php).
 import Base from '~/layouts/Base.astro';
 import { accord, ACCORD_DATE } from '~/lib/accord';
+import { charte, refus } from '~/lib/charte';
 const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }];
 ---
 <Base title="Espace contributeur" description="Tes articles, leurs vues et ta part des revenus." breadcrumbs={crumbs} fond="gris" noindex>
@@ -111,6 +112,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <p class="es__badge-l"></p>
         <p class="lc__meta"></p>
         <p class="es__cand-avis lc__avis" hidden></p>
+        <div class="lc__alerte" hidden></div>
+        <p class="lc__engage es__cand-astuce"></p>
         <form class="lc__edit">
           <label class="fld"><span>Titre</span><input name="titre" maxlength="120" /></label>
           <label class="fld"><span>Chapô (1 à 2 phrases, 220 caractères max)</span><textarea name="chapo" rows="3" maxlength="220"></textarea></label>
@@ -130,6 +133,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <button class="btn" type="button" data-st="a_corriger">✏️ À corriger par le contributeur</button>
             <button class="btn" type="button" data-st="refuse">❌ Refuser</button>
             <button class="btn" type="button" data-st="en_relecture">⏸️ Mettre de côté</button>
+            <button class="btn" type="button" data-st="retire">🗑️ Retirer du site</button>
           </div>
           <p class="es__msg es__dec-msg" role="status" hidden></p>
         </form>
@@ -183,6 +187,12 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <div data-panel="ecrire" hidden>
           <form class="ed ed__form">
             <p class="ed__etat" aria-live="polite"></p>
+            <details class="ed__charte">
+              <summary>📋 Pour que ton article soit publié : les 8 règles (à lire avant d'écrire)</summary>
+              <ul>{charte.map((r) => <li><span aria-hidden="true">{r.e}</span> <strong>{r.t}</strong> : {r.d}</li>)}</ul>
+              <p><strong>Ce qui fait refuser un article :</strong></p>
+              <ul class="ed__refus">{refus.map((r) => <li>❌ {r}</li>)}</ul>
+            </details>
             <div class="ed__retour" hidden><strong>À corriger :</strong> <span></span></div>
             <div class="fld"><span>Qu'est-ce que tu envoies ?</span>
               <div class="ed__type" role="radiogroup" aria-label="Ce que tu envoies">
@@ -210,6 +220,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             </div>
             <label class="ed__chk"><input type="checkbox" name="accord_photo" /> Ces photos sont de moi ou j'ai l'accord écrit du photographe. Pour un mineur reconnaissable, j'ai l'accord des parents.</label>
 
+            <label class="ed__chk ed__engage"><input type="checkbox" name="engagement" /> <span>Je certifie être l'auteur de ce texte, écrit avec mes mots. Les faits sont vérifiés, et il ne contient ni accusation sans décision officielle, ni insulte, ni attaque contre une personne ou un club. <strong>Je suis responsable de ce que j'écris.</strong></span></label>
             <div class="es__btns">
               <button class="btn ed__apercu" type="button">👁 Aperçu sur le site</button>
               <button class="btn btn--menthe ed__send" type="button">Envoyer à la rédaction</button>
@@ -316,7 +327,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   const set = (k: string, v: string) => document.querySelectorAll<HTMLElement>(`[data-k="${k}"]`).forEach((el) => (el.textContent = v));
   const date = (d: string) => !d ? '' : new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
   const el = (tag: string, props: Record<string, any> = {}, ...kids: (Node | string)[]) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  const STATUTS: Record<string, string> = { brouillon: 'Brouillon', envoye: 'Envoyé', en_relecture: 'En relecture', a_corriger: 'À corriger', valide: 'Validé, bientôt en ligne', publie: 'Publié', refuse: 'Refusé' };
+  const STATUTS: Record<string, string> = { brouillon: 'Brouillon', envoye: 'Envoyé', en_relecture: 'En relecture', a_corriger: 'À corriger', valide: 'Validé, bientôt en ligne', publie: 'Publié', refuse: 'Refusé', retire: 'Retiré du site' };
   const badge = (st: string) => el('span', { className: `es__badge es__badge--${st}`, textContent: STATUTS[st] || st });
 
   // Mode admin : clé gardée pour la session du navigateur uniquement
@@ -550,7 +561,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   $('.ed__send').addEventListener('click', async () => {
     if (!(await enregistrer())) return;
     if (!cur) return msg('Écris ton article avant de l\'envoyer.');
-    const d = await post({ action: 'envoyer', id: cur.id });
+    if (!champ('engagement').checked) { const m = $('.ed__msg'); m.hidden = false; m.textContent = 'Coche la case « Je certifie… » avant d’envoyer ton article.'; return; }
+    const d = await post({ action: 'envoyer', id: cur.id, engagement: '1' });
     if (!d.ok) return msg(d.message || 'Envoi impossible');
     cur = d.soumission; soums = soums.map((x) => (x.id === cur.id ? cur : x)); rendreMes(); edOuvrir(cur);
     msg('C\'est envoyé ! La rédaction te répond sous 24 h. Tu suis tout dans « Mes articles ».', true);
@@ -637,7 +649,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       ['corriger', '✏️ Chez le contributeur (à corriger)', (x) => x.statut === 'a_corriger'],
       ['valide', '⏳ Validés, mise en ligne', (x) => x.statut === 'valide'],
       ['publie', '🟢 Publiés', (x) => x.statut === 'publie'],
-      ['refuse', '❌ Refusés', (x) => x.statut === 'refuse'],
+      ['refuse', '❌ Refusés ou retirés', (x) => x.statut === 'refuse' || x.statut === 'retire'],
       ['brouillon', '📝 Brouillons en cours', (x) => x.statut === 'brouillon'],
     ];
     const recus = soums.filter((x: any) => x.statut !== 'brouillon' || x.titre);
@@ -906,10 +918,17 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     if (!(x.photos || []).length) $('.lc__photos').replaceChildren(el('p', { className: 'es__cand-avis es__cand-avis--info', textContent: '⚠️ Pas de photo : ajoute-en une ci-dessous (ou demande à Claude d’en faire une), sinon l’article sortira sans image.' }));
     $('.lc__source').textContent = 'Source indiquée : ' + (x.source || '?') + (x.photos?.length ? ` · Accord pour les photos : ${x.accord_photo ? 'oui' : 'non'}` : '');
     $('.lc__edit-msg').hidden = true;
+    // Points sensibles : phrases à relire de près avant de publier (accusations, justice, insultes, mineurs…)
+    const mots = /(accus|agress|frapp|tabass|insult|injur|racis|discrimin|vol[ée]?s?\b|voleur|escroc|arnaqu|trich|truqu|corromp|corruption|magouill|piston|plainte|polic|gendarm|garde à vue|tribunal|procès|condamn|harcel|menac|violen|scandal|honte|mensong|menteur|incompétent|nul\b|sexuel|drogu|alcool|bless|mineur|\b1[0-7] ans\b|enfant de \d|@[\w-]+\.|\b0[67](\s?\d{2}){4}\b)/i;
+    const phrases = String((x.titre || '') + '. ' + (x.chapo || '') + '. ' + (x.texte || '')).replace(/\n+/g, ' ').split(/(?<=[.!?…])\s+/).filter((ph) => mots.test(ph));
+    const al = $('.lc__alerte'); al.hidden = !phrases.length;
+    al.replaceChildren(el('strong', { textContent: `🚩 ${phrases.length} passage${phrases.length > 1 ? 's' : ''} sensible${phrases.length > 1 ? 's' : ''} à relire de près (accusation, justice, insulte, violence, mineur, coordonnées…) : c'est toi qui es responsable de ce qui est publié.` }), el('ul', {}, ...phrases.slice(0, 12).map((ph) => el('li', { textContent: ph.slice(0, 300) }))));
+    const eg = (x.engagements || []).slice(-1)[0];
+    $('.lc__engage').textContent = eg ? `🖊️ Le contributeur a certifié être l'auteur et a engagé sa responsabilité le ${date(eg.date)} (envoi enregistré).` : (['envoye', 'en_relecture'].includes(x.statut) ? '⚠️ Article envoyé avant la nouvelle règle : pas d’engagement signé du contributeur.' : '');
     const f = $<HTMLFormElement>('.es__decision');
     (f.elements.namedItem('retour') as HTMLTextAreaElement).value = x.retour_prepare && ['envoye', 'en_relecture'].includes(x.statut) ? x.retour_prepare : (x.retour || '');
     (f.elements.namedItem('lien') as HTMLInputElement).value = x.lien || '';
-    f.querySelectorAll<HTMLButtonElement>('[data-st]').forEach((bt) => { bt.hidden = x.statut === 'publie' && bt.dataset.st !== 'refuse'; });
+    f.querySelectorAll<HTMLButtonElement>('[data-st]').forEach((bt) => { bt.hidden = x.statut === 'publie' ? bt.dataset.st !== 'retire' : x.statut === 'retire' ? true : bt.dataset.st === 'retire'; });
     $('.es__dec-msg').hidden = true;
     show('lecture');
     window.scrollTo(0, 0);
@@ -935,10 +954,11 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       if (!(lu.photos || []).length && !confirm('Cet article n’a pas de photo. Le publier quand même sans image ?')) return;
     }
     if (st === 'refuse' && !confirm('Refuser cet article ? Le contributeur sera prévenu par mail.')) return;
+    if (st === 'retire' && !confirm('Retirer cet article du site ? Il disparaît dans le quart d’heure (la page n’existera plus).')) return;
     const f = $<HTMLFormElement>('.es__decision');
     const r = await mpost({ action: 'statut', id: lu.id, statut: st, retour: (f.elements.namedItem('retour') as HTMLTextAreaElement).value, lien: (f.elements.namedItem('lien') as HTMLInputElement).value });
     const m = $('.es__dec-msg'); m.hidden = false;
-    const txt: Record<string, string> = { valide: '✅ Validé ! L’article sera en ligne dans le quart d’heure, et le contributeur recevra un mail à ce moment-là.', a_corriger: '✏️ Renvoyé au contributeur avec ton message.', refuse: '❌ Refusé, le contributeur est prévenu.', en_relecture: '⏸️ Mis de côté (le contributeur voit « En relecture »).' };
+    const txt: Record<string, string> = { valide: '✅ Validé ! L’article sera en ligne dans le quart d’heure, et le contributeur recevra un mail à ce moment-là.', a_corriger: '✏️ Renvoyé au contributeur avec ton message.', refuse: '❌ Refusé, le contributeur est prévenu.', en_relecture: '⏸️ Mis de côté (le contributeur voit « En relecture »).', retire: '🗑️ Retrait demandé : l’article disparaît du site dans le quart d’heure.' };
     m.textContent = r.ok ? txt[st] || 'Enregistré.' : r.message || 'Erreur';
     if (r.ok) { lu = r.soumission; $('.es__badge-l').replaceChildren(badge(lu.statut)); }
   }));
@@ -1180,6 +1200,13 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__onglet-n:not(:empty) { background: #ff7a1a; color: #fff; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.8em; }
   .es__onglet-n[data-n=contributeurs]:not(:empty) { background: #e3e6ec; color: #0b1230; }
   .es__soum-meta { color: #555; }
+  .ed__charte { padding: 0.8rem 1rem; border-radius: var(--r-m); background: #eef9f7; border: 1px solid #bfe9e3; }
+  .ed__charte summary { cursor: pointer; font-weight: 800; color: #0b4a45; }
+  .ed__charte ul { margin: 0.6rem 0; padding-left: 0; list-style: none; display: grid; gap: 0.45rem; line-height: 1.5; }
+  .ed__charte p { margin: 0.6rem 0 0; }
+  .ed__engage { align-items: flex-start; padding: 0.8rem; border-radius: var(--r-s); background: #fff6e5; border: 1px solid #f3d49a; line-height: 1.45; }
+  .lc__alerte { padding: 0.7rem 0.9rem; border-radius: var(--r-s); background: #fff1e6; border: 1px solid #f3c39a; color: #6b3300; font-size: var(--t-s); }
+  .lc__alerte ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
   .es__soum-msg { font-size: var(--t-s); padding: 0.55rem 0.8rem; border-radius: var(--r-s); background: #eef9f7; border: 1px solid #bfe9e3; }
   .es__soum-msg summary { cursor: pointer; font-weight: 700; color: #0b4a45; }
   .es__soum-msg > div { white-space: pre-line; margin-top: 0.5rem; line-height: 1.5; }

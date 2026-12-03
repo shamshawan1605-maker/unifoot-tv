@@ -2,6 +2,7 @@
 // Programme contributeurs : page de présentation + lien vers le parcours de candidature (Participer > contributeur).
 import Base from '~/layouts/Base.astro';
 import Icon from '~/components/Icon.astro';
+import { charte, refus } from '~/lib/charte';
 const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Deviens contributeur' }];
 const profils = [
   { e: '✍️', t: 'Étudiant en journalisme ou en com', d: 'Des articles signés de ton nom pour ton book et ton dossier d’école.' },
@@ -96,8 +97,11 @@ const regles = [
     </section>
 
     <section class="wrap ct__sec" aria-labelledby="regles">
-      <h2 id="regles">Les règles du jeu</h2>
-      <ul class="ct__rules">{regles.map((r) => <li>{r}</li>)}</ul>
+      <h2 id="regles">Pour que ton article soit publié</h2>
+      <ul class="ct__charte">{charte.map((r) => <li><span aria-hidden="true">{r.e}</span><div><strong>{r.t}</strong><p>{r.d}</p></div></li>)}</ul>
+      <h3 class="ct__refus-t">Ce qui fait refuser un article</h3>
+      <ul class="ct__rules">{refus.map((r) => <li>{r}</li>)}</ul>
+      <p class="ct__note">Chaque article est relu avant publication. Si quelque chose ne va pas, on te dit précisément quoi corriger. C'est à ton rythme : aucun quota, aucune obligation.</p>
       <p class="ct__note">Tout est détaillé dans l'<a href="/contributeurs/accord/">accord de contribution</a>, que tu acceptes en ligne avant ton premier article.</p>
     </section>
 
@@ -158,4 +162,9 @@ const regles = [
   .ct__cta { margin-top: 1.5rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--r-m); text-align: center; }
   .ct__cta h2 { margin: 0 0 0.5rem; font-size: var(--t-xl); }
   .ct__cta p { margin: 0 auto 1.25rem; opacity: 0.85; }
+  .ct__charte { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .ct__charte li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 1rem; border-radius: 14px; background: #fff; border: 1px solid #e3e6ec; }
+  .ct__charte span { font-size: 1.5rem; line-height: 1; }
+  .ct__charte p { margin: 0.25rem 0 0; color: #444; }
+  .ct__refus-t { margin: 1.5rem 0 0.5rem; }
 </style>
