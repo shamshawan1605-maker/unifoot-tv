@@ -114,6 +114,15 @@ function classement(string $mois, array $contributeurs): array {
 }
 
 /** Statistiques d'un contributeur : vues par article, revenus estimés mois par mois, sa part */
+/** Vérification d'identité : selfie avec un code écrit à la main, contrôlé par la rédaction avant le 1er article publié */
+function codeIdentite(string $email): string { return 'UFTV-' . strtoupper(substr(hash('sha256', $email . '|identite'), 0, 4)); }
+function identite(string $email, array $c): array {
+    global $data;
+    $i = $c['identite'] ?? [];
+    $selfie = is_file("$data/identite/" . hash('sha256', $email) . '.jpg');
+    $st = $i['statut'] ?? ($selfie ? 'a_verifier' : 'aucune');
+    return ['statut' => $st, 'code' => codeIdentite($email), 'selfie' => $selfie, 'date' => $i['date'] ?? null, 'verifie_le' => $i['verifie_le'] ?? null, 'methode' => $i['methode'] ?? null, 'note' => $i['note'] ?? ''];
+}
 function stats(string $email, array $c): array {
     global $data;
     $rpm = lire("$data/rpm.json");
@@ -144,7 +153,7 @@ function stats(string $email, array $c): array {
     return ['nom' => $c['nom'], 'part_pourcent' => (int) round($part * 100), 'articles' => $liste, 'totaux' => $tot,
         'verse' => round($verse, 2), 'solde' => round(max(0, $tot['part'] - $verse), 2), 'paiements' => $paiements, 'seuil' => 50,
         'rpm_dernier' => $rpm ? ['mois' => array_key_last($rpm), 'rpm' => end($rpm)] : null,
-        'accord' => (($c['accord']['version'] ?? '') === ACCORD_VERSION) ? $c['accord']['date'] : null, 'profil' => profilPublic($email, $c),
+        'accord' => (($c['accord']['version'] ?? '') === ACCORD_VERSION) ? $c['accord']['date'] : null, 'profil' => profilPublic($email, $c), 'identite' => identite($email, $c),
         'classement' => (function () use ($email) { global $contributeurs; $l = classement(date('Y-m'), $contributeurs); foreach ($l as $x) if ($x['email'] === $email) return ['rang' => $x['rang'], 'vues' => $x['vues'], 'total' => count($l), 'devant' => $x['rang'] > 1 ? $l[$x['rang'] - 2]['vues'] - $x['vues'] : null]; return null; })()];
 }
 
@@ -162,7 +171,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 // Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
 if ($admin) require __DIR__ . '/messages.inc.php';
@@ -176,6 +185,7 @@ if ($admin && $action === 'statut') {
     $x = soumission((string) ($_REQUEST['id'] ?? ''));
     $st = (string) ($_REQUEST['statut'] ?? '');
     if (!$x || !in_array($st, STATUTS, true)) sortie(['ok' => false, 'message' => 'id ou statut'], 422);
+    if ($st === 'valide' && isset($contributeurs[$x['email']]) && identite($x['email'], $contributeurs[$x['email']])['statut'] !== 'verifiee') sortie(['ok' => false, 'message' => 'Identité du contributeur pas encore vérifiée : vérifie-la d\'abord dans l\'onglet « Contributeurs » (selfie avec code, ou appel vidéo).'], 422);
     $x['statut'] = $st;
     if ($st === 'valide') { $x['slug'] = $x['slug'] ?? (date('Y-m-d') . '-' . substr(slugNom((string) $x['titre']), 0, 70)); $x['valide_le'] = date('c'); }
     $x['retour'] = texteChamp('retour', 3000) ?: (string) ($_GET['retour'] ?? ($x['retour'] ?? ''));
@@ -249,6 +259,28 @@ if ($admin && $action === 'soum_photo_suppr') {
     $f = basename((string) ($_POST['f'] ?? ''));
     $x['photos'] = array_values(array_filter($x['photos'] ?? [], fn($p) => $p['f'] !== $f));
     ecrire("$data/soumissions/{$x['id']}.json", $x); sortie(['ok' => true, 'soumission' => $x]);
+}
+// Vérification d'identité des contributeurs (admin)
+if ($admin && $action === 'identite_voir') {
+    $e = strtolower(trim((string) ($_GET['email'] ?? '')));
+    $f = "$data/identite/" . hash('sha256', $e) . '.jpg';
+    if (!isset($contributeurs[$e]) || !is_file($f)) sortie(['ok' => false], 404);
+    header('Content-Type: image/jpeg'); header('Cache-Control: private, no-store'); readfile($f); exit;
+}
+if ($admin && $action === 'identite_decision' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $e = strtolower(trim((string) ($_POST['email'] ?? '')));
+    if (!isset($contributeurs[$e])) sortie(['ok' => false, 'message' => 'contributeur introuvable'], 404);
+    $d = (string) ($_POST['decision'] ?? '');
+    $i = $contributeurs[$e]['identite'] ?? [];
+    if ($d === 'verifiee' || $d === 'appel') { $i['statut'] = 'verifiee'; $i['verifie_le'] = date('c'); $i['methode'] = $d === 'appel' ? 'appel vidéo' : 'selfie avec code'; $i['note'] = ''; }
+    elseif ($d === 'refusee') {
+        $i['statut'] = 'aucune'; $i['note'] = mb_substr(trim((string) ($_POST['note'] ?? '')), 0, 300) ?: 'Selfie refusé';
+        @unlink("$data/identite/" . hash('sha256', $e) . '.jpg');
+        envoyerMail($e, 'UNIFOOT TV : ta vérification d\'identité', "Salut {$contributeurs[$e]['nom']},\n\nOn n'a pas pu valider ta vérification d'identité : {$i['note']}.\n\nRefais-la dans ton espace (onglet « Mon profil ») : une photo de toi, visage bien visible, qui tient une feuille avec ton code écrit à la main.\n\n" . SITE . "/espace/\n\nL'équipe UNIFOOT TV");
+    } else sortie(['ok' => false, 'message' => 'décision inconnue'], 422);
+    $contributeurs[$e]['identite'] = $i;
+    ecrire("$data/contributeurs.json", $contributeurs);
+    sortie(['ok' => true, 'identite' => identite($e, $contributeurs[$e])]);
 }
 if ($admin && $action === 'candidatures') {
     $l = [];
@@ -369,8 +401,9 @@ Par la suite, tu te connectes sur " . SITE . "/espace/ avec ton e-mail, sans mot
 
 Tes premières étapes :
 1. Lis et accepte l'accord de contribution (2 minutes).
-2. Complète ton profil : photo, bio, région. C'est ta page auteur sur le site.
-3. Va dans « Écrire » et lance ton premier article. Il s'enregistre tout seul.
+2. Complète ton profil : ta vraie photo (elle s'affiche dans un petit rond sous chacun de tes articles), ta bio et ta région.
+3. Fais ta vérification d'identité, dans le même onglet : un selfie en tenant une feuille avec ton code écrit à la main. Elle reste privée.
+4. Lis les 8 règles pour être publié (en haut de l'onglet « Écrire »), puis lance ton premier article. Il s'enregistre tout seul.
 
 Pour les photos au téléphone : toujours à l'horizontale, 3 à 5 photos (une action, un moment fort, l'ambiance, le club), jamais d'enfant reconnaissable sans l'accord des parents, et toujours le nom du photographe.
 
@@ -563,7 +596,7 @@ if ($action === 'mdp') {
     ecrire("$data/contributeurs.json", $contributeurs);
     sortie(['ok' => true]);
 }
-if (in_array($action, ['accepter_accord', 'profil', 'profil_photo'], true)) {
+if (in_array($action, ['accepter_accord', 'profil', 'profil_photo', 'identite_selfie'], true)) {
     if (!$connecte) sortie(['ok' => false], 401);
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') sortie(['ok' => false], 405);
     $e = $session['email'];
@@ -577,6 +610,17 @@ if (in_array($action, ['accepter_accord', 'profil', 'profil_photo'], true)) {
             if ($v !== '' && filter_var($v, FILTER_VALIDATE_URL)) $liens[$k] = mb_substr($v, 0, 200);
         }
         $contributeurs[$e]['profil'] = ['bio' => texteChamp('bio', 400), 'region' => texteChamp('region', 80), 'liens' => $liens];
+    } elseif ($action === 'identite_selfie') {
+        $f = $_FILES['photo'] ?? null;
+        if (!$f || ($f['error'] ?? 1) !== UPLOAD_ERR_OK || $f['size'] > PHOTO_MAX_OCTETS) sortie(['ok' => false, 'message' => 'Photo trop lourde ou envoi raté'], 422);
+        $img = @imagecreatefromstring((string) file_get_contents($f['tmp_name']));
+        if (!$img) sortie(['ok' => false, 'message' => 'Format non reconnu (JPG ou PNG)'], 415);
+        $w = imagesx($img); $h = imagesy($img); $r = min(1, 1400 / max($w, $h));
+        $out = imagecreatetruecolor((int) ($w * $r), (int) ($h * $r));
+        imagecopyresampled($out, $img, 0, 0, 0, 0, (int) ($w * $r), (int) ($h * $r), $w, $h);
+        if (!is_dir("$data/identite")) @mkdir("$data/identite", 0750, true);
+        imagejpeg($out, "$data/identite/" . hash('sha256', $e) . '.jpg', 85);
+        $contributeurs[$e]['identite'] = ['statut' => 'a_verifier', 'date' => date('c')];
     } else {
         $f = $_FILES['photo'] ?? null;
         if (!$f || ($f['error'] ?? 1) !== UPLOAD_ERR_OK || $f['size'] > PHOTO_MAX_OCTETS) sortie(['ok' => false, 'message' => 'Photo trop lourde ou envoi raté'], 422);
@@ -586,6 +630,8 @@ if (in_array($action, ['accepter_accord', 'profil', 'profil_photo'], true)) {
         $out = imagecreatetruecolor(400, 400);
         imagecopyresampled($out, $img, 0, 0, (int) (($w - $c) / 2), (int) (($h - $c) / 2), 400, 400, $c, $c);
         imagejpeg($out, "$data/profils/" . hash('sha256', $e) . '.jpg', 85);
+        // Nouvelle tête après vérification : la rédaction recontrôle que c'est bien la même personne
+        if (($contributeurs[$e]['identite']['statut'] ?? '') === 'verifiee') { $contributeurs[$e]['identite']['statut'] = 'a_verifier'; $contributeurs[$e]['identite']['note'] = 'Photo de profil changée après vérification'; }
     }
     ecrire("$data/contributeurs.json", $contributeurs);
     sortie(['ok' => true] + stats($e, $contributeurs[$e]));
@@ -680,6 +726,7 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
         // Profil complet obligatoire : photo (petit rond sous chaque article) et courte bio
         if (!is_file("$data/profils/" . hash('sha256', $email) . '.jpg')) $manque[] = 'ta photo de profil (onglet « Mon profil »), elle s\'affiche avec ta signature sous chaque article';
         if (mb_strlen(trim((string) ($contributeurs[$email]['profil']['bio'] ?? ''))) < 20) $manque[] = 'une courte bio dans « Mon profil » (qui tu es, ce que tu suis)';
+        if (identite($email, $contributeurs[$email])['statut'] === 'aucune') $manque[] = 'ta vérification d\'identité (onglet « Mon profil » : un selfie avec ton code)';
         if (($_POST['engagement'] ?? '') !== '1') $manque[] = 'cocher la case « Je certifie être l\'auteur… »';
         if ($manque) sortie(['ok' => false, 'message' => 'Il manque : ' . implode(', ', $manque) . '.'], 422);
         // Engagement du contributeur et données d'identification de l'envoi (conservées 1 an, obligation légale de l'hébergeur de contenus)

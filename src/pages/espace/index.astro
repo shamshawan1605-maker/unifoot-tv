@@ -78,7 +78,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         </div>
         <div class="es__panneau" data-panneau="contributeurs" hidden>
           <p class="es__cand-astuce">Tous les contributeurs validés : leurs articles, leurs vues et leur cagnotte. « Voir son espace » te montre exactement ce qu'il voit.</p>
-          <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
+          <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th>Identité</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
           <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
         </div>
         <div class="es__panneau" data-panneau="mails" hidden>
@@ -160,6 +160,17 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <form class="ed pr">
             <p class="es__lead">C'est ta page auteur publique<span class="pr__dispo"> : <a class="pr__lien" href="#" target="_blank">voir ma page</a></span><span class="pr__bientot"> (elle sera en ligne dès ton premier article publié)</span>. Ton nom est cliquable sous chacun de tes articles.</p>
             <div class="pr__photo"><img alt="" class="pr__img" /><label class="btn ed__add">Changer ma photo<input type="file" accept="image/*" hidden /></label></div>
+            <div class="pr__id">
+              <h3>🪪 Vérification d'identité <small>(privée, vue seulement par la rédaction)</small></h3>
+              <p class="pr__id-etat"></p>
+              <ol>
+                <li>Écris ton code sur une feuille, à la main : <strong class="pr__code"></strong></li>
+                <li>Prends-toi en photo en tenant la feuille, <strong>visage bien visible</strong> (comme sur ta photo de profil).</li>
+                <li>Envoie la photo ici. La rédaction vérifie que c'est bien toi avant ton premier article publié.</li>
+              </ol>
+              <label class="btn ed__add">📷 Envoyer mon selfie de vérification<input type="file" accept="image/*" hidden class="pr__id-file" /></label>
+              <p class="es__cand-astuce">Pourquoi ? Pour que chaque article soit signé par une vraie personne, avec sa vraie tête. Cette photo n'est jamais publiée.</p>
+            </div>
             <label class="fld"><span>Ta bio (2 à 3 phrases : qui tu es, ce que tu suis)</span><textarea name="bio" rows="3" maxlength="400"></textarea></label>
             <label class="fld"><span>Ta région</span><input name="region" maxlength="80" /></label>
             <div class="ed__grid">
@@ -402,6 +413,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $<HTMLAnchorElement>('.pr__lien').href = `/auteurs/${pf.slug}/`;
     $('.pr__dispo').hidden = !(pf.articles > 0); $('.pr__bientot').hidden = pf.articles > 0;
     $<HTMLImageElement>('.pr__img').src = pf.photo ? `${api}?action=auteur_photo&slug=${pf.slug}&v=${Date.now()}` : '/brand/logo-480.png';
+    (window as any).__moi = d; window.dispatchEvent(new CustomEvent('uftv-moi', { detail: d }));
     prf.querySelectorAll<HTMLInputElement>('input, textarea, button').forEach((i) => (i.disabled = !!as));
     const cm = d.classement;
     $('.cl__moi').textContent = cm && cm.vues > 0 ? (cm.rang === 1 ? `Tu es 1er ce mois-ci avec ${nb(cm.vues)} vues. Garde ta place !` : `Tu es ${cm.rang}e sur ${cm.total} avec ${nb(cm.vues)} vues, à ${nb(cm.devant)} vues de la place au-dessus.`) : 'Publie un article ce mois-ci pour entrer dans le classement.';
@@ -600,6 +612,20 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const d = await post(o);
     const m = $('.pr__msg'); m.hidden = false; m.textContent = d.ok ? 'Profil enregistré. Ta page auteur est à jour.' : d.message || 'Erreur';
   });
+  const etatId = (i: any) => {
+    if (!i) return;
+    $('.pr__code').textContent = i.code;
+    const t: Record<string, string> = { verifiee: `✅ Identité vérifiée le ${date(i.verifie_le)}. Merci !`, a_verifier: '⏳ Selfie reçu : la rédaction va vérifier.', aucune: i.note ? `❌ À refaire : ${i.note}` : '⚠️ Pas encore faite : obligatoire avant d’envoyer ton premier article.' };
+    const e = $('.pr__id-etat'); e.textContent = t[i.statut] || ''; e.dataset.st = i.statut;
+  };
+  window.addEventListener('uftv-moi', (ev: any) => etatId(ev.detail?.identite));
+  etatId((window as any).__moi?.identite);
+  $<HTMLInputElement>('.pr__id-file').addEventListener('change', async (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
+    const d = await post({ action: 'identite_selfie' }, f);
+    const m = $('.pr__msg'); m.hidden = false; m.textContent = d.ok ? '✅ Selfie envoyé, la rédaction va vérifier.' : d.message || 'Erreur';
+    if (d.ok) etatId(d.identite);
+  });
   prf.querySelector<HTMLInputElement>('.pr__photo input')!.addEventListener('change', async (e) => {
     const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
     const d = await post({ action: 'profil_photo' }, f);
@@ -630,6 +656,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const d = await r.json();
     const s = await (await fetch(q({ action: 'soumissions' }))).json();
     nomsAdmin = s.noms || {};
+    contribsAdmin = d.contributeurs || {};
     const ents = (Object.entries(d.contributeurs || {}) as [string, any][]).filter(([e]) => !(d.admins || []).includes(e));
     const soums = s.soumissions || [];
     const nbPub = (e: string) => soums.filter((x: any) => x.email === e && x.statut === 'publie').length;
@@ -637,12 +664,15 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     ents.sort((x, y) => nbRel(y[0]) - nbRel(x[0]) || nbPub(y[0]) - nbPub(x[0]) || String(x[1].nom).localeCompare(String(y[1].nom)));
     $('.es__adm-contrib tbody').replaceChildren(...ents.map(([email, c]) => el('tr', {},
       el('td', {}, el('strong', { textContent: c.nom }), el('br'), el('small', { textContent: [c.profil?.region, email].filter(Boolean).join(' · ') })),
+      el('td', {}, celluleIdentite(email, c)),
       el('td', { className: 'num', textContent: String(nbPub(email)) }),
       el('td', { className: 'num', textContent: nbRel(email) ? '🔔 ' + nbRel(email) : '0' }),
       el('td', { className: 'num', textContent: nb(c.totaux.vues) }), el('td', { className: 'num', textContent: euros(c.solde) }),
       el('td', {}, el('button', { type: 'button', className: 'btn', textContent: 'Voir son espace', onclick: () => charger(email) })))));
     $('.es__adm-vide').hidden = ents.length > 0;
-    $('[data-n=contributeurs]').textContent = String(ents.length);
+    const nVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier').length;
+    $('[data-n=contributeurs]').textContent = nVerif ? `🪪 ${nVerif}` : String(ents.length);
+    $('[data-n=contributeurs]').classList.toggle('is-alerte', nVerif > 0);
     // Articles reçus, par étape
     const FS: [string, string, (x: any) => boolean][] = [
       ['relire', '🔔 À relire', (x) => ['envoye', 'en_relecture'].includes(x.statut)],
@@ -903,7 +933,37 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const r = await mpost({ action: 'message_ecrire', a: g('a'), sujet: g('sujet'), texte: g('texte') });
     if (!r.ok) return alert(r.message || 'Erreur'); alert('Message envoyé à ' + r.a); f.reset(); f.hidden = true; messagerie();
   });
+  // ---------- Vérification d'identité des contributeurs ----------
+  function celluleIdentite(email: string, c: any) {
+    const i = c.identite || { statut: 'aucune' };
+    const box = el('div', { className: 'idv' });
+    const lab: Record<string, string> = { verifiee: `✅ Vérifiée${i.methode ? ' (' + i.methode + ')' : ''}`, a_verifier: '⏳ Selfie à vérifier', aucune: '⚠️ Pas encore faite' };
+    box.append(el('span', { className: 'es__badge es__badge--' + (i.statut === 'verifiee' ? 'publie' : i.statut === 'a_verifier' ? 'alerte' : 'brouillon'), textContent: lab[i.statut] || i.statut }));
+    if (i.note && i.statut !== 'verifiee') box.append(el('small', { textContent: ' ' + i.note }));
+    if (i.statut === 'verifiee') return box;
+    const zone = el('div', { className: 'idv__zone', hidden: true });
+    const decider = async (decision: string) => {
+      let note = '';
+      if (decision === 'refusee') { note = prompt('Pourquoi ? (envoyé au contributeur)', 'Le visage ne correspond pas à ta photo de profil, ou le code n’est pas lisible') || ''; if (!note) return; }
+      if (decision === 'appel' && !confirm(`Tu as vu ${c.nom} en appel vidéo et c'est bien la personne de la photo de profil ?`)) return;
+      const r = await mpost({ action: 'identite_decision', email, decision, note });
+      if (!r.ok) return alert(r.message || 'Erreur'); admin();
+    };
+    if (i.statut === 'a_verifier') {
+      zone.append(el('p', { className: 'es__cand-astuce', textContent: `Compare les deux visages, et vérifie que la feuille porte bien le code ${i.code}.` }),
+        el('div', { className: 'idv__photos' },
+          el('figure', {}, el('img', { src: `${api}?action=auteur_photo&slug=${encodeURIComponent(c.profil?.slug || '')}&v=${Date.now()}`, alt: 'Photo de profil' }), el('figcaption', { textContent: 'Photo de profil (publique)' })),
+          el('figure', {}, el('a', { href: q({ action: 'identite_voir', email }), target: '_blank' }, el('img', { src: q({ action: 'identite_voir', email }) + '&v=' + Date.now(), alt: 'Selfie de vérification' })), el('figcaption', { textContent: `Selfie avec le code ${i.code}` }))),
+        el('div', { className: 'es__soum-act' },
+          el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✅ C’est bien lui', onclick: () => decider('verifiee') }),
+          el('button', { type: 'button', className: 'btn', textContent: '❌ Refuser', onclick: () => decider('refusee') })));
+    }
+    zone.append(el('button', { type: 'button', className: 'btn', textContent: '📞 Vérifié par appel vidéo', onclick: () => decider('appel') }));
+    box.append(el('button', { type: 'button', className: 'es__cand-lien idv__ouvrir', textContent: i.statut === 'a_verifier' ? '🔍 Vérifier' : 'Options', onclick: () => { zone.hidden = !zone.hidden; } }), zone);
+    return box;
+  }
   let lu: any = null;
+  let contribsAdmin: Record<string, any> = {};
   let nomsAdmin: Record<string, string> = {};
   function lire(x: any) {
     lu = x;
@@ -923,8 +983,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const phrases = String((x.titre || '') + '. ' + (x.chapo || '') + '. ' + (x.texte || '')).replace(/\n+/g, ' ').split(/(?<=[.!?…])\s+/).filter((ph) => mots.test(ph));
     const al = $('.lc__alerte'); al.hidden = !phrases.length;
     al.replaceChildren(el('strong', { textContent: `🚩 ${phrases.length} passage${phrases.length > 1 ? 's' : ''} sensible${phrases.length > 1 ? 's' : ''} à relire de près (accusation, justice, insulte, violence, mineur, coordonnées…) : c'est toi qui es responsable de ce qui est publié.` }), el('ul', {}, ...phrases.slice(0, 12).map((ph) => el('li', { textContent: ph.slice(0, 300) }))));
+    const idA = contribsAdmin[x.email]?.identite;
     const eg = (x.engagements || []).slice(-1)[0];
-    $('.lc__engage').textContent = eg ? `🖊️ Le contributeur a certifié être l'auteur et a engagé sa responsabilité le ${date(eg.date)} (envoi enregistré).` : (['envoye', 'en_relecture'].includes(x.statut) ? '⚠️ Article envoyé avant la nouvelle règle : pas d’engagement signé du contributeur.' : '');
+    $('.lc__engage').textContent = (idA ? (idA.statut === 'verifiee' ? '🪪 Identité vérifiée. ' : '🪪 ⚠️ Identité PAS encore vérifiée : impossible de publier avant (onglet Contributeurs). ') : '') + (eg ? `🖊️ Le contributeur a certifié être l'auteur et a engagé sa responsabilité le ${date(eg.date)} (envoi enregistré).` : (['envoye', 'en_relecture'].includes(x.statut) ? '⚠️ Article envoyé avant la nouvelle règle : pas d’engagement signé du contributeur.' : ''));
     const f = $<HTMLFormElement>('.es__decision');
     (f.elements.namedItem('retour') as HTMLTextAreaElement).value = x.retour_prepare && ['envoye', 'en_relecture'].includes(x.statut) ? x.retour_prepare : (x.retour || '');
     (f.elements.namedItem('lien') as HTMLInputElement).value = x.lien || '';
@@ -1200,6 +1261,19 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__onglet-n:not(:empty) { background: #ff7a1a; color: #fff; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.8em; }
   .es__onglet-n[data-n=contributeurs]:not(:empty) { background: #e3e6ec; color: #0b1230; }
   .es__soum-meta { color: #555; }
+  .es__onglet-n.is-alerte { background: #ff7a1a !important; color: #fff !important; }
+  .idv { display: grid; gap: 0.35rem; min-width: 180px; }
+  .idv__ouvrir { border: 0; cursor: pointer; font: inherit; font-size: var(--t-s); font-weight: 700; justify-self: start; }
+  .idv__zone { display: grid; gap: 0.5rem; padding: 0.6rem; border-radius: var(--r-s); background: #f6f7fa; }
+  .idv__photos { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .idv__photos figure { margin: 0; display: grid; gap: 0.25rem; }
+  .idv__photos img { width: 150px; height: 150px; object-fit: cover; border-radius: var(--r-s); background: #ddd; }
+  .idv__photos figcaption { font-size: 0.75rem; color: #555; max-width: 150px; }
+  .pr__id { padding: 1rem; border-radius: var(--r-m); background: #fff6e5; border: 1px solid #f3d49a; }
+  .pr__id h3 { margin: 0 0 0.4rem; } .pr__id h3 small { font-weight: 500; color: #555; }
+  .pr__id ol { margin: 0.5rem 0; padding-left: 1.2rem; line-height: 1.6; }
+  .pr__code { font-size: 1.15rem; letter-spacing: 0.08em; }
+  .pr__id-etat { margin: 0; font-weight: 700; }
   .ed__charte { padding: 0.8rem 1rem; border-radius: var(--r-m); background: #eef9f7; border: 1px solid #bfe9e3; }
   .ed__charte summary { cursor: pointer; font-weight: 800; color: #0b4a45; }
   .ed__charte ul { margin: 0.6rem 0; padding-left: 0; list-style: none; display: grid; gap: 0.45rem; line-height: 1.5; }
