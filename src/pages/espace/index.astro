@@ -187,9 +187,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <header class="vx vx--moi">
           <div class="es__head vx__ligne">
             <div class="vx__licence">
-              <img class="vx__photo" alt="" />
+              <img class="vx__photo" alt="" /><span class="vx__init" aria-hidden="true" hidden></span>
               <div>
-                <p class="vx__role">Correspondant UNIFOOT TV</p>
+                <p class="vx__role vx__role-moi">Correspondant UNIFOOT TV</p>
                 <h1 class="vx__h1">Salut <span data-k="nom"></span></h1>
                 <p class="vx__meta"><span class="vx__statut"></span><span class="vx__palier" data-k="palier"></span></p>
               </div>
@@ -503,7 +503,10 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $<HTMLAnchorElement>('.pr__lien').href = `/auteurs/${pf.slug}/`;
     $('.pr__dispo').hidden = !(pf.articles > 0); $('.pr__bientot').hidden = pf.articles > 0;
     $<HTMLImageElement>('.pr__img').src = pf.photo ? `${api}?action=auteur_photo&slug=${pf.slug}&v=${Date.now()}` : '/brand/logo-480.png';
-    $<HTMLImageElement>('.vx__photo').src = $<HTMLImageElement>('.pr__img').src;
+    { const ph = $<HTMLImageElement>('.vx__photo'), ini = $('.vx__init');
+      const src = redac ? '/equipe/shamsh.webp' : pf.photo ? $<HTMLImageElement>('.pr__img').src : '';
+      ph.hidden = !src; if (src) ph.src = src; ini.hidden = !!src; ini.textContent = String(d.nom || '?').trim().charAt(0).toUpperCase();
+      $('.vx__role-moi').textContent = redac ? 'Fondateur d’UNIFOOT TV' : 'Correspondant UNIFOOT TV'; }
     { const st = (d.identite || {}).statut; const vs = $('.vx__statut'); vs.textContent = st === 'verifiee' ? '✅ Identité vérifiée' : st === 'a_verifier' ? '⏳ Vérification en cours' : '⚠️ Identité à vérifier'; vs.className = 'vx__statut' + (st === 'verifiee' ? ' is-ok' : ''); }
     $('.vx__score').classList.toggle('es__cache', redac); $('.vx__meta').classList.toggle('es__cache', redac);
     (window as any).__moi = d; window.dispatchEvent(new CustomEvent('uftv-moi', { detail: d }));
@@ -789,7 +792,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
     const d = await post({ action: 'profil_photo' }, f);
     const m = $('.pr__msg'); m.hidden = false; m.textContent = d.ok ? 'Photo mise à jour.' : d.message || 'Erreur';
-    if (d.ok) { $<HTMLImageElement>('.pr__img').src = `${api}?action=auteur_photo&slug=${d.profil.slug}&v=${Date.now()}`; $<HTMLImageElement>('.vx__photo').src = $<HTMLImageElement>('.pr__img').src; }
+    if (d.ok) { $<HTMLImageElement>('.pr__img').src = `${api}?action=auteur_photo&slug=${d.profil.slug}&v=${Date.now()}`; $<HTMLImageElement>('.vx__photo').src = $<HTMLImageElement>('.pr__img').src; $('.vx__photo').hidden = false; $('.vx__init').hidden = true; }
   });
 
   // ---------- Mot de passe ----------
@@ -1931,4 +1934,5 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .or__douteux b { color: #6b4400; }
   .es__soum-act, .es__btns { align-items: center; }
   .es__soum-act .btn, .es__btns .btn { min-height: 2.75rem; }
+  .vx__init { display: grid; place-items: center; width: clamp(72px, 12vw, 104px); aspect-ratio: 1; border-radius: 50%; flex: none; background: var(--vx-turq); color: var(--vx-nuit); font-family: var(--vx-score); font-weight: 900; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); box-shadow: 0 0 0 6px rgba(34, 195, 211, 0.15); }
 </style>
