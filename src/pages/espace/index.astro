@@ -134,6 +134,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <button class="btn" type="button" data-st="refuse">❌ Refuser</button>
             <button class="btn" type="button" data-st="en_relecture">⏸️ Mettre de côté</button>
             <button class="btn" type="button" data-st="retire">🗑️ Retirer du site</button>
+            <button class="btn lc__suppr" type="button">🗑️ Supprimer définitivement</button>
           </div>
           <p class="es__msg es__dec-msg" role="status" hidden></p>
         </form>
@@ -989,6 +990,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const f = $<HTMLFormElement>('.es__decision');
     (f.elements.namedItem('retour') as HTMLTextAreaElement).value = x.retour_prepare && ['envoye', 'en_relecture'].includes(x.statut) ? x.retour_prepare : (x.retour || '');
     (f.elements.namedItem('lien') as HTMLInputElement).value = x.lien || '';
+    ($('.lc__suppr') as HTMLButtonElement).hidden = ['valide', 'publie'].includes(x.statut);
     f.querySelectorAll<HTMLButtonElement>('[data-st]').forEach((bt) => { bt.hidden = x.statut === 'publie' ? bt.dataset.st !== 'retire' : x.statut === 'retire' ? true : bt.dataset.st === 'retire'; });
     $('.es__dec-msg').hidden = true;
     show('lecture');
@@ -1006,6 +1008,11 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const fd = new FormData(); if (cle) fd.append('k', cle); fd.append('action', 'soum_photo'); fd.append('id', lu.id); fd.append('credit', credit); fd.append('photo', fi);
     const r = await (await fetch(api, { method: 'POST', body: fd, credentials: 'same-origin' })).json().catch(() => ({ ok: false }));
     if (!r.ok) return alert(r.message || 'Erreur'); lire(r.soumission);
+  });
+  $('.lc__suppr').addEventListener('click', async () => {
+    if (!confirm(`Supprimer définitivement « ${lu.titre || 'Sans titre'} » ? Ça ne peut pas être annulé.`)) return;
+    const r = await mpost({ action: 'soum_supprimer', id: lu.id });
+    if (!r.ok) return alert(r.message || 'Erreur'); admin();
   });
   document.querySelectorAll<HTMLButtonElement>('.es__decision [data-st]').forEach((b) => b.addEventListener('click', async () => {
     const st = b.dataset.st!;

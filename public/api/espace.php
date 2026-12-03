@@ -171,7 +171,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 // Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
 if ($admin) require __DIR__ . '/messages.inc.php';
@@ -259,6 +259,16 @@ if ($admin && $action === 'soum_photo_suppr') {
     $f = basename((string) ($_POST['f'] ?? ''));
     $x['photos'] = array_values(array_filter($x['photos'] ?? [], fn($p) => $p['f'] !== $f));
     ecrire("$data/soumissions/{$x['id']}.json", $x); sortie(['ok' => true, 'soumission' => $x]);
+}
+// Suppression définitive d'un article non publié (test, refusé, brouillon abandonné)
+if ($admin && $action === 'soum_supprimer' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $x = soumission((string) ($_POST['id'] ?? ''));
+    if (!$x) sortie(['ok' => false, 'message' => 'article introuvable'], 404);
+    if (in_array($x['statut'], ['valide', 'publie'], true)) sortie(['ok' => false, 'message' => 'Article en ligne : utilise « Retirer du site » d\'abord'], 409);
+    foreach (glob("$data/soumissions/{$x['id']}/*") ?: [] as $f) @unlink($f);
+    @rmdir("$data/soumissions/{$x['id']}");
+    @unlink("$data/soumissions/{$x['id']}.json");
+    sortie(['ok' => true]);
 }
 // Vérification d'identité des contributeurs (admin)
 if ($admin && $action === 'identite_voir') {
