@@ -837,7 +837,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.es__adm-vide').hidden = ents.length > 0;
     $('.att__n').textContent = `(${attE.length})`; ($('.att') as HTMLElement).hidden = !attE.length;
     $('.eq__n').textContent = `(${okE.length})`; $('.eq__vide').hidden = okE.length > 0;
-    const nomRegion = (r: string) => { const s = String(r || '').trim(); if (!s) return 'Région non renseignée'; return s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, (m) => m.toUpperCase()); };
+    const nomRegion = (r: string) => { const s = String(r || '').trim(); if (!s) return 'Région non renseignée'; if (/^[A-Z]{2,5}$/.test(s)) return s; return s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, (m) => m.toUpperCase()).replace(/\b(Et|De|Du|Des|La|Le|Les)\b/g, (m, _x, i) => (i ? m.toLowerCase() : m)); };
     const parRegion: Record<string, [string, any][]> = {};
     okE.forEach((x) => { (parRegion[nomRegion(x[1].profil?.region)] ||= []).push(x); });
     const regions = Object.keys(parRegion).sort((a, b) => (a === 'Région non renseignée' ? 1 : b === 'Région non renseignée' ? -1 : a.localeCompare(b, 'fr')));
