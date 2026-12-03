@@ -1003,8 +1003,11 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       if (x.email && mailOk && fil(x)) {
         const box = el('div', { className: 'es__mail-fil' });
         const f = fil(x);
-        if (aRep(x)) { li.append(el('p', { className: 'es__cand-astuce', textContent: `💬 ${x.nom || 'Cette personne'} t’a répondu le ${date(f.dernier)} :` }), box); filMail(x.email, box); }
-        else { const bt = el('button', { type: 'button', className: 'es__cand-lien es__mail-voir', textContent: `📬 Voir nos échanges par mail (${f.nb} reçu${f.nb > 1 ? 's' : ''})` }); bt.onclick = async () => { bt.disabled = true; bt.textContent = '⏳ Chargement…'; await filMail(x.email, box); bt.remove(); }; li.append(bt, box); }
+        const autres = cands.filter((c2: any) => c2 !== x && String(c2.email || '').toLowerCase().trim() === String(x.email).toLowerCase().trim());
+        const noteAutres = autres.length ? ` (attention : ${x.nom || 'cette personne'} a fait ${autres.length + 1} demandes, ces mails peuvent concerner une autre : ${autres.map((c2: any) => TYPES[c2.type || 'contributeur'] || c2.type).join(', ')})` : '';
+        if (autres.length) li.querySelector('.es__soum-top')?.append(el('span', { className: 'es__badge es__badge--a_corriger', textContent: `👥 ${autres.length + 1} demandes de cette personne` }));
+        if (aRep(x)) { li.append(el('p', { className: 'es__cand-astuce', textContent: `💬 ${x.nom || 'Cette personne'} t’a répondu le ${date(f.dernier)}${noteAutres} :` }), box); filMail(x.email, box); }
+        else { const bt = el('button', { type: 'button', className: 'es__cand-lien es__mail-voir', textContent: `📬 Voir nos échanges par mail (${f.nb} reçu${f.nb > 1 ? 's' : ''}${autres.length ? ', toutes ses demandes' : ''})` }); bt.onclick = async () => { bt.disabled = true; bt.textContent = '⏳ Chargement…'; await filMail(x.email, box); bt.remove(); }; li.append(bt, box); }
       }
       const post = async (params: Record<string, string>) => {
         const fd = new FormData(); if (cle) fd.append('k', cle); Object.entries(params).forEach(([k, v]) => fd.append(k, v));
