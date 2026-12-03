@@ -674,7 +674,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   async function verifierOrtho(form: HTMLFormElement, zone: HTMLElement, onFini?: () => void): Promise<number> {
     zone.hidden = false; zone.replaceChildren(el('p', { className: 'or__etat', textContent: '🔤 Vérification de l’orthographe…' }));
     const champs = ['titre', 'chapo', 'texte'].map((n) => form.elements.namedItem(n) as HTMLTextAreaElement).filter((c) => c && c.value.trim());
-    const fautes: { c: HTMLTextAreaElement; o: number; l: number; mot: string; prop: string; msg: string }[] = [];
+    const fautes: { c: HTMLTextAreaElement; o: number; l: number; mot: string; prop: string; msg: string; sure: boolean }[] = [];
+    const dist = (a: string, b: string) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
     try {
       for (const c of champs) {
         const r = await fetch('https://api.languagetool.org/v2/check', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ text: c.value, language: 'fr', level: 'default' }) });
@@ -687,7 +688,10 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           if (!mot.trim() || mot === prop) continue;
           if (m.rule?.issueType === 'misspelling' && /^[A-ZÀ-Ö]/.test(mot) && m.offset > 0) continue; // noms propres
           if (/^\s+$/.test(prop) || /^[\s  ]+$/.test(mot)) continue; // espaces fines : gérées par le site
-          fautes.push({ c, o: m.offset, l: m.length, mot, prop, msg: m.message || '' });
+          if (/\d/.test(mot) || /…|\.\.\./.test(mot + prop) || /ordinal|apostrophe|guillemet|espace/i.test(m.message || '')) continue; // 6e, 32es, points de suspension : le site s'en occupe
+          // « Sûre » (cochée d'office) : une faute de frappe sur un mot en minuscules, avec une correction très proche (accent, lettre oubliée…)
+          const sure = m.rule?.issueType === 'misspelling' && !/\s/.test(mot) && dist(mot.toLowerCase(), prop.toLowerCase()) <= 2 && mot.length > 3;
+          fautes.push({ c, o: m.offset, l: m.length, mot, prop, msg: m.message || '', sure });
         }
       }
     } catch {
@@ -696,10 +700,10 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     }
     if (!fautes.length) { zone.replaceChildren(el('p', { className: 'or__etat or__etat--ok', textContent: '✅ Aucune faute trouvée.' })); setTimeout(() => (zone.hidden = true), 4000); onFini?.(); return 0; }
     const cases = fautes.map((f) => {
-      const cb = el('input', { type: 'checkbox', checked: true }) as HTMLInputElement;
+      const cb = el('input', { type: 'checkbox', checked: f.sure }) as HTMLInputElement;
       const debut = Math.max(0, f.c.value.lastIndexOf(' ', Math.max(0, f.o - 25)));
       const ctx = f.c.value.slice(debut, f.o).trimStart();
-      return { f, cb, li: el('li', {}, el('label', {}, cb, el('span', { className: 'or__ligne' }, el('span', { className: 'or__ctx', textContent: ctx ? '…' + ctx : '' }), el('s', { textContent: f.mot }), el('b', { textContent: f.prop })), el('small', { textContent: f.msg }))) };
+      return { f, cb, li: el('li', { className: f.sure ? '' : 'or__douteux' }, el('label', {}, cb, el('span', { className: 'or__ligne' }, el('span', { className: 'or__ctx', textContent: ctx ? '…' + ctx : '' }), el('s', { textContent: f.mot }), el('b', { textContent: f.prop })), el('small', { textContent: f.msg }))) };
     });
     const appliquer = () => {
       const parChamp = new Map<HTMLTextAreaElement, typeof fautes>();
@@ -710,8 +714,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       onFini?.();
     };
     zone.replaceChildren(
-      el('p', { className: 'or__titre', textContent: `🔤 ${fautes.length} faute${fautes.length > 1 ? 's' : ''} possible${fautes.length > 1 ? 's' : ''} trouvée${fautes.length > 1 ? 's' : ''}. Décoche celles qui sont voulues (un nom, un surnom…).` }),
-      el('ul', { className: 'or__liste' }, ...cases.map((x) => x.li)),
+      el('p', { className: 'or__titre', textContent: (() => { const s = cases.filter((x) => x.f.sure).length, d = cases.length - s; return `🔤 ${s} faute${s > 1 ? 's' : ''} à corriger (cochée${s > 1 ? 's' : ''}).` + (d ? ` Plus ${d} remarque${d > 1 ? 's' : ''} à vérifier toi-même, pas cochée${d > 1 ? 's' : ''} : le correcteur se trompe parfois.` : ''); })() }),
+      el('ul', { className: 'or__liste' }, ...cases.sort((x, y) => Number(y.f.sure) - Number(x.f.sure)).map((x) => x.li)),
       el('div', { className: 'es__soum-act' },
         el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✅ Corriger les fautes cochées', onclick: appliquer }),
         el('button', { type: 'button', className: 'btn', textContent: 'Fermer', onclick: () => { zone.hidden = true; } })));
@@ -1921,6 +1925,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .or__liste b::before { content: '→ '; color: var(--vx-gris); font-weight: 400; }
   .or__liste small { color: var(--vx-gris); font-size: 0.78rem; }
   .ed__ortho { margin-left: 0.25rem; }
+  .or__douteux label { background: #fafbfd; border-style: dashed; }
+  .or__douteux b { color: #6b4400; }
   .es__soum-act, .es__btns { align-items: center; }
   .es__soum-act .btn, .es__btns .btn { min-height: 2.75rem; }
 </style>
