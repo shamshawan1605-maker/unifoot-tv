@@ -841,18 +841,29 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const parRegion: Record<string, [string, any][]> = {};
     okE.forEach((x) => { (parRegion[nomRegion(x[1].profil?.region)] ||= []).push(x); });
     const regions = Object.keys(parRegion).sort((a, b) => (a === 'Région non renseignée' ? 1 : b === 'Région non renseignée' ? -1 : a.localeCompare(b, 'fr')));
-    $('.eq__regions').replaceChildren(...regions.map((r) => el('div', { className: 'eq__region' },
-      el('h3', { textContent: `📍 ${r} (${parRegion[r].length})` }),
-      el('div', { className: 'eq__grille' }, ...parRegion[r].sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom), 'fr')).map(([email, c]) => el('article', { className: 'eq__carte' },
-        el('img', { className: 'eq__photo', src: `${api}?action=auteur_photo&slug=${encodeURIComponent(c.profil?.slug || '')}`, alt: '', loading: 'lazy' }),
-        el('div', { className: 'eq__infos' },
-          el('strong', { textContent: c.nom }),
-          el('small', { textContent: email }),
-          c.profil?.bio ? el('p', { className: 'eq__bio', textContent: c.profil.bio }) : el('span'),
-          el('p', { className: 'eq__chiffres', textContent: `🟢 ${nbPub(email)} publié${nbPub(email) > 1 ? 's' : ''}${nbRel(email) ? ' · 🔔 ' + nbRel(email) + ' à relire' : ''} · 👁 ${nb(c.totaux.vues)} vues · 💰 ${euros(c.solde)}` }),
-          el('div', { className: 'eq__act' },
-            el('button', { type: 'button', className: 'es__cand-lien', textContent: 'Voir son espace', onclick: () => charger(email) }),
-            el('a', { className: 'es__cand-lien', href: `mailto:${email}`, textContent: '✉️ Lui écrire' })))))))));
+    const carteEq = ([email, c]: [string, any], r: string) => el('article', { className: 'eq__carte' },
+      el('div', { className: 'eq__haut' },
+        c.profil?.photo ? el('img', { className: 'eq__photo', src: `${api}?action=auteur_photo&slug=${encodeURIComponent(c.profil?.slug || '')}`, alt: '', loading: 'lazy' }) : el('span', { className: 'eq__photo eq__photo--vide', textContent: String(c.nom || '?').trim().charAt(0).toUpperCase() }),
+        el('div', { className: 'eq__id' }, el('strong', { textContent: c.nom }), el('span', { className: 'eq__lieu', textContent: '📍 ' + r }))),
+      el('p', { className: 'eq__bio', textContent: c.profil?.bio || 'Pas encore de bio.' }),
+      el('dl', { className: 'eq__stats' },
+        el('div', {}, el('dt', { textContent: 'Publiés' }), el('dd', { textContent: String(nbPub(email)) })),
+        el('div', { className: nbRel(email) ? 'is-alerte' : '' }, el('dt', { textContent: 'À relire' }), el('dd', { textContent: String(nbRel(email)) })),
+        el('div', {}, el('dt', { textContent: 'Vues' }), el('dd', { textContent: nb(c.totaux.vues) })),
+        el('div', {}, el('dt', { textContent: 'Cagnotte' }), el('dd', { textContent: euros(c.solde) }))),
+      el('div', { className: 'eq__act' },
+        el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Voir son espace', onclick: () => charger(email) }),
+        el('a', { className: 'btn', href: `mailto:${email}`, textContent: 'Lui écrire' })));
+    const tous = regions.flatMap((r) => parRegion[r].sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom), 'fr')).map((x) => [x, r] as [[string, any], string]));
+    const grille = el('div', { className: 'eq__grille' });
+    const montrerRegion = (rf: string) => {
+      grille.replaceChildren(...tous.filter(([, r]) => !rf || r === rf).map(([x, r]) => carteEq(x, r)));
+      chipsR.querySelectorAll<HTMLElement>('.es__chip').forEach((ch) => ch.classList.toggle('is-on', ch.dataset.r === rf));
+    };
+    const chipsR = el('div', { className: 'es__cand-chips eq__chips' },
+      ...[['', `Toutes les régions ${tous.length}`], ...regions.map((r) => [r, `${r} ${parRegion[r].length}`])].map(([rv, lab]) => { const ch = el('button', { type: 'button', className: 'es__chip', textContent: lab, onclick: () => montrerRegion(rv) }); ch.dataset.r = rv; return ch; }));
+    $('.eq__regions').replaceChildren(chipsR, grille);
+    montrerRegion('');
     carteContributeurs(ents);
     const aVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier');
     $('.sv').hidden = !aVerif.length; $('.sv__n').textContent = `(${aVerif.length})`;
@@ -1935,4 +1946,25 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__soum-act, .es__btns { align-items: center; }
   .es__soum-act .btn, .es__btns .btn { min-height: 2.75rem; }
   .vx__init { display: grid; place-items: center; width: clamp(72px, 12vw, 104px); aspect-ratio: 1; border-radius: 50%; flex: none; background: var(--vx-turq); color: var(--vx-nuit); font-family: var(--vx-score); font-weight: 900; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); box-shadow: 0 0 0 6px rgba(34, 195, 211, 0.15); }
+
+  /* Mon équipe : cartes de même hauteur, boutons en bas */
+  .eq__regions { display: block; }
+  .eq__chips { margin-bottom: 0.9rem; }
+  .eq__grille { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); align-items: stretch; }
+  .eq__carte { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.1rem; background: var(--vx-carte); border: 1px solid var(--vx-trait); border-radius: var(--vx-r2); }
+  .eq__haut { display: flex; gap: 0.8rem; align-items: center; }
+  .eq__photo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--vx-turq); background: var(--vx-craie); }
+  .eq__photo--vide { display: grid; place-items: center; background: var(--vx-turq); color: var(--vx-nuit); font-family: var(--vx-score); font-weight: 900; font-size: 1.8rem; }
+  .eq__id { display: grid; gap: 0.15rem; min-width: 0; }
+  .eq__id strong { font-size: 1.12rem; line-height: 1.2; }
+  .eq__lieu { font-size: 0.82rem; font-weight: 600; color: var(--vx-gris); }
+  .eq__bio { margin: 0; font-size: 0.88rem; line-height: 1.45; color: #3d4363; min-height: 2.9em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .eq__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin: 0; margin-top: auto; }
+  .eq__stats div { display: flex; flex-direction: column-reverse; gap: 0.1rem; padding: 0.45rem 0.3rem; border-radius: var(--vx-r3); background: var(--vx-craie); text-align: center; }
+  .eq__stats dd { margin: 0; font-family: var(--vx-score); font-weight: 800; font-size: 1.35rem; line-height: 1; color: var(--vx-encre); white-space: nowrap; }
+  .eq__stats dt { font-size: 0.68rem; font-weight: 700; color: var(--vx-gris); }
+  .eq__stats .is-alerte { background: #fff1e2; }
+  .eq__stats .is-alerte dd { color: #c25a00; }
+  .eq__act { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; }
+  .eq__act .btn { min-height: 2.5rem; padding: 0.5rem 0.6rem; font-size: 0.86rem; width: 100%; }
 </style>
