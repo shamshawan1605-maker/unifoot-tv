@@ -171,7 +171,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 // Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
 if ($admin) require __DIR__ . '/messages.inc.php';
@@ -270,6 +270,14 @@ if ($admin && $action === 'soum_supprimer' && ($_SERVER['REQUEST_METHOD'] ?? '')
     @rmdir("$data/soumissions/{$x['id']}");
     @unlink("$data/soumissions/{$x['id']}.json");
     sortie(['ok' => true]);
+}
+// Jeton de dépôt d'images (2 h) : permet d'envoyer les images des actus (faites sur Grok) directement sur le serveur
+if ($admin && $action === 'jeton_depot') {
+    $j = bin2hex(random_bytes(16));
+    $l = array_filter(lire("$data/depot_jetons.json"), fn($exp) => $exp > time());
+    $l[hash('sha256', $j)] = time() + 7200;
+    ecrire("$data/depot_jetons.json", $l);
+    sortie(['ok' => true, 'jeton' => $j]);
 }
 // Vérification d'identité des contributeurs (admin)
 if ($admin && $action === 'identite_voir') {
@@ -466,6 +474,26 @@ elseif ($admin) {
 }
 
 // ===== Classement du mois (public : noms, région et vues ; l'e-mail n'est jamais renvoyé) =====
+// ===== Images des actus déposées avec un jeton (puis récupérées par la mise en ligne automatique) =====
+if ($action === 'depot_image' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    header('Access-Control-Allow-Origin: *');
+    $l = lire("$data/depot_jetons.json");
+    if (($l[hash('sha256', (string) ($_POST['t'] ?? ''))] ?? 0) < time()) sortie(['ok' => false], 403);
+    $nom = preg_replace('/[^a-z0-9-]/', '', strtolower((string) ($_POST['nom'] ?? '')));
+    $f = $_FILES['image'] ?? null;
+    if ($nom === '' || !$f || ($f['error'] ?? 1) !== UPLOAD_ERR_OK || $f['size'] > PHOTO_MAX_OCTETS) sortie(['ok' => false], 422);
+    $img = @imagecreatefromstring((string) file_get_contents($f['tmp_name']));
+    if (!$img) sortie(['ok' => false], 415);
+    if (!is_dir("$data/depot")) @mkdir("$data/depot", 0750, true);
+    imagejpeg($img, "$data/depot/$nom.jpg", 92);
+    sortie(['ok' => true, 'nom' => $nom]);
+}
+if ($action === 'depot_voir') {
+    $nom = preg_replace('/[^a-z0-9-]/', '', strtolower((string) ($_GET['nom'] ?? '')));
+    $c = "$data/depot/$nom.jpg";
+    if ($nom === '' || !is_file($c)) sortie(['ok' => false], 404);
+    header('Content-Type: image/jpeg'); header('Content-Length: ' . filesize($c)); readfile($c); exit;
+}
 // ===== Mise en ligne automatique des articles validés (appelé par GitHub, toutes les 15 min) =====
 // Le contenu d'un article validé est destiné à être public : pas de secret ici, et jamais d'e-mail renvoyé.
 if ($action === 'a_publier') {

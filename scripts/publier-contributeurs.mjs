@@ -3,7 +3,7 @@
 // 2. écrit src/content/actualites/<slug>.md + la photo (public/actualites/<slug>.webp)
 // 3. sortie GitHub « nouveaux=true » si des articles ont été ajoutés (le workflow construit, enregistre et met en ligne)
 // Après la mise en ligne, le workflow appelle « confirmer » pour chaque id (statut publié + mail au contributeur).
-import { writeFile, access, mkdir, appendFile, rm } from 'node:fs/promises';
+import { writeFile, access, mkdir, appendFile, rm, readdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const API = 'https://unifoottv.fr/api/espace.php';
@@ -62,6 +62,19 @@ for (const a of d.retirer || []) {
   retires.push(a.id);
   console.log('Article retiré :', slug);
 }
+// Images des actus de la rédaction déposées sur le serveur (faites sur Grok) : on les récupère si elles manquent
+let images = 0;
+for (const f of await readdir('src/content/actualites')) {
+  if (!f.endsWith('.md')) continue;
+  const m = (await readFile(`src/content/actualites/${f}`, 'utf8')).match(/^image:\s*\/actualites\/([a-z0-9-]+)\.webp\s*$/m);
+  if (!m || (await existe(`public/actualites/${m[1]}.webp`))) continue;
+  try {
+    const r2 = await fetch(`${API}?action=depot_voir&nom=${m[1]}`);
+    if (!r2.ok) continue;
+    await sharp(Buffer.from(await r2.arrayBuffer())).resize(1600, 900, { fit: 'cover' }).webp({ quality: 82 }).toFile(`public/actualites/${m[1]}.webp`);
+    images++; console.log('Image récupérée :', m[1]);
+  } catch (e) { console.log('image impossible', m[1], e.message); }
+}
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `retires=${retires.join(',')}\n`);
-if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `ids=${ids.join(',')}\nnouveaux=${ids.length || retires.length ? 'true' : 'false'}\n`);
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `ids=${ids.join(',')}\nnouveaux=${ids.length || retires.length || images ? 'true' : 'false'}\n`);
 console.log(ids.length ? `${ids.length} article(s) à mettre en ligne` : 'Aucun article validé en attente');
