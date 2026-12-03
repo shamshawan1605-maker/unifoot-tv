@@ -112,7 +112,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <section class="ca" aria-label="Classement des contributeurs">
             <div class="ca__tete"><h2 class="eq__titre">🏆 Classement</h2>
               <div class="ca__mois"><button type="button" class="es__chip ca__prec" aria-label="Mois précédent">‹</button><strong class="ca__nom"></strong><button type="button" class="es__chip ca__suiv" aria-label="Mois suivant">›</button></div></div>
-            <p class="es__cand-astuce">Les vues des articles publiés pendant le mois. Le n°1 devient « Correspondant du mois ». Les contributeurs voient le même classement dans leur tableau de bord.</p>
+            <p class="es__cand-astuce">Tous les contributeurs vérifiés, classés par vues du mois (puis articles publiés). Le n°1 devient « Correspondant du mois ». Les contributeurs voient le même classement dans leur tableau de bord.</p>
             <ol class="ca__liste"></ol>
             <p class="es__vide ca__vide" hidden>Personne n'a encore de vues ce mois-ci. Le classement démarre avec les premiers articles publiés.</p>
           </section>
@@ -544,7 +544,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.cl__mois').textContent = new Date(c.mois + '-15').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
     $('.cl__liste').replaceChildren(...c.top.map((x: any) => el('li', { className: 'cl__l' + (x.slug === monSlug ? ' cl__l--moi' : '') },
       el('span', { className: 'cl__r', textContent: x.rang === 1 ? '🥇' : x.rang === 2 ? '🥈' : x.rang === 3 ? '🥉' : String(x.rang) }),
-      el('span', { className: 'cl__n' }, el('strong', { textContent: x.nom }), el('small', { textContent: x.region || '' })),
+      el('span', { className: 'cl__n' }, el('strong', { textContent: x.nom }), el('small', { textContent: [x.region, `${x.publies ?? 0} article${(x.publies ?? 0) > 1 ? 's' : ''} · ${nb(x.vues_total ?? 0)} vues au total`].filter(Boolean).join(' · ') })),
       el('span', { className: 'cl__v', textContent: nb(x.vues) + ' vues' }))));
     $('.cl__vide').hidden = c.top.length > 0;
     const g = c.gagnant_precedent;
@@ -1174,9 +1174,11 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     ($('.ca__suiv') as HTMLButtonElement).disabled = moisCa >= new Date().toISOString().slice(0, 7);
     $('.ca__liste').replaceChildren(...(c.top || []).map((x: any) => el('li', { className: 'ca__l' + (x.rang <= 3 ? ' is-podium' : '') },
       el('span', { className: 'ca__r', textContent: x.rang === 1 ? '🥇' : x.rang === 2 ? '🥈' : x.rang === 3 ? '🥉' : String(x.rang) }),
-      el('img', { className: 'ca__ph', src: `${api}?action=auteur_photo&slug=${encodeURIComponent(x.slug)}`, alt: '', loading: 'lazy', onerror: (e: Event) => { (e.target as HTMLImageElement).style.visibility = 'hidden'; } }),
-      el('span', { className: 'ca__n' }, el('strong', { textContent: x.nom }), el('small', { textContent: [x.region, `${x.articles} article${x.articles > 1 ? 's' : ''}`].filter(Boolean).join(' · ') })),
-      el('span', { className: 'ca__v' }, el('b', { textContent: nb(x.vues) }), ' vues'))));
+      x.photo ? el('img', { className: 'ca__ph', src: `${api}?action=auteur_photo&slug=${encodeURIComponent(x.slug)}`, alt: '', loading: 'lazy' }) : el('span', { className: 'ca__ph ca__ph--vide', textContent: String(x.nom || '?').charAt(0).toUpperCase() }),
+      el('span', { className: 'ca__n' }, el('strong', { textContent: x.nom }), el('small', { textContent: x.region || '' })),
+      el('span', { className: 'ca__s' }, el('b', { textContent: String(x.publies ?? 0) }), el('small', { textContent: 'articles' })),
+      el('span', { className: 'ca__s ca__s--main' }, el('b', { textContent: nb(x.vues) }), el('small', { textContent: 'vues du mois' })),
+      el('span', { className: 'ca__s' }, el('b', { textContent: nb(x.vues_total ?? 0) }), el('small', { textContent: 'vues au total' })))));
     $('.ca__vide').hidden = (c.top || []).length > 0;
   }
   const decalerMois = (n: number) => { const d = new Date(moisCa + '-15'); d.setMonth(d.getMonth() + n); moisCa = d.toISOString().slice(0, 7); classementAdmin(); };
@@ -2047,4 +2049,12 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .pub__form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   .pub__form input { flex: 1 1 16rem; padding: 0.7rem 0.9rem; border: 1px solid #cfd5e3; border-radius: var(--vx-r3); font: inherit; }
   .pub__msg { margin: 0.6rem 0 0; font-weight: 600; }
+
+  .ca__l { grid-template-columns: 2.2rem 2.6rem minmax(0, 1fr) repeat(3, 5.2rem); }
+  .ca__ph--vide { display: grid; place-items: center; background: var(--vx-turq); color: var(--vx-nuit); font-family: var(--vx-score); font-weight: 900; font-size: 1.3rem; }
+  .ca__s { display: grid; justify-items: end; line-height: 1.05; }
+  .ca__s b { font-family: var(--vx-score); font-weight: 800; font-size: 1.35rem; }
+  .ca__s small { font-size: 0.68rem; color: #b9c0e6; white-space: nowrap; }
+  .ca__s--main b { color: var(--vx-turq); font-size: 1.55rem; }
+  @media (max-width: 640px) { .ca__l { grid-template-columns: 2rem 2.4rem minmax(0, 1fr); row-gap: 0.15rem; } .ca__s { grid-column: 3; display: flex; gap: 0.35rem; align-items: baseline; } .ca__s b, .ca__s--main b { font-size: 1.1rem; } }
 </style>

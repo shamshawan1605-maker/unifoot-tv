@@ -99,17 +99,19 @@ function classement(string $mois, array $contributeurs): array {
     $arts = articles(); $l = [];
     foreach ($contributeurs as $e => $c) {
         if (in_array($e, ADMINS, true)) continue; // le compte de la rédaction n'entre pas dans le classement
-        $slug = slugNom($c['nom']); $v = 0; $n = 0;
+        $slug = slugNom($c['nom']); $v = 0; $n = 0; $tot = 0; $pub = 0; $pubMois = 0;
         foreach ($arts as $a) {
             if (slugNom((string) ($a['auteur'] ?? '')) !== $slug) continue;
+            $pub++; if (str_starts_with((string) ($a['date'] ?? ''), $mois)) $pubMois++;
             $j = lire("$data/vues/" . basename((string) $a['slug']) . '.json', ['jours' => []]);
             $nm = 0;
-            foreach (($j['jours'] ?? []) as $jour => $x) if (str_starts_with((string) $jour, $mois)) $nm += (int) $x;
+            foreach (($j['jours'] ?? []) as $jour => $x) { $tot += (int) $x; if (str_starts_with((string) $jour, $mois)) $nm += (int) $x; }
             $v += $nm; if ($nm > 0) $n++;
         }
-        $l[] = ['email' => $e, 'nom' => $c['nom'], 'slug' => $slug, 'region' => $c['profil']['region'] ?? '', 'vues' => $v, 'articles' => $n];
+        $l[] = ['email' => $e, 'nom' => $c['nom'], 'slug' => $slug, 'region' => $c['profil']['region'] ?? '', 'vues' => $v, 'articles' => $n,
+            'publies' => $pub, 'publies_mois' => $pubMois, 'vues_total' => $tot, 'verifie' => identite($e, $c)['statut'] === 'verifiee', 'photo' => is_file("$data/profils/" . hash('sha256', $e) . '.jpg')];
     }
-    usort($l, fn($a, $b) => $b['vues'] <=> $a['vues'] ?: strcmp($a['nom'], $b['nom']));
+    usort($l, fn($a, $b) => $b['vues'] <=> $a['vues'] ?: $b['publies_mois'] <=> $a['publies_mois'] ?: $b['vues_total'] <=> $a['vues_total'] ?: strcmp($a['nom'], $b['nom']));
     foreach ($l as $i => &$x) $x['rang'] = $i + 1;
     return $l;
 }
@@ -545,9 +547,9 @@ if ($action === 'confirmer') {
 if ($action === 'classement') {
     $mois = preg_match('/^\d{4}-\d{2}$/', (string) ($_GET['mois'] ?? '')) ? (string) $_GET['mois'] : date('Y-m');
     $prec = date('Y-m', strtotime("$mois-01 -1 month"));
-    $pub = fn($l) => array_map(fn($x) => array_diff_key($x, ['email' => 1]), array_slice(array_values(array_filter($l, fn($x) => $x['vues'] > 0)), 0, 10));
+    $pub = fn($l) => array_map(fn($x) => array_diff_key($x, ['email' => 1]), array_slice(array_values(array_filter($l, fn($x) => $x['vues'] > 0 || $x['verifie'])), 0, 50));
     header('Cache-Control: public, max-age=600');
-    sortie(['ok' => true, 'mois' => $mois, 'top' => $pub(classement($mois, $contributeurs)), 'mois_precedent' => $prec, 'gagnant_precedent' => $pub(classement($prec, $contributeurs))[0] ?? null]);
+    sortie(['ok' => true, 'mois' => $mois, 'top' => $pub(classement($mois, $contributeurs)), 'mois_precedent' => $prec, 'gagnant_precedent' => $pub(array_values(array_filter(classement($prec, $contributeurs), fn($x) => $x['vues'] > 0)))[0] ?? null]);
 }
 
 // ===== Page auteur (public) =====
