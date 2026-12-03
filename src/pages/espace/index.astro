@@ -61,7 +61,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <nav class="es__onglets" aria-label="Rubriques de l'espace admin">
           <button type="button" class="es__onglet" data-onglet="demandes">📥 Demandes <b class="es__onglet-n" data-n="demandes"></b></button>
           <button type="button" class="es__onglet" data-onglet="articles">📝 Articles <b class="es__onglet-n" data-n="articles"></b></button>
-          <button type="button" class="es__onglet" data-onglet="contributeurs">✍️ Contributeurs <b class="es__onglet-n" data-n="contributeurs"></b></button>
+          <button type="button" class="es__onglet" data-onglet="contributeurs">👥 Mes contributeurs <b class="es__onglet-n" data-n="contributeurs"></b></button>
           <button type="button" class="es__onglet" data-onglet="mails">📬 Autres mails <b class="es__onglet-n" data-n="mails"></b></button>
         </nav>
         <div class="es__panneau" data-panneau="demandes">
@@ -82,7 +82,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <p class="es__cand-astuce">Compare le visage de la photo de profil avec celui du selfie, et vérifie que le code écrit sur la feuille est le bon. Même personne et bon code : « C'est bien lui ». Un doute : « Refuser », il reçoit un mail pour recommencer.</p>
             <div class="sv__liste"></div>
           </section>
-          <p class="es__cand-astuce">Tous les contributeurs validés : leurs articles, leurs vues et leur cagnotte. « Voir son espace » te montre exactement ce qu'il voit.</p>
+          <p class="es__cand-astuce">Ici, uniquement les contributeurs UNIFOOT TV que tu as acceptés (les candidatures restent dans « Demandes »). ✅ Identité vérifiée = ses articles peuvent être publiés. « Voir son espace » te montre exactement ce qu'il voit.</p>
+          <p class="mc__resume"></p>
           <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th>Identité</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
           <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
         </div>
@@ -701,7 +702,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const soums = s.soumissions || [];
     const nbPub = (e: string) => soums.filter((x: any) => x.email === e && x.statut === 'publie').length;
     const nbRel = (e: string) => soums.filter((x: any) => x.email === e && ['envoye', 'en_relecture'].includes(x.statut)).length;
-    ents.sort((x, y) => nbRel(y[0]) - nbRel(x[0]) || nbPub(y[0]) - nbPub(x[0]) || String(x[1].nom).localeCompare(String(y[1].nom)));
+    const ver = (c: any) => (c.identite?.statut === 'verifiee' ? 0 : 1);
+    ents.sort((x, y) => ver(x[1]) - ver(y[1]) || nbRel(y[0]) - nbRel(x[0]) || nbPub(y[0]) - nbPub(x[0]) || String(x[1].nom).localeCompare(String(y[1].nom)));
     $('.es__adm-contrib tbody').replaceChildren(...ents.map(([email, c]) => el('tr', {},
       el('td', {}, el('strong', { textContent: c.nom }), el('br'), el('small', { textContent: [c.profil?.region, email].filter(Boolean).join(' · ') })),
       el('td', {}, celluleIdentite(email, c)),
@@ -710,6 +712,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       el('td', { className: 'num', textContent: nb(c.totaux.vues) }), el('td', { className: 'num', textContent: euros(c.solde) }),
       el('td', {}, el('button', { type: 'button', className: 'btn', textContent: 'Voir son espace', onclick: () => charger(email) })))));
     $('.es__adm-vide').hidden = ents.length > 0;
+    const nOk = ents.filter(([, c]) => c.identite?.statut === 'verifiee').length;
+    $('.mc__resume').textContent = `${ents.length} contributeurs · ✅ ${nOk} vérifiés, prêts à publier · ⏳ ${ents.length - nOk} pas encore vérifiés`;
     const aVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier');
     $('.sv').hidden = !aVerif.length; $('.sv__n').textContent = `(${aVerif.length})`;
     $('.sv__liste').replaceChildren(...aVerif.map(([email, c]) => carteSelfie(email, c, nbRel(email))));
@@ -1329,6 +1333,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__plus { margin: 1.25rem 0 0; border-top: 1px solid #e3e6ec; padding-top: 0.9rem; }
   .es__plus > summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; }
   .es__onglet-n.is-alerte { background: #ff7a1a !important; color: #fff !important; }
+  .mc__resume { margin: 0 0 0.75rem; font-weight: 700; }
   .sv { display: grid; gap: 0.75rem; margin-bottom: 1.5rem; padding: 1rem; border: 2px solid #f59e0b; border-radius: var(--r-m, 14px); background: #fffbeb; }
   .sv__titre { margin: 0; font-size: 1.25rem; }
   .sv__liste { display: grid; gap: 1rem; }
