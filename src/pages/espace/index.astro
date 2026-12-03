@@ -161,7 +161,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <label class="fld lc__ajout"><span>📷 Ajouter une photo (elle devient la photo principale)</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></label>
           <label class="fld"><span>Texte (« ## » pour un intertitre)</span><textarea name="texte" rows="18"></textarea></label>
           <p class="lc__source"></p>
-          <div class="es__soum-act"><button class="btn" type="submit">💾 Enregistrer mes corrections</button><button type="button" class="btn lc__apercu">👁️ Aperçu comme sur le site</button></div>
+          <div class="or lc__or" hidden></div>
+          <div class="es__soum-act"><button class="btn lc__ortho" type="button">🔤 Corriger l'orthographe</button><button class="btn" type="submit">💾 Enregistrer mes corrections</button><button type="button" class="btn lc__apercu">👁️ Aperçu comme sur le site</button></div>
           <p class="es__msg lc__edit-msg" role="status" hidden></p>
         </form>
         <form class="es__decision">
@@ -275,7 +276,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <label class="fld"><span>Titre</span><input name="titre" maxlength="160" placeholder="Ex. : Le FC Machin s'offre le leader au bout du suspense" /></label>
             <label class="fld"><span>Chapô (1 à 2 phrases qui résument)</span><textarea name="chapo" rows="2" maxlength="400"></textarea></label>
             <div class="fld"><span class="ed__texte-lab">Ton article</span>
-              <div class="ed__tool"><button type="button" data-ins="h">Intertitre (en gras)</button><button type="button" data-ins="b"><b>Gras</b></button><span class="ed__mots"></span></div>
+              <div class="ed__tool"><button type="button" data-ins="h">Intertitre (en gras)</button><button type="button" data-ins="b"><b>Gras</b></button><button type="button" class="ed__ortho">🔤 Vérifier l'orthographe</button><span class="ed__mots"></span></div>
+              <div class="or ed__or" hidden></div>
               <textarea name="texte" rows="16" placeholder="Qui, quoi, où, quand. Des faits, des citations. 250 à 600 mots."></textarea>
             </div>
             <h3 class="ed__etape"><b>3</b>Les infos</h3>
@@ -665,7 +667,63 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const d = await post({ action: 'photo_suppr', id: cur.id, f });
     if (d.ok) { cur = d.soumission; photos(); }
   }
+
+  // ---------- Orthographe (LanguageTool, français) ----------
+  // Vérifie titre, chapô et texte, liste les fautes trouvées et les corrige en un clic (rien n'est changé sans clic).
+  const ORTHO_IGNORE = /^(TYPOGRAPHY|PUNCTUATION|STYLE|REDUNDANCY|CASING|TYPOGRAPHIE|PONCTUATION|REPETITIONS_STYLE)$/i;
+  async function verifierOrtho(form: HTMLFormElement, zone: HTMLElement, onFini?: () => void): Promise<number> {
+    zone.hidden = false; zone.replaceChildren(el('p', { className: 'or__etat', textContent: '🔤 Vérification de l’orthographe…' }));
+    const champs = ['titre', 'chapo', 'texte'].map((n) => form.elements.namedItem(n) as HTMLTextAreaElement).filter((c) => c && c.value.trim());
+    const fautes: { c: HTMLTextAreaElement; o: number; l: number; mot: string; prop: string; msg: string }[] = [];
+    try {
+      for (const c of champs) {
+        const r = await fetch('https://api.languagetool.org/v2/check', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ text: c.value, language: 'fr', level: 'default' }) });
+        if (!r.ok) throw new Error('lt');
+        const d = await r.json();
+        for (const m of d.matches || []) {
+          if (ORTHO_IGNORE.test(m.rule?.category?.id || '') || ORTHO_IGNORE.test(m.rule?.issueType || '')) continue;
+          const prop = m.replacements?.[0]?.value; if (prop === undefined) continue;
+          const mot = c.value.slice(m.offset, m.offset + m.length);
+          if (!mot.trim() || mot === prop) continue;
+          if (m.rule?.issueType === 'misspelling' && /^[A-ZÀ-Ö]/.test(mot) && m.offset > 0) continue; // noms propres
+          if (/^\s+$/.test(prop) || /^[\s  ]+$/.test(mot)) continue; // espaces fines : gérées par le site
+          fautes.push({ c, o: m.offset, l: m.length, mot, prop, msg: m.message || '' });
+        }
+      }
+    } catch {
+      zone.replaceChildren(el('p', { className: 'or__etat', textContent: '⚠️ Le correcteur ne répond pas pour l’instant. Réessaie dans une minute.' }));
+      return -1;
+    }
+    if (!fautes.length) { zone.replaceChildren(el('p', { className: 'or__etat or__etat--ok', textContent: '✅ Aucune faute trouvée.' })); setTimeout(() => (zone.hidden = true), 4000); onFini?.(); return 0; }
+    const cases = fautes.map((f) => {
+      const cb = el('input', { type: 'checkbox', checked: true }) as HTMLInputElement;
+      const debut = Math.max(0, f.c.value.lastIndexOf(' ', Math.max(0, f.o - 25)));
+      const ctx = f.c.value.slice(debut, f.o).trimStart();
+      return { f, cb, li: el('li', {}, el('label', {}, cb, el('span', { className: 'or__ligne' }, el('span', { className: 'or__ctx', textContent: ctx ? '…' + ctx : '' }), el('s', { textContent: f.mot }), el('b', { textContent: f.prop })), el('small', { textContent: f.msg }))) };
+    });
+    const appliquer = () => {
+      const parChamp = new Map<HTMLTextAreaElement, typeof fautes>();
+      cases.filter((x) => x.cb.checked).forEach(({ f }) => { if (!parChamp.has(f.c)) parChamp.set(f.c, []); parChamp.get(f.c)!.push(f); });
+      let n = 0;
+      parChamp.forEach((liste, c) => { let v = c.value; liste.sort((a, b) => b.o - a.o).forEach((f) => { v = v.slice(0, f.o) + f.prop + v.slice(f.o + f.l); n++; }); c.value = v; c.dispatchEvent(new Event('input', { bubbles: true })); });
+      zone.replaceChildren(el('p', { className: 'or__etat or__etat--ok', textContent: `✅ ${n} correction${n > 1 ? 's' : ''} faite${n > 1 ? 's' : ''}. Relis vite ton texte pour vérifier.` }));
+      onFini?.();
+    };
+    zone.replaceChildren(
+      el('p', { className: 'or__titre', textContent: `🔤 ${fautes.length} faute${fautes.length > 1 ? 's' : ''} possible${fautes.length > 1 ? 's' : ''} trouvée${fautes.length > 1 ? 's' : ''}. Décoche celles qui sont voulues (un nom, un surnom…).` }),
+      el('ul', { className: 'or__liste' }, ...cases.map((x) => x.li)),
+      el('div', { className: 'es__soum-act' },
+        el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✅ Corriger les fautes cochées', onclick: appliquer }),
+        el('button', { type: 'button', className: 'btn', textContent: 'Fermer', onclick: () => { zone.hidden = true; } })));
+    return fautes.length;
+  }
+  let orthoVue = false;
+  $('.ed__ortho').addEventListener('click', () => verifierOrtho(ed, $('.ed__or')));
+  $('.lc__ortho').addEventListener('click', () => verifierOrtho($<HTMLFormElement>('.lc__edit'), $('.lc__or')));
+  ['titre', 'chapo', 'texte'].forEach((n) => { (ed.elements.namedItem(n) as HTMLElement).setAttribute('spellcheck', 'true'); (ed.elements.namedItem(n) as HTMLElement).setAttribute('lang', 'fr'); });
+  ed.addEventListener('input', () => { orthoVue = false; });
   $('.ed__send').addEventListener('click', async () => {
+    if (!orthoVue) { orthoVue = true; const n = await verifierOrtho(ed, $('.ed__or'), () => enregistrer()); if (n > 0) { $('.ed__or').scrollIntoView({ behavior: 'smooth', block: 'center' }); return msg('Avant d’envoyer : on a trouvé des fautes possibles dans ton texte. Corrige-les (un clic), puis clique de nouveau sur « Envoyer à la rédaction ».'); } }
     if (!(await enregistrer())) return;
     if (!cur) return msg('Écris ton article avant de l\'envoyer.');
     if (!champ('engagement').checked) { const m = $('.ed__msg'); m.hidden = false; m.textContent = 'Coche la case « Je certifie… » avant d’envoyer ton article.'; return; }
@@ -1849,4 +1907,18 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     .vx__ligne { flex-direction: column; align-items: stretch; }
     .vx__actions { justify-content: flex-start; }
   }
+
+  .or { display: grid; gap: 0.6rem; padding: 1rem; border-radius: var(--vx-r2); background: #f4f8ff; border: 1px solid #c9dafc; }
+  .or__titre, .or__etat { margin: 0; font-weight: 700; }
+  .or__etat--ok { color: #0d5a26; }
+  .or__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; max-height: 22rem; overflow-y: auto; }
+  .or__liste label { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; align-items: start; padding: 0.5rem 0.7rem; border-radius: var(--vx-r3); background: #fff; border: 1px solid #dfe7f7; cursor: pointer; }
+  .or__liste input { margin-top: 0.2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--vx-encre); grid-row: span 2; }
+  .or__ligne { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; }
+  .or__ctx { color: var(--vx-gris); font-size: 0.85rem; }
+  .or__liste s { color: #a3231f; text-decoration-thickness: 2px; }
+  .or__liste b { color: #0d5a26; }
+  .or__liste b::before { content: '→ '; color: var(--vx-gris); font-weight: 400; }
+  .or__liste small { color: var(--vx-gris); font-size: 0.78rem; }
+  .ed__ortho { margin-left: 0.25rem; }
 </style>
