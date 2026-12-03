@@ -52,6 +52,7 @@ function articles(): array {
 }
 
 
+const SIGNATURE_MAIL = "\n\nShamsh Awan\nUNIFOOTTV\nhttps://unifoottv.fr";
 function envoyerMail(string $a, string $sujet, string $corps): void {
     @mail($a, '=?UTF-8?B?' . base64_encode($sujet) . '?=', $corps,
         implode("\r\n", ['From: UNIFOOT TV <' . EXPEDITEUR . '>', 'Reply-To: ' . DESTINATAIRE, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit']), '-f' . EXPEDITEUR);
@@ -185,7 +186,7 @@ if ($admin && $action === 'statut') {
     $x = soumission((string) ($_REQUEST['id'] ?? ''));
     $st = (string) ($_REQUEST['statut'] ?? '');
     if (!$x || !in_array($st, STATUTS, true)) sortie(['ok' => false, 'message' => 'id ou statut'], 422);
-    if ($st === 'valide' && !($x['photos'] ?? [])) sortie(['ok' => false, 'message' => 'Pas de photo : ajoute une photo à l\'article avant de le publier (ou demande à Claude d\'en faire une).'], 422);
+    if ($st === 'valide' && !($x['photos'] ?? [])) sortie(['ok' => false, 'message' => !empty($x['demande_illustration']) ? 'Le contributeur demande une illustration : ajoute-la (image IA marquée « Illustration générée par IA ») avant de publier, ou demande à Claude de la faire.' : 'Pas de photo : ajoute une photo avant de publier, ou renvoie l\'article « à corriger » pour en demander une.'], 422);
     if ($st === 'valide' && isset($contributeurs[$x['email']]) && identite($x['email'], $contributeurs[$x['email']])['statut'] !== 'verifiee') sortie(['ok' => false, 'message' => 'Identité du contributeur pas encore vérifiée : vérifie-la d\'abord dans l\'onglet « Contributeurs » (selfie avec code, ou appel vidéo).'], 422);
     $x['statut'] = $st;
     if ($st === 'valide') { $x['slug'] = $x['slug'] ?? (date('Y-m-d') . '-' . substr(slugNom((string) $x['titre']), 0, 70)); $x['valide_le'] = date('c'); }
@@ -195,31 +196,18 @@ if ($admin && $action === 'statut') {
     sauverSoumission($x);
     $nom = $contributeurs[$x['email']]['nom'] ?? '';
     $msgs = [
-        'en_relecture' => "Ton article « {$x['titre']} » est en relecture. On revient vers toi très vite.",
-        'a_corriger' => "Ton article « {$x['titre']} » a besoin de quelques retouches. Tout est expliqué dans ton espace :
-
-" . ($x['retour'] ?? ''),
-        'publie' => "Ton article « {$x['titre']} » est en ligne ! " . (($x['lien'] ?? '') ? "
-
-{$x['lien']}" : '') . "
-
-Partage-le à ton club et à tes potes : chaque lecture compte dans ta cagnotte.",
-        'refuse' => ($x['retour'] ?? '') !== '' ? "On ne va pas publier « {$x['titre']} ».
-
-" . $x['retour'] : "On ne va pas publier « {$x['titre']} » cette fois. Le pourquoi est dans ton espace. Propose-nous vite un autre sujet !",
+        'en_relecture' => "Ton article « {$x['titre']} » est en cours de relecture. On revient vers toi très vite.",
+        'a_corriger' => "Ton article « {$x['titre']} » nous plaît, mais il a besoin de quelques retouches avant d'être publié :\n\n" . ($x['retour'] ?? '') . "\n\nPour corriger : ton espace, onglet « Mes articles », bouton « Corriger », puis renvoie-le.",
+        'publie' => "Ton article « {$x['titre']} » est en ligne !" . (($x['lien'] ?? '') ? "\n\n{$x['lien']}" : '') . "\n\nPartage-le à ton club et à tes proches : chaque lecture compte dans ta cagnotte.",
+        'refuse' => ($x['retour'] ?? '') !== '' ? "On ne va pas publier ton article « {$x['titre']} ».\n\n" . $x['retour'] : "On ne va pas publier ton article « {$x['titre']} ». Propose-nous un autre sujet, on sera ravis de le lire.",
     ];
     // Plusieurs articles du même contributeur traités d'un coup : un seul mail par décision et par demi-heure
     $dm = lire("$data/derniers_mails.json"); $cleDm = $x['email'] . '|' . $st;
     $dejaPrevenu = in_array($st, ['refuse', 'a_corriger', 'en_relecture'], true) && (time() - (int) ($dm[$cleDm] ?? 0)) < 1800;
     if (isset($msgs[$st]) && !$dejaPrevenu) { $dm[$cleDm] = time(); ecrire("$data/derniers_mails.json", $dm); }
     if (isset($msgs[$st]) && $dejaPrevenu) $msgs = [];
-    if (isset($msgs[$st])) envoyerMail($x['email'], 'UNIFOOT TV : ton article', "Salut $nom,
-
-{$msgs[$st]}
-
-Ton espace : " . SITE . "/espace/
-
-L'équipe UNIFOOT TV");
+    $sujets = ['en_relecture' => 'UNIFOOT TV : ton article est en relecture', 'a_corriger' => 'UNIFOOT TV : quelques retouches sur ton article', 'publie' => 'UNIFOOT TV : ton article est en ligne !', 'refuse' => 'UNIFOOT TV : à propos de ton article'];
+    if (isset($msgs[$st])) envoyerMail($x['email'], $sujets[$st] ?? 'UNIFOOT TV : ton article', "Salut $nom,\n\n{$msgs[$st]}\n\nTon espace : " . SITE . "/espace/" . SIGNATURE_MAIL);
     sortie(['ok' => true, 'soumission' => $x]);
 }
 // L'admin corrige le titre, le chapô ou le texte avant de valider
@@ -295,7 +283,7 @@ if ($admin && $action === 'identite_decision' && ($_SERVER['REQUEST_METHOD'] ?? 
     elseif ($d === 'refusee') {
         $i['statut'] = 'aucune'; $i['note'] = mb_substr(trim((string) ($_POST['note'] ?? '')), 0, 300) ?: 'Selfie refusé';
         @unlink("$data/identite/" . hash('sha256', $e) . '.jpg');
-        envoyerMail($e, 'UNIFOOT TV : ta vérification d\'identité', "Salut {$contributeurs[$e]['nom']},\n\nOn n'a pas pu valider ta vérification d'identité : {$i['note']}.\n\nRefais-la dans ton espace (onglet « Mon profil ») : une photo de toi, visage bien visible, qui tient une feuille avec ton code écrit à la main.\n\n" . SITE . "/espace/\n\nL'équipe UNIFOOT TV");
+        envoyerMail($e, 'UNIFOOT TV : ta vérification d\'identité', "Salut {$contributeurs[$e]['nom']},\n\nOn n'a pas pu valider ta vérification d'identité : {$i['note']}.\n\nRefais-la dans ton espace (onglet « Mon profil ») : une photo de toi, visage bien visible, qui tient une feuille avec ton code écrit à la main.\n\nTon espace : " . SITE . "/espace/" . SIGNATURE_MAIL);
     } else sortie(['ok' => false, 'message' => 'décision inconnue'], 422);
     $contributeurs[$e]['identite'] = $i;
     ecrire("$data/contributeurs.json", $contributeurs);
@@ -416,7 +404,7 @@ Bonne nouvelle : ta candidature est acceptée, tu fais maintenant partie des con
 Voici ton lien pour entrer dans ton espace (valable 7 jours) :
 $lien
 
-Par la suite, tu te connectes sur " . SITE . "/espace/ avec ton e-mail, sans mot de passe.
+Ensuite, tu te connectes sur " . SITE . "/espace/ avec ton e-mail : tu reçois un lien de connexion (ou tu crées un mot de passe dans « Mon profil »).
 
 Tes premières étapes :
 1. Lis et accepte l'accord de contribution (2 minutes).
@@ -426,10 +414,7 @@ Tes premières étapes :
 
 Pour les photos au téléphone : toujours à l'horizontale, 3 à 5 photos (une action, un moment fort, l'ambiance, le club), jamais d'enfant reconnaissable sans l'accord des parents, et toujours le nom du photographe.
 
-On te répond sous 24 h sur chaque article. Bienvenue dans l'équipe !
-
-Shamsh Awan
-UNIFOOT TV");
+On relit chaque article et on te répond sous 48 h. Bienvenue dans l'équipe !" . SIGNATURE_MAIL);
         $x['statut'] = 'acceptee';
     } elseif ($dec === 'refuser') {
         $x['statut'] = 'refusee';
@@ -438,9 +423,7 @@ UNIFOOT TV");
 
 Merci pour ta candidature comme contributeur UNIFOOT TV. On ne peut pas la retenir pour le moment, souvent parce que ta région est déjà couverte.
 
-On garde ton contact et on revient vers toi dès qu'une place se libère.
-
-L'équipe UNIFOOT TV");
+On garde ton contact et on revient vers toi dès qu'une place se libère." . SIGNATURE_MAIL);
     } else sortie(['ok' => false, 'message' => 'décision'], 422);
     $x['decision_date'] = date('c');
     ecrire($f, $x);
@@ -534,7 +517,7 @@ if ($action === 'confirmer') {
     $x['historique'][] = ['date' => date('c'), 'statut' => 'publie'];
     sauverSoumission($x);
     $nom = $contributeurs[$x['email']]['nom'] ?? '';
-    envoyerMail($x['email'], 'UNIFOOT TV : ton article est en ligne !', "Salut $nom,\n\nTon article « {$x['titre']} » est en ligne !\n\n{$x['lien']}\n\nPartage-le à ton club et à tes potes : chaque lecture compte dans ta cagnotte.\n\nTon espace : " . SITE . "/espace/\n\nL'équipe UNIFOOT TV");
+    envoyerMail($x['email'], 'UNIFOOT TV : ton article est en ligne !', "Salut $nom,\n\nTon article « {$x['titre']} » est en ligne !\n\n{$x['lien']}\n\nPartage-le à ton club et à tes proches : chaque lecture compte dans ta cagnotte.\n\nTon espace : " . SITE . "/espace/" . SIGNATURE_MAIL);
     sortie(['ok' => true]);
 }
 if ($action === 'classement') {
@@ -712,6 +695,7 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
         $x['type'] = ($_POST['type'] ?? '') === 'photos' ? 'photos' : 'article';
         $x['propre_club'] = ($_POST['propre_club'] ?? '') === '1';
         $x['accord_photo'] = ($_POST['accord_photo'] ?? '') === '1';
+        $x['demande_illustration'] = ($_POST['demande_illustration'] ?? '') === '1';
         if (isset($_POST['credits']) && is_array($c = json_decode((string) $_POST['credits'], true)))
             foreach ($x['photos'] as $i => $p) if (isset($c[$p['f']])) $x['photos'][$i]['credit'] = mb_substr(trim((string) $c[$p['f']]), 0, 120);
         sauverSoumission($x);
@@ -760,7 +744,7 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
             if (nbMots($x['texte'] ?? '') < 20) $manque[] = 'quelques infos sur le match (au moins 20 mots : qui, score, moment fort)';
         } else {
             if (nbMots($x['texte'] ?? '') < 150) $manque[] = 'un texte d\'au moins 150 mots';
-            if (!$x['photos']) $manque[] = 'au moins une photo (du match, du club, du stade ou des personnes dont tu parles, avec l\'accord du photographe)';
+            if (!$x['photos'] && empty($x['demande_illustration'])) $manque[] = 'au moins une vraie photo (du match, du club, du stade ou des personnes dont tu parles, avec l\'accord du photographe), ou cocher « je n\'ai vraiment pas de photo »';
         }
         if (trim($x['source'] ?? '') === '') $manque[] = 'ta source (club, district, témoin…)';
         foreach ($x['photos'] as $p) if (trim($p['credit'] ?? '') === '') { $manque[] = 'le nom du photographe pour chaque photo'; break; }
@@ -781,6 +765,11 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
         $nom = $contributeurs[$email]['nom'] ?? $email;
         envoyerMail(DESTINATAIRE, ($deja ? 'Article corrigé' : ($photosSeules ? 'Nouvelles photos' : 'Nouvel article')) . " de $nom : {$x['titre']}",
             "$nom vient d'envoyer " . ($deja ? 'la version corrigée de ' : '') . "son article depuis son espace.\n\nTitre : {$x['titre']}\nRégion : {$x['region']}\nClub : {$x['club']}\nMots : " . nbMots($x['texte']) . "\nPhotos : " . count($x['photos']) . "\n\nÀ relire dans l'espace (mode admin).");
+        $dm = lire("$data/derniers_mails.json"); $cle = $email . '|recu';
+        if (time() - (int) ($dm[$cle] ?? 0) > 1800) {
+            $dm[$cle] = time(); ecrire("$data/derniers_mails.json", $dm);
+            envoyerMail($email, 'UNIFOOT TV : ton article est bien reçu', "Salut $nom,\n\nOn a bien reçu " . ($deja ? 'la version corrigée de ' : '') . "ton article « {$x['titre']} ». La rédaction le relit et te répond sous 48 h.\n\nTu peux suivre où il en est dans ton espace, onglet « Mes articles » : " . SITE . "/espace/" . SIGNATURE_MAIL);
+        }
         sortie(['ok' => true, 'soumission' => $x]);
     }
 }

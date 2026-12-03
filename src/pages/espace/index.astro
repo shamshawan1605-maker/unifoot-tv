@@ -230,7 +230,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
               <div class="ed__photos"></div>
               <label class="btn ed__add">+ Ajouter des photos<input type="file" accept="image/*" multiple hidden /></label>
             </div>
-            <label class="ed__chk"><input type="checkbox" name="accord_photo" /> Ces photos sont de moi ou j'ai l'accord écrit du photographe. Pour un mineur reconnaissable, j'ai l'accord des parents.</label>
+            <label class="ed__chk"><input type="checkbox" name="accord_photo" /> Ce sont de vraies photos (pas des images faites par une IA), prises par moi ou avec l'accord écrit du photographe, dont j'indique le nom. Pour un mineur reconnaissable, j'ai l'accord des parents.</label>
+            <p class="ed__astuce">📸 Pas de photo ? Demande-la au club ou au photographe du match : la plupart acceptent avec un simple message, en échange de leur nom sous la photo. Un article avec une vraie photo est beaucoup plus lu.</p>
+            <label class="ed__chk ed__illu"><input type="checkbox" name="demande_illustration" /> Je n'ai vraiment aucune photo possible : la rédaction ajoutera une illustration (marquée « Illustration générée par IA »). À éviter : seulement en dernier recours.</label>
 
             <label class="ed__chk ed__engage"><input type="checkbox" name="engagement" /> <span>Je certifie être l'auteur de ce texte, écrit avec mes mots. Les faits sont vérifiés, et il ne contient ni accusation sans décision officielle, ni insulte, ni attaque contre une personne ou un club. <strong>Je suis responsable de ce que j'écris.</strong></span></label>
             <div class="es__btns">
@@ -253,6 +255,10 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <div class="es__admin-note" hidden>
           <strong>Compte de la rédaction.</strong> Tu n'as pas de cagnotte ni de classement : tout se gère dans <a href="/espace/?admin">Rédaction (admin)</a>. Les onglets Écrire et Mes articles te servent à tester ce que voient les contributeurs.
         </div>
+        <section class="es__todo" hidden aria-label="Tes étapes">
+          <h2>Pour être publié : tes étapes</h2>
+          <ol class="es__todo-l"></ol>
+        </section>
         <div class="es__palier"><span class="es__palier-n" data-k="palier"></span><span data-k="palier_txt"></span></div>
         <div class="es__tiles">
           <div class="es__tile"><span>Vues au total</span><strong data-k="vues"></strong></div>
@@ -287,11 +293,13 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         </div>
         <p class="es__vide es__vide-pub" hidden>Tu n'as pas encore d'article publié. Va dans l'onglet « Écrire » pour te lancer.</p>
 
-        <h2>Comment tu es payé</h2>
+        <details class="es__plus">
+        <summary>💶 Comment tu es payé</summary>
         <ul class="es__calc">
           <li><strong>Seuil :</strong> versement dès que ta cagnotte atteint 50 €, ou une fois par an en juin si tu préfères.</li>
           <li><strong>Sur facture :</strong> il faut le statut d'auto-entrepreneur (création gratuite sur <a href="https://autoentrepreneur.urssaf.fr" target="_blank" rel="noopener">autoentrepreneur.urssaf.fr</a>). Tu nous envoies ta facture, on te fait un virement.</li>
           <li><strong>Pas de statut ?</strong> Ta cagnotte reste en attente, sans limite de temps.</li>
+          <li><strong>Même nom partout :</strong> le nom sur ta facture et sur ton compte bancaire doit être celui qui signe tes articles.</li>
         </ul>
 
         <details class="es__fac">
@@ -315,14 +323,17 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <button type="button" class="btn btn--menthe es__print">Imprimer / PDF</button>
           </div>
         </details>
+        </details>
 
-        <h2>Comment c'est calculé</h2>
+        <details class="es__plus">
+        <summary>🧮 Comment c'est calculé</summary>
         <ul class="es__calc">
           <li><strong>Vues :</strong> une vue par lecteur, par article et par jour. Les robots ne sont pas comptés.</li>
           <li><strong>Revenus :</strong> vues du mois × revenu publicitaire réel du mois pour 1 000 vues, relevé dans le compte Google AdSense d'UNIFOOT TV.</li>
           <li><strong>Ta part :</strong> <span data-k="pourcent2"></span> % des revenus de tes articles, versée une fois que Google a payé UNIFOOT TV pour le mois.</li>
           <li>Les vues du mois en cours sont comptées en direct ; leurs revenus apparaissent quand le mois est clôturé (début du mois suivant).</li>
         </ul>
+        </details>
         </div>
       </div>
     </section>
@@ -395,6 +406,25 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     rendreMes();
     edLock();
     const pf = d.profil || {};
+    // Étapes avant le premier article publié : on montre à chaque contributeur exactement ce qu'il lui reste à faire
+    {
+      const idt = d.identite || {};
+      const pub = (d.articles || []).length > 0 || soums.some((x: any) => x.statut === 'publie');
+      const env = soums.some((x: any) => !['brouillon'].includes(x.statut));
+      const etapes: [boolean | 'attente', string, string, string][] = [
+        [!!d.accord, 'Accepter l’accord de contribution', 'Il s’affiche à la connexion.', ''],
+        [!!pf.photo, 'Mettre ta vraie photo', 'Elle s’affiche dans un petit rond sous tes articles.', 'profil'],
+        [String(pf.bio || '').trim().length >= 20, 'Écrire ta bio (2 à 3 phrases)', 'Qui tu es, ce que tu suis.', 'profil'],
+        [idt.statut === 'verifiee' ? true : idt.statut === 'a_verifier' ? 'attente' : false, 'Faire ta vérification d’identité', idt.statut === 'a_verifier' ? 'Selfie reçu : la rédaction vérifie.' : 'Un selfie avec ton code, privé.', 'profil'],
+        [pub ? true : env ? 'attente' : false, 'Envoyer ton premier article', pub ? 'Publié, bravo !' : env ? 'Envoyé : la rédaction le relit sous 48 h.' : 'Lis les 8 règles en haut de l’onglet « Écrire ».', 'ecrire'],
+      ];
+      const fini = etapes.every(([ok]) => ok === true);
+      $('.es__todo').hidden = fini || (!!d.est_admin && !as);
+      $('.es__todo-l').replaceChildren(...etapes.map(([ok, t, sous, ong]) => el('li', { className: ok === true ? 'is-ok' : ok === 'attente' ? 'is-att' : '' },
+        el('span', { className: 'es__todo-i', textContent: ok === true ? '✅' : ok === 'attente' ? '⏳' : '⬜' }),
+        el('div', {}, el('strong', { textContent: t }), el('small', { textContent: sous })),
+        ok === false && ong ? el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Faire', onclick: () => onglet(ong) }) : '')));
+    }
     moiNom = d.nom;
     // Compte de la rédaction : pas de cagnotte, de palier ni de place au classement
     const redac = !!d.est_admin && !as;
@@ -457,6 +487,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         el('div', { className: 'es__soum-top' }, badge(x.statut), el('span', { className: 'es__soum-date', textContent: 'Modifié le ' + date(x.maj) })),
         el('strong', { textContent: x.titre || 'Sans titre' }),
         el('span', { className: 'es__soum-meta', textContent: [x.type === 'photos' ? '📸 Photos' : '✍️ Article', x.region, x.club, `${(x.photos || []).length} photo(s)`].filter(Boolean).join(' · ') }));
+      const aide: Record<string, string> = { brouillon: 'Brouillon : il s’enregistre tout seul. Envoie-le quand il est prêt.', envoye: 'Envoyé : la rédaction le relit et te répond sous 48 h.', en_relecture: 'En relecture : on revient vers toi très vite.', a_corriger: 'À corriger : lis le message de la rédaction ci-dessous, clique sur « Corriger », puis renvoie-le.', valide: 'Validé : il sera en ligne dans le quart d’heure, tu recevras un mail.', publie: 'En ligne : partage-le, chaque lecture compte dans ta cagnotte.', refuse: 'Refusé : le pourquoi est ci-dessous. Propose-nous un autre sujet !', retire: 'Retiré du site par la rédaction.' };
+      if (aide[x.statut]) li.append(el('p', { className: 'es__soum-aide', textContent: aide[x.statut] }));
       if (x.retour && ['a_corriger', 'refuse', 'publie'].includes(x.statut)) li.append(el('p', { className: 'es__soum-retour', textContent: 'Retour de la rédaction : ' + x.retour }));
       li.append(actions);
       return li;
@@ -503,6 +535,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     ed.querySelectorAll<HTMLInputElement>('[name=type]').forEach((r) => (r.checked = r.value === (x?.type || 'article')));
     majType();
     champ('accord_photo').checked = !!x?.accord_photo;
+    champ('demande_illustration').checked = !!x?.demande_illustration;
     const rt = $('.ed__retour'); rt.hidden = !(x?.statut === 'a_corriger' && x.retour); rt.querySelector('span')!.textContent = x?.retour || '';
     photos(); mots(); msg(''); edLock();
     etat(x ? `${STATUTS[x.statut]} · enregistré le ${new Date(x.maj).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}` : 'Nouvel article : il s\'enregistre tout seul pendant que tu écris.');
@@ -530,6 +563,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     o.propre_club = champ('propre_club').checked ? '1' : '';
     o.type = typeEd();
     o.accord_photo = champ('accord_photo').checked ? '1' : '';
+    o.demande_illustration = champ('demande_illustration').checked ? '1' : '';
     o.credits = JSON.stringify(Object.fromEntries((cur?.photos || []).map((p: any) => [p.f, p.credit || ''])));
     return o;
   }
@@ -692,7 +726,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       const li = el('li', { className: 'es__soum-item' },
         el('div', { className: 'es__soum-top' }, badge(x.statut), el('span', { className: 'es__cand-type', textContent: (s.noms?.[x.email] || x.email) }), el('span', { className: 'es__soum-date', textContent: date(x.envoye || x.maj) })),
         el('strong', { textContent: x.titre || 'Sans titre' }),
-        el('small', { className: 'es__soum-meta', textContent: [x.region, x.club, `${(String(x.texte || '').match(/\S+/g) || []).length} mots`, `${(x.photos || []).length} photo${(x.photos || []).length > 1 ? 's' : ''}`, x.propre_club ? 'son propre club' : ''].filter(Boolean).join(' · ') }));
+        el('small', { className: 'es__soum-meta', textContent: [x.region, x.club, `${(String(x.texte || '').match(/\S+/g) || []).length} mots`, `${(x.photos || []).length} photo${(x.photos || []).length > 1 ? 's' : ''}`, x.propre_club ? 'son propre club' : '', x.demande_illustration && !(x.photos || []).length ? '🎨 illustration demandée' : ''].filter(Boolean).join(' · ') }));
       if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Mon avis (pour toi seulement) : ' + x.avis }));
       if (x.retour_prepare && ['envoye', 'en_relecture'].includes(x.statut)) li.append(el('details', { className: 'es__soum-msg' }, el('summary', { textContent: '✉️ Message prêt pour le contributeur (envoyé quand tu décides)' }), el('div', { textContent: x.retour_prepare })));
       else if (x.retour && ['a_corriger', 'refuse'].includes(x.statut)) li.append(el('details', { className: 'es__soum-msg' }, el('summary', { textContent: '✉️ Message envoyé au contributeur' }), el('div', { textContent: x.retour })));
@@ -977,7 +1011,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       el('figcaption', { textContent: (i === 0 ? '⭐ Photo principale · ' : '') + 'Photo : ' + (p.credit || '?') }),
       el('button', { type: 'button', className: 'es__cand-lien', textContent: '🗑️ Retirer', onclick: async () => { const r = await mpost({ action: 'soum_photo_suppr', id: x.id, f: p.f }); if (r.ok) lire(r.soumission); } }))));
     if (!(x.photos || []).length) $('.lc__photos').replaceChildren(el('p', { className: 'es__cand-avis es__cand-avis--info', textContent: '⚠️ Pas de photo : impossible de publier sans photo. Ajoute-en une ci-dessous, demande-la au contributeur (bouton « À corriger »), ou demande à Claude d’en faire une.' }));
-    $('.lc__source').textContent = 'Source indiquée : ' + (x.source || '?') + (x.photos?.length ? ` · Accord pour les photos : ${x.accord_photo ? 'oui' : 'non'}` : '');
+    $('.lc__source').textContent = 'Source indiquée : ' + (x.source || '?') + (x.photos?.length ? ` · Vraies photos avec accord du photographe : ${x.accord_photo ? 'oui' : 'non'}` : '') + (x.demande_illustration && !(x.photos || []).length ? ' · 🎨 Le contributeur demande une illustration (aucune photo possible)' : '');
     $('.lc__edit-msg').hidden = true;
     // Points sensibles : phrases à relire de près avant de publier (accusations, justice, insultes, mineurs…)
     const mots = /(accus|agress|frapp|tabass|insult|injur|racis|discrimin|vol[ée]?s?\b|voleur|escroc|arnaqu|trich|truqu|corromp|corruption|magouill|piston|plainte|polic|gendarm|garde à vue|tribunal|procès|condamn|harcel|menac|violen|scandal|honte|mensong|menteur|incompétent|nul\b|sexuel|drogu|alcool|bless|mineur|\b1[0-7] ans\b|enfant de \d|@[\w-]+\.|\b0[67](\s?\d{2}){4}\b)/i;
@@ -1268,6 +1302,20 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__onglet-n:not(:empty) { background: #ff7a1a; color: #fff; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.8em; }
   .es__onglet-n[data-n=contributeurs]:not(:empty) { background: #e3e6ec; color: #0b1230; }
   .es__soum-meta { color: #555; }
+  .ed__astuce { margin: 0; font-size: var(--t-s); color: #0b4a45; background: #eef9f7; padding: 0.55rem 0.8rem; border-radius: var(--r-s); }
+  .ed__illu { opacity: 0.85; font-size: var(--t-s); }
+  .es__todo { margin: 0 0 1.25rem; padding: 1.1rem 1.2rem; border-radius: var(--r-m); background: #eef9f7; border: 1px solid #bfe9e3; }
+  .es__todo h2 { margin: 0 0 0.7rem; font-size: 1.15rem; }
+  .es__todo-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .es__todo-l li { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.7rem; border-radius: var(--r-s); background: #fff; }
+  .es__todo-l li > div { flex: 1; display: grid; }
+  .es__todo-l li small { color: #555; }
+  .es__todo-l li.is-ok { opacity: 0.65; }
+  .es__todo-l .btn { padding: 0.4rem 0.9rem; }
+  .es__todo-i { font-size: 1.2rem; }
+  .es__soum-aide { margin: 0; font-size: var(--t-s); color: #0b4a45; background: #eef9f7; padding: 0.45rem 0.7rem; border-radius: var(--r-s); }
+  .es__plus { margin: 1.25rem 0 0; border-top: 1px solid #e3e6ec; padding-top: 0.9rem; }
+  .es__plus > summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; }
   .es__onglet-n.is-alerte { background: #ff7a1a !important; color: #fff !important; }
   .idv { display: grid; gap: 0.35rem; min-width: 180px; }
   .idv__ouvrir { border: 0; cursor: pointer; font: inherit; font-size: var(--t-s); font-weight: 700; justify-self: start; }
