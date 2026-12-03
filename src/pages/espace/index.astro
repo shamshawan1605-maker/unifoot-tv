@@ -1048,7 +1048,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     };
     svg.replaceChildren(...Object.values(groupes).sort((a, b) => b.gens.length - a.gens.length).map((g) => {
       const ok = g.gens.some(([, c]) => c.identite?.statut === 'verifiee');
-      const r = 13 + Math.min(g.gens.length - 1, 5) * 4;
+      const r = 24 + Math.min(g.gens.length - 1, 5) * 5;
       const gr = document.createElementNS(NS, 'g'); gr.setAttribute('class', 'ct__g' + (ok ? ' is-ok' : '')); gr.setAttribute('tabindex', '0');
       const ci = document.createElementNS(NS, 'circle'); ci.setAttribute('cx', String(g.xy[0])); ci.setAttribute('cy', String(g.xy[1])); ci.setAttribute('r', String(r));
       const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', String(g.xy[0])); tx.setAttribute('y', String(g.xy[1])); tx.textContent = String(g.gens.length);
@@ -1059,7 +1059,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     info.replaceChildren();
     $('.ct__autres').textContent = [ailleurs.length ? `🌍 Outre-mer : ${ailleurs.join(', ')}` : '', inconnus.length ? `❓ Lieu non renseigné ou pas reconnu : ${inconnus.join(', ')}` : ''].filter(Boolean).join(' · ');
   }
-  const nomRegionCarte = (r: string) => String(r || '').trim() || 'Lieu inconnu';
+  const nomRegionCarte = (r: string) => { const s = String(r || '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Lieu inconnu'; };
   // ---------- Vérification d'identité des contributeurs ----------
   const deciderIdentite = async (email: string, c: any, decision: string) => {
     let note = '';
@@ -1422,7 +1422,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .ct__g circle { fill: #9aa3b2; stroke: #fff; stroke-width: 3; opacity: 0.92; }
   .ct__g.is-ok circle { fill: #16a34a; }
   .ct__g:hover circle, .ct__g:focus circle { stroke: #0b1230; stroke-width: 4; }
-  .ct__g text { fill: #fff; font-size: 17px; font-weight: 800; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .ct__g text { fill: #fff; font-size: 26px; font-weight: 800; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
   .ct__legende { margin: 0; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
   .ct__pt { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #9aa3b2; margin-left: 0.4rem; }
   .ct__pt--ok { background: #16a34a; margin-left: 0; }
