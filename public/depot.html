@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Dépôt d'images</title></head>
+<body style="font-family:sans-serif;padding:2rem"><p>Dépôt d'images UNIFOOT TV : laisse cette fenêtre ouverte.</p><ul id="l"></ul>
+<script>
+// Reçoit les images générées sur Grok (fenêtre grok.com) et les dépose sur le serveur avec le jeton de la rédaction.
+window.addEventListener('message', async (e) => {
+  if (e.origin !== 'https://grok.com') return;
+  const { t, nom, blob } = e.data || {};
+  if (!t || !nom || !(blob instanceof Blob)) return;
+  const fd = new FormData(); fd.append('action', 'depot_image'); fd.append('t', t); fd.append('nom', nom); fd.append('image', blob, nom + '.jpg');
+  let ok = false; try { ok = (await (await fetch('/api/espace.php', { method: 'POST', body: fd })).json()).ok; } catch (_) {}
+  const li = document.createElement('li'); li.textContent = (ok ? '✅ ' : '❌ ') + nom + ' (' + Math.round(blob.size / 1024) + ' ko)'; document.getElementById('l').append(li);
+  e.source && e.source.postMessage({ depose: nom, ok }, e.origin);
+});
+if (window.opener) window.opener.postMessage({ pret: true }, 'https://grok.com');
+</script></body></html>
