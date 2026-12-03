@@ -96,6 +96,13 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <p class="es__cand-astuce">Compare le visage de la photo de profil avec celui du selfie, et vérifie que le code écrit sur la feuille est le bon. Même personne et bon code : « C'est bien lui ». Un doute : « Refuser », il reçoit un mail pour recommencer.</p>
             <div class="sv__liste"></div>
           </section>
+          <section class="ca" aria-label="Classement des contributeurs">
+            <div class="ca__tete"><h2 class="eq__titre">🏆 Classement</h2>
+              <div class="ca__mois"><button type="button" class="es__chip ca__prec" aria-label="Mois précédent">‹</button><strong class="ca__nom"></strong><button type="button" class="es__chip ca__suiv" aria-label="Mois suivant">›</button></div></div>
+            <p class="es__cand-astuce">Les vues des articles publiés pendant le mois. Le n°1 devient « Correspondant du mois ». Les contributeurs voient le même classement dans leur tableau de bord.</p>
+            <ol class="ca__liste"></ol>
+            <p class="es__vide ca__vide" hidden>Personne n'a encore de vues ce mois-ci. Le classement démarre avec les premiers articles publiés.</p>
+          </section>
           <section class="ct" aria-label="Carte des contributeurs">
             <h2 class="eq__titre">🗺️ Où sont mes contributeurs</h2>
             <div class="ct__corps">
@@ -865,6 +872,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.eq__regions').replaceChildren(chipsR, grille);
     montrerRegion('');
     carteContributeurs(ents);
+    classementAdmin();
     const aVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier');
     $('.sv').hidden = !aVerif.length; $('.sv__n').textContent = `(${aVerif.length})`;
     $('.sv__liste').replaceChildren(...aVerif.map(([email, c]) => carteSelfie(email, c, nbRel(email))));
@@ -1132,6 +1140,23 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const r = await mpost({ action: 'message_ecrire', a: g('a'), sujet: g('sujet'), texte: g('texte') });
     if (!r.ok) return alert(r.message || 'Erreur'); alert('Message envoyé à ' + r.a); f.reset(); f.hidden = true; messagerie();
   });
+  // ---------- Classement (rédaction) ----------
+  let moisCa = new Date().toISOString().slice(0, 7);
+  async function classementAdmin() {
+    const r = await fetch(`${api}?action=classement&mois=${moisCa}`); if (!r.ok) return;
+    const c = await r.json();
+    $('.ca__nom').textContent = new Date(c.mois + '-15').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    ($('.ca__suiv') as HTMLButtonElement).disabled = moisCa >= new Date().toISOString().slice(0, 7);
+    $('.ca__liste').replaceChildren(...(c.top || []).map((x: any) => el('li', { className: 'ca__l' + (x.rang <= 3 ? ' is-podium' : '') },
+      el('span', { className: 'ca__r', textContent: x.rang === 1 ? '🥇' : x.rang === 2 ? '🥈' : x.rang === 3 ? '🥉' : String(x.rang) }),
+      el('img', { className: 'ca__ph', src: `${api}?action=auteur_photo&slug=${encodeURIComponent(x.slug)}`, alt: '', loading: 'lazy', onerror: (e: Event) => { (e.target as HTMLImageElement).style.visibility = 'hidden'; } }),
+      el('span', { className: 'ca__n' }, el('strong', { textContent: x.nom }), el('small', { textContent: [x.region, `${x.articles} article${x.articles > 1 ? 's' : ''}`].filter(Boolean).join(' · ') })),
+      el('span', { className: 'ca__v' }, el('b', { textContent: nb(x.vues) }), ' vues'))));
+    $('.ca__vide').hidden = (c.top || []).length > 0;
+  }
+  const decalerMois = (n: number) => { const d = new Date(moisCa + '-15'); d.setMonth(d.getMonth() + n); moisCa = d.toISOString().slice(0, 7); classementAdmin(); };
+  $('.ca__prec').addEventListener('click', () => decalerMois(-1));
+  $('.ca__suiv').addEventListener('click', () => decalerMois(1));
   // ---------- Carte de France des contributeurs ----------
   const normLieu = (s: string) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const NOMS_CARTE = Object.keys((CARTE as any).noms).sort((a, b) => b.length - a.length);
@@ -1967,4 +1992,23 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .eq__stats .is-alerte dd { color: #c25a00; }
   .eq__act { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; }
   .eq__act .btn { min-height: 2.5rem; padding: 0.5rem 0.6rem; font-size: 0.86rem; width: 100%; }
+
+  .ca { display: grid; gap: 0.7rem; margin-bottom: 1.25rem; padding: 1.25rem; border-radius: var(--vx-r2); color: #fff; background: linear-gradient(160deg, var(--vx-marine), var(--vx-nuit)); }
+  .ca .eq__titre { color: #fff; }
+  .ca .es__cand-astuce { color: #b9c0e6; }
+  .ca__tete { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .ca__mois { display: flex; align-items: center; gap: 0.5rem; }
+  .ca__mois strong { min-width: 8.5rem; text-align: center; text-transform: capitalize; }
+  .ca__mois .es__chip { padding: 0.3rem 0.75rem; font-weight: 800; }
+  .ca__mois .es__chip:disabled { opacity: 0.35; cursor: default; }
+  .ca__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .ca__l { display: grid; grid-template-columns: 2.2rem 2.6rem 1fr auto; gap: 0.7rem; align-items: center; padding: 0.55rem 0.8rem; border-radius: var(--vx-r3); background: rgba(255, 255, 255, 0.07); }
+  .ca__l.is-podium { background: rgba(34, 195, 211, 0.16); }
+  .ca__r { font-family: var(--vx-score); font-weight: 900; font-size: 1.35rem; text-align: center; }
+  .ca__ph { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--vx-turq); background: var(--vx-marine); }
+  .ca__n { display: grid; min-width: 0; }
+  .ca__n small { color: #b9c0e6; font-size: 0.8rem; }
+  .ca__v { white-space: nowrap; color: #b9c0e6; }
+  .ca__v b { font-family: var(--vx-score); font-size: 1.4rem; color: #fff; }
+  .ca__vide { color: #b9c0e6; margin: 0; }
 </style>
