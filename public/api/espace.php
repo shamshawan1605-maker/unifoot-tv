@@ -286,6 +286,12 @@ if ($admin && $action === 'candidature' && ($_REQUEST['decision'] ?? '') === 'ro
     if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
     $x['statut'] = 'nouvelle'; ecrire($f, $x); sortie(['ok' => true, 'candidature' => $x]);
 }
+// Réponse par mail lue, pas besoin d'y répondre : on ne la signale plus comme « nouvelle réponse »
+if ($admin && $action === 'candidature' && ($_REQUEST['decision'] ?? '') === 'vu') {
+    $id = basename((string) ($_REQUEST['id'] ?? '')); $f = "$data/candidatures/$id.json"; $x = lire($f);
+    if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $x['vu_le'] = date('c'); ecrire($f, $x); sortie(['ok' => true, 'candidature' => $x]);
+}
 if ($admin && $action === 'candidature' && ($_REQUEST['decision'] ?? '') === 'traiter') {
     $id = basename((string) ($_REQUEST['id'] ?? '')); $f = "$data/candidatures/$id.json"; $x = lire($f);
     if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);

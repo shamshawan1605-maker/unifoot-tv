@@ -615,7 +615,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     if (mailOk) { const fr = await (await fetch(q({ action: 'fils' }), { credentials: 'same-origin' })).json().catch(() => ({})); fils = fr.fils || {}; }
     const derniereRep = (x: any) => (x.reponses || []).reduce((m: string, r: any) => (r.date > m ? r.date : m), '');
     const fil = (x: any) => fils[String(x.email || '').toLowerCase().trim()];
-    const aRep = (x: any) => { const f = fil(x); return !!f && f.dernier > derniereRep(x) && (x.reponses || []).length > 0; };
+    const aRep = (x: any) => { const f = fil(x); const ref = [derniereRep(x), x.vu_le || ''].sort().pop() || ''; return !!f && f.dernier > ref && (x.reponses || []).length > 0; };
     const c = await (await fetch(q({ action: 'candidatures' }))).json();
     const cands = (c.candidatures || []).sort((a: any, b: any) => (aRep(b) ? 1 : 0) - (aRep(a) ? 1 : 0) || (a.statut === 'nouvelle' ? 0 : 1) - (b.statut === 'nouvelle' ? 0 : 1));
     const TYPES: Record<string, string> = { sujet: '💡 J’ai un sujet', temoignage: '🎙️ Je veux témoigner', topbut: '⚽ J’ai un top but', photo: '📷 J’ai une photo', invite: '🙋 Je propose un invité', contributeur: '✍️ Je veux écrire pour le site', chroniqueur: '🤝 Je veux rejoindre l’équipe' };
@@ -691,6 +691,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       if (x.statut === 'nouvelle' && type === 'contributeur') act.append(
         el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Accepter (crée son compte et lui envoie le mail de bienvenue)', onclick: () => post({ action: 'candidature', id: x.id, decision: 'accepter' }) }),
         el('button', { type: 'button', className: 'btn', textContent: 'Refuser', onclick: () => post({ action: 'candidature', id: x.id, decision: 'refuser' }) }));
+      if (aRep(x)) act.append(el('button', { type: 'button', className: 'btn', textContent: '✔️ Lu, pas besoin de répondre', onclick: () => post({ action: 'candidature', id: x.id, decision: 'vu' }) }));
       if (x.statut === 'nouvelle' && type !== 'contributeur') act.append(el('button', { type: 'button', className: 'btn', textContent: 'Marquer comme traité', onclick: () => post({ action: 'candidature', id: x.id, decision: 'traiter' }) }));
       if (x.email) {
         const zone = el('div', { className: 'es__cand-repondre' + (x.brouillon || aRep(x) ? ' is-prete' : ''), hidden: !x.brouillon && !aRep(x) });
