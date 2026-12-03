@@ -548,7 +548,7 @@ if ($action === 'classement') {
     $mois = preg_match('/^\d{4}-\d{2}$/', (string) ($_GET['mois'] ?? '')) ? (string) $_GET['mois'] : date('Y-m');
     $prec = date('Y-m', strtotime("$mois-01 -1 month"));
     $pub = fn($l) => array_map(fn($x) => array_diff_key($x, ['email' => 1]), array_slice(array_values(array_filter($l, fn($x) => $x['vues'] > 0 || $x['verifie'])), 0, 50));
-    header('Cache-Control: public, max-age=600');
+    header('Cache-Control: public, max-age=120');
     sortie(['ok' => true, 'mois' => $mois, 'top' => $pub(classement($mois, $contributeurs)), 'mois_precedent' => $prec, 'gagnant_precedent' => $pub(array_values(array_filter(classement($prec, $contributeurs), fn($x) => $x['vues'] > 0)))[0] ?? null]);
 }
 

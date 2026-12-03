@@ -1168,7 +1168,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   // ---------- Classement (rédaction) ----------
   let moisCa = new Date().toISOString().slice(0, 7);
   async function classementAdmin() {
-    const r = await fetch(`${api}?action=classement&mois=${moisCa}`); if (!r.ok) return;
+    const r = await fetch(`${api}?action=classement&mois=${moisCa}&t=${Date.now()}`); if (!r.ok) return;
     const c = await r.json();
     $('.ca__nom').textContent = new Date(c.mois + '-15').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
     ($('.ca__suiv') as HTMLButtonElement).disabled = moisCa >= new Date().toISOString().slice(0, 7);
