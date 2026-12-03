@@ -5,6 +5,21 @@
 // Après la mise en ligne, le workflow appelle « confirmer » pour chaque id (statut publié + mail au contributeur).
 import { writeFile, access, mkdir, appendFile, rm, readdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+function intertitres(texte) {
+  return String(texte || '').replace(/\r/g, '').split(/\n{2,}/).map((b) => {
+    const l = b.trim();
+    if (!l || l.includes('\n') || l.startsWith('#')) return b;
+    const gras = l.match(/^\*\*(.+)\*\*$/);
+    const t = (gras ? gras[1] : l).trim();
+    if (t.length < 3 || t.length > 90) return b;
+    if (/[.,;…"»)]$/.test(t) || /^[«"(-]/.test(t)) return b;
+    const lettres = t.replace(/[^A-Za-zÀ-ÿ]/g, '');
+    const maj = lettres.replace(/[^A-ZÀ-ÖØ-Þ]/g, '').length;
+    const toutMaj = lettres.length >= 4 && maj / lettres.length > 0.8;
+    if (gras || toutMaj || t.length <= 70) return '## ' + t;
+    return b;
+  }).join('\n\n');
+}
 
 const API = 'https://unifoottv.fr/api/espace.php';
 const r = await fetch(`${API}?action=a_publier`, { headers: { 'User-Agent': 'unifoot-publication' } });
@@ -19,7 +34,7 @@ for (const a of d.articles || []) {
   const slug = String(a.slug).replace(/[^a-z0-9-]/g, '').slice(0, 90);
   const md = `src/content/actualites/${slug}.md`;
   if (await existe(md)) { ids.push(a.id); continue; } // déjà écrit : il reste à confirmer
-  const texte = String(a.texte || '').replace(/\r/g, '').replace(/^#\s+/gm, '## ').replace(/^(##\s*)\*\*(.+?)\*\*\s*$/gm, '$1$2').trim();
+  const texte = intertitres(a.texte || '').replace(/\r/g, '').replace(/^#\s+/gm, '## ').replace(/^(##\s*)\*\*(.+?)\*\*\s*$/gm, '$1$2').trim();
   let chapo = couper(a.chapo || texte.replace(/^##.*$/gm, ''), 218);
   if (chapo.length < 40) chapo = couper(texte.replace(/^##.*$/gm, ''), 218);
   // Photo : la première qui se convertit (les HEIC peuvent échouer)

@@ -57,6 +57,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
 
 <script>
   import { slugNom } from '~/lib/slug';
+  import { intertitres } from '~/lib/intertitres';
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const inline = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   // Même typographie que les actus publiées (apostrophes et espaces fines avant ? ! : ;)
@@ -87,7 +88,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
     (document.querySelector('.ap__img') as HTMLImageElement).src = d.photo;
     $('.ap__credit').textContent = d.credit ? `Photo : ${d.credit}` : '';
   }
-  $('.ap__texte').innerHTML = (d.texte || '').split(/\n{2,}/).map((b: string) => b.trim()).filter(Boolean)
+  $('.ap__texte').innerHTML = intertitres(d.texte || '').split(/\n{2,}/).map((b: string) => b.trim()).filter(Boolean)
     .map((b: string) => (b.startsWith('## ') ? `<h2>${inline(fr(b.slice(3)))}</h2>` : `<p>${inline(fr(b)).replace(/\n/g, '<br>')}</p>`)).join('');
   if (d.source) { $('.ap__source').hidden = false; $('.ap__source').textContent = `Source : ${d.source}`; }
   // « À lire aussi » remonté avant le 2e intertitre, comme sur les vraies actus
