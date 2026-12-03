@@ -31,6 +31,11 @@ jobs:
       - name: Récupérer les articles validés
         id: art
         run: node scripts/publier-contributeurs.mjs
+      - name: Préparer la story de chaque nouvel article
+        if: hashFiles('promo-nouveaux.json') != ''
+        run: |
+          pip install -q pillow
+          python3 scripts/promo_contrib.py
       - name: Construire le site
         if: steps.art.outputs.nouveaux == 'true'
         run: npm run build
@@ -39,7 +44,7 @@ jobs:
         run: |
           git config user.name "unifoot-sync"
           git config user.email "unifoot-sync@users.noreply.github.com"
-          git add -A src/content/actualites public/actualites
+          git add -A src/content/actualites public/actualites public/promo/contributeurs promo
           git diff --cached --quiet || git commit -m "Articles des contributeurs $(date -u +'%Y-%m-%d %H:%M') UTC"
           git pull --rebase -q && git push
       - name: Mettre en ligne sur o2switch

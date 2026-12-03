@@ -30,6 +30,7 @@ const yaml = (s) => JSON.stringify(String(s ?? ''));
 const couper = (t, max) => { t = t.replace(/\s+/g, ' ').trim(); if (t.length <= max) return t; const c = t.slice(0, max - 1); return c.slice(0, c.lastIndexOf(' ')) + '…'; };
 
 await mkdir('public/actualites', { recursive: true });
+const promo = []; // nouveaux articles : story + post Facebook à programmer
 for (const a of d.articles || []) {
   const slug = String(a.slug).replace(/[^a-z0-9-]/g, '').slice(0, 90);
   const md = `src/content/actualites/${slug}.md`;
@@ -67,6 +68,7 @@ for (const a of d.articles || []) {
   ].filter((l) => l !== null).join('\n');
   await writeFile(md, fm);
   ids.push(a.id);
+  promo.push({ slug, titre, chapo, auteur: a.auteur, image: image ? `public${image}` : '' });
   console.log('Article ajouté :', slug);
 }
 // Articles retirés du site depuis l'espace admin
@@ -90,6 +92,7 @@ for (const f of await readdir('src/content/actualites')) {
     images++; console.log('Image récupérée :', m[1]);
   } catch (e) { console.log('image impossible', m[1], e.message); }
 }
+if (promo.length) await writeFile('promo-nouveaux.json', JSON.stringify(promo));
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `retires=${retires.join(',')}\n`);
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `ids=${ids.join(',')}\nnouveaux=${ids.length || retires.length || images ? 'true' : 'false'}\n`);
 console.log(ids.length ? `${ids.length} article(s) à mettre en ligne` : 'Aucun article validé en attente');
