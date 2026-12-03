@@ -1725,6 +1725,21 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .ct__pt--ok { background: var(--vx-pelouse); }
   .sv { border-color: var(--vx-ambre); border-radius: var(--vx-r2); }
 
+  .eq__regions { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: 1.25rem 1rem; }
+  .eq__grille { grid-template-columns: 1fr; }
+  .eq__carte { padding: 0.9rem 1rem; }
+  .eq__act { gap: 0.4rem; margin-top: 0.3rem; }
+  .eq__act .es__cand-lien { border: 0; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 700; }
+  .eq__act .es__cand-lien:first-child { background: var(--vx-encre); color: #fff; }
+  .es [data-panel] h2, .es__todo h2, .es__decision h2, .es .md h2 { font-family: var(--vx-score); font-weight: 900; text-transform: uppercase; font-size: 1.7rem; letter-spacing: 0.01em; }
+  .es__adminbar { border-radius: var(--vx-r2); background: #fff2dc; border: 1px solid #ffd59a; font-weight: 500; }
+  .es__plus { border-top-color: var(--vx-trait); }
+  .es__plus > summary { padding: 0.2rem 0; }
+  .ed__charte, .ed__astuce, .es__soum-aide, .es__soum-msg { border-radius: var(--vx-r3); }
+  .ed__form { padding: clamp(1rem, 3vw, 1.6rem); background: var(--vx-carte); border: 1px solid var(--vx-trait); border-radius: var(--vx-r2); }
+  .ed.pr, .ed.md { padding: clamp(1rem, 3vw, 1.6rem); background: var(--vx-carte); border: 1px solid var(--vx-trait); border-radius: var(--vx-r2); }
+  .ed input:not([type=checkbox]):not([type=radio]), .ed textarea { border-color: #cfd5e3; border-radius: var(--vx-r3); }
+  .ed input:focus, .ed textarea:focus, .es__form input:focus { outline: none; border-color: var(--vx-turq); box-shadow: 0 0 0 3px rgba(34, 195, 211, 0.25); }
   @media (max-width: 640px) {
     .vx__licence { align-items: flex-start; }
     .vx .es__onglets { grid-template-columns: 1fr 1fr; }
