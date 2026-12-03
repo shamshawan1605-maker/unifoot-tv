@@ -1828,4 +1828,13 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     .es__decision .lc__suppr { margin-left: 0; }
     .es__btns .btn { flex: 1 1 100%; justify-content: center; }
   }
+
+  .lc__tete .es__back { justify-self: start; padding: 0; }
+  .lc__avis, .lc__engage, [data-vue=lecture] > p { max-width: none; }
+  /* Hiérarchie des boutons : turquoise = action principale, contour = action secondaire */
+  .es .btn:not(.btn--menthe) { --bg: #fff; --fg: var(--vx-encre); --bd: #c9d0de; }
+  .es .btn:not(.btn--menthe):hover { --bd: var(--vx-encre); --bg: #f5f7fb; }
+  .es .es__decision .btn[data-st=refuse], .es .es__decision .btn[data-st=retire], .es .es__decision .lc__suppr { --fg: #a3231f; --bd: #f0c2c0; }
+  .es .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .es .btn:focus-visible { outline: 3px solid var(--vx-turq); outline-offset: 2px; }
 </style>
