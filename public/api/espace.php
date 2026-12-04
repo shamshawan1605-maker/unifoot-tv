@@ -183,7 +183,7 @@ $contributeurs = lire("$data/contributeurs.json");
  *  - brouillon commencé (50 mots ou plus) pas touché depuis 5 jours : 1 relance
  * Journal : data/relances.json {"email|type|id": ["date", …]}
  */
-function relancesAuto(array $contributeurs): void {
+function relancesAuto(array &$contributeurs): void {
     global $data;
     $h = (int) (new DateTime('now', new DateTimeZone('Europe/Paris')))->format('G');
     if ($h < 9 || $h >= 20) return;
@@ -197,10 +197,13 @@ function relancesAuto(array $contributeurs): void {
         envoyerMail($e, $sujet, $corps . "\n\nTon espace : " . SITE . "/espace/ (tape ton e-mail, tu reçois un lien de connexion)" . SIGNATURE_MAIL);
         $log[$cle][] = date('c');
     };
-    $soums = soumissions();
+    $soums = soumissions(); $archives = false;
     foreach ($contributeurs as $e => $c) {
         if (in_array($e, ADMINS, true) || !filter_var($e, FILTER_VALIDATE_EMAIL)) continue;
         $nom = (string) ($c['nom'] ?? '');
+        // Selfie d'identité : supprimé dès que l'identité est vérifiée (on ne garde que la date de vérification)
+        if (($c['identite']['statut'] ?? '') === 'verifiee') { @unlink("$data/identite/" . hash('sha256', $e) . '.jpg'); }
+        if (!empty($c['archive'])) continue; // compte en pause : plus de relance
         // 1. Compte incomplet
         $manque = [];
         if (($c['accord']['version'] ?? '') !== ACCORD_VERSION) $manque[] = "accepter l'accord de contribution (2 minutes)";
@@ -214,6 +217,13 @@ function relancesAuto(array $contributeurs): void {
             $liste = implode("\n", array_map(fn($m, $i) => ($i + 1) . ". $m", $manque, array_keys($manque)));
             $envoyer($e, $k, $n === 2 ? 'UNIFOOT TV : dernier rappel pour ton compte contributeur' : 'UNIFOOT TV : il te reste ' . count($manque) . ' étape' . (count($manque) > 1 ? 's' : '') . ' pour écrire',
                 "Salut $nom,\n\nTon compte contributeur UNIFOOT TV est presque prêt. Pour pouvoir envoyer ton premier article, il te reste à :\n\n$liste\n\nTout se fait dans ton espace, onglet « Mon profil ». Seuls les contributeurs certifiés peuvent être publiés sur le site.");
+        }
+        // Archivage : 30 jours après l'acceptation, 3 relances sans réponse, aucun selfie ni article → compte mis en pause (réactivé dès qu'il se reconnecte)
+        $aDesArticles = (bool) array_filter($soums, fn($x) => $x['email'] === $e);
+        if ($manque && $id['statut'] === 'aucune' && !$aDesArticles && $n >= 3 && $age >= 30 && $dernier($deja) >= 7) {
+            $contributeurs[$e]['archive'] = date('c'); $archives = true;
+            envoyerMail($e, 'UNIFOOT TV : ton compte contributeur est en pause', "Salut $nom,\n\nOn n'a pas eu de nouvelles depuis ton inscription, alors on met ton compte contributeur en pause. Aucun souci : il suffit de te reconnecter pour le réactiver, tout est gardé.\n\nSi tu as envie d'écrire sur le foot amateur de ta région, on sera ravis de te lire." . "\n\nTon espace : " . SITE . "/espace/" . SIGNATURE_MAIL);
+            continue;
         }
         // 2 et 3. Articles en attente chez le contributeur
         foreach ($soums as $x) {
@@ -231,6 +241,7 @@ function relancesAuto(array $contributeurs): void {
         }
     }
     ecrire("$data/relances.json", $log);
+    if ($archives) ecrire("$data/contributeurs.json", $contributeurs);
 }
 relancesAuto($contributeurs);
 /** Relances déjà envoyées à un contributeur (pour l'espace admin) */
@@ -249,6 +260,7 @@ $sf = "$data/sessions/" . hash('sha256', $sid) . '.json';
 $session = $sid !== '' ? lire($sf) : [];
 $connecte = $session && ($session['exp'] ?? 0) > time() && isset($contributeurs[$session['email']]);
 // Présence : dernière activité de chaque contributeur connecté (pour « connectés en ce moment » côté rédaction)
+if ($connecte && !empty($contributeurs[$session['email']]['archive'])) { unset($contributeurs[$session['email']]['archive']); ecrire("$data/contributeurs.json", $contributeurs); }
 if ($connecte && !in_array($session['email'], ADMINS, true)) {
     $pf = "$data/presence.json"; $pr = lire($pf);
     if (time() - (int) ($pr[$session['email']] ?? 0) > 60) { $pr[$session['email']] = time(); ecrire($pf, $pr); }
@@ -385,7 +397,7 @@ if ($admin && $action === 'identite_decision' && ($_SERVER['REQUEST_METHOD'] ?? 
     if (!isset($contributeurs[$e])) sortie(['ok' => false, 'message' => 'contributeur introuvable'], 404);
     $d = (string) ($_POST['decision'] ?? '');
     $i = $contributeurs[$e]['identite'] ?? [];
-    if ($d === 'verifiee' || $d === 'appel') { $i['statut'] = 'verifiee'; $i['verifie_le'] = date('c'); $i['methode'] = $d === 'appel' ? 'appel vidéo' : 'selfie avec code'; $i['note'] = ''; }
+    if ($d === 'verifiee' || $d === 'appel') { $i['statut'] = 'verifiee'; $i['verifie_le'] = date('c'); $i['methode'] = $d === 'appel' ? 'appel vidéo' : 'selfie avec code'; $i['note'] = ''; @unlink("$data/identite/" . hash('sha256', $e) . '.jpg'); }
     elseif ($d === 'refusee') {
         $i['statut'] = 'aucune'; $i['note'] = mb_substr(trim((string) ($_POST['note'] ?? '')), 0, 300) ?: 'Selfie refusé';
         @unlink("$data/identite/" . hash('sha256', $e) . '.jpg');
@@ -479,7 +491,7 @@ if ($admin && $action === 'discussions') {
         if (in_array($e, ADMINS, true)) continue;
         $d = discussion($e); $m = $d['messages'] ?? []; $der = $m ? $m[count($m) - 1] : null;
         $l[] = ['email' => $e, 'nom' => $c['nom'] ?? $e, 'slug' => slugNom((string) ($c['nom'] ?? '')), 'photo' => is_file("$data/profils/" . hash('sha256', $e) . '.jpg'),
-            'verifie' => identite($e, $c)['statut'] === 'verifiee', 'region' => $c['profil']['region'] ?? '', 'dernier' => $der, 'non_lus' => nonLus($d, 'redac'), 'nb' => count($m)];
+            'verifie' => identite($e, $c)['statut'] === 'verifiee', 'region' => $c['profil']['region'] ?? '', 'dernier' => $der, 'non_lus' => nonLus($d, 'redac'), 'nb' => count($m), 'archive' => !empty($c['archive'])];
     }
     usort($l, fn($a, $b) => strcmp((string) ($b['dernier']['date'] ?? ''), (string) ($a['dernier']['date'] ?? '')) ?: strcmp($a['nom'], $b['nom']));
     sortie(['ok' => true, 'discussions' => $l, 'non_lus' => array_sum(array_column($l, 'non_lus'))]);
@@ -552,7 +564,7 @@ Ensuite, tu te connectes sur " . SITE . "/espace/ avec ton e-mail : tu reçois u
 Tes premières étapes :
 1. Lis et accepte l'accord de contribution (2 minutes).
 2. Complète ton profil : ta vraie photo (elle s'affiche dans un petit rond sous chacun de tes articles), ta bio et ta région.
-3. Fais ta vérification d'identité, dans le même onglet : un selfie en tenant une feuille avec ton code écrit à la main. Elle reste privée.
+3. Fais ta vérification d'identité, dans le même onglet : un selfie en tenant une feuille avec ton code écrit à la main. Il reste privé et il est supprimé dès que ton identité est vérifiée.
 4. Lis les 8 règles pour être publié (en haut de l'onglet « Écrire »), puis lance ton premier article. Il s'enregistre tout seul.
 
 Pour les photos au téléphone : toujours à l'horizontale, 3 à 5 photos (une action, un moment fort, l'ambiance, le club), jamais d'enfant reconnaissable sans l'accord des parents, et toujours le nom du photographe.
@@ -595,7 +607,7 @@ elseif ($admin) {
         ecrire("$data/paiements.json", $p);
     }
     $vue = [];
-    foreach ($contributeurs as $e => $c) $vue[$e] = stats($e, $c) + ['a_relire' => count(array_filter(soumissions($e), fn($x) => $x['statut'] === 'envoye')), 'relances' => relancesDe($e), 'vu' => (int) (lire("$data/presence.json")[$e] ?? 0)];
+    foreach ($contributeurs as $e => $c) $vue[$e] = stats($e, $c) + ['a_relire' => count(array_filter(soumissions($e), fn($x) => $x['statut'] === 'envoye')), 'relances' => relancesDe($e), 'vu' => (int) (lire("$data/presence.json")[$e] ?? 0), 'archive' => $c['archive'] ?? null];
     sortie(['ok' => true, 'rpm' => lire("$data/rpm.json"), 'contributeurs' => $vue, 'admins' => ADMINS]);
 }
 
