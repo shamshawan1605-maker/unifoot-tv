@@ -106,7 +106,7 @@
     "ajoute": "2026-12-04T14:34:06Z",
     "instagram": true,
     "facebook_story": true,
-    "snapchat": false,
+    "snapchat": true,
     "facebook_post": true,
     "x_post": true,
     "programme_le": "2026-12-04T22:05:00+01:00"
@@ -121,10 +121,11 @@
     "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-regional-1-homiris-poule-c-une-13e-journee-aux-enjeux-multiples-dans-u/post.jpg",
     "ajoute": "2026-12-04T15:39:28Z",
     "instagram": true,
-    "facebook_story": false,
-    "snapchat": false,
-    "facebook_post": false,
-    "x_post": false
+    "facebook_story": true,
+    "snapchat": true,
+    "facebook_post": true,
+    "x_post": true,
+    "programme_le": "2026-12-05T11:05:00+01:00"
   },
   {
     "slug": "2026-12-04-hautes-pyrenees-6-364-licencies-et-un-football-qui-pese-bien-plus-lour",
@@ -136,9 +137,10 @@
     "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-hautes-pyrenees-6-364-licencies-et-un-football-qui-pese-bien-plus-lour/post.jpg",
     "ajoute": "2026-12-04T15:43:45Z",
     "instagram": true,
-    "facebook_story": false,
-    "snapchat": false,
-    "facebook_post": false,
-    "x_post": false
+    "facebook_story": true,
+    "snapchat": true,
+    "facebook_post": true,
+    "x_post": true,
+    "programme_le": "2026-12-05T13:05:00+01:00"
   }
 ]
