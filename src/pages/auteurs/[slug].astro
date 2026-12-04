@@ -27,7 +27,7 @@ const ld = { '@type': 'Person', name: nom, url: `https://unifoottv.fr/auteurs/${
     <img class="au__photo" src="/brand/logo-480.png" alt="" width="120" height="120" />
     <div>
       <p class="au__kicker"><span class="au__palier">Auteur</span><span class="au__region"></span></p>
-      <h1>{nom}</h1>
+      <h1>{nom}<span class="au__certif"></span></h1>
       <p class="au__bio"></p>
       <p class="au__liens"></p>
       <p class="au__meta">{articles.length} article{articles.length > 1 ? 's' : ''} sur UNIFOOT TV</p>
@@ -53,11 +53,15 @@ const ld = { '@type': 'Person', name: nom, url: `https://unifoottv.fr/auteurs/${
     if (p.palier?.niveau >= 2) q('.au__palier').textContent = p.palier.nom + ' UNIFOOT TV';
     else q('.au__palier').textContent = 'Contributeur UNIFOOT TV';
     if (p.region) q('.au__region').textContent = p.region;
+    if (p.certifie) q('.au__certif').append((() => { const b = document.createElement('span'); b.className = 'certif'; b.title = 'Contributeur certifié : identité vérifiée par UNIFOOT TV'; b.innerHTML = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="#1d9bf0" d="M22.5 12.5c0-1.6-.9-2.9-2.1-3.6.2-1.4-.2-2.8-1.2-3.9-1.1-1-2.5-1.4-3.9-1.2C14.6 2.6 13.3 1.7 11.7 1.7S8.9 2.6 8.2 3.8c-1.4-.2-2.8.2-3.9 1.2-1 1.1-1.4 2.5-1.2 3.9C1.9 9.6 1 10.9 1 12.5s.9 2.9 2.1 3.6c-.2 1.4.2 2.8 1.2 3.9 1.1 1 2.5 1.4 3.9 1.2.7 1.2 2 2.1 3.6 2.1s2.9-.9 3.6-2.1c1.4.2 2.8-.2 3.9-1.2 1-1.1 1.4-2.5 1.2-3.9 1.1-.7 2-2 2-3.6z"/><path fill="#fff" d="M10.2 16.6 6.6 13l1.4-1.4 2.2 2.2 5.6-5.6 1.4 1.4z"/></svg>'; return b; })());
     q('.au__bio').textContent = p.bio || '';
     const noms: Record<string, string> = { instagram: 'Instagram', x: 'X', linkedin: 'LinkedIn', site: 'Site' };
     q('.au__liens').replaceChildren(...Object.entries(p.liens || {}).map(([k, u]) => Object.assign(document.createElement('a'), { href: u as string, textContent: noms[k] || k, target: '_blank', rel: 'noopener me' })));
   });
 </script>
+<style is:global>
+  .certif { display: inline-flex; vertical-align: -0.08em; margin-left: 0.3em; font-size: 0.8em; line-height: 1; }
+</style>
 <style>
   .au { display: flex; gap: 1.5rem; align-items: center; padding-block: 2.5rem 1rem; flex-wrap: wrap; }
   .au__photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: var(--marine); flex: none; }

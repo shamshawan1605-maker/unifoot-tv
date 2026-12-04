@@ -90,7 +90,7 @@ function profilPublic(string $email, array $c): array {
     foreach (articles() as $a) if (slugNom((string) ($a['auteur'] ?? '')) === $slug) $n++;
     $p = $c['profil'] ?? [];
     return ['nom' => $c['nom'], 'slug' => $slug, 'bio' => $p['bio'] ?? '', 'region' => $p['region'] ?? '', 'liens' => $p['liens'] ?? [],
-        'photo' => is_file("$data/profils/" . hash('sha256', $email) . '.jpg'), 'depuis' => $c['depuis'] ?? '', 'articles' => $n, 'palier' => palier($n)];
+        'photo' => is_file("$data/profils/" . hash('sha256', $email) . '.jpg'), 'depuis' => $c['depuis'] ?? '', 'articles' => $n, 'palier' => palier($n), 'certifie' => identite($email, $c)['statut'] === 'verifiee'];
 }
 
 /** Classement des contributeurs par vues sur un mois (AAAA-MM) */
@@ -799,7 +799,10 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
         // Profil complet obligatoire : photo (petit rond sous chaque article) et courte bio
         if (!is_file("$data/profils/" . hash('sha256', $email) . '.jpg')) $manque[] = 'ta photo de profil (onglet « Mon profil »), elle s\'affiche avec ta signature sous chaque article';
         if (mb_strlen(trim((string) ($contributeurs[$email]['profil']['bio'] ?? ''))) < 20) $manque[] = 'une courte bio dans « Mon profil » (qui tu es, ce que tu suis)';
-        if (identite($email, $contributeurs[$email])['statut'] === 'aucune') $manque[] = 'ta vérification d\'identité (onglet « Mon profil » : un selfie avec ton code)';
+        // Seuls les contributeurs certifiés (identité vérifiée par la rédaction) peuvent envoyer un article
+        $stId = identite($email, $contributeurs[$email])['statut'];
+        if ($stId === 'aucune') $manque[] = 'ta vérification d\'identité (onglet « Mon profil » : un selfie avec ton code). Seuls les contributeurs certifiés peuvent envoyer un article';
+        elseif ($stId !== 'verifiee') sortie(['ok' => false, 'message' => 'Ton selfie est bien reçu : la rédaction le vérifie (en général sous 24 h). Dès que ton compte est certifié, tu pourras envoyer ton article. Il reste enregistré en attendant.'], 422);
         if (($_POST['engagement'] ?? '') !== '1') $manque[] = 'cocher la case « Je certifie être l\'auteur… »';
         if ($manque) sortie(['ok' => false, 'message' => 'Il manque : ' . implode(', ', $manque) . '.'], 422);
         // Engagement du contributeur et données d'identification de l'envoi (conservées 1 an, obligation légale de l'hébergeur de contenus)

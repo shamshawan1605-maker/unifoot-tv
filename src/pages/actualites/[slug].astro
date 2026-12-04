@@ -144,6 +144,7 @@ const ld = {
     fetch(`/api/espace.php?action=auteur&slug=${encodeURIComponent(slug)}`).then((r) => (r.ok ? r.json() : null)).then((p) => {
       if (!p?.ok) return;
       if (p.photo) document.querySelectorAll<HTMLImageElement>('[data-auteur-photo]').forEach((i) => { i.src = `/api/espace.php?action=auteur_photo&slug=${encodeURIComponent(slug)}`; });
+      if (p.certifie) { const mk = () => { const b = document.createElement('span'); b.className = 'certif'; b.title = 'Contributeur certifié : identité vérifiée par UNIFOOT TV'; b.innerHTML = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="#1d9bf0" d="M22.5 12.5c0-1.6-.9-2.9-2.1-3.6.2-1.4-.2-2.8-1.2-3.9-1.1-1-2.5-1.4-3.9-1.2C14.6 2.6 13.3 1.7 11.7 1.7S8.9 2.6 8.2 3.8c-1.4-.2-2.8.2-3.9 1.2-1 1.1-1.4 2.5-1.2 3.9C1.9 9.6 1 10.9 1 12.5s.9 2.9 2.1 3.6c-.2 1.4.2 2.8 1.2 3.9 1.1 1 2.5 1.4 3.9 1.2.7 1.2 2 2.1 3.6 2.1s2.9-.9 3.6-2.1c1.4.2 2.8-.2 3.9-1.2 1-1.1 1.4-2.5 1.2-3.9 1.1-.7 2-2 2-3.6z"/><path fill="#fff" d="M10.2 16.6 6.6 13l1.4-1.4 2.2 2.2 5.6-5.6 1.4 1.4z"/></svg>'; return b; }; box.querySelector('.art__bio-nom a')?.append(mk()); document.querySelector('.art__auteur strong')?.after(mk()); }
       if (p.bio) box.querySelector('.art__bio-txt')!.textContent = p.bio;
       if (p.region) box.querySelector('.art__bio-region')!.textContent = ` · ${p.region}`;
       const l = box.querySelector('.art__bio-liens')!;
@@ -152,6 +153,9 @@ const ld = {
     }).catch(() => {});
   }
 </script>
+<style is:global>
+  .certif { display: inline-flex; vertical-align: -0.12em; margin-left: 0.3em; line-height: 1; }
+</style>
 <style>
   .art { max-width: 48rem; padding-block: 2rem 3rem; }
   .art .meta a { color: var(--accent); text-decoration: none; }
@@ -170,6 +174,7 @@ const ld = {
   .art__bio { display: flex; gap: 1rem; align-items: flex-start; margin: 2rem 0 1rem; padding: 1.25rem; border-top: 1px solid #e3e6ec; border-bottom: 1px solid #e3e6ec; }
   .art__bio-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--marine); flex: none; }
   .art__bio-k { margin: 0; font: 700 0.75rem/1.2 var(--f-info); text-transform: uppercase; letter-spacing: 0.06em; color: var(--texte-2); }
+  .certif { display: inline-flex; vertical-align: -0.12em; margin-left: 0.3em; line-height: 1; }
   .art__bio-nom { margin: 0.2rem 0 0.35rem; font-weight: 800; font-size: 1.15rem; }
   .art__bio-nom a { color: var(--texte); text-decoration: none; }
   .art__bio-nom a:hover { text-decoration: underline; }
