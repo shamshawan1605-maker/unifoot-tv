@@ -66,7 +66,12 @@ jobs:
         if: steps.art.outputs.nouveaux == 'true'
         run: |
           for id in $(echo "${{ steps.art.outputs.ids }}" | tr ',' ' '); do
-            curl -fsS -X POST -d "action=confirmer&id=$id" https://unifoottv.fr/api/espace.php || echo "pas encore en ligne : $id"
+            ok=""
+            for essai in 1 2 3 4 5 6; do
+              if curl -fsS -X POST -d "action=confirmer&id=$id" https://unifoottv.fr/api/espace.php; then ok=1; break; fi
+              sleep 20
+            done
+            [ -n "$ok" ] || echo "pas encore en ligne : $id (repris au prochain passage)"
           done
           for id in $(echo "${{ steps.art.outputs.retires }}" | tr ',' ' '); do
             curl -fsS -X POST -d "action=confirmer_retrait&id=$id" https://unifoottv.fr/api/espace.php || echo "pas encore retiré : $id"
