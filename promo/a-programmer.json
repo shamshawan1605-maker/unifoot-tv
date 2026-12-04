@@ -9,10 +9,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-03-saint-die-sochaux-le-reve-s-arrete-mais-l-avenir-s-ecrit-deja/post.jpg",
   "ajoute": "2026-12-03T22:57:53Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-04T15:05:00+01:00"
  },
  {
   "slug": "2026-12-04-le-puy-en-velay-fc-et-le-cauchemar-des-tirs-aux-buts",
@@ -24,10 +25,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-le-puy-en-velay-fc-et-le-cauchemar-des-tirs-aux-buts/post.jpg",
   "ajoute": "2026-12-04T00:01:28Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-04T17:05:00+01:00"
  },
  {
   "slug": "2026-12-04-as-vignoc-hede-guipel-bien-plus-qu-un-club-l-histoire-d-une-generation",
@@ -39,10 +41,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-as-vignoc-hede-guipel-bien-plus-qu-un-club-l-histoire-d-une-generation/post.jpg",
   "ajoute": "2026-12-04T00:12:43Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-04T19:05:00+01:00"
  },
  {
   "slug": "2026-12-04-l-usp-saint-omer-s-offre-le-droit-de-rever-en-coupe-de-france",
@@ -54,10 +57,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-l-usp-saint-omer-s-offre-le-droit-de-rever-en-coupe-de-france/post.jpg",
   "ajoute": "2026-12-04T00:18:38Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-04T21:05:00+01:00"
  },
  {
   "slug": "2026-12-04-l-iris-club-de-croix-dans-l-attente-de-la-validation-de-sa-situation-f",
@@ -69,10 +73,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-l-iris-club-de-croix-dans-l-attente-de-la-validation-de-sa-situation-f/post.jpg",
   "ajoute": "2026-12-04T00:23:33Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-05T11:05:00+01:00"
  },
  {
   "slug": "2026-12-04-a-romorantin-les-meilleurs-ennemis-ont-fini-par-jouer-ensemble",
@@ -84,9 +89,10 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-a-romorantin-les-meilleurs-ennemis-ont-fini-par-jouer-ensemble/post.jpg",
   "ajoute": "2026-12-04T12:02:01Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-05T13:05:00+01:00"
  }
 ]
