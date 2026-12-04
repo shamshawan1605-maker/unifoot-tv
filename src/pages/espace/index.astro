@@ -141,8 +141,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <p class="es__vide eq__vide" hidden>Personne n'est encore vérifié. Dès que tu valides un selfie, le contributeur arrive ici.</p>
           </section>
           <details class="att">
-            <summary class="att__titre">⏳ Pas encore vérifiés <span class="att__n"></span> <small>acceptés, mais il leur manque une étape (selfie, photo, bio…)</small></summary>
-            <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th>Identité</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
+            <summary class="att__titre">⏳ Pas encore vérifiés <span class="att__n"></span> <small>acceptés, mais il leur manque une étape (selfie, photo, bio…). Ils sont relancés automatiquement par mail.</small></summary>
+            <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th>Identité</th><th>Relances auto</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
           </details>
           <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
         </div>
@@ -871,6 +871,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.es__adm-contrib tbody').replaceChildren(...attE.map(([email, c]) => el('tr', {},
       el('td', {}, el('strong', { textContent: c.nom }), el('br'), el('small', { textContent: [c.profil?.region, email].filter(Boolean).join(' · ') })),
       el('td', {}, celluleIdentite(email, c)),
+      el('td', {}, el('small', { textContent: (c.relances || []).length ? `📨 ${(c.relances || []).length} envoyée${(c.relances || []).length > 1 ? 's' : ''}, la dernière le ${new Date(c.relances[0].date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}` : 'Pas encore (2 jours après l’acceptation)' })),
       el('td', { className: 'num', textContent: String(nbPub(email)) }),
       el('td', { className: 'num', textContent: nbRel(email) ? '🔔 ' + nbRel(email) : '0' }),
       el('td', { className: 'num', textContent: nb(c.totaux.vues) }), el('td', { className: 'num', textContent: euros(c.solde) }),

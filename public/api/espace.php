@@ -176,6 +176,72 @@ function stats(string $email, array $c): array {
 $action = (string) ($_REQUEST['action'] ?? '');
 $contributeurs = lire("$data/contributeurs.json");
 
+/**
+ * Relances automatiques (au plus une passe toutes les 6 h, de 9 h à 20 h, déclenchée par n'importe quel appel à l'API) :
+ *  - compte incomplet (accord, photo de profil, bio, selfie avec code) : J+2, J+7, J+14 après l'acceptation
+ *  - article « à corriger » pas retouché depuis 3 jours : 2 relances, 4 jours d'écart
+ *  - brouillon commencé (50 mots ou plus) pas touché depuis 5 jours : 1 relance
+ * Journal : data/relances.json {"email|type|id": ["date", …]}
+ */
+function relancesAuto(array $contributeurs): void {
+    global $data;
+    $h = (int) (new DateTime('now', new DateTimeZone('Europe/Paris')))->format('G');
+    if ($h < 9 || $h >= 20) return;
+    $marque = "$data/relances_passe.txt";
+    if (is_file($marque) && filemtime($marque) > time() - 21600) return;
+    @touch($marque);
+    $log = lire("$data/relances.json");
+    $jours = fn(string $d) => $d === '' ? 0 : (time() - (int) strtotime($d)) / 86400;
+    $dernier = fn(array $d) => $d ? $jours((string) $d[array_key_last($d)]) : 999;
+    $envoyer = function (string $e, string $cle, string $sujet, string $corps) use (&$log) {
+        envoyerMail($e, $sujet, $corps . "\n\nTon espace : " . SITE . "/espace/ (tape ton e-mail, tu reçois un lien de connexion)" . SIGNATURE_MAIL);
+        $log[$cle][] = date('c');
+    };
+    $soums = soumissions();
+    foreach ($contributeurs as $e => $c) {
+        if (in_array($e, ADMINS, true) || !filter_var($e, FILTER_VALIDATE_EMAIL)) continue;
+        $nom = (string) ($c['nom'] ?? '');
+        // 1. Compte incomplet
+        $manque = [];
+        if (($c['accord']['version'] ?? '') !== ACCORD_VERSION) $manque[] = "accepter l'accord de contribution (2 minutes)";
+        if (!is_file("$data/profils/" . hash('sha256', $e) . '.jpg')) $manque[] = "ajouter ta photo de profil (une vraie photo de toi, elle s'affiche sous chacun de tes articles)";
+        if (mb_strlen(trim((string) ($c['profil']['bio'] ?? ''))) < 20) $manque[] = "écrire une courte bio (qui tu es, ce que tu suis)";
+        $id = identite($e, $c);
+        if ($id['statut'] === 'aucune') $manque[] = "faire ta vérification d'identité : un selfie en tenant une feuille avec ton code {$id['code']} écrit à la main";
+        $k = "$e|profil"; $deja = $log[$k] ?? []; $n = count($deja);
+        $age = $jours((string) ($c['depuis'] ?? ''));
+        if ($manque && $n < 3 && $age >= [2, 7, 14][$n] && $dernier($deja) >= 4) {
+            $liste = implode("\n", array_map(fn($m, $i) => ($i + 1) . ". $m", $manque, array_keys($manque)));
+            $envoyer($e, $k, $n === 2 ? 'UNIFOOT TV : dernier rappel pour ton compte contributeur' : 'UNIFOOT TV : il te reste ' . count($manque) . ' étape' . (count($manque) > 1 ? 's' : '') . ' pour écrire',
+                "Salut $nom,\n\nTon compte contributeur UNIFOOT TV est presque prêt. Pour pouvoir envoyer ton premier article, il te reste à :\n\n$liste\n\nTout se fait dans ton espace, onglet « Mon profil ». Seuls les contributeurs certifiés peuvent être publiés sur le site.");
+        }
+        // 2 et 3. Articles en attente chez le contributeur
+        foreach ($soums as $x) {
+            if ($x['email'] !== $e) continue;
+            $titre = (string) ($x['titre'] ?? '') ?: 'sans titre';
+            if ($x['statut'] === 'a_corriger') {
+                $k = "$e|corriger|{$x['id']}"; $deja = $log[$k] ?? [];
+                if (count($deja) < 2 && $jours((string) ($x['maj'] ?? '')) >= 3 && $dernier($deja) >= 4)
+                    $envoyer($e, $k, 'UNIFOOT TV : ton article attend tes retouches', "Salut $nom,\n\nTon article « $titre » est presque prêt à être publié, il attend juste tes retouches :\n\n" . trim((string) ($x['retour'] ?? '')) . "\n\nPour corriger : ton espace, onglet « Mes articles », bouton « Corriger », puis renvoie-le. On le relit dans la foulée.");
+            } elseif ($x['statut'] === 'brouillon' && nbMots((string) ($x['texte'] ?? '')) >= 50) {
+                $k = "$e|brouillon|{$x['id']}";
+                if (empty($log[$k]) && $jours((string) ($x['maj'] ?? '')) >= 5)
+                    $envoyer($e, $k, 'UNIFOOT TV : ton article est commencé', "Salut $nom,\n\nTon article « $titre » est enregistré dans ton espace mais pas encore envoyé. Termine-le et clique « Envoyer à la rédaction » : on le relit sous 48 h.\n\nRappel : au moins une vraie photo en version propre (sans signature ni logo, le nom du photographe s'affiche sous la photo).");
+            }
+        }
+    }
+    ecrire("$data/relances.json", $log);
+}
+relancesAuto($contributeurs);
+/** Relances déjà envoyées à un contributeur (pour l'espace admin) */
+function relancesDe(string $e): array {
+    global $data; static $log = null; $log ??= lire("$data/relances.json");
+    $r = [];
+    foreach ($log as $k => $dates) if (str_starts_with($k, "$e|")) foreach ($dates as $d) $r[] = ['type' => explode('|', $k)[1], 'date' => $d];
+    usort($r, fn($a, $b) => strcmp($b['date'], $a['date']));
+    return $r;
+}
+
 // ===== Administration (clé) =====
 // ===== Session en cours =====
 $sid = (string) ($_COOKIE['uftv_espace'] ?? '');
@@ -491,7 +557,7 @@ elseif ($admin) {
         ecrire("$data/paiements.json", $p);
     }
     $vue = [];
-    foreach ($contributeurs as $e => $c) $vue[$e] = stats($e, $c) + ['a_relire' => count(array_filter(soumissions($e), fn($x) => $x['statut'] === 'envoye'))];
+    foreach ($contributeurs as $e => $c) $vue[$e] = stats($e, $c) + ['a_relire' => count(array_filter(soumissions($e), fn($x) => $x['statut'] === 'envoye')), 'relances' => relancesDe($e)];
     sortie(['ok' => true, 'rpm' => lire("$data/rpm.json"), 'contributeurs' => $vue, 'admins' => ADMINS]);
 }
 
