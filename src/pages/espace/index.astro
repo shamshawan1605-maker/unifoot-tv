@@ -73,6 +73,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <div class="es__head vx__ligne"><div><p class="vx__role">UNIFOOT TV</p><h1 class="vx__h1">La rédaction</h1></div><button type="button" class="es__out es__admin-out">Quitter le mode admin</button></div>
           <nav class="es__onglets" aria-label="Rubriques de l'espace admin">
             <button type="button" class="es__onglet" data-onglet="demandes"><b class="es__onglet-n" data-n="demandes"></b><span class="es__onglet-t">📥 Demandes</span><small class="es__onglet-s">à traiter</small></button>
+            <button type="button" class="es__onglet es__onglet--valider" data-onglet="valider"><b class="es__onglet-n" data-n="valider"></b><span class="es__onglet-t">✅ À valider</span><small class="es__onglet-s">prêts à publier</small></button>
             <button type="button" class="es__onglet" data-onglet="articles"><b class="es__onglet-n" data-n="articles"></b><span class="es__onglet-t">📝 Articles</span><small class="es__onglet-s">à relire</small></button>
             <button type="button" class="es__onglet" data-onglet="contributeurs"><b class="es__onglet-n" data-n="contributeurs"></b><span class="es__onglet-t">👥 Mes contributeurs</span><small class="es__onglet-s es__onglet-s--contrib">vérifiés</small></button>
             <button type="button" class="es__onglet" data-onglet="mails"><b class="es__onglet-n" data-n="mails"></b><span class="es__onglet-t">📬 Autres mails</span><small class="es__onglet-s">contact@unifoottv.fr</small></button>
@@ -83,6 +84,11 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <div class="es__cand-chips" aria-label="Filtrer les demandes"></div>
           <ul class="es__soum es__adm-cand"></ul>
           <p class="es__vide es__adm-cand-vide" hidden>Rien à afficher ici pour l'instant.</p>
+        </div>
+        <div class="es__panneau" data-panneau="valider" hidden>
+          <p class="es__cand-astuce">Uniquement les articles prêts : auteur vérifié et photo présente. Lis-le, corrige si besoin, puis « ✅ Valider et publier » : il est en ligne en 3 minutes, puis stories et posts sont programmés tout seuls.</p>
+          <ul class="es__soum es__adm-prets"></ul>
+          <p class="es__vide es__adm-prets-vide" hidden>Aucun article prêt à valider pour l'instant. Ceux qui attendent un selfie ou une photo sont dans « 📝 Articles ».</p>
         </div>
         <div class="es__panneau" data-panneau="articles" hidden>
           <p class="es__cand-astuce">Les articles envoyés par les contributeurs. Ouvre un article, corrige-le si besoin, puis « ✅ Valider et publier » : il est mis en ligne tout seul dans le quart d'heure et le contributeur est prévenu par mail.</p>
@@ -920,7 +926,12 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const aRelire = recus.filter(FS[0][2]).length;
     $('[data-n=articles]').textContent = aRelire ? String(aRelire) : '';
     const visS = recus.filter((FS.find(([k]) => k === filtreSoum) || FS[0])[2]).sort((x: any, y: any) => { const rg = (a: any) => /^✅/.test(a.avis || '') ? 0 : /^(🟡|✏️)/.test(a.avis || '') ? 1 : /^❌/.test(a.avis || '') ? 3 : 2; return rg(x) - rg(y) || String(x.envoye || x.maj).localeCompare(String(y.envoye || y.maj)); });
-    $('.es__adm-soum').replaceChildren(...visS.map((x: any) => {
+    const verifie = (x: any) => contribsAdmin[x.email]?.identite?.statut === 'verifiee' || !contribsAdmin[x.email];
+    const aPhoto = (x: any) => (x.photos || []).length > 0;
+    const pret = (x: any) => ['envoye', 'en_relecture'].includes(x.statut) && verifie(x) && aPhoto(x);
+    const prets = recus.filter(pret);
+    $('[data-n=valider]').textContent = prets.length ? String(prets.length) : '';
+    const carteArticle = (x: any) => {
       const li = el('li', { className: 'es__soum-item' },
         el('div', { className: 'es__soum-top' }, badge(x.statut), el('span', { className: 'es__cand-type', textContent: (s.noms?.[x.email] || x.email) }), el('span', { className: 'es__soum-date', textContent: date(x.envoye || x.maj) })),
         el('strong', { textContent: x.titre || 'Sans titre' }),
@@ -930,8 +941,12 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       else if (x.retour && ['a_corriger', 'refuse'].includes(x.statut)) li.append(el('details', { className: 'es__soum-msg' }, el('summary', { textContent: '✉️ Message envoyé au contributeur' }), el('div', { textContent: x.retour })));
       if (x.statut === 'publie' && x.lien) li.append(el('a', { href: x.lien, target: '_blank', className: 'es__cand-lien', textContent: '🔗 Voir l’article en ligne' }));
       li.append(el('div', { className: 'es__soum-act' }, el('button', { type: 'button', className: 'btn btn--menthe', textContent: ['envoye', 'en_relecture'].includes(x.statut) ? 'Lire et décider' : 'Ouvrir', onclick: () => lire(x) })));
+      if (['envoye', 'en_relecture'].includes(x.statut) && !pret(x)) li.querySelector('.es__soum-top')?.append(el('span', { className: 'es__badge es__badge--a_corriger', textContent: !verifie(x) ? '⏳ Selfie de l’auteur manquant' : '📷 Photo manquante' }));
       return li;
-    }));
+    };
+    $('.es__adm-soum').replaceChildren(...visS.map(carteArticle));
+    $('.es__adm-prets').replaceChildren(...prets.sort((a: any, b: any) => String(a.envoye || a.maj).localeCompare(String(b.envoye || b.maj))).map(carteArticle));
+    $('.es__adm-prets-vide').hidden = prets.length > 0;
     $('.es__adm-soum-vide').hidden = visS.length > 0;
     if (!mailOk) { const me = await (await fetch(q({ action: 'mail_etat' }), { credentials: 'same-origin' })).json().catch(() => ({})); mailOk = !!me.connecte; }
     let fils: Record<string, any> = {};
@@ -2110,4 +2125,5 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .rc__reglages input { accent-color: var(--vx-encre); }
   .ed__astuce--regle { background: #fff8eb; color: #5a3d00; border: 1px solid #f3d49a; }
   .es__cand-suppr { margin-left: auto; --fg: #a3231f !important; --bd: #f0c2c0 !important; }
+  .vx .es__onglet:not(.is-on) .es__onglet-n[data-n=valider]:not(:empty) { color: #6ee7a5; }
 </style>
