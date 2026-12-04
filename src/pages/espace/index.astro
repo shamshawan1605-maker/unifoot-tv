@@ -76,6 +76,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <button type="button" class="es__onglet es__onglet--valider" data-onglet="valider"><b class="es__onglet-n" data-n="valider"></b><span class="es__onglet-t">✅ À valider</span><small class="es__onglet-s">prêts à publier</small></button>
             <button type="button" class="es__onglet" data-onglet="articles"><b class="es__onglet-n" data-n="articles"></b><span class="es__onglet-t">📝 Articles</span><small class="es__onglet-s">à relire</small></button>
             <button type="button" class="es__onglet" data-onglet="contributeurs"><b class="es__onglet-n" data-n="contributeurs"></b><span class="es__onglet-t">👥 Mes contributeurs</span><small class="es__onglet-s es__onglet-s--contrib">vérifiés</small></button>
+            <button type="button" class="es__onglet" data-onglet="messages"><b class="es__onglet-n" data-n="messages"></b><span class="es__onglet-t">💬 Messages</span><small class="es__onglet-s">avec tes contributeurs</small></button>
             <button type="button" class="es__onglet" data-onglet="mails"><b class="es__onglet-n" data-n="mails"></b><span class="es__onglet-t">📬 Autres mails</span><small class="es__onglet-s">contact@unifoottv.fr</small></button>
           </nav>
         </header>
@@ -146,6 +147,22 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <div class="es__scroll"><table class="es__table es__adm-contrib"><thead><tr><th>Nom</th><th>Identité</th><th>Relances auto</th><th class="num">Publiés</th><th class="num">À relire</th><th class="num">Vues</th><th class="num">Cagnotte</th><th></th></tr></thead><tbody></tbody></table></div>
           </details>
           <p class="es__vide es__adm-vide" hidden>Aucun contributeur pour l'instant.</p>
+        </div>
+        <div class="es__panneau" data-panneau="messages" hidden>
+          <section class="dm dm--redac" aria-label="Messagerie avec les contributeurs">
+            <aside class="dm__cote">
+              <input class="dm__cherche" type="search" placeholder="Chercher un contributeur" aria-label="Chercher un contributeur" />
+              <ul class="dm__liste"></ul>
+            </aside>
+            <div class="dm__main">
+              <p class="dm__choisir">Choisis un contributeur à gauche pour lui écrire. Il reçoit ton message dans son espace et par mail, et il te répond ici.</p>
+              <div class="dm__conv" hidden>
+                <header class="dm__tete"><button type="button" class="dm__retour" aria-label="Retour à la liste">←</button><span class="dm__qui"></span><button type="button" class="btn dm__espace">Voir son espace</button></header>
+                <ol class="dm__fil"></ol>
+                <form class="dm__form"><textarea name="texte" rows="3" placeholder="Écris ton message…" required lang="fr" spellcheck="true"></textarea><button type="submit" class="btn btn--menthe">Envoyer</button></form>
+              </div>
+            </div>
+          </section>
         </div>
         <div class="es__panneau" data-panneau="mails" hidden>
           <section class="es__mail" aria-label="Messages reçus sur contact@unifoottv.fr">
@@ -250,9 +267,21 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <button type="button" role="tab" data-tab="ecrire">✍️ Écrire</button>
           <button type="button" role="tab" data-tab="mes">Mes articles <span class="es__count" data-k="nb_soum"></span></button>
           <button type="button" role="tab" data-tab="profil">Mon profil</button>
+          <button type="button" role="tab" data-tab="messages">💬 Messages <span class="es__count dm__badge" data-k="msg_non_lus"></span></button>
         </nav>
 
         <!-- Onglet : profil -->
+        <div data-panel="messages" hidden>
+          <section class="dm dm--contrib" aria-label="Messages avec la rédaction">
+            <div class="dm__main">
+              <div class="dm__conv">
+                <header class="dm__tete"><img class="dm__av" src="/equipe/shamsh.webp" alt="" /><span class="dm__qui"><strong>La rédaction</strong><small>Shamsh Awan, fondateur d'UNIFOOT TV</small></span></header>
+                <ol class="dm__fil"></ol>
+                <form class="dm__form"><textarea name="texte" rows="3" placeholder="Une question, une idée de sujet, un souci ? Écris à la rédaction…" required lang="fr" spellcheck="true"></textarea><button type="submit" class="btn btn--menthe">Envoyer</button></form>
+              </div>
+            </div>
+          </section>
+        </div>
         <div data-panel="profil" hidden>
           <form class="ed pr">
             <p class="es__lead">C'est ta page auteur publique<span class="pr__dispo"> : <a class="pr__lien" href="#" target="_blank">voir ma page</a></span><span class="pr__bientot"> (elle sera en ligne dès ton premier article publié)</span>. Ton nom est cliquable sous chacun de tes articles.</p>
@@ -467,6 +496,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   function onglet(t: string) {
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
     panels.forEach((p) => (p.hidden = p.dataset.panel !== t));
+    if (t === 'messages') filContrib();
   }
   tabs.forEach((b) => b.addEventListener('click', () => onglet(b.dataset.tab!)));
 
@@ -480,6 +510,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     document.querySelector<HTMLElement>('.es__adminbar:not(.es__demobar)')!.hidden = !as;
     $('.es__logout').hidden = !!as;
     set('nomcomplet', d.nom);
+    set('msg_non_lus', d.msg_non_lus ? String(d.msg_non_lus) : '');
     set('nom', d.nom.split(' ')[0]);
     set('vues', nb(d.totaux.vues));
     set('vues_mois', nb(d.totaux.vues_mois));
@@ -853,7 +884,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   // ---------- Admin ----------
   let filtreCand = 'nouvelle', filtreSoum = 'relire', ongletAdm = 'demandes';
   try { ongletAdm = sessionStorage.getItem('uftv_onglet') || 'demandes'; } catch {}
-  const montrerOnglet = (o: string) => { ongletAdm = o; try { sessionStorage.setItem('uftv_onglet', o); } catch {} document.querySelectorAll<HTMLElement>('[data-panneau]').forEach((p) => { p.hidden = p.dataset.panneau !== o; }); document.querySelectorAll<HTMLElement>('[data-onglet]').forEach((b) => { b.classList.toggle('is-on', b.dataset.onglet === o); b.setAttribute('aria-pressed', String(b.dataset.onglet === o)); }); if (o === 'mails') messagerie(); };
+  const montrerOnglet = (o: string) => { ongletAdm = o; try { sessionStorage.setItem('uftv_onglet', o); } catch {} document.querySelectorAll<HTMLElement>('[data-panneau]').forEach((p) => { p.hidden = p.dataset.panneau !== o; }); document.querySelectorAll<HTMLElement>('[data-onglet]').forEach((b) => { b.classList.toggle('is-on', b.dataset.onglet === o); b.setAttribute('aria-pressed', String(b.dataset.onglet === o)); }); if (o === 'mails') messagerie(); if (o === 'messages') dmListe(); };
   document.querySelectorAll<HTMLElement>('[data-onglet]').forEach((b) => b.addEventListener('click', () => montrerOnglet(b.dataset.onglet!)));
   async function admin() {
     const r = await fetch(q({ action: 'liste' }), { credentials: 'same-origin' });
@@ -907,7 +938,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         el('div', {}, el('dt', { textContent: 'Cagnotte' }), el('dd', { textContent: euros(c.solde) }))),
       el('div', { className: 'eq__act' },
         el('button', { type: 'button', className: 'btn btn--menthe', textContent: 'Voir son espace', onclick: () => charger(email) }),
-        el('a', { className: 'btn', href: `mailto:${email}`, textContent: 'Lui écrire' })));
+        el('button', { type: 'button', className: 'btn', textContent: '💬 Lui écrire', onclick: () => { montrerOnglet('messages'); dmOuvrir(email); } })));
     const tous = regions.flatMap((r) => parRegion[r].sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom), 'fr')).map((x) => [x, r] as [[string, any], string]));
     const grille = el('div', { className: 'eq__grille' });
     const montrerRegion = (rf: string) => {
@@ -920,6 +951,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     montrerRegion('');
     carteContributeurs(ents);
     classementAdmin();
+    dmCompte();
     const aVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier');
     $('.sv').hidden = !aVerif.length; $('.sv__n').textContent = `(${aVerif.length})`;
     $('.sv__liste').replaceChildren(...aVerif.map(([email, c]) => carteSelfie(email, c, nbRel(email))));
@@ -1239,6 +1271,86 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   });
   // ---------- Classement (rédaction) ----------
   let moisCa = new Date().toISOString().slice(0, 7);
+
+  // ---------- Messagerie rédaction <-> contributeurs ----------
+  const dmHeure = (d: string) => { const x = new Date(d); const auj = new Date().toDateString() === x.toDateString(); return auj ? x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' · ' + x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+  function bulles(fil: HTMLElement, msgs: any[], moi: 'redac' | 'contrib', luAutre: string | null, vide: string) {
+    fil.replaceChildren(...(msgs.length ? msgs.map((m: any, i: number) => {
+      const mien = m.de === moi, dernierMien = mien && !msgs.slice(i + 1).some((n: any) => n.de === moi);
+      return el('li', { className: 'dm__b' + (mien ? ' is-moi' : '') }, el('p', { textContent: m.texte }), el('small', { textContent: dmHeure(m.date) + (dernierMien && luAutre && luAutre >= m.date ? ' · Lu' : '') }));
+    }) : [el('li', { className: 'dm__vide', textContent: vide })]));
+    fil.scrollTop = fil.scrollHeight;
+  }
+  let dmTous: any[] = [], dmCourant = '';
+  async function dmCompte() {
+    const r = await fetch(q({ action: 'discussions' }), { credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({}));
+    dmTous = r.discussions || [];
+    $('[data-n=messages]').textContent = r.non_lus ? String(r.non_lus) : '';
+    $('[data-n=messages]').classList.toggle('is-alerte', !!r.non_lus);
+    return r;
+  }
+  function dmRendreListe() {
+    const f = ($('.dm__cherche') as HTMLInputElement).value.trim().toLowerCase();
+    $('.dm--redac .dm__liste').replaceChildren(...dmTous.filter((x) => !f || String(x.nom).toLowerCase().includes(f) || String(x.region).toLowerCase().includes(f)).map((x) => el('li', {},
+      el('button', { type: 'button', className: 'dm__item' + (x.email === dmCourant ? ' is-on' : '') + (x.non_lus ? ' is-nonlu' : ''), onclick: () => dmOuvrir(x.email) },
+        x.photo ? el('img', { className: 'dm__av', src: `${api}?action=auteur_photo&slug=${encodeURIComponent(x.slug)}`, alt: '', loading: 'lazy' }) : el('span', { className: 'dm__av dm__av--vide', textContent: String(x.nom || '?').charAt(0).toUpperCase() }),
+        el('span', { className: 'dm__it' }, el('strong', {}, x.nom, x.verifie ? certif() : ''), el('small', { textContent: x.dernier ? (x.dernier.de === 'redac' ? 'Toi : ' : '') + String(x.dernier.texte).slice(0, 60) : (x.region || 'Pas encore de message') })),
+        x.non_lus ? el('b', { className: 'dm__nl', textContent: String(x.non_lus) }) : (x.dernier ? el('small', { className: 'dm__h', textContent: dmHeure(x.dernier.date).split(' · ')[0] }) : '')))));
+  }
+  async function dmListe() { await dmCompte(); dmRendreListe(); }
+  async function dmOuvrir(email: string) {
+    dmCourant = email;
+    const r = await fetch(q({ action: 'discussion_voir', email }), { credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({}));
+    if (!r.ok) return;
+    const x = dmTous.find((y) => y.email === email);
+    $('.dm--redac .dm__qui').replaceChildren(el('strong', { textContent: r.nom }), el('small', { textContent: x?.region || email }));
+    ($('.dm__choisir') as HTMLElement).hidden = true; ($('.dm--redac .dm__conv') as HTMLElement).hidden = false;
+    $('.dm--redac').classList.add('is-ouvert');
+    bulles($('.dm--redac .dm__fil'), r.messages || [], 'redac', r.lu_contrib, `Aucun message avec ${r.nom} pour l'instant. Écris-lui ci-dessous : il le recevra dans son espace et par mail.`);
+    await dmCompte(); dmRendreListe();
+    ($('.dm--redac textarea') as HTMLTextAreaElement).focus();
+  }
+  $('.dm__cherche').addEventListener('input', dmRendreListe);
+  $('.dm__retour').addEventListener('click', () => $('.dm--redac').classList.remove('is-ouvert'));
+  $('.dm__espace').addEventListener('click', () => { if (dmCourant) charger(dmCourant); });
+  $('.dm--redac .dm__form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const f = ev.currentTarget as HTMLFormElement, ta = f.texte as HTMLTextAreaElement, b = f.querySelector('button')!;
+    if (!dmCourant || ta.value.trim().length < 2) return;
+    b.disabled = true;
+    const fd = new FormData(); fd.append('action', 'discussion_ecrire'); fd.append('email', dmCourant); fd.append('texte', ta.value);
+    const r = await fetch(q({}), { method: 'POST', body: fd, credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({ ok: false }));
+    b.disabled = false;
+    if (!r.ok) return alert(r.message || 'Envoi impossible, réessaie.');
+    ta.value = ''; bulles($('.dm--redac .dm__fil'), r.messages, 'redac', null, ''); await dmCompte(); dmRendreListe();
+  });
+  // Côté contributeur
+  async function filContrib() {
+    if (vueAdmin) { montrerOnglet('messages'); show('admin'); return dmOuvrir(vueAdmin); }
+    const r = await fetch(`${api}?action=msg_fil`, { credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({}));
+    if (!r.ok) return;
+    bulles($('.dm--contrib .dm__fil'), r.messages || [], 'contrib', r.lu_redac, 'Pas encore de message. Une question sur ton article, une idée de sujet, un souci avec ton espace ? Écris directement à la rédaction ici.');
+    set('msg_non_lus', '');
+  }
+  $('.dm--contrib .dm__form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const f = ev.currentTarget as HTMLFormElement, ta = f.texte as HTMLTextAreaElement, b = f.querySelector('button')!;
+    if (ta.value.trim().length < 2) return;
+    b.disabled = true;
+    const fd = new FormData(); fd.append('action', 'msg_envoyer'); fd.append('texte', ta.value);
+    const r = await fetch(api, { method: 'POST', body: fd, credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({ ok: false }));
+    b.disabled = false;
+    if (!r.ok) return alert(r.message || 'Envoi impossible, réessaie.');
+    ta.value = ''; bulles($('.dm--contrib .dm__fil'), r.messages, 'contrib', r.lu_redac, '');
+  });
+  document.querySelectorAll<HTMLTextAreaElement>('.dm__form textarea').forEach((t) => t.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) (t.form as HTMLFormElement).requestSubmit(); }));
+  // Nouveaux messages : rafraîchit toutes les 45 s quand la conversation est ouverte
+  setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    if (!($('.dm--contrib') as HTMLElement).closest('[hidden]')) filContrib();
+    else if (!($('.dm--redac') as HTMLElement).closest('[hidden]')) { if (dmCourant) dmOuvrir(dmCourant); else dmListe(); }
+  }, 45000);
+
   async function classementAdmin() {
     const r = await fetch(`${api}?action=classement&mois=${moisCa}&t=${Date.now()}`); if (!r.ok) return;
     const c = await r.json();
@@ -2162,4 +2274,51 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .enl__pt.is-on { background: #1fbf6b; box-shadow: 0 0 0 4px rgba(31, 191, 107, .2); }
   .eq__vu { display: block; font-size: .78rem; color: #778; margin-top: .15rem; }
   .eq__vu.is-on { color: #128a4c; font-weight: 700; }
+
+  /* ---------- Messagerie ---------- */
+  .dm { display: grid; grid-template-columns: 300px 1fr; min-height: 520px; background: #fff; border: 1px solid #e3e7f0; border-radius: 18px; overflow: hidden; }
+  .dm--contrib { grid-template-columns: 1fr; min-height: 0; }
+  .dm__cote { border-right: 1px solid #e3e7f0; display: flex; flex-direction: column; min-height: 0; background: #f7f9fc; }
+  .dm__cherche { margin: .75rem; padding: .6rem .8rem; border: 1px solid #d9dee8; border-radius: 10px; font: inherit; background: #fff; }
+  .dm__liste { list-style: none; margin: 0; padding: 0 .4rem .6rem; overflow-y: auto; max-height: 620px; }
+  .dm__item { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; gap: .6rem; width: 100%; padding: .6rem; border: 0; border-radius: 12px; background: none; text-align: left; font: inherit; cursor: pointer; color: inherit; }
+  .dm__item:hover { background: #eef1f7; }
+  .dm__item.is-on { background: #070a26; color: #fff; }
+  .dm__item.is-on small { color: #b9c0d6; }
+  .dm__item.is-nonlu strong { font-weight: 800; }
+  .dm__av { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; flex: none; }
+  .dm__av--vide { display: grid; place-items: center; background: #0f1446; color: #22c3d3; font-weight: 800; }
+  .dm__it { display: flex; flex-direction: column; min-width: 0; }
+  .dm__it strong { display: flex; align-items: center; gap: .25rem; font-size: .95rem; }
+  .dm__it small { color: #6b7385; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dm__nl { min-width: 1.4rem; height: 1.4rem; padding: 0 .35rem; border-radius: 999px; background: #ff8a1f; color: #fff; font-size: .75rem; display: grid; place-items: center; }
+  .dm__h { color: #8a91a3; font-size: .72rem; }
+  .dm__main { display: flex; flex-direction: column; min-width: 0; }
+  .dm__choisir { margin: auto; max-width: 34ch; text-align: center; color: #6b7385; padding: 2rem; }
+  .dm__conv { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  .dm__tete { display: flex; align-items: center; gap: .75rem; padding: .9rem 1.1rem; border-bottom: 1px solid #e3e7f0; }
+  .dm__tete .dm__qui { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .dm__tete .dm__qui small { color: #6b7385; font-size: .82rem; }
+  .dm__retour { display: none; border: 0; background: none; font-size: 1.3rem; cursor: pointer; padding: .2rem .4rem; }
+  .dm__fil { list-style: none; margin: 0; padding: 1.1rem; display: flex; flex-direction: column; gap: .55rem; overflow-y: auto; flex: 1; min-height: 260px; max-height: 520px; background: #f3f5fa; }
+  .dm__b { max-width: min(75%, 46ch); align-self: flex-start; background: #fff; border: 1px solid #e3e7f0; border-radius: 16px 16px 16px 4px; padding: .6rem .85rem; }
+  .dm__b p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+  .dm__b small { display: block; margin-top: .25rem; font-size: .72rem; color: #8a91a3; }
+  .dm__b.is-moi { align-self: flex-end; background: #0f1446; border-color: #0f1446; color: #fff; border-radius: 16px 16px 4px 16px; }
+  .dm__b.is-moi small { color: #9fb0d8; text-align: right; }
+  .dm__vide { margin: auto; max-width: 40ch; text-align: center; color: #6b7385; font-size: .92rem; }
+  .dm__form { display: flex; gap: .6rem; align-items: flex-end; padding: .8rem; border-top: 1px solid #e3e7f0; background: #fff; }
+  .dm__form textarea { flex: 1; resize: vertical; min-height: 3rem; padding: .65rem .8rem; border: 1px solid #d9dee8; border-radius: 12px; font: inherit; }
+  .dm__form textarea:focus-visible, .dm__cherche:focus-visible { outline: 3px solid #22c3d3; outline-offset: 1px; }
+  .dm__badge:empty { display: none; }
+  [data-tab=messages] .dm__badge { background: #ff8a1f; color: #fff !important; border-radius: 999px; padding: 0 .45rem; margin-left: .2rem; }
+  @media (max-width: 760px) {
+    .dm--redac { grid-template-columns: 1fr; }
+    .dm--redac .dm__main { display: none; }
+    .dm--redac.is-ouvert .dm__cote { display: none; }
+    .dm--redac.is-ouvert .dm__main { display: flex; }
+    .dm__retour { display: block; }
+    .dm__b { max-width: 88%; }
+    .dm__tete .dm__espace { display: none; }
+  }
 </style>

@@ -253,13 +253,18 @@ if ($connecte && !in_array($session['email'], ADMINS, true)) {
     $pf = "$data/presence.json"; $pr = lire($pf);
     if (time() - (int) ($pr[$session['email']] ?? 0) > 60) { $pr[$session['email']] = time(); ecrire($pf, $pr); }
 }
+/** Messagerie privée rédaction <-> contributeur : data/discussions/<sha256(email)>.json */
+function discussion(string $e): array { global $data; return lire("$data/discussions/" . hash('sha256', $e) . '.json', ['email' => $e, 'messages' => []]); }
+function sauverDiscussion(array $d): void { global $data; if (!is_dir("$data/discussions")) @mkdir("$data/discussions", 0750, true); ecrire("$data/discussions/" . hash('sha256', $d['email']) . '.json', $d); }
+function nonLus(array $d, string $pour): int { $lu = (string) ($d[$pour === 'redac' ? 'lu_redac' : 'lu_contrib'] ?? ''); $de = $pour === 'redac' ? 'contrib' : 'redac'; return count(array_filter($d['messages'] ?? [], fn($m) => $m['de'] === $de && $m['date'] > $lu)); }
+function texteMessage(): string { return trim(str_replace(["\r\n", "\r"], "\n", mb_substr((string) ($_POST['texte'] ?? ''), 0, 4000))); }
 if ($action === 'ping') sortie(['ok' => $connecte], $connecte ? 200 : 401);
 
 $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot', 'github_config', 'publier_maintenant', 'candidature_suppr'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot', 'github_config', 'publier_maintenant', 'candidature_suppr', 'discussions', 'discussion_voir', 'discussion_ecrire'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 // Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
 if ($admin) require __DIR__ . '/messages.inc.php';
@@ -467,6 +472,33 @@ if ($admin && $action === 'importer') {
     sortie(['ok' => true, 'id' => $id, 'vocal' => !empty($x['vocal'])]);
 }
 // Brouillon de réponse préparé pour une demande (pré-rempli dans « Répondre », envoyé seulement par l'admin)
+// Messagerie (rédaction) : liste des conversations, lecture, envoi
+if ($admin && $action === 'discussions') {
+    $l = [];
+    foreach ($contributeurs as $e => $c) {
+        if (in_array($e, ADMINS, true)) continue;
+        $d = discussion($e); $m = $d['messages'] ?? []; $der = $m ? $m[count($m) - 1] : null;
+        $l[] = ['email' => $e, 'nom' => $c['nom'] ?? $e, 'slug' => slugNom((string) ($c['nom'] ?? '')), 'photo' => is_file("$data/profils/" . hash('sha256', $e) . '.jpg'),
+            'verifie' => identite($e, $c)['statut'] === 'verifiee', 'region' => $c['profil']['region'] ?? '', 'dernier' => $der, 'non_lus' => nonLus($d, 'redac'), 'nb' => count($m)];
+    }
+    usort($l, fn($a, $b) => strcmp((string) ($b['dernier']['date'] ?? ''), (string) ($a['dernier']['date'] ?? '')) ?: strcmp($a['nom'], $b['nom']));
+    sortie(['ok' => true, 'discussions' => $l, 'non_lus' => array_sum(array_column($l, 'non_lus'))]);
+}
+if ($admin && $action === 'discussion_voir') {
+    $e = strtolower(trim((string) ($_GET['email'] ?? '')));
+    if (!isset($contributeurs[$e])) sortie(['ok' => false, 'message' => 'contributeur inconnu'], 404);
+    $d = discussion($e); $d['lu_redac'] = date('c'); sauverDiscussion($d);
+    sortie(['ok' => true, 'nom' => $contributeurs[$e]['nom'] ?? $e, 'messages' => $d['messages'], 'lu_contrib' => $d['lu_contrib'] ?? null]);
+}
+if ($admin && $action === 'discussion_ecrire' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $e = strtolower(trim((string) ($_POST['email'] ?? '')));
+    if (!isset($contributeurs[$e])) sortie(['ok' => false, 'message' => 'contributeur inconnu'], 404);
+    $t = texteMessage(); if (mb_strlen($t) < 2) sortie(['ok' => false, 'message' => 'Message vide'], 422);
+    $d = discussion($e); $d['messages'][] = ['de' => 'redac', 'texte' => $t, 'date' => date('c')]; $d['lu_redac'] = date('c'); sauverDiscussion($d);
+    $nom = explode(' ', trim((string) ($contributeurs[$e]['nom'] ?? '')))[0];
+    envoyerMail($e, 'UNIFOOT TV : nouveau message de la rédaction', "Salut $nom,\n\n$t\n\n---\nPour répondre, va dans ton espace, onglet « 💬 Messages » : " . SITE . "/espace/" . SIGNATURE_MAIL);
+    sortie(['ok' => true, 'messages' => $d['messages']]);
+}
 if ($admin && $action === 'brouillon') {
     $id = (string) ($_POST['id'] ?? '');
     if (!preg_match('/^\d{8}-\d{6}-[a-f0-9]{6}$/', $id)) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
@@ -722,9 +754,25 @@ if ($action === 'sortir') {
     setcookie('uftv_espace', '', ['expires' => 1, 'path' => '/api/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
     sortie(['ok' => true]);
 }
+// Messagerie (contributeur) : sa conversation avec la rédaction
+if ($action === 'msg_fil' || $action === 'msg_envoyer') {
+    if (!$connecte) sortie(['ok' => false], 401);
+    $e = $session['email']; $d = discussion($e);
+    if ($action === 'msg_envoyer') {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') sortie(['ok' => false], 405);
+        $t = texteMessage(); if (mb_strlen($t) < 2) sortie(['ok' => false, 'message' => 'Ton message est vide'], 422);
+        $d['messages'][] = ['de' => 'contrib', 'texte' => $t, 'date' => date('c')];
+        $nom = $contributeurs[$e]['nom'] ?? $e;
+        $dm = lire("$data/derniers_mails.json"); $cleM = "$e|message";
+        if (time() - (int) ($dm[$cleM] ?? 0) > 900) { $dm[$cleM] = time(); ecrire("$data/derniers_mails.json", $dm);
+            envoyerMail(DESTINATAIRE, "💬 Message de $nom (contributeur)", "$nom t'a écrit depuis son espace :\n\n$t\n\nRéponds-lui dans la rédaction, onglet « 💬 Messages » : " . SITE . "/espace/?admin"); }
+    }
+    $d['lu_contrib'] = date('c'); sauverDiscussion($d);
+    sortie(['ok' => true, 'messages' => $d['messages'], 'lu_redac' => $d['lu_redac'] ?? null]);
+}
 if ($action === 'moi') {
     if (!$connecte) sortie(['ok' => false], 401);
-    sortie(['ok' => true, 'est_admin' => in_array($session['email'], ADMINS, true), 'a_mdp' => !empty($contributeurs[$session['email']]['mdp'])] + stats($session['email'], $contributeurs[$session['email']]) + ['soumissions' => soumissions($session['email'])]);
+    sortie(['ok' => true, 'est_admin' => in_array($session['email'], ADMINS, true), 'msg_non_lus' => nonLus(discussion($session['email']), 'contrib'), 'a_mdp' => !empty($contributeurs[$session['email']]['mdp'])] + stats($session['email'], $contributeurs[$session['email']]) + ['soumissions' => soumissions($session['email'])]);
 }
 
 // ===== Accord et profil (contributeur connecté) =====
