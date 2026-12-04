@@ -196,6 +196,7 @@ if ($admin && $action === 'moi') {
     if (!isset($contributeurs[$e])) sortie(['ok' => false, 'message' => 'contributeur inconnu'], 404);
     sortie(['ok' => true, 'admin' => true, 'email' => $e] + stats($e, $contributeurs[$e]) + ['soumissions' => soumissions($e)]);
 }
+if ($admin && $action === 'soumissions') { foreach (soumissions() as $sx) if (($sx['statut'] ?? '') === 'valide') confirmerPublication($sx); }
 if ($admin && $action === 'soumissions') sortie(['ok' => true, 'soumissions' => soumissions(), 'noms' => array_map(fn($c) => $c['nom'], $contributeurs), 'github' => !empty(lire("$data/github.json")['token'])]);
 // Clé GitHub (saisie une fois par l'admin) : permet de mettre en ligne tout de suite après « Valider »
 if ($admin && $action === 'github_config' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
@@ -546,16 +547,24 @@ if ($action === 'confirmer_retrait') {
     $x['retire_fait'] = date('c'); sauverSoumission($x); sortie(['ok' => true]);
 }
 // Une fois la page en ligne : statut « publié » et mail au contributeur (une seule fois)
-if ($action === 'confirmer') {
-    $x = soumission((string) ($_REQUEST['id'] ?? ''));
-    if (!$x || ($x['statut'] ?? '') !== 'valide' || empty($x['slug'])) sortie(['ok' => false], 404);
+/** Article validé dont la page est en ligne : passe en « publié » et prévient le contributeur. */
+function confirmerPublication(array $x): bool {
+    global $contributeurs;
+    if (($x['statut'] ?? '') !== 'valide' || empty($x['slug'])) return false;
     $page = ($_SERVER['DOCUMENT_ROOT'] ?? '') . '/actualites/' . $x['slug'] . '/index.html';
-    if (!is_file($page)) sortie(['ok' => false, 'message' => 'page pas encore en ligne'], 409);
+    clearstatcache(true, $page);
+    if (!is_file($page)) return false;
     $x['statut'] = 'publie'; $x['lien'] = SITE . '/actualites/' . $x['slug'] . '/';
     $x['historique'][] = ['date' => date('c'), 'statut' => 'publie'];
     sauverSoumission($x);
     $nom = $contributeurs[$x['email']]['nom'] ?? '';
     envoyerMail($x['email'], 'UNIFOOT TV : ton article est en ligne !', "Salut $nom,\n\nTon article « {$x['titre']} » est en ligne !\n\n{$x['lien']}\n\nPartage-le à ton club et à tes proches : chaque lecture compte dans ta cagnotte.\n\nTon espace : " . SITE . "/espace/" . SIGNATURE_MAIL);
+    return true;
+}
+if ($action === 'confirmer') {
+    $x = soumission((string) ($_REQUEST['id'] ?? ''));
+    if (!$x || ($x['statut'] ?? '') !== 'valide' || empty($x['slug'])) sortie(['ok' => false], 404);
+    if (!confirmerPublication($x)) sortie(['ok' => false, 'message' => 'page pas encore en ligne'], 409);
     sortie(['ok' => true]);
 }
 if ($action === 'classement') {
