@@ -223,6 +223,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         </form>
         <form class="es__decision">
           <h2>Décision</h2>
+          <button type="button" class="btn an__go">🔍 Analyser l'article et préparer le message</button>
+          <div class="an" hidden aria-live="polite"></div>
           <label class="fld"><span>✉️ Message au contributeur : il part par mail avec ta décision (valider, à corriger ou refuser) et reste visible dans son espace. Relis-le, modifie-le si tu veux.</span><textarea name="retour" rows="5"></textarea></label>
           <input type="hidden" name="lien" />
           <div class="es__btns">
@@ -1474,11 +1476,63 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     box.append(el('button', { type: 'button', className: 'es__cand-lien idv__ouvrir', textContent: 'Options', onclick: () => { zone.hidden = !zone.hidden; } }), zone);
     return box;
   }
+
+  // ---------- Analyse automatique d'un article + message prêt ----------
+  async function analyser() {
+    if (!lu) return;
+    const e = $<HTMLFormElement>('.lc__edit'); const v = (n: string) => String((e.elements.namedItem(n) as HTMLInputElement)?.value || '').trim();
+    const titre = v('titre'), chapo = v('chapo'), texte = v('texte');
+    const zone = $('.an'); zone.hidden = false; zone.replaceChildren(el('p', { textContent: '🔍 Analyse en cours (structure, photos, orthographe)…' }));
+    const mots = texte ? texte.split(/\s+/).filter(Boolean).length : 0;
+    const paras = texte.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    const inter = paras.filter((p) => /^##\s/.test(p) || (!/[.!?…:»"]$/.test(p) && p.length <= 90 && !p.includes('\n'))).length;
+    const longs = paras.filter((p) => p.split(/\s+/).length > 130).length;
+    const citations = (texte.match(/«[^»]{8,}»|"[^"]{8,}"|“[^”]{8,}”/g) || []).length;
+    const photos = lu.photos || [];
+    const sansCredit = photos.filter((ph: any) => !String(ph.credit || '').trim()).length;
+    const idOk = contribsAdmin[lu.email]?.identite?.statut === 'verifiee';
+    const fautes = await verifierOrtho(e, $('.lc__or'));
+    const bloq: string[] = [], conseils: string[] = [], forts: string[] = [], pourToi: string[] = [];
+    if (!photos.length) bloq.push('ajouter au moins une vraie photo en version propre (du match, du club, du stade ou des personnes dont tu parles), sans signature ni logo dessus : le nom du photographe s’affiche sous la photo');
+    if (mots < 150) bloq.push(`étoffer un peu le texte : il fait ${mots} mots, vise au moins 250 (qui, quoi, où, quand, et une ou deux réactions)`);
+    if (titre.length < 15) bloq.push('trouver un titre qui dit clairement de quoi parle l’article');
+    if (sansCredit) conseils.push('indiquer le nom du photographe pour chaque photo');
+    if (mots > 400 && !inter) conseils.push('ajouter un ou deux intertitres pour aérer (une ligne courte seule entre deux paragraphes, elle passe en gras)');
+    if (longs) conseils.push(`couper ${longs > 1 ? 'les paragraphes trop longs' : 'le paragraphe trop long'} en 2 ou 3 plus courts, c’est plus agréable à lire sur téléphone`);
+    if (!citations && mots >= 150) conseils.push('ajouter une citation d’un joueur, d’un coach ou d’un dirigeant : ça donne de la vie au récit');
+    if (titre.length > 100) conseils.push('raccourcir un peu le titre (moins de 100 caractères)');
+    if (mots >= 300) forts.push('le texte est complet');
+    if (citations) forts.push('les citations donnent de la vie au récit');
+    if (photos.length >= 2) forts.push('les photos illustrent bien le sujet');
+    if (inter) forts.push('la mise en page est aérée');
+    if (!chapo) pourToi.push('pas de chapô : écris-en un (1 à 2 phrases) avant de publier');
+    if (fautes > 0) pourToi.push(`${fautes} faute${fautes > 1 ? 's' : ''} possible${fautes > 1 ? 's' : ''} repérée${fautes > 1 ? 's' : ''} : la liste est au-dessus du bouton « Corriger l'orthographe », corrige-les en un clic puis « Enregistrer mes corrections »`);
+    if (fautes < 0) pourToi.push('le correcteur d’orthographe ne répond pas, relis vite le texte');
+    if (!idOk) pourToi.push('identité de l’auteur pas encore vérifiée : publication bloquée tant que son selfie n’est pas validé');
+    const prenom = String(nomsAdmin[lu.email] || '').split(' ')[0] || '';
+    const salut = prenom ? `Salut ${prenom.charAt(0).toUpperCase() + prenom.slice(1).toLowerCase()},` : 'Salut,';
+    const aCorriger = bloq.length > 0;
+    const msg = aCorriger
+      ? `${salut}\n\nMerci pour ton article « ${titre} ». Il est presque prêt : avant de le publier, il reste à :\n\n${[...bloq, ...conseils].map((t, i) => `${i + 1}. ${t.charAt(0).toUpperCase() + t.slice(1)}.`).join('\n')}\n\nTu peux le corriger dans ton espace (onglet « Mes articles », bouton « Corriger »), puis le renvoyer : on le relit dans la foulée.\n\nÀ très vite !`
+      : `${salut}\n\nBravo, ton article « ${titre} » est validé ! Il sera en ligne sur unifoottv.fr dans quelques minutes, puis partagé sur nos réseaux.${forts.length ? `\n\nCe qui est réussi : ${forts.join(', ')}.` : ''}${conseils.length ? `\n\nUn conseil pour le prochain : ${conseils[0]}.` : ''}\n\nMerci pour ton travail, à très vite pour le prochain !`;
+    (($('.es__decision') as HTMLFormElement).elements.namedItem('retour') as HTMLTextAreaElement).value = msg;
+    document.querySelectorAll<HTMLElement>('.es__decision [data-st]').forEach((b) => b.classList.toggle('is-conseil', b.dataset.st === (aCorriger ? 'a_corriger' : 'valide')));
+    const li = (t: string) => el('li', { textContent: t.charAt(0).toUpperCase() + t.slice(1) });
+    zone.replaceChildren(
+      el('p', { className: 'an__verdict ' + (aCorriger ? 'is-corr' : 'is-ok'), textContent: aCorriger ? `✏️ Mon conseil : « À corriger par le contributeur » (${bloq.length} point${bloq.length > 1 ? 's' : ''} bloquant${bloq.length > 1 ? 's' : ''})` : (idOk ? '✅ Mon conseil : « Valider et publier »' : '✅ Article prêt, mais publication bloquée : identité pas encore vérifiée') }),
+      el('p', { className: 'an__chiffres', textContent: `${mots} mots · ${paras.length} paragraphes · ${photos.length} photo${photos.length > 1 ? 's' : ''} · ${citations} citation${citations > 1 ? 's' : ''} · ${inter} intertitre${inter > 1 ? 's' : ''}` }),
+      bloq.length ? el('div', {}, el('strong', { textContent: 'Bloquant' }), el('ul', {}, ...bloq.map(li))) : '',
+      conseils.length ? el('div', {}, el('strong', { textContent: 'Conseils (non bloquants)' }), el('ul', {}, ...conseils.map(li))) : '',
+      pourToi.length ? el('div', {}, el('strong', { textContent: 'Pour toi avant de décider' }), el('ul', {}, ...pourToi.map(li))) : '',
+      el('p', { className: 'an__note', textContent: '✉️ Le message ci-dessous est prêt. Relis-le, modifie-le si tu veux, puis clique sur le bouton surligné.' }));
+  }
+  $('.an__go').addEventListener('click', analyser);
   let lu: any = null;
   let contribsAdmin: Record<string, any> = {};
   let nomsAdmin: Record<string, string> = {};
   function lire(x: any) {
     lu = x;
+    ($('.an') as HTMLElement).hidden = true; document.querySelectorAll('.es__decision .is-conseil').forEach((b) => b.classList.remove('is-conseil'));
     $('.es__badge-l').replaceChildren(badge(x.statut));
     $('.lc__meta').textContent = [nomsAdmin[x.email] || x.email, x.type === 'photos' ? '📸 Envoi de photos : l\'article est à écrire par la rédaction' : '', x.region, x.club, x.propre_club ? 'écrit par un membre du club' : '', `${(String(x.texte || '').match(/\S+/g) || []).length} mots`].filter(Boolean).join(' · ');
     const av = $('.lc__avis'); av.hidden = !x.avis; av.textContent = '🧭 Mon avis (pour toi seulement) : ' + (x.avis || ''); av.className = 'es__cand-avis lc__avis es__cand-avis--' + (/^✅/.test(x.avis || '') ? 'ok' : /^❌/.test(x.avis || '') ? 'non' : 'info');
@@ -2379,4 +2433,12 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .dm__nl { background: #1fbf6b; }
   .dm__tous { display: flex; align-items: center; gap: .4rem; margin: -.25rem .85rem .6rem; font-size: .8rem; color: #6b7385; cursor: pointer; }
   .dm__tous input { accent-color: #1fbf6b; }
+
+  .an__go { justify-self: start; }
+  .an { display: grid; gap: .6rem; padding: 1rem 1.1rem; border-radius: 14px; background: #f5f7fb; border: 1px solid #e3e7f0; font-size: .93rem; }
+  .an ul { margin: .3rem 0 0; padding-left: 1.2rem; display: grid; gap: .25rem; }
+  .an__verdict { margin: 0; font-weight: 800; font-size: 1rem; }
+  .an__verdict.is-ok { color: #128a4c; } .an__verdict.is-corr { color: #b45a00; }
+  .an__chiffres, .an__note { margin: 0; color: #667; font-size: .85rem; }
+  .es__decision .btn.is-conseil { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #22c3d3; }
 </style>
