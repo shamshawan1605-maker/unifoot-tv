@@ -1379,10 +1379,17 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const f = $<HTMLFormElement>('.es__decision');
     const r = await mpost({ action: 'statut', id: lu.id, statut: st, retour: (f.elements.namedItem('retour') as HTMLTextAreaElement).value, lien: (f.elements.namedItem('lien') as HTMLInputElement).value });
     const m = $('.es__dec-msg'); m.hidden = false;
-    const txt: Record<string, string> = { valide: '✅ Validé ! L’article sera en ligne dans le quart d’heure, et le contributeur recevra un mail à ce moment-là.', a_corriger: '✏️ Renvoyé au contributeur avec ton message.', refuse: '❌ Refusé, le contributeur est prévenu.', en_relecture: '⏸️ Mis de côté (le contributeur voit « En relecture »).', retire: '🗑️ Retrait demandé : l’article disparaît du site dans le quart d’heure.' };
+    const txt: Record<string, string> = { valide: '✅ Validé ! Il est en ligne dans 3 minutes environ. Le contributeur reçoit un mail, puis stories et posts Facebook et X sont programmés tout seuls.', a_corriger: '✏️ Renvoyé au contributeur avec ton message.', refuse: '❌ Refusé, le contributeur est prévenu.', en_relecture: '⏸️ Mis de côté (le contributeur voit « En relecture »).', retire: '🗑️ Retrait demandé : l’article disparaît du site dans le quart d’heure.' };
     m.textContent = r.ok ? txt[st] || 'Enregistré.' : r.message || 'Erreur';
     if (r.ok) { lu = r.soumission; $('.es__badge-l').replaceChildren(badge(lu.statut)); }
+    // Décision prise : retour direct à la liste, avec la confirmation en haut
+    if (r.ok) { bandeau(`${txt[st] || 'Enregistré.'} (« ${lu.titre || 'Sans titre'} »)`); await admin(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   }));
+  function bandeau(t: string) {
+    let b = document.querySelector<HTMLElement>('.es__bandeau');
+    if (!b) { b = el('div', { className: 'es__bandeau', role: 'status' }); document.querySelector('[data-vue=admin]')!.prepend(b); }
+    b.textContent = t; b.hidden = false; clearTimeout((b as any)._t); (b as any)._t = setTimeout(() => { b!.hidden = true; }, 12000);
+  }
   $('.lc__apercu').addEventListener('click', () => apercu(lu, nomsAdmin[lu.email] || '', contribsAdmin[lu.email]?.profil?.slug || '', !contribsAdmin[lu.email]));
   document.querySelectorAll('.es__back').forEach((b) => b.addEventListener('click', () => admin()));
   $('.es__admin-out').addEventListener('click', () => { try { sessionStorage.removeItem('uftv_cle'); } catch {} cle = ''; location.href = '/espace/'; });
@@ -2126,4 +2133,5 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .ed__astuce--regle { background: #fff8eb; color: #5a3d00; border: 1px solid #f3d49a; }
   .es__cand-suppr { margin-left: auto; --fg: #a3231f !important; --bd: #f0c2c0 !important; }
   .vx .es__onglet:not(.is-on) .es__onglet-n[data-n=valider]:not(:empty) { color: #6ee7a5; }
+  .es__bandeau { margin: 0 0 1rem; padding: 0.9rem 1.1rem; border-radius: var(--vx-r2); background: #e7f8ee; border: 1px solid #a7e3c0; color: #0d5a26; font-weight: 700; }
 </style>
