@@ -77,7 +77,7 @@
     "snapchat": true,
     "facebook_post": true,
     "x_post": true,
-    "programme_le": "2026-12-05T11:05:00+01:00"
+    "programme_le": "2026-12-04T18:30:00+01:00"
   },
   {
     "slug": "2026-12-04-a-romorantin-les-meilleurs-ennemis-ont-fini-par-jouer-ensemble",
@@ -93,7 +93,7 @@
     "snapchat": true,
     "facebook_post": true,
     "x_post": true,
-    "programme_le": "2026-12-05T13:05:00+01:00"
+    "programme_le": "2026-12-04T20:30:00+01:00"
   },
   {
     "slug": "2026-12-04-montlouis-passe-la-dncg-mais-lance-un-appel-a-l-aide",
@@ -105,10 +105,10 @@
     "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-montlouis-passe-la-dncg-mais-lance-un-appel-a-l-aide/post.jpg",
     "ajoute": "2026-12-04T14:34:06Z",
     "instagram": false,
-    "facebook_story": false,
+    "facebook_story": true,
     "snapchat": false,
     "facebook_post": true,
     "x_post": true,
-    "programme_le": "2026-12-05T15:05:00+01:00"
+    "programme_le": "2026-12-04T22:05:00+01:00"
   }
 ]
