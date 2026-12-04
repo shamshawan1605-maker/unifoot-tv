@@ -607,6 +607,7 @@ elseif ($admin) {
         ecrire("$data/paiements.json", $p);
     }
     $vue = [];
+    foreach ($contributeurs as $e => $c) if (($c['identite']['statut'] ?? '') === 'verifiee') @unlink("$data/identite/" . hash('sha256', $e) . '.jpg');
     foreach ($contributeurs as $e => $c) $vue[$e] = stats($e, $c) + ['a_relire' => count(array_filter(soumissions($e), fn($x) => $x['statut'] === 'envoye')), 'relances' => relancesDe($e), 'vu' => (int) (lire("$data/presence.json")[$e] ?? 0), 'archive' => $c['archive'] ?? null];
     sortie(['ok' => true, 'rpm' => lire("$data/rpm.json"), 'contributeurs' => $vue, 'admins' => ADMINS]);
 }
