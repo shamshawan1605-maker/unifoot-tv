@@ -152,6 +152,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <section class="dm dm--redac" aria-label="Messagerie avec les contributeurs">
             <aside class="dm__cote">
               <input class="dm__cherche" type="search" placeholder="Chercher un contributeur" aria-label="Chercher un contributeur" />
+              <label class="dm__tous"><input type="checkbox" class="dm__tous-c" /> Afficher aussi les non vérifiés <span class="dm__tous-n"></span></label>
               <ul class="dm__liste"></ul>
             </aside>
             <div class="dm__main">
@@ -1302,7 +1303,11 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   }
   function dmRendreListe() {
     const f = ($('.dm__cherche') as HTMLInputElement).value.trim().toLowerCase();
-    $('.dm--redac .dm__liste').replaceChildren(...dmTous.filter((x) => !f || String(x.nom).toLowerCase().includes(f) || String(x.region).toLowerCase().includes(f)).map((x) => el('li', {},
+    const tous = ($('.dm__tous-c') as HTMLInputElement).checked;
+    const nAutres = dmTous.filter((x) => !x.verifie && !x.nb).length;
+    $('.dm__tous-n').textContent = nAutres ? `(${nAutres})` : '';
+    // Par défaut : les contributeurs certifiés, plus ceux avec qui une conversation existe déjà
+    $('.dm--redac .dm__liste').replaceChildren(...dmTous.filter((x) => (tous || x.verifie || x.nb || x.email === dmCourant) && (!f || String(x.nom).toLowerCase().includes(f) || String(x.region).toLowerCase().includes(f))).map((x) => el('li', {},
       el('button', { type: 'button', className: 'dm__item' + (x.email === dmCourant ? ' is-on' : '') + (x.non_lus ? ' is-nonlu' : ''), onclick: () => dmOuvrir(x.email) },
         x.photo ? el('img', { className: 'dm__av', src: `${api}?action=auteur_photo&slug=${encodeURIComponent(x.slug)}`, alt: '', loading: 'lazy' }) : el('span', { className: 'dm__av dm__av--vide', textContent: String(x.nom || '?').charAt(0).toUpperCase() }),
         el('span', { className: 'dm__it' }, el('strong', {}, x.nom, x.verifie ? certif() : ''), el('small', { textContent: x.dernier ? (x.dernier.de === 'redac' ? 'Toi : ' : '') + String(x.dernier.texte).slice(0, 60) : (x.region || 'Pas encore de message') })),
@@ -1328,6 +1333,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     ($('.dm--redac textarea') as HTMLTextAreaElement).focus();
   }
   $('.dm__cherche').addEventListener('input', dmRendreListe);
+  $('.dm__tous-c').addEventListener('change', dmRendreListe);
   $('.dm__retour').addEventListener('click', () => $('.dm--redac').classList.remove('is-ouvert'));
   $('.dm__espace').addEventListener('click', () => { if (dmCourant) charger(dmCourant); });
   $('.dm--redac .dm__form').addEventListener('submit', async (ev) => {
@@ -2370,4 +2376,6 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .dm__item.is-on { background: #e9edef; color: inherit; }
   .dm__item.is-on small { color: #667781; }
   .dm__nl { background: #1fbf6b; }
+  .dm__tous { display: flex; align-items: center; gap: .4rem; margin: -.25rem .85rem .6rem; font-size: .8rem; color: #6b7385; cursor: pointer; }
+  .dm__tous input { accent-color: #1fbf6b; }
 </style>
