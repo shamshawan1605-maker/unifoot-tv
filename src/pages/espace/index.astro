@@ -925,7 +925,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     $('.sv__liste').replaceChildren(...aVerif.map(([email, c]) => carteSelfie(email, c, nbRel(email))));
     const nVerif = ents.filter(([, c]) => c.identite?.statut === 'a_verifier').length;
     $('[data-n=contributeurs]').textContent = String(okE.length);
-    $('.es__onglet-s--contrib').textContent = nVerif ? `🪪 ${nVerif} selfie${nVerif > 1 ? 's' : ''} à vérifier` : 'vérifiés';
+    { const nOn = ents.filter(([, c]) => c.vu && Date.now() / 1000 - c.vu < 300).length;
+      $('.es__onglet-s--contrib').textContent = (nVerif ? `🪪 ${nVerif} selfie${nVerif > 1 ? 's' : ''} à vérifier` : 'vérifiés') + ` · 🟢 ${nOn} en ligne`; }
     $('[data-n=contributeurs]').classList.toggle('is-alerte', nVerif > 0);
     // Articles reçus, par étape
     const FS: [string, string, (x: any) => boolean][] = [
