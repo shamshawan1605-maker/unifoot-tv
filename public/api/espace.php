@@ -808,7 +808,7 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
         $x['type'] = ($_POST['type'] ?? '') === 'photos' ? 'photos' : 'article';
         $x['propre_club'] = ($_POST['propre_club'] ?? '') === '1';
         $x['accord_photo'] = ($_POST['accord_photo'] ?? '') === '1';
-        $x['demande_illustration'] = ($_POST['demande_illustration'] ?? '') === '1';
+        $x['demande_illustration'] = false; // plus d'illustration IA pour les contributeurs : une vraie photo est obligatoire
         if (isset($_POST['credits']) && is_array($c = json_decode((string) $_POST['credits'], true)))
             foreach ($x['photos'] as $i => $p) if (isset($c[$p['f']])) $x['photos'][$i]['credit'] = mb_substr(trim((string) $c[$p['f']]), 0, 120);
         sauverSoumission($x);
@@ -857,7 +857,7 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
             if (nbMots($x['texte'] ?? '') < 20) $manque[] = 'quelques infos sur le match (au moins 20 mots : qui, score, moment fort)';
         } else {
             if (nbMots($x['texte'] ?? '') < 150) $manque[] = 'un texte d\'au moins 150 mots';
-            if (!$x['photos'] && empty($x['demande_illustration'])) $manque[] = 'au moins une vraie photo (du match, du club, du stade ou des personnes dont tu parles, avec l\'accord du photographe), ou cocher « je n\'ai vraiment pas de photo »';
+            if (!$x['photos']) $manque[] = 'au moins une vraie photo en version propre (du match, du club, du stade ou des personnes dont tu parles, avec l\'accord du photographe, sans signature ni logo dessus)';
         }
         if (trim($x['source'] ?? '') === '') $manque[] = 'ta source (club, district, témoin…)';
         foreach ($x['photos'] as $p) if (trim($p['credit'] ?? '') === '') { $manque[] = 'le nom du photographe pour chaque photo'; break; }
