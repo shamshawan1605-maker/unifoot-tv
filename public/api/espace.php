@@ -496,7 +496,7 @@ if ($admin && $action === 'discussion_ecrire' && ($_SERVER['REQUEST_METHOD'] ?? 
     $t = texteMessage(); if (mb_strlen($t) < 2) sortie(['ok' => false, 'message' => 'Message vide'], 422);
     $d = discussion($e); $d['messages'][] = ['de' => 'redac', 'texte' => $t, 'date' => date('c')]; $d['lu_redac'] = date('c'); sauverDiscussion($d);
     $nom = explode(' ', trim((string) ($contributeurs[$e]['nom'] ?? '')))[0];
-    envoyerMail($e, 'UNIFOOT TV : nouveau message de la rédaction', "Salut $nom,\n\n$t\n\n---\nPour répondre, va dans ton espace, onglet « 💬 Messages » : " . SITE . "/espace/" . SIGNATURE_MAIL);
+    envoyerMail($e, 'UNIFOOT TV : nouveau message de la rédaction', "Salut $nom,\n\n$t\n\n---\nPour répondre, va dans ton espace, onglet « 💬 Messages » : " . SITE . "/espace/#messages" . SIGNATURE_MAIL);
     sortie(['ok' => true, 'messages' => $d['messages']]);
 }
 if ($admin && $action === 'brouillon') {
@@ -765,7 +765,7 @@ if ($action === 'msg_fil' || $action === 'msg_envoyer') {
         $nom = $contributeurs[$e]['nom'] ?? $e;
         $dm = lire("$data/derniers_mails.json"); $cleM = "$e|message";
         if (time() - (int) ($dm[$cleM] ?? 0) > 900) { $dm[$cleM] = time(); ecrire("$data/derniers_mails.json", $dm);
-            envoyerMail(DESTINATAIRE, "💬 Message de $nom (contributeur)", "$nom t'a écrit depuis son espace :\n\n$t\n\nRéponds-lui dans la rédaction, onglet « 💬 Messages » : " . SITE . "/espace/?admin"); }
+            envoyerMail(DESTINATAIRE, "💬 Message de $nom (contributeur)", "$nom t'a écrit depuis son espace :\n\n$t\n\nRéponds-lui dans la rédaction, onglet « 💬 Messages » : " . SITE . "/espace/?admin#messages"); }
     }
     $d['lu_contrib'] = date('c'); sauverDiscussion($d);
     sortie(['ok' => true, 'messages' => $d['messages'], 'lu_redac' => $d['lu_redac'] ?? null]);

@@ -159,7 +159,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
               <div class="dm__conv" hidden>
                 <header class="dm__tete"><button type="button" class="dm__retour" aria-label="Retour à la liste">←</button><span class="dm__qui"></span><button type="button" class="btn dm__espace">Voir son espace</button></header>
                 <ol class="dm__fil"></ol>
-                <form class="dm__form"><textarea name="texte" rows="3" placeholder="Écris ton message…" required lang="fr" spellcheck="true"></textarea><button type="submit" class="btn btn--menthe">Envoyer</button></form>
+                <form class="dm__form"><textarea name="texte" rows="3" placeholder="Écris ton message… (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)" required lang="fr" spellcheck="true"></textarea><button type="submit" class="btn btn--menthe" aria-label="Envoyer" title="Envoyer">Envoyer</button></form>
               </div>
             </div>
           </section>
@@ -277,7 +277,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
               <div class="dm__conv">
                 <header class="dm__tete"><img class="dm__av" src="/equipe/shamsh.webp" alt="" /><span class="dm__qui"><strong>La rédaction</strong><small>Shamsh Awan, fondateur d'UNIFOOT TV</small></span></header>
                 <ol class="dm__fil"></ol>
-                <form class="dm__form"><textarea name="texte" rows="3" placeholder="Une question, une idée de sujet, un souci ? Écris à la rédaction…" required lang="fr" spellcheck="true"></textarea><button type="submit" class="btn btn--menthe">Envoyer</button></form>
+                <form class="dm__form"><textarea name="texte" rows="3" placeholder="Une question, une idée de sujet, un souci ? Écris à la rédaction…" required lang="fr" spellcheck="true"></textarea><button type="submit" class="btn btn--menthe" aria-label="Envoyer" title="Envoyer">Envoyer</button></form>
               </div>
             </div>
           </section>
@@ -1274,12 +1274,23 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
 
   // ---------- Messagerie rédaction <-> contributeurs ----------
   const dmHeure = (d: string) => { const x = new Date(d); const auj = new Date().toDateString() === x.toDateString(); return auj ? x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' · ' + x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+  const jourDe = (d: string) => { const x = new Date(d), a = new Date(); const hier = new Date(); hier.setDate(a.getDate() - 1); if (x.toDateString() === a.toDateString()) return "Aujourd'hui"; if (x.toDateString() === hier.toDateString()) return 'Hier'; return x.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); };
+  const empreintes = new WeakMap<HTMLElement, string>();
   function bulles(fil: HTMLElement, msgs: any[], moi: 'redac' | 'contrib', luAutre: string | null, vide: string) {
-    fil.replaceChildren(...(msgs.length ? msgs.map((m: any, i: number) => {
-      const mien = m.de === moi, dernierMien = mien && !msgs.slice(i + 1).some((n: any) => n.de === moi);
-      return el('li', { className: 'dm__b' + (mien ? ' is-moi' : '') }, el('p', { textContent: m.texte }), el('small', { textContent: dmHeure(m.date) + (dernierMien && luAutre && luAutre >= m.date ? ' · Lu' : '') }));
-    }) : [el('li', { className: 'dm__vide', textContent: vide })]));
-    fil.scrollTop = fil.scrollHeight;
+    const cle = msgs.length + '|' + (msgs[msgs.length - 1]?.date || '') + '|' + (luAutre || '');
+    if (empreintes.get(fil) === cle && fil.childElementCount) return; // rien de nouveau : on ne touche pas au fil (pas de saut)
+    empreintes.set(fil, cle);
+    const bas = fil.scrollHeight - fil.scrollTop - fil.clientHeight < 80;
+    const items: HTMLElement[] = []; let jour = '';
+    msgs.forEach((m: any) => {
+      const j = new Date(m.date).toDateString();
+      if (j !== jour) { jour = j; items.push(el('li', { className: 'dm__jour' }, el('span', { textContent: jourDe(m.date) }))); }
+      const mien = m.de === moi, lu = !!(luAutre && luAutre >= m.date);
+      items.push(el('li', { className: 'dm__b' + (mien ? ' is-moi' : '') }, el('p', { textContent: m.texte }),
+        el('small', {}, new Date(m.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), mien ? el('span', { className: 'dm__tick' + (lu ? ' is-lu' : ''), textContent: lu ? ' ✓✓' : ' ✓', title: lu ? 'Lu' : 'Envoyé' }) : '')));
+    });
+    fil.replaceChildren(...(items.length ? items : [el('li', { className: 'dm__vide', textContent: vide })]));
+    if (bas || items.length) fil.scrollTop = fil.scrollHeight;
   }
   let dmTous: any[] = [], dmCourant = '';
   async function dmCompte() {
@@ -1298,7 +1309,13 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         x.non_lus ? el('b', { className: 'dm__nl', textContent: String(x.non_lus) }) : (x.dernier ? el('small', { className: 'dm__h', textContent: dmHeure(x.dernier.date).split(' · ')[0] }) : '')))));
   }
   async function dmListe() { await dmCompte(); dmRendreListe(); }
+  async function dmRafraichir() {
+    if (!dmCourant) return;
+    const r = await fetch(q({ action: 'discussion_voir', email: dmCourant }), { credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({}));
+    if (r.ok) bulles($('.dm--redac .dm__fil'), r.messages || [], 'redac', r.lu_contrib, '');
+  }
   async function dmOuvrir(email: string) {
+    if (dmCourant !== email) empreintes.delete($('.dm--redac .dm__fil'));
     dmCourant = email;
     const r = await fetch(q({ action: 'discussion_voir', email }), { credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({}));
     if (!r.ok) return;
@@ -1343,13 +1360,20 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     if (!r.ok) return alert(r.message || 'Envoi impossible, réessaie.');
     ta.value = ''; bulles($('.dm--contrib .dm__fil'), r.messages, 'contrib', r.lu_redac, '');
   });
-  document.querySelectorAll<HTMLTextAreaElement>('.dm__form textarea').forEach((t) => t.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) (t.form as HTMLFormElement).requestSubmit(); }));
+  document.querySelectorAll<HTMLTextAreaElement>('.dm__form textarea').forEach((t) => t.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && matchMedia('(pointer: fine)').matches) { ev.preventDefault(); (t.form as HTMLFormElement).requestSubmit(); } }));
   // Nouveaux messages : rafraîchit toutes les 45 s quand la conversation est ouverte
+  let tour = 0;
   setInterval(() => {
     if (document.visibilityState !== 'visible') return;
-    if (!($('.dm--contrib') as HTMLElement).closest('[hidden]')) filContrib();
-    else if (!($('.dm--redac') as HTMLElement).closest('[hidden]')) { if (dmCourant) dmOuvrir(dmCourant); else dmListe(); }
-  }, 45000);
+    tour++;
+    const contribOuvert = !($('.dm--contrib') as HTMLElement).closest('[hidden]');
+    const redacOuvert = !($('.dm--redac') as HTMLElement).closest('[hidden]');
+    if (contribOuvert) filContrib();
+    else if (redacOuvert) { dmRafraichir(); if (tour % 6 === 0) dmListe(); }
+    else if (tour % 6 === 0) { if (vueAdmin === null && document.querySelector('[data-vue=admin]:not([hidden])')) dmCompte(); }
+  }, 5000);
+  // Lien direct vers la messagerie (mail de notification) : /espace/#messages
+  if (location.hash === '#messages') setTimeout(() => { if (document.querySelector('[data-vue=admin]:not([hidden])')) montrerOnglet('messages'); else onglet('messages'); }, 1500);
 
   async function classementAdmin() {
     const r = await fetch(`${api}?action=classement&mois=${moisCa}&t=${Date.now()}`); if (!r.ok) return;
@@ -2321,4 +2345,29 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     .dm__b { max-width: 88%; }
     .dm__tete .dm__espace { display: none; }
   }
+
+  /* Messagerie façon WhatsApp */
+  .dm__tete { background: #0f1446; color: #fff; border-bottom: 0; }
+  .dm__tete .dm__qui small { color: #b9c0d6; }
+  .dm__tete .dm__retour { color: #fff; }
+  .dm__tete .dm__espace { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+  .dm__fil { background-color: #efeae2; background-image: radial-gradient(rgba(15,20,70,.06) 1px, transparent 1px); background-size: 18px 18px; padding: 1rem 1.2rem; gap: .3rem; }
+  .dm__b { border: 0; border-radius: 10px; border-top-left-radius: 2px; box-shadow: 0 1px .5px rgba(11,20,26,.13); padding: .4rem .6rem .3rem; position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 .6rem; }
+  .dm__b p { font-size: .95rem; color: #111b21; }
+  .dm__b small { margin: 0 0 0 auto; font-size: .68rem; color: #667781; white-space: nowrap; }
+  .dm__b.is-moi { background: #d9fdd3; color: #111b21; border-radius: 10px; border-top-right-radius: 2px; }
+  .dm__b.is-moi small { color: #667781; }
+  .dm__tick { letter-spacing: -.25em; margin-left: .15rem; color: #8696a0; }
+  .dm__tick.is-lu { color: #53bdeb; }
+  .dm__jour { align-self: center; margin: .6rem 0 .3rem; }
+  .dm__jour span { display: inline-block; background: #fff; color: #54656f; font-size: .75rem; padding: .25rem .7rem; border-radius: 8px; box-shadow: 0 1px .5px rgba(11,20,26,.13); text-transform: none; }
+  .dm__vide { background: #ffeecd; color: #54656f; padding: .6rem .9rem; border-radius: 8px; font-size: .85rem; }
+  .dm__form { background: #f0f2f5; border-top: 0; align-items: center; }
+  .dm__form textarea { border: 0; border-radius: 22px; padding: .65rem 1rem; min-height: 2.75rem; max-height: 8rem; resize: none; background: #fff; }
+  .dm__form button { width: 2.9rem; height: 2.9rem; min-width: 0; padding: 0; border-radius: 50%; background: #1fbf6b; border-color: #1fbf6b; color: #fff; font-size: 0; display: grid; place-items: center; flex: none; }
+  .dm__form button::before { content: ''; width: 1.25rem; height: 1.25rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 21 23 12 2 3v7l15 2-15 2z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 21 23 12 2 3v7l15 2-15 2z'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .dm__form button:disabled { opacity: .5; }
+  .dm__item.is-on { background: #e9edef; color: inherit; }
+  .dm__item.is-on small { color: #667781; }
+  .dm__nl { background: #1fbf6b; }
 </style>
