@@ -1501,7 +1501,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const eg = (x.engagements || []).slice(-1)[0];
     $('.lc__engage').textContent = (idA ? (idA.statut === 'verifiee' ? '🪪 Identité vérifiée. ' : '🪪 ⚠️ Identité PAS encore vérifiée : impossible de publier avant (onglet Contributeurs). ') : '') + (eg ? `🖊️ Le contributeur a certifié être l'auteur et a engagé sa responsabilité le ${date(eg.date)} (envoi enregistré).` : (['envoye', 'en_relecture'].includes(x.statut) ? '⚠️ Article envoyé avant la nouvelle règle : pas d’engagement signé du contributeur.' : ''));
     const f = $<HTMLFormElement>('.es__decision');
-    (f.elements.namedItem('retour') as HTMLTextAreaElement).value = x.retour_prepare && ['envoye', 'en_relecture'].includes(x.statut) ? x.retour_prepare : (x.retour || '');
+    (f.elements.namedItem('retour') as HTMLTextAreaElement).value = ['envoye', 'en_relecture'].includes(x.statut) ? (x.retour_prepare || '') : (x.retour || ''); // un article renvoyé ne reprend jamais l'ancien message
     (f.elements.namedItem('lien') as HTMLInputElement).value = x.lien || '';
     ($('.lc__suppr') as HTMLButtonElement).hidden = ['valide', 'publie'].includes(x.statut);
     f.querySelectorAll<HTMLButtonElement>('[data-st]').forEach((bt) => { bt.hidden = x.statut === 'publie' ? bt.dataset.st !== 'retire' : x.statut === 'retire' ? true : bt.dataset.st === 'retire'; });

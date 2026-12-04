@@ -943,7 +943,9 @@ if (in_array($action, ['mes_articles', 'enregistrer', 'photo', 'photo_suppr', 'e
         $deja = $x['statut'] === 'a_corriger';
         $x['statut'] = 'envoye';
         $x['envoye'] = date('c');
-        $x['historique'][] = ['date' => date('c'), 'statut' => 'envoye'];
+        // L'ancien retour (« il manque une photo »…) est traité : on le garde dans l'historique, pas dans la fiche
+        $x['historique'][] = ['date' => date('c'), 'statut' => 'envoye'] + (!empty($x['retour']) ? ['retour_traite' => $x['retour']] : []);
+        $x['retour'] = '';
         sauverSoumission($x);
         $nom = $contributeurs[$email]['nom'] ?? $email;
         envoyerMail(DESTINATAIRE, ($deja ? 'Article corrigé' : ($photosSeules ? 'Nouvelles photos' : 'Nouvel article')) . " de $nom : {$x['titre']}",
