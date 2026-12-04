@@ -248,6 +248,12 @@ $sid = (string) ($_COOKIE['uftv_espace'] ?? '');
 $sf = "$data/sessions/" . hash('sha256', $sid) . '.json';
 $session = $sid !== '' ? lire($sf) : [];
 $connecte = $session && ($session['exp'] ?? 0) > time() && isset($contributeurs[$session['email']]);
+// Présence : dernière activité de chaque contributeur connecté (pour « connectés en ce moment » côté rédaction)
+if ($connecte && !in_array($session['email'], ADMINS, true)) {
+    $pf = "$data/presence.json"; $pr = lire($pf);
+    if (time() - (int) ($pr[$session['email']] ?? 0) > 60) { $pr[$session['email']] = time(); ecrire($pf, $pr); }
+}
+if ($action === 'ping') sortie(['ok' => $connecte], $connecte ? 200 : 401);
 
 $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
@@ -557,7 +563,7 @@ elseif ($admin) {
         ecrire("$data/paiements.json", $p);
     }
     $vue = [];
-    foreach ($contributeurs as $e => $c) $vue[$e] = stats($e, $c) + ['a_relire' => count(array_filter(soumissions($e), fn($x) => $x['statut'] === 'envoye')), 'relances' => relancesDe($e)];
+    foreach ($contributeurs as $e => $c) $vue[$e] = stats($e, $c) + ['a_relire' => count(array_filter(soumissions($e), fn($x) => $x['statut'] === 'envoye')), 'relances' => relancesDe($e), 'vu' => (int) (lire("$data/presence.json")[$e] ?? 0)];
     sortie(['ok' => true, 'rpm' => lire("$data/rpm.json"), 'contributeurs' => $vue, 'admins' => ADMINS]);
 }
 
