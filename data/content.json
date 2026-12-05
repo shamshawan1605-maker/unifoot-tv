@@ -1,14 +1,218 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T15:51:09.113Z",
+  "generatedAt": "2026-12-05T07:30:18.170Z",
   "channel": {
     "id": "UCEQftXZgbdrecbiPb_yM_hQ",
     "title": "UNIFOOT TV",
     "handle": "@unifoottv",
     "subscriberCount": 18100,
-    "videoCount": 1630
+    "videoCount": 1635
   },
   "videos": [
+    {
+      "id": "BAZJrQN2k58",
+      "slug": "il-regarde-partout-et-perd-le-ballon-unifoot-lab-e8",
+      "title": "Il regarde partout et perd le ballon 😳 | UNIFOOT LAB - E8",
+      "description": "",
+      "publishedAt": "2026-12-04T23:51:30Z",
+      "durationSec": 64,
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/BAZJrQN2k58/mqdefault.jpg",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "url": "https://i.ytimg.com/vi/BAZJrQN2k58/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "url": "https://i.ytimg.com/vi/BAZJrQN2k58/sddefault.jpg",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "url": "https://i.ytimg.com/vi/BAZJrQN2k58/maxresdefault.jpg",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "kind": "short",
+      "show": "kick-in-the-foot",
+      "playlists": [],
+      "chapters": [],
+      "themes": [],
+      "tags": [],
+      "thin": true,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1015,
+      "commentCount": 0
+    },
+    {
+      "id": "NvUOP5D7WYw",
+      "slug": "u19-nationaux-aucune-recup-comparee-aux-pros-shorts",
+      "title": "U19 Nationaux : aucune récup comparée aux pros #shorts",
+      "description": "U19 Nationaux : aucune récup comparée aux pros. 😓\n\n🎙️ « Nous, on a des joueurs qui ont des moyens de récupération quasi inexistants. »\n\nKévin Gallou, coach des U19 Nationaux du FC Versailles, parle du déséquilibre face aux centres de formation : cours, trajets, sommeil, nutrition.\n\nTu fais attention à ta récup et à ton alimentation ? 👇",
+      "publishedAt": "2026-12-04T19:00:19Z",
+      "durationSec": 124,
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/NvUOP5D7WYw/mqdefault.jpg",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "url": "https://i.ytimg.com/vi/NvUOP5D7WYw/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "url": "https://i.ytimg.com/vi/NvUOP5D7WYw/sddefault.jpg",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "url": "https://i.ytimg.com/vi/NvUOP5D7WYw/maxresdefault.jpg",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "kind": "short",
+      "show": "kick-in-the-foot",
+      "playlists": [],
+      "chapters": [],
+      "themes": [
+        "formation"
+      ],
+      "tags": [],
+      "thin": false,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 204,
+      "commentCount": 0
+    },
+    {
+      "id": "Y540WuaSJvU",
+      "slug": "ses-capitaines-les-gardiens-shorts",
+      "title": "Ses capitaines ? Les gardiens #shorts",
+      "description": "Ses capitaines ? Les gardiens. 🧤\n\n🎙️ « Le gardien qui jouera sera capitaine. »\n\nKévin Gallou, coach des U19 Nationaux du FC Versailles, explique son choix et la différence entre un capitaine et un leader.\n\nUn gardien capitaine, bonne idée ? 👇",
+      "publishedAt": "2026-12-04T18:07:55Z",
+      "durationSec": 165,
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/Y540WuaSJvU/mqdefault.jpg",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "url": "https://i.ytimg.com/vi/Y540WuaSJvU/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "url": "https://i.ytimg.com/vi/Y540WuaSJvU/sddefault.jpg",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "url": "https://i.ytimg.com/vi/Y540WuaSJvU/maxresdefault.jpg",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "kind": "short",
+      "show": "kick-in-the-foot",
+      "playlists": [],
+      "chapters": [],
+      "themes": [],
+      "tags": [],
+      "thin": false,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 141,
+      "commentCount": 0
+    },
+    {
+      "id": "gyQ1v1DvO_k",
+      "slug": "jamais-d-analytique-le-debat-est-lance-shorts",
+      "title": "« Jamais d'analytique. » Le débat est lancé #shorts",
+      "description": "« Jamais d'analytique. » Le débat est lancé. 🔥\n\n🎙️ « Je préfère qu'ils le réussissent 3 fois avec une adversité. »\n\nKévin Gallou, coach des U19 Nationaux du FC Versailles, ne fait jamais d'exercices analytiques. Shamsh n'est pas d'accord, Mathieu tranche.\n\nAnalytique ou formes jouées, tu es de quel côté ? 👇",
+      "publishedAt": "2026-12-04T17:19:31Z",
+      "durationSec": 118,
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/gyQ1v1DvO_k/mqdefault.jpg",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "url": "https://i.ytimg.com/vi/gyQ1v1DvO_k/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "url": "https://i.ytimg.com/vi/gyQ1v1DvO_k/sddefault.jpg",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "url": "https://i.ytimg.com/vi/gyQ1v1DvO_k/maxresdefault.jpg",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "kind": "short",
+      "show": "kick-in-the-foot",
+      "playlists": [],
+      "chapters": [],
+      "themes": [],
+      "tags": [],
+      "thin": false,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 186,
+      "commentCount": 0
+    },
+    {
+      "id": "HXdsGvxZeGc",
+      "slug": "un-championnat-a-l-entrainement-les-perdants-rangent-les-buts-shorts",
+      "title": "Un championnat à l'entraînement, les perdants rangent les buts #shorts",
+      "description": "Un championnat à l'entraînement, les perdants rangent les buts. 🏆\n\n🎙️ « À la fin du mois, ceux qui ont le moins de victoires rangent les buts pendant une semaine. »\n\nKévin Gallou, coach des U19 Nationaux du FC Versailles, détaille sa semaine type et sa compétition interne.\n\nTu ferais ça avec ton équipe ? 👇",
+      "publishedAt": "2026-12-04T16:06:12Z",
+      "durationSec": 152,
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/HXdsGvxZeGc/mqdefault.jpg",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "url": "https://i.ytimg.com/vi/HXdsGvxZeGc/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "url": "https://i.ytimg.com/vi/HXdsGvxZeGc/sddefault.jpg",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "url": "https://i.ytimg.com/vi/HXdsGvxZeGc/maxresdefault.jpg",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "kind": "short",
+      "show": "kick-in-the-foot",
+      "playlists": [],
+      "chapters": [],
+      "themes": [
+        "educateurs"
+      ],
+      "tags": [],
+      "thin": false,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 396,
+      "commentCount": 0
+    },
     {
       "id": "e0CAzxBR53w",
       "slug": "2000-candidatures-pour-un-groupe-u19-shorts",
@@ -47,8 +251,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 290,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 853,
       "commentCount": 0
     },
     {
@@ -91,8 +295,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 333,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 414,
       "commentCount": 0
     },
     {
@@ -131,8 +335,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 704,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1077,
       "commentCount": 0
     },
     {
@@ -171,8 +375,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 501,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 671,
       "commentCount": 0
     },
     {
@@ -211,8 +415,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 144,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 204,
       "commentCount": 0
     },
     {
@@ -251,8 +455,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 240,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 269,
       "commentCount": 0
     },
     {
@@ -293,8 +497,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 435,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 494,
       "commentCount": 1,
       "comments": [],
       "commentsFor": 1
@@ -335,8 +539,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 164,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 186,
       "commentCount": 0
     },
     {
@@ -377,8 +581,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 225,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 244,
       "commentCount": 0
     },
     {
@@ -419,8 +623,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 259,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 300,
       "commentCount": 0
     },
     {
@@ -462,8 +666,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 1814,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1868,
       "commentCount": 0
     },
     {
@@ -502,8 +706,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 690,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 717,
       "commentCount": 0
     },
     {
@@ -545,8 +749,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 465,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 485,
       "commentCount": 0
     },
     {
@@ -585,8 +789,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 2493,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 2562,
       "commentCount": 3,
       "comments": [],
       "commentsFor": 3
@@ -629,8 +833,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 499,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 514,
       "commentCount": 1,
       "comments": [
         {
@@ -681,8 +885,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 849,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 860,
       "commentCount": 0
     },
     {
@@ -723,8 +927,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 653,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 665,
       "commentCount": 0
     },
     {
@@ -765,8 +969,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 944,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 962,
       "commentCount": 0
     },
     {
@@ -807,8 +1011,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 497,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 506,
       "commentCount": 0
     },
     {
@@ -847,8 +1051,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 1039,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1058,
       "commentCount": 0
     },
     {
@@ -889,8 +1093,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 427,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 442,
       "commentCount": 0
     },
     {
@@ -931,8 +1135,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 236,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 241,
       "commentCount": 0
     },
     {
@@ -973,8 +1177,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 533,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 542,
       "commentCount": 0
     },
     {
@@ -1015,8 +1219,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 247,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 249,
       "commentCount": 0
     },
     {
@@ -1057,8 +1261,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 515,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 521,
       "commentCount": 0
     },
     {
@@ -1099,8 +1303,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 857,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 860,
       "commentCount": 0
     },
     {
@@ -1139,8 +1343,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 86,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 92,
       "commentCount": 0
     },
     {
@@ -1181,8 +1385,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 415,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 419,
       "commentCount": 0
     },
     {
@@ -1223,8 +1427,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 274,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 275,
       "commentCount": 0
     },
     {
@@ -1265,8 +1469,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 224,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 227,
       "commentCount": 0
     },
     {
@@ -1307,8 +1511,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 1231,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1237,
       "commentCount": 0
     },
     {
@@ -1347,7 +1551,7 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 273,
       "commentCount": 0
     },
@@ -1389,8 +1593,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 485,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 486,
       "commentCount": 0
     },
     {
@@ -1429,8 +1633,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 177,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 178,
       "commentCount": 1,
       "comments": [
         {
@@ -1481,7 +1685,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 311,
       "commentCount": 0
     },
@@ -1523,8 +1727,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 234,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 235,
       "commentCount": 0
     },
     {
@@ -1563,8 +1767,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 1512,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1534,
       "commentCount": 1,
       "comments": [
         {
@@ -1615,7 +1819,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 680,
       "commentCount": 0
     },
@@ -1658,8 +1862,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 401,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 402,
       "commentCount": 0
     },
     {
@@ -1698,8 +1902,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 761,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 763,
       "commentCount": 0
     },
     {
@@ -1738,8 +1942,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 1709,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1718,
       "commentCount": 0
     },
     {
@@ -1780,7 +1984,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 622,
       "commentCount": 0
     },
@@ -1822,8 +2026,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 1035,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1043,
       "commentCount": 0
     },
     {
@@ -1866,7 +2070,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 359,
       "commentCount": 0
     },
@@ -1908,7 +2112,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 826,
       "commentCount": 0
     },
@@ -1950,7 +2154,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 287,
       "commentCount": 0
     },
@@ -1990,8 +2194,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 2645,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 2698,
       "commentCount": 1,
       "comments": [
         {
@@ -2042,7 +2246,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 756,
       "commentCount": 1,
       "comments": [
@@ -2092,7 +2296,7 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 301,
       "commentCount": 0
     },
@@ -2135,7 +2339,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1378,
       "commentCount": 0
     },
@@ -2178,7 +2382,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 301,
       "commentCount": 0
     },
@@ -2218,8 +2422,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 988,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 990,
       "commentCount": 0
     },
     {
@@ -2260,7 +2464,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1096,
       "commentCount": 0
     },
@@ -2302,7 +2506,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 444,
       "commentCount": 0
     },
@@ -2345,7 +2549,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 773,
       "commentCount": 1,
       "comments": [
@@ -2398,7 +2602,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1201,
       "commentCount": 1,
       "comments": [
@@ -2448,7 +2652,7 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1424,
       "commentCount": 0
     },
@@ -2488,7 +2692,7 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 303,
       "commentCount": 0
     },
@@ -2531,8 +2735,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 1414,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1415,
       "commentCount": 1,
       "comments": [
         {
@@ -2584,8 +2788,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 270,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 271,
       "commentCount": 0
     },
     {
@@ -2626,7 +2830,7 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1159,
       "commentCount": 0
     },
@@ -2666,7 +2870,7 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 271,
       "commentCount": 0
     },
@@ -2706,8 +2910,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 3357,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 3376,
       "commentCount": 0
     },
     {
@@ -2752,8 +2956,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-12-04T15:51:09.113Z",
-      "viewCount": 9124,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 9341,
       "commentCount": 10,
       "podcast": {
         "guid": "1eaad513-ed41-449f-89d6-3b308a550ac6",
@@ -5800,8 +6004,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
-      "viewCount": 135,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 140,
       "commentCount": 0
     },
     {
@@ -5842,8 +6046,8 @@
       ],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
-      "viewCount": 1439,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1440,
       "commentCount": 0
     },
     {
@@ -5882,8 +6086,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
-      "viewCount": 1260,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 1269,
       "commentCount": 1,
       "comments": [
         {
@@ -36007,7 +36211,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2424,
       "commentCount": 5
     },
@@ -36049,7 +36253,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2458,
       "commentCount": 1
     },
@@ -36091,7 +36295,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 3130,
       "commentCount": 0
     },
@@ -36131,7 +36335,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2615,
       "commentCount": 0
     },
@@ -36173,7 +36377,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2485,
       "commentCount": 3
     },
@@ -36215,7 +36419,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1604,
       "commentCount": 3
     },
@@ -36255,7 +36459,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2706,
       "commentCount": 3
     },
@@ -36295,7 +36499,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2132,
       "commentCount": 4
     },
@@ -36337,8 +36541,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 8785,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 8788,
       "commentCount": 1
     },
     {
@@ -36379,7 +36583,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1954,
       "commentCount": 0
     },
@@ -36419,7 +36623,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1903,
       "commentCount": 0
     },
@@ -36459,8 +36663,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 2871,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 2872,
       "commentCount": 3
     },
     {
@@ -36552,8 +36756,8 @@
         "podcast foot"
       ],
       "thin": false,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 20560,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 20598,
       "podcast": {
         "guid": "7d793088-c5ff-4c8f-9e9e-8ae2fff11633",
         "title": "Entraîner au plus haut niveau amateur : Fabio Frasconi, coach des U19 Nationaux de Montfermeil !",
@@ -36606,8 +36810,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 4131,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 4134,
       "commentCount": 5
     },
     {
@@ -36648,8 +36852,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 7182,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 7190,
       "commentCount": 8
     },
     {
@@ -36688,7 +36892,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 17271,
       "commentCount": 4
     },
@@ -36728,8 +36932,8 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 203617,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 203618,
       "commentCount": 132
     },
     {
@@ -36771,7 +36975,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 3334,
       "commentCount": 1
     },
@@ -36811,7 +37015,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 12528,
       "commentCount": 5
     },
@@ -36851,7 +37055,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 7059,
       "commentCount": 6
     },
@@ -36894,8 +37098,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 7425,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 7426,
       "commentCount": 4
     },
     {
@@ -36936,7 +37140,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 4270,
       "commentCount": 1
     },
@@ -36978,7 +37182,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2573,
       "commentCount": 0
     },
@@ -37018,7 +37222,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1566,
       "commentCount": 0
     },
@@ -37058,7 +37262,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2012,
       "commentCount": 0
     },
@@ -37100,7 +37304,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 3708,
       "commentCount": 3
     },
@@ -37140,7 +37344,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 3696,
       "commentCount": 6
     },
@@ -37183,8 +37387,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 3576,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 3582,
       "commentCount": 3
     },
     {
@@ -37223,7 +37427,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 15481,
       "commentCount": 29
     },
@@ -37263,7 +37467,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 9062,
       "commentCount": 44
     },
@@ -37342,8 +37546,8 @@
       "themes": [],
       "tags": [],
       "thin": false,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 10511,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 10515,
       "guest": "Marc Bascol-Munuera",
       "podcast": {
         "guid": "8a0a3e1d-a0e8-4b4f-89c3-6fccfdd4cbb5",
@@ -37398,7 +37602,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 4318,
       "commentCount": 1
     },
@@ -37438,7 +37642,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 8484,
       "commentCount": 2
     },
@@ -37480,7 +37684,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2368,
       "commentCount": 0
     },
@@ -37524,8 +37728,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 3427,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 3428,
       "commentCount": 5
     },
     {
@@ -37566,7 +37770,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1927,
       "commentCount": 4
     },
@@ -37606,7 +37810,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2134,
       "commentCount": 0
     },
@@ -37648,8 +37852,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
-      "viewCount": 2572,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 2573,
       "commentCount": 0
     },
     {
@@ -37691,7 +37895,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1580,
       "commentCount": 1
     },
@@ -37733,7 +37937,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T18:38:38.482Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2495,
       "commentCount": 1
     },
@@ -37776,7 +37980,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 2232,
       "commentCount": 0
     },
@@ -37819,7 +38023,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1463,
       "commentCount": 0
     },
@@ -37862,8 +38066,8 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
-      "viewCount": 10627,
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
+      "viewCount": 10636,
       "commentCount": 2
     },
     {
@@ -37902,7 +38106,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 3353,
       "commentCount": 5
     },
@@ -37942,7 +38146,7 @@
       "themes": [],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1749,
       "commentCount": 0
     },
@@ -37984,7 +38188,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 3943,
       "commentCount": 0
     },
@@ -38026,7 +38230,7 @@
       ],
       "tags": [],
       "thin": true,
-      "refreshedAt": "2026-11-26T20:06:47.549Z",
+      "refreshedAt": "2026-12-05T07:30:18.170Z",
       "viewCount": 1516,
       "commentCount": 0
     },
@@ -77863,7 +78067,7 @@
   "removed": [],
   "podcast": {
     "title": "Kick in the Foot",
-    "fetchedAt": "2026-12-04T15:51:09.113Z",
+    "fetchedAt": "2026-12-05T07:30:18.170Z",
     "items": [
       {
         "guid": "1eaad513-ed41-449f-89d6-3b308a550ac6",
