@@ -217,9 +217,10 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-05-fc-saint-martin-lez-tatinghem-un-club-qui-ne-se-prive-pas-d-evoluer-et/post.jpg",
   "ajoute": "2026-12-05T15:39:21Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-05T20:30:00+01:00"
  }
 ]
