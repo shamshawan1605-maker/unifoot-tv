@@ -152,11 +152,12 @@
   "story": "https://unifoottv.fr/promo/contributeurs/2026-12-04-football-amateur-a-vedene-le-pontet-l-avenir-se-construit-avec-la-jeun/story.jpg",
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-football-amateur-a-vedene-le-pontet-l-avenir-se-construit-avec-la-jeun/post.jpg",
   "ajoute": "2026-12-04T21:52:06Z",
-  "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "instagram": true,
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-05T15:05:00+01:00"
  },
  {
   "slug": "2026-12-04-football-amateur-face-aux-violences-le-comite-directeur-de-l-as-camare",
@@ -167,11 +168,12 @@
   "story": "https://unifoottv.fr/promo/contributeurs/2026-12-04-football-amateur-face-aux-violences-le-comite-directeur-de-l-as-camare/story.jpg",
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-football-amateur-face-aux-violences-le-comite-directeur-de-l-as-camare/post.jpg",
   "ajoute": "2026-12-04T21:54:14Z",
-  "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "instagram": true,
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-05T17:05:00+01:00"
  },
  {
   "slug": "2026-12-04-changement-climatique-le-football-amateur-face-a-un-avenir-incertain",
@@ -182,11 +184,12 @@
   "story": "https://unifoottv.fr/promo/contributeurs/2026-12-04-changement-climatique-le-football-amateur-face-a-un-avenir-incertain/story.jpg",
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-changement-climatique-le-football-amateur-face-a-un-avenir-incertain/post.jpg",
   "ajoute": "2026-12-04T21:58:47Z",
-  "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "instagram": true,
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-05T18:30:00+01:00"
  },
  {
   "slug": "2026-12-04-coupe-de-france-le-grand-vaucluse-a-l-honneur-grace-au-bonus-exploit",
@@ -197,10 +200,11 @@
   "story": "https://unifoottv.fr/promo/contributeurs/2026-12-04-coupe-de-france-le-grand-vaucluse-a-l-honneur-grace-au-bonus-exploit/story.jpg",
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-04-coupe-de-france-le-grand-vaucluse-a-l-honneur-grace-au-bonus-exploit/post.jpg",
   "ajoute": "2026-12-04T21:58:47Z",
-  "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "instagram": true,
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-05T19:05:00+01:00"
  }
 ]
