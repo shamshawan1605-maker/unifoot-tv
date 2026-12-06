@@ -5,20 +5,26 @@ on:
       urls:
         description: "URLs séparées par des espaces"
         required: true
+      dossier:
+        description: "Nom du dossier"
+        required: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   recup:
     runs-on: ubuntu-latest
     steps:
       - env:
           URLS: ${{ inputs.urls }}
+          D: ${{ inputs.dossier }}
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          mkdir out; i=0
-          for u in $URLS; do i=$((i+1)); curl -sSL --fail -o "out/f$i" "$u"; done
-          ls -la out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fichiers
-          path: out/
-          retention-days: 1
+          git init -q r && cd r
+          git config user.name recup && git config user.email recup@users.noreply.github.com
+          git remote add o "https://x-access-token:$TOKEN@github.com/$REPO.git"
+          git fetch -q o recup && git checkout -q -b recup o/recup || git checkout -q --orphan recup
+          mkdir -p "$D"; i=0
+          for u in $URLS; do i=$((i+1)); curl -sSL --fail -o "$D/f$i" "$u"; done
+          ls -la "$D"
+          git add -A && git commit -qm "recup $D" && git push -q o recup
