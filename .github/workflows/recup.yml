@@ -11,9 +11,11 @@ jobs:
   recup:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - env:
+          URLS: ${{ inputs.urls }}
+        run: |
           mkdir out; i=0
-          for u in ${{ inputs.urls }}; do i=$((i+1)); curl -sSL --fail -o "out/f$i" "$u"; done
+          for u in $URLS; do i=$((i+1)); curl -sSL --fail -o "out/f$i" "$u"; done
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
