@@ -1458,7 +1458,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         nArticles ? el('span', { className: 'es__badge es__badge--alerte', textContent: `🔔 ${nArticles} article${nArticles > 1 ? 's' : ''} en attente` }) : el('span')),
       el('div', { className: 'sv__photos' },
         el('figure', {}, el('img', { src: `${api}?action=auteur_photo&slug=${encodeURIComponent(c.profil?.slug || '')}&v=${Date.now()}`, alt: 'Photo de profil' }), el('figcaption', { textContent: '1. Sa photo de profil' })),
-        el('figure', {}, el('a', { href: q({ action: 'identite_voir', email }), target: '_blank', title: 'Ouvrir en grand' }, el('img', { src: q({ action: 'identite_voir', email }) + '&v=' + Date.now(), alt: 'Selfie de vérification' })), el('figcaption', {}, '2. Son selfie · code attendu : ', el('strong', { textContent: i.code })))),
+        el('figure', {}, el('a', { href: q({ action: 'identite_voir', email }), target: '_blank', title: 'Ouvrir en grand' }, el('img', { src: q({ action: 'identite_voir', email }) + '&v=' + Date.now(), alt: 'Selfie introuvable : il doit en refaire un', onerror: (ev: Event) => { const im = ev.currentTarget as HTMLImageElement; im.replaceWith(el('span', { className: 'es__selfie-absent', textContent: 'Selfie introuvable. Il doit en refaire un depuis son espace.' })); } })), el('figcaption', {}, '2. Son selfie · code attendu : ', el('strong', { textContent: i.code })))),
       el('div', { className: 'sv__act' },
         el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✅ C’est bien lui', onclick: () => deciderIdentite(email, c, 'verifiee') }),
         el('button', { type: 'button', className: 'btn', textContent: '❌ Refuser', onclick: () => deciderIdentite(email, c, 'refusee') })));
@@ -2441,4 +2441,5 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .an__verdict.is-ok { color: #128a4c; } .an__verdict.is-corr { color: #b45a00; }
   .an__chiffres, .an__note { margin: 0; color: #667; font-size: .85rem; }
   .es__decision .btn.is-conseil { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #22c3d3; }
+.es__selfie-absent{display:flex;align-items:center;justify-content:center;text-align:center;min-height:200px;padding:16px;background:#eee;border-radius:10px;color:#555;font-size:14px}
 </style>

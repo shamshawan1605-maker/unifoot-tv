@@ -137,6 +137,8 @@ function identite(string $email, array $c): array {
     $i = $c['identite'] ?? [];
     $selfie = is_file("$data/identite/" . hash('sha256', $email) . '.jpg');
     $st = $i['statut'] ?? ($selfie ? 'a_verifier' : 'aucune');
+    // Selfie déjà supprimé (vérifié puis photo de profil changée) : rien à comparer, il doit en refaire un
+    if ($st === 'a_verifier' && !$selfie) { $st = 'aucune'; $i['note'] = $i['note'] ?? 'Photo de profil changée après vérification : nouveau selfie demandé'; }
     return ['statut' => $st, 'code' => codeIdentite($email), 'selfie' => $selfie, 'date' => $i['date'] ?? null, 'verifie_le' => $i['verifie_le'] ?? null, 'methode' => $i['methode'] ?? null, 'note' => $i['note'] ?? ''];
 }
 function stats(string $email, array $c): array {
@@ -833,7 +835,12 @@ if (in_array($action, ['accepter_accord', 'profil', 'profil_photo', 'identite_se
         imagecopyresampled($out, $img, 0, 0, (int) (($w - $c) / 2), (int) (($h - $c) / 2), 400, 400, $c, $c);
         imagejpeg($out, "$data/profils/" . hash('sha256', $e) . '.jpg', 85);
         // Nouvelle tête après vérification : la rédaction recontrôle que c'est bien la même personne
-        if (($contributeurs[$e]['identite']['statut'] ?? '') === 'verifiee') { $contributeurs[$e]['identite']['statut'] = 'a_verifier'; $contributeurs[$e]['identite']['note'] = 'Photo de profil changée après vérification'; }
+        // Le selfie a été supprimé à la vérification : on lui en redemande un pour comparer avec la nouvelle photo
+        if (($contributeurs[$e]['identite']['statut'] ?? '') === 'verifiee') {
+            $contributeurs[$e]['identite'] = ['statut' => 'aucune', 'date' => date('c'), 'note' => 'Photo de profil changée après vérification : nouveau selfie demandé'];
+            $id = identite($e, $contributeurs[$e]);
+            envoyerMail($e, 'UNIFOOT TV : nouveau selfie à faire', "Salut {$contributeurs[$e]['nom']},\n\nTu as changé ta photo de profil. Pour garder ton badge vérifié, refais ta vérification d'identité dans ton espace (onglet « Mon profil ») : une photo de toi, visage bien visible, qui tient une feuille avec ton code {$id['code']} écrit à la main.\n\nC'est rapide, et ton selfie est supprimé dès qu'il est validé.\n\nTon espace : " . SITE . "/espace/" . SIGNATURE_MAIL);
+        }
     }
     ecrire("$data/contributeurs.json", $contributeurs);
     sortie(['ok' => true] + stats($e, $contributeurs[$e]));
