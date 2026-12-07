@@ -25,6 +25,6 @@ jobs:
           git remote add o "https://x-access-token:$TOKEN@github.com/$REPO.git"
           git fetch -q o recup && git checkout -q -b recup o/recup || git checkout -q --orphan recup
           mkdir -p "$D"; i=0
-          for u in $URLS; do i=$((i+1)); curl -sSL --fail -o "$D/f$i" "$u"; done
+          for u in $URLS; do i=$((i+1)); curl -sSL --fail -o "$D/f$i" "$u" || echo "echec $i"; done
           ls -la "$D"
           git add -A && git commit -qm "recup $D" && git push -q o recup
