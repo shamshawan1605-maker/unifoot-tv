@@ -160,7 +160,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
               <div class="dm__conv" hidden>
                 <header class="dm__tete"><button type="button" class="dm__retour" aria-label="Retour à la liste">←</button><span class="dm__qui"></span><button type="button" class="btn dm__espace">Voir son espace</button></header>
                 <ol class="dm__fil"></ol>
-                <form class="dm__form"><textarea name="texte" rows="3" placeholder="Écris ton message… (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)" required lang="fr" spellcheck="true"></textarea><button type="submit" class="btn btn--menthe" aria-label="Envoyer" title="Envoyer">Envoyer</button></form>
+                <form class="dm__form"><textarea name="texte" rows="3" placeholder="Écris ton message… (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)" required lang="fr" spellcheck="true"></textarea><div class="dm__btns"><button type="button" class="btn dm__ia" title="Prépare une réponse à ses derniers messages : tu relis, tu modifies, tu envoies">✨ Proposer une réponse</button><button type="submit" class="btn btn--menthe" aria-label="Envoyer" title="Envoyer">Envoyer</button></div></form>
               </div>
             </div>
           </section>
@@ -1324,7 +1324,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   async function dmRafraichir() {
     if (!dmCourant) return;
     const r = await fetch(q({ action: 'discussion_voir', email: dmCourant }), { credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({}));
-    if (r.ok) bulles($('.dm--redac .dm__fil'), r.messages || [], 'redac', r.lu_contrib, '');
+    if (r.ok) { dmFil = r.messages || []; bulles($('.dm--redac .dm__fil'), r.messages || [], 'redac', r.lu_contrib, ''); }
   }
   async function dmOuvrir(email: string) {
     if (dmCourant !== email) empreintes.delete($('.dm--redac .dm__fil'));
@@ -1332,6 +1332,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const r = await fetch(q({ action: 'discussion_voir', email }), { credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({}));
     if (!r.ok) return;
     const x = dmTous.find((y) => y.email === email);
+    dmFil = r.messages || []; dmNom = String(r.nom || '');
     $('.dm--redac .dm__qui').replaceChildren(el('strong', { textContent: r.nom }), el('small', { textContent: x?.region || email }));
     ($('.dm__choisir') as HTMLElement).hidden = true; ($('.dm--redac .dm__conv') as HTMLElement).hidden = false;
     $('.dm--redac').classList.add('is-ouvert');
@@ -1339,6 +1340,39 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     await dmCompte(); dmRendreListe();
     ($('.dm--redac textarea') as HTMLTextAreaElement).focus();
   }
+  // ---------- Réponse proposée : on lit ses messages sans réponse et on prépare un brouillon (il relit avant d'envoyer) ----------
+  let dmFil: any[] = []; let dmNom = '';
+  const PRENOMS: Record<string, string> = { 'SPORTY BREIZH': 'Sébastien', 'ROMAIN LOUVIOT': 'Romain', 'Marius ou LaTribune': 'Marius', 'La Plume Photo': '', 'Le puriste': '' };
+  function proposerReponse(nom: string, fil: any[]): string {
+    let p = nom in PRENOMS ? PRENOMS[nom] : nom.split(/\s+/)[0] || '';
+    if (p && p === p.toUpperCase()) p = p.charAt(0) + p.slice(1).toLowerCase();
+    let i = fil.length - 1; while (i >= 0 && fil[i].de !== 'redac') i--;
+    const recus = fil.slice(i + 1).filter((m) => m.de === 'contrib').map((m) => String(m.texte || ''));
+    const t = recus.join('\n'), tl = t.toLowerCase();
+    const l: string[] = [];
+    const a = (re: RegExp) => re.test(tl);
+    if (!recus.length) return `Salut${p ? ' ' + p : ''} 👋\n\n\n\nShamsh`;
+    if (a(/je travaille|je pr[ée]pare|portrait|entretien|interview|reportage|j'ai (plusieurs|des) (sujets|articles|projets)/)) l.push('Super programme 🔥 Portraits, entretiens, coulisses des clubs : c’est exactement ce qu’on veut mettre en avant. Envoie-les au fur et à mesure, un article par sujet, sans attendre d’avoir tout fini.');
+    if (a(/photo|image|montage|logo|illustration/)) l.push('Pour les photos : une vraie photo, propre, sans logo ni montage dessus (pas de micro ou de logo UNIFOOT TV incrusté, on s’occupe de l’habillage). Indique le nom du photographe pour qu’on le crédite. La première photo devient la photo principale de l’article.');
+    if (a(/intertitre|##|gras|mise en page|mettre en forme/)) l.push('Pour un intertitre : écris ## puis un espace au début d’une ligne, seule sur sa ligne (ex. « ## Une saison historique »). Pour du gras : entoure les mots de deux étoiles, **comme ça**. Tu as aussi les boutons « Intertitre » et « Gras » au-dessus du texte.');
+    if (a(/correcteur|envoyer|envoi|bloqu|valider|bouton|marche pas|fonctionne pas|bug/)) l.push('Pour l’envoi : clique sur « Envoyer à la rédaction ». Si le correcteur affiche des remarques, corrige celles qui sont justes et clique une deuxième fois : l’article part. Si ça bloque encore, recharge la page (Ctrl + F5) et redis-moi.');
+    if (a(/selfie|v[ée]rifi|identit|badge|certifi/)) l.push('Pour la vérification : dans « Mon profil », envoie une photo de toi, visage bien visible, avec ta feuille où ton code est écrit à la main. Je valide dès que je la vois, et le selfie est supprimé juste après.');
+    if (a(/paie|pay[eé]|argent|r[ée]mun|factur|gagne|€|revenu/)) l.push('Côté argent, je préfère être franc : tu touches 30 % des revenus pub de tes articles, ça ne fait pas beaucoup pour l’instant, on le fait surtout par passion. Tout est visible dans ton espace, et si des sponsors arrivent, rien ne sera caché.');
+    if (a(/accord|autoris|droit/)) l.push('Pour les droits : prends des photos que tu as faites toi-même, ou demande l’accord du photographe (et on met son nom). Pour une interview, préviens la personne que l’article sera publié sur UNIFOOT TV.');
+    if (a(/d[ée]lai|quand|combien de temps|publi[ée] quand|en ligne quand/)) l.push('Je relis les articles sous 24 h. Une fois validé, il part tout seul : en ligne sur le site, puis en story et sur nos réseaux le jour même.');
+    if (!l.length) {
+      if (a(/\?/)) l.push('Bonne question, je regarde ça et je te reviens vite.');
+      else if (a(/merci|top|parfait|super|g[ée]nial|ok\b|👍|😁|🙏/) && t.length < 80) return `Avec plaisir${p ? ' ' + p : ''} 💪 Hâte de lire la suite !\n\nShamsh`;
+      else l.push('Merci pour ton message, bien reçu 👍');
+    }
+    return `Salut${p ? ' ' + p : ''} 👋\n\n${l.join('\n\n')}\n\nMerci pour ton implication, c’est grâce à des correspondants comme toi que le foot amateur a enfin son média.\n\nShamsh`;
+  }
+  $('.dm__ia').addEventListener('click', () => {
+    const ta = $('.dm--redac textarea') as HTMLTextAreaElement;
+    if (!dmCourant) return;
+    if (ta.value.trim() && !confirm('Remplacer ce que tu as déjà écrit par la réponse proposée ?')) return;
+    ta.value = proposerReponse(dmNom, dmFil); ta.focus(); ta.setSelectionRange(0, 0); ta.style.height = Math.min(420, ta.scrollHeight + 4) + 'px';
+  });
   $('.dm__cherche').addEventListener('input', dmRendreListe);
   $('.dm__tous-c').addEventListener('change', dmRendreListe);
   $('.dm__retour').addEventListener('click', () => $('.dm--redac').classList.remove('is-ouvert'));
@@ -1352,7 +1386,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const r = await fetch(q({}), { method: 'POST', body: fd, credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({ ok: false }));
     b.disabled = false;
     if (!r.ok) return alert(r.message || 'Envoi impossible, réessaie.');
-    ta.value = ''; bulles($('.dm--redac .dm__fil'), r.messages, 'redac', null, ''); await dmCompte(); dmRendreListe();
+    ta.value = ''; dmFil = r.messages || []; bulles($('.dm--redac .dm__fil'), r.messages, 'redac', null, ''); await dmCompte(); dmRendreListe();
   });
   // Côté contributeur
   async function filContrib() {
@@ -2397,6 +2431,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .dm__b.is-moi small { color: #9fb0d8; text-align: right; }
   .dm__vide { margin: auto; max-width: 40ch; text-align: center; color: #6b7385; font-size: .92rem; }
   .dm__form { display: flex; gap: .6rem; align-items: flex-end; padding: .8rem; border-top: 1px solid #e3e7f0; background: #fff; }
+  .dm__btns { display: flex; flex-direction: column; gap: .4rem; }
+  .dm__ia { white-space: nowrap; font-size: .85rem; }
   .dm__form textarea { flex: 1; resize: vertical; min-height: 3rem; padding: .65rem .8rem; border: 1px solid #d9dee8; border-radius: 12px; font: inherit; }
   .dm__form textarea:focus-visible, .dm__cherche:focus-visible { outline: 3px solid #22c3d3; outline-offset: 1px; }
   .dm__badge:empty { display: none; }
