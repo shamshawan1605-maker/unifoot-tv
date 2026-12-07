@@ -807,9 +807,13 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   $('.ed__ortho').addEventListener('click', () => verifierOrtho(ed, $('.ed__or')));
   $('.lc__ortho').addEventListener('click', () => verifierOrtho($<HTMLFormElement>('.lc__edit'), $('.lc__or')));
   ['titre', 'chapo', 'texte'].forEach((n) => { (ed.elements.namedItem(n) as HTMLElement).setAttribute('spellcheck', 'true'); (ed.elements.namedItem(n) as HTMLElement).setAttribute('lang', 'fr'); });
-  ed.addEventListener('input', () => { orthoVue = false; });
+  // La vérification bloque l'envoi une seule fois par article : le correcteur se trompe parfois (et peut proposer l'inverse de sa correction),
+  // donc une fois la liste vue, le second clic sur « Envoyer » part quoi qu'il arrive.
+  const orthoDejaVu = new Set<string>();
+  ed.addEventListener('input', (e) => { if (e.isTrusted) orthoVue = false; });
   $('.ed__send').addEventListener('click', async () => {
-    if (!orthoVue) { orthoVue = true; const n = await verifierOrtho(ed, $('.ed__or'), () => enregistrer()); if (n > 0) { $('.ed__or').scrollIntoView({ behavior: 'smooth', block: 'center' }); return msg('Avant d’envoyer : on a trouvé des fautes possibles dans ton texte. Corrige-les (un clic), puis clique de nouveau sur « Envoyer à la rédaction ».'); } }
+    const cle = cur?.id || 'nouveau';
+    if (!orthoVue && !orthoDejaVu.has(cle)) { orthoVue = true; orthoDejaVu.add(cle); const n = await verifierOrtho(ed, $('.ed__or'), () => enregistrer()); if (n > 0) { $('.ed__or').scrollIntoView({ behavior: 'smooth', block: 'center' }); return msg('Avant d’envoyer : on a trouvé des fautes possibles dans ton texte. Corrige celles qui sont justes (un clic), puis clique de nouveau sur « Envoyer à la rédaction » : ça part, même s’il reste des remarques.'); } }
     if (!(await enregistrer())) return;
     if (!cur) return msg('Écris ton article avant de l\'envoyer.');
     if (!champ('engagement').checked) { const m = $('.ed__msg'); m.hidden = false; m.textContent = 'Coche la case « Je certifie… » avant d’envoyer ton article.'; return; }
