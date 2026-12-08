@@ -585,9 +585,10 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-08-amandine-dossard-le-football-feminin-doit-etre-considere-comme-une-com/post.jpg",
   "ajoute": "2026-12-08T11:39:03Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-09T11:05:00+01:00"
  }
 ]
