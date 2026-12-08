@@ -72,7 +72,7 @@ const ld = {
     )}
     <div class="prose art__text"><Content /></div>
     {inlineNews.length > 0 && (
-      <aside class="lire" id="lire-aussi" aria-label="À lire aussi">
+      <aside class="lire" id="lire-aussi" data-nosnippet aria-label="À lire aussi">
         <p class="lire__t">À lire aussi</p>
         <ul>{inlineNews.map((n) => <li><a href={newsPath(n)} data-track="clic_lire_aussi">{fr(n.data.titre)}</a></li>)}</ul>
       </aside>
@@ -83,7 +83,7 @@ const ld = {
     )}
     <SponsorSlot sponsor={placements.contenus} variant="inline" seed={news.id.length} />
     {linkedVideo && (
-      <aside class="art__video" aria-labelledby="av">
+      <aside class="art__video" data-nosnippet aria-labelledby="av">
         <h2 id="av" class="art__h2">On en parle dans l'émission</h2>
         <div class="art__videobox">{linkedVideo.kind === 'short' ? <div class="art__short"><ShortCard video={linkedVideo} /></div> : <EpisodeCard video={linkedVideo} />}</div>
       </aside>
@@ -107,7 +107,7 @@ const ld = {
   <Newsletter titre="Ne rate plus l'actu du foot amateur" texte="Chaque semaine dans ta boîte mail : les actus qui font parler, les meilleurs extraits de l'émission et les infos utiles pour ton club. Gratuit, désinscription en un clic." origine="article" />
 
   {bottomNews.length > 0 && (
-    <section class="section alt" aria-labelledby="ra">
+    <section class="section alt" aria-labelledby="ra" data-nosnippet>
       <div class="wrap">
         <div class="section-head"><h2 id="ra">Autres actus</h2><a class="more" href="/actualites/">Toute l'actu</a></div>
         <div class="grid3 rel-news">{bottomNews.map((n) => <NewsCard news={n} />)}</div>
@@ -115,7 +115,7 @@ const ld = {
     </section>
   )}
   {relatedEpisodes.length > 0 && (
-    <section class="section" aria-labelledby="re">
+    <section class="section" aria-labelledby="re" data-nosnippet>
       <div class="wrap">
         <div class="section-head"><h2 id="re">Les émissions sur le sujet</h2></div>
         <div class="rail rail--16x9">{relatedEpisodes.map((v) => <EpisodeCard video={v} />)}</div>
