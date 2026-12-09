@@ -665,10 +665,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-09-bordeaux-chaban-delmas-regional-1/post.jpg",
   "ajoute": "2026-12-09T14:10:37Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-09T17:35"
  },
  {
   "slug": "2026-12-09-dncg-8-decembre-national-d3f",
@@ -684,7 +685,7 @@
   "snapchat": false,
   "facebook_post": true,
   "x_post": true,
-  "programme_le": "2026-12-09T21:05:00+01:00"
+  "programme_le": "2026-12-09T22:35"
  },
  {
   "slug": "2026-12-09-ethan-clavreul-ligue-2-entraineur-district",
@@ -696,10 +697,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-09-ethan-clavreul-ligue-2-entraineur-district/post.jpg",
   "ajoute": "2026-12-09T14:10:38Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-09T16:35"
  },
  {
   "slug": "2026-12-09-fff-assemblee-federale-votes-refuses",
@@ -711,10 +713,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-09-fff-assemblee-federale-votes-refuses/post.jpg",
   "ajoute": "2026-12-09T14:10:38Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-09T16:05"
  },
  {
   "slug": "2026-12-09-osny-united-futsal-finale-regionale",
@@ -730,7 +733,7 @@
   "snapchat": false,
   "facebook_post": true,
   "x_post": true,
-  "programme_le": "2026-12-09T22:05:00+01:00"
+  "programme_le": "2026-12-09T21:35"
  },
  {
   "slug": "2026-12-09-un-derby-berrichon-pour-s-eloigner-du-danger",
