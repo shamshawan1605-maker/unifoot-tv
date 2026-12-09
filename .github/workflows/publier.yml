@@ -46,7 +46,16 @@ jobs:
           git config user.email "unifoot-sync@users.noreply.github.com"
           git add -A src/content/actualites public/actualites public/promo/contributeurs promo
           git diff --cached --quiet || git commit -m "Articles des contributeurs $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git pull --rebase -q && git push
+          # La liste promo est aussi modifiée par la tâche de programmation : en cas de conflit, on fusionne les deux versions
+          for i in 1 2 3; do
+            if git pull --rebase -q; then git push && break; fi
+            if git diff --name-only --diff-filter=U | grep -qx promo/a-programmer.json; then
+              python3 scripts/fusion_promo.py
+              git add promo/a-programmer.json
+              GIT_EDITOR=true git rebase --continue && git push && break
+            else git rebase --abort; exit 1; fi
+            sleep 5
+          done
       - name: Mettre en ligne sur o2switch
         if: ${{ steps.art.outputs.nouveaux == 'true' && env.FTP_SERVER != '' }}
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
