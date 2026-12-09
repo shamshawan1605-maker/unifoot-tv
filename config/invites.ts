@@ -14,6 +14,9 @@ export interface Invite {
 }
 
 export const invites: Invite[] = [
+  { name: 'Kévin Gallou', role: 'Coach des U19 Nationaux du FC Versailles', video: 'mNcnI4gb4bE', photo: '/invites/kevin-gallou.webp', link: 'https://www.youtube.com/watch?v=mNcnI4gb4bE' },
+  { name: 'Mohamed Sissako', role: 'Formé au FC Lorient', video: 'su31wdK0fLA', photo: '/invites/mohamed-sissako.webp', link: 'https://www.youtube.com/watch?v=su31wdK0fLA' },
+  { name: 'Sylvain De Wirdt', role: '20 ans dans le football espagnol', video: 'hOZ-fENkFoE', photo: '/invites/sylvain-de-wirdt.webp', link: 'https://www.youtube.com/watch?v=hOZ-fENkFoE' },
   { name: 'Wilo Footix', role: 'Arbitre et créateur de contenu', video: 'p9Acoe81iAE', photo: '/invites/wilo-footix.webp', link: 'https://www.youtube.com/watch?v=p9Acoe81iAE' },
   { name: 'Gauthier Diafutua', role: 'Ancien pro passé par Watford', video: 'Oun_cmc9KhY' },
   { name: 'Santiago Cucci', role: 'Président de l’Aviron Bayonnais FC', video: 'hsDgxLIhlmw' },
