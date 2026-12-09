@@ -1,6 +1,6 @@
 ---
 titre: "DNCG : les décisions du 8 décembre pour la National 1 et la D3 féminine"
-date: 2026-12-09T15:25:00+01:00
+date: 2026-12-09T15:05:00+01:00
 chapo: "Budgets acceptés, masse salariale encadrée, sursis à statuer pour Orvault en D3 féminine : le point sur les décisions de la DNCG."
 image: /actualites/2026-12-09-dncg-8-decembre-national-d3f.webp
 imageAlt: "Des documents comptables, une calculatrice et un ballon de football posés sur un bureau de club"

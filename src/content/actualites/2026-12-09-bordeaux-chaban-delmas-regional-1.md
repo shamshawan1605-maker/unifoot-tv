@@ -1,6 +1,6 @@
 ---
 titre: "Régional 1 : Bordeaux va rejouer au stade Chaban-Delmas, onze ans après"
-date: 2026-12-09T15:30:00+01:00
+date: 2026-12-09T15:10:00+01:00
 chapo: "Le 19 décembre, les Girondins recevront les Croisés de Bayonne dans leur ancien stade mythique. Une première depuis mai 2015."
 image: /actualites/2026-12-09-bordeaux-chaban-delmas-regional-1.webp
 imageAlt: "Un vieux stade de football aux tribunes couvertes et aux arches, illuminé un soir d'hiver"

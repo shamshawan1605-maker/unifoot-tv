@@ -1,6 +1,6 @@
 ---
 titre: "FFF : les Ligues et les Districts disent non, la gouvernance du foot bloquée"
-date: 2026-12-09T15:40:00+01:00
+date: 2026-12-09T15:21:00+01:00
 chapo: "Les deux textes sur la répartition des voix ont été rejetés lors de l'assemblée fédérale à distance. Un camouflet pour Philippe Diallo et une situation de blocage inédite."
 image: /actualites/2026-12-09-fff-assemblee-federale-votes-refuses.webp
 imageAlt: "Une salle de conférence vide avec un pupitre et des urnes de vote posées sur une table"

@@ -1,6 +1,6 @@
 ---
 titre: "À 20 ans, Ethan Clavreul joue en Ligue 2 et entraîne en District"
-date: 2026-12-09T15:35:00+01:00
+date: 2026-12-09T15:15:00+01:00
 chapo: "L'attaquant du Stade Lavallois entraîne les seniors de son club formateur, le CS Courbeveille, en Départemental 4. Une double vie qui a sauvé un petit club de 66 licenciés."
 image: /actualites/2026-12-09-ethan-clavreul-ligue-2-entraineur-district.webp
 imageAlt: "Un jeune entraîneur en survêtement donne des consignes à des joueurs amateurs sur un petit terrain de campagne, le soir"
