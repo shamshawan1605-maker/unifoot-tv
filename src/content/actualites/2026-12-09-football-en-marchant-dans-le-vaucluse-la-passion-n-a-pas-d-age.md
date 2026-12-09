@@ -1,7 +1,7 @@
 ---
 titre: "Football en marchant : dans le Vaucluse, la passion n’a pas d’âge !"
 date: 2026-12-09T14:21:25.955Z
-chapo: "À Montfavet, « Les Pas Pressés » donnent un nouveau souffle au football vauclusien en démontrant que la passion du ballon rond n’a pas d’âge. Sans courir, mais avec la même envie de jouer, le football en marchant…"
+chapo: "À Montfavet, « Les Pas Pressés » donnent un nouveau souffle au football vauclusien en démontrant que la passion du ballon rond n’a pas d’âge. Sans courir, mais avec la même envie de jouer, le football en marchant ouvre u"
 image: /actualites/2026-12-09-football-en-marchant-dans-le-vaucluse-la-passion-n-a-pas-d-age.webp
 imageAlt: "Football en marchant : dans le Vaucluse, la passion n’a pas d’âge !"
 credit: "Stéphane Ouahnich"

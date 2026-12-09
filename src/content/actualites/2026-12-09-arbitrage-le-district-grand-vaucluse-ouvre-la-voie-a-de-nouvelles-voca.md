@@ -1,7 +1,7 @@
 ---
 titre: "Arbitrage : le District Grand Vaucluse ouvre la voie à de nouvelles vocations"
 date: 2026-12-09T14:21:26.234Z
-chapo: "Et si votre passion du football vous conduisait de l’autre côté de la ligne de touche ? District pilote du dispositif Pass Assistant, le Grand Vaucluse ouvre la voie à une nouvelle génération d’arbitres assistants,…"
+chapo: "Et si votre passion du football vous conduisait de l’autre côté de la ligne de touche ? District pilote du dispositif Pass Assistant, le Grand Vaucluse ouvre la voie à une nouvelle génération d’arbitres assistants, acteurs essentiels du football amateur."
 image: /actualites/2026-12-09-arbitrage-le-district-grand-vaucluse-ouvre-la-voie-a-de-nouvelles-voca.webp
 imageAlt: "Arbitrage : le District Grand Vaucluse ouvre la voie à de nouvelles vocations"
 credit: "Stéphane Ouahnich"

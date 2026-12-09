@@ -1,7 +1,7 @@
 ---
 titre: "Régional 1 : Bruno Sardi, l’expérience au service de la reconquête du Carnoux FC"
 date: 2026-12-09T14:21:27.023Z
-chapo: "Bruno Sardi prend les commandes d’un Carnoux FC en quête de rebond après neuf défaites consécutives. Fort de son expérience du football régional, le technicien entend relever un défi de taille : redonner confiance au…"
+chapo: "Bruno Sardi prend les commandes d’un Carnoux FC en quête de rebond après neuf défaites consécutives. Fort de son expérience du football régional, le technicien entend relever un défi de taille : redonner confiance au collectif et sauver sa place dans l’élite méditerranéenne."
 image: /actualites/2026-12-09-regional-1-bruno-sardi-l-experience-au-service-de-la-reconquete-du-car.webp
 imageAlt: "Régional 1 : Bruno Sardi, l’expérience au service de la reconquête du Carnoux FC"
 credit: "Stéphane Ouahnich"

@@ -1,7 +1,7 @@
 ---
 titre: "D'Île-de-France à Saint-Dié, en passant par la Kings League : Hidris Kanté raconte son parcours et ses rencontres…"
 date: 2026-12-09T14:21:26.749Z
-chapo: "Gardien de but des SR Saint-Dié Kellermann, Buy-Kanté Hidris a connu un parcours riche, entre formation en région parisienne, expériences à l'étranger et football de haut niveau. Mais c'est aussi par son passage à la…"
+chapo: "Gardien de but des SR Saint-Dié Kellermann, Buy-Kanté Hidris a connu un parcours riche, entre formation en région parisienne, expériences à l'étranger et football de haut niveau. Mais c'est aussi par son passage à la Kings League qu'il a vécu une aventure particulière, au contact de nombreuses personnalités du ballon rond. Il revient sur cette expérience, ses rencontres et ses ambitions.."
 image: /actualites/2026-12-09-d-ile-de-france-a-saint-die-en-passant-par-la-kings-league-hidris-kant.webp
 imageAlt: "D'Île-de-France à Saint-Dié, en passant par la Kings League : Hidris Kanté raconte son parcours et ses rencontres…"
 credit: "@nolpvisuals"

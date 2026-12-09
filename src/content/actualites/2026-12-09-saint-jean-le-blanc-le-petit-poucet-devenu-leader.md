@@ -1,7 +1,7 @@
 ---
 titre: "Saint-Jean-le-Blanc, le petit poucet devenu leader"
 date: 2026-12-09T14:07:09.047Z
-chapo: "Promu cet été en National 2 après trois saisons en Régional 1, le FC Saint-Jean-le-Blanc est leader invaincu du groupe H, avec un budget d'environ 330 000 euros. Récit d'un début de saison que personne n'avait vu…"
+chapo: "Promu cet été en National 2 après trois saisons en Régional 1, le FC Saint-Jean-le-Blanc est leader invaincu du groupe H, avec un budget d'environ 330 000 euros. Récit d'un début de saison que personne n'avait vu venir."
 image: /actualites/2026-12-09-saint-jean-le-blanc-le-petit-poucet-devenu-leader.webp
 imageAlt: "Saint-Jean-le-Blanc, le petit poucet devenu leader"
 credit: "Saint-Jean-le-Blanc"
@@ -25,11 +25,14 @@ Camille Ployet, attaquant de l’équipe explique ce qui, selon lui fait la forc
 Le 21 novembre, le leader se déplaçait au stade des Allées, chez son dauphin, le Blois Foot 41, pour le choc de la 8e journée. Sur une pelouse en mauvais état, les deux équipes se sont neutralisées pendant une première période sans tir cadré. À la 58e minute, Randy Tueba, fauché par le gardien, a transformé lui-même le penalty.
 Blois a ensuite poussé et touché deux fois le poteau, mais les Albijohanniciens ont tenu jusqu'au bout du temps additionnel. À la 96e minute, sur un dernier coup franc, Destin Banzouzi a arraché l'égalisation (1-1). Le scénario est cruel, mais l'invincibilité tient toujours. Depuis, dimanche, Saint-Jean-le-Blanc s’est imposé 2-0 sur sa pelouse et reste leader invaincu. 
 
+<figure class="art__fig art__fig--in"><img src="/actualites/2026-12-09-saint-jean-le-blanc-le-petit-poucet-devenu-leader-2.webp" alt="Saint-Jean-le-Blanc, le petit poucet devenu leader" width="1170" height="1385" loading="lazy" /><figcaption>Photo : Saint-Jean-le-Blanc</figcaption></figure>
+
 Camille, buteur lors du dernier match est revenu sur ce choc de la 8e journée face à Blois : « L’égalisation de Blois nous a fait mal. On a souffert en fin de match pour maintenir le score. On pensait tenir une nouvelle victoire qui aurait marqué un grand coup ».
 
 ## Tenir la distance
 
 Saint-Jean-le-Blanc compte trois points d'avance sur Blois, qui a un match en moins. Et avec 7 buts encaissés seulement en huit matchs, le promu a construit son succès sur sa solidité. Reste à tenir sur la durée, maintenant que tout le monde l'attend. Seul le premier de chaque groupe accède au National 1. À ce moment, peut-être que le vestiaire parle déjà de montée, mais selon Camille, « non pour le moment personne n’en parle. On reste à notre place et on prend les matchs les uns après les autres ». 
 
-L'agglomération orléanaise, qui vibre déjà pour le derby de Coupe entre Saint-Pryvé et Orléans, a peut-être trouvé une autre belle histoire de l'autre côté de la Loire.
+<figure class="art__fig art__fig--in"><img src="/actualites/2026-12-09-saint-jean-le-blanc-le-petit-poucet-devenu-leader-3.webp" alt="Saint-Jean-le-Blanc, le petit poucet devenu leader" width="1170" height="780" loading="lazy" /><figcaption>Photo : Saint-Jean-le-Blanc</figcaption></figure>
 
+L'agglomération orléanaise, qui vibre déjà pour le derby de Coupe entre Saint-Pryvé et Orléans, a peut-être trouvé une autre belle histoire de l'autre côté de la Loire.

@@ -1,7 +1,7 @@
 ---
 titre: "Le Puy-en-Velay FC et le cauchemar des tirs aux buts"
 date: 2026-12-04T00:01:26.047Z
-chapo: "Habitué aux grosses campagnes de Coupe de France et véritable bête noire des clubs professionnels, le club du Puy-en-Velay FC ne doit pourtant pas ses exploits à l'exercice des tirs aux buts, qui lui fait défaut…"
+chapo: "Habitué aux grosses campagnes de Coupe de France et véritable bête noire des clubs professionnels, le club du Puy-en-Velay FC ne doit pourtant pas ses exploits à l'exercice des tirs aux buts, qui lui fait défaut depuis plus de six ans."
 image: /actualites/2026-12-04-le-puy-en-velay-fc-et-le-cauchemar-des-tirs-aux-buts.webp
 imageAlt: "Le Puy-en-Velay FC et le cauchemar des tirs aux buts"
 credit: "Sébastien Ricou"

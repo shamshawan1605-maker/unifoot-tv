@@ -1,7 +1,7 @@
 ---
 titre: "Montlouis passe la DNCG mais lance un appel à l’aide"
 date: 2026-12-04T14:34:02.295Z
-chapo: "La DNCG a épargné les clubs de la région Centre-Val de Loire mardi 1er décembre. Mais si Orléans (L3) est passé sans encombre, Châteauroux et Montlouis (N1) restent sous surveillance. Avec un déficit de 122 000…"
+chapo: "La DNCG a épargné les clubs de la région Centre-Val de Loire mardi 1er décembre. Mais si Orléans (L3) est passé sans encombre, Châteauroux et Montlouis (N1) restent sous surveillance. Avec un déficit de 122 000 euros, le club tourangeau a lancé une cagnotte pour survivre."
 image: /actualites/2026-12-04-montlouis-passe-la-dncg-mais-lance-un-appel-a-l-aide.webp
 imageAlt: "Montlouis passe la DNCG mais lance un appel à l’aide"
 credit: "Photo La Nouvelle République"
@@ -25,3 +25,4 @@ Le 23 novembre, le club a lancé une cagnotte, avec un objectif de 100 000 euros
 
 L’US Orléans (L3), club moteur de la région passe la DNCG sans difficulté particulière. La Berrichonne, encadrée depuis juin, évite, elle aussi, le pire. Côté sportif, le contexte s’éclaircit aussi : après le départ de Xavier Dudoit, les Castelroussins ont enchaîné leurs deux premières victoires de la saison, avant le derby contre Bourges.
 
+<figure class="art__fig art__fig--in"><img src="/actualites/2026-12-04-montlouis-passe-la-dncg-mais-lance-un-appel-a-l-aide-2.webp" alt="Montlouis passe la DNCG mais lance un appel à l’aide" width="1600" height="919" loading="lazy" /><figcaption>Photo : Photo Pexels</figcaption></figure>

@@ -1,7 +1,7 @@
 ---
 titre: "Quand le rêve d’un enfant embarque toute une famille."
 date: 2026-12-09T14:11:47.695Z
-chapo: "À travers le regard d’une mère, cet article raconte comment le rêve d’un jeune footballeur amateur finit par mobiliser toute une famille, dans son quotidien, ses émotions et ses espoirs… Il interroge avec sincérité…"
+chapo: "À travers le regard d’une mère, cet article raconte comment le rêve d’un jeune footballeur amateur finit par mobiliser toute une famille, dans son quotidien, ses émotions et ses espoirs… Il interroge avec sincérité la frontière parfois fragile entre accompagner l’ambition d’un enfant et se projeter dans son rêve."
 image: /actualites/2026-12-09-quand-le-reve-d-un-enfant-embarque-toute-une-famille.webp
 imageAlt: "Quand le rêve d’un enfant embarque toute une famille."
 credit: "Sophia I."

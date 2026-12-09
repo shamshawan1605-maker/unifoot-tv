@@ -1,7 +1,7 @@
 ---
 titre: "RÉGIONAL 1 HOMIRIS – POULE C : UNE 13E JOURNÉE AUX ENJEUX MULTIPLES DANS UN CHAMPIONNAT SERRÉ"
 date: 2026-12-04T15:39:25.576Z
-chapo: "La 13e journée de Régional 1 Homiris s'annonce disputée dans une poule C où les écarts restent serrés à tous les étages du classement. Entre course au sommet, places d'honneur et lutte pour le maintien, plusieurs…"
+chapo: "La 13e journée de Régional 1 Homiris s'annonce disputée dans une poule C où les écarts restent serrés à tous les étages du classement. Entre course au sommet, places d'honneur et lutte pour le maintien, plusieurs confrontations pourraient faire évoluer la hiérarchie ce week-end."
 image: /actualites/2026-12-04-regional-1-homiris-poule-c-une-13e-journee-aux-enjeux-multiples-dans-u.webp
 imageAlt: "RÉGIONAL 1 HOMIRIS – POULE C : UNE 13E JOURNÉE AUX ENJEUX MULTIPLES DANS UN CHAMPIONNAT SERRÉ"
 credit: "Violaine photo pro"

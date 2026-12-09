@@ -1,7 +1,7 @@
 ---
 titre: "Le vendredi en Ligue 2, le dimanche en D4 : Ethan Clavreul reste fidèle à Courbeveille"
 date: 2026-12-09T14:21:26.492Z
-chapo: "Buteur dans les dernières secondes avec le Stade Lavallois vendredi à Annecy, Ethan Clavreul a retrouvé le CS Courbeveille deux jours plus tard. Le club de son village s'est imposé 3-0 face à l'US Athée. Un…"
+chapo: "Buteur dans les dernières secondes avec le Stade Lavallois vendredi à Annecy, Ethan Clavreul a retrouvé le CS Courbeveille deux jours plus tard. Le club de son village s'est imposé 3-0 face à l'US Athée. Un engagement amateur que le jeune professionnel poursuit malgré les exigences du haut niveau."
 image: /actualites/2026-12-09-le-vendredi-en-ligue-2-le-dimanche-en-d4-ethan-clavreul-reste-fidele-a.webp
 imageAlt: "Le vendredi en Ligue 2, le dimanche en D4 : Ethan Clavreul reste fidèle à Courbeveille"
 credit: "CS Courbeveille"

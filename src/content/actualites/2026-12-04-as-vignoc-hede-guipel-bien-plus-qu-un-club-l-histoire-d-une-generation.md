@@ -1,7 +1,7 @@
 ---
 titre: "AS Vignoc Hédé Guipel : bien plus qu'un club, l'histoire d'une génération"
 date: 2026-12-04T00:12:38.935Z
-chapo: "Alors que la première phase de championnat touche à sa fin, l'équipe U18 de l'AS Vignoc Hédé Guipel s'apprête à disputer deux matchs décisifs. À deux journées du terme, le rêve d'une montée en Régional 2 est encore…"
+chapo: "Alors que la première phase de championnat touche à sa fin, l'équipe U18 de l'AS Vignoc Hédé Guipel s'apprête à disputer deux matchs décisifs. À deux journées du terme, le rêve d'une montée en Régional 2 est encore permis."
 image: /actualites/2026-12-04-as-vignoc-hede-guipel-bien-plus-qu-un-club-l-histoire-d-une-generation.webp
 imageAlt: "AS Vignoc Hédé Guipel : bien plus qu'un club, l'histoire d'une génération"
 credit: "Gueven MACE"

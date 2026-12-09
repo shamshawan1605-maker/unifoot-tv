@@ -1,7 +1,7 @@
 ---
 titre: "L'USP Saint-Omer s'offre le droit de rêver en Coupe de France !"
 date: 2026-12-04T00:18:33.989Z
-chapo: "Après s'en être difficilement sorti contre l'AF Vire au 7ème tour de Coupe de France, les joueurs audomarois ont crée la surprise en s'imposant contre le Stade Malherbe Caen (1 à 0) et s'offrent une place bien…"
+chapo: "Après s'en être difficilement sorti contre l'AF Vire au 7ème tour de Coupe de France, les joueurs audomarois ont crée la surprise en s'imposant contre le Stade Malherbe Caen (1 à 0) et s'offrent une place bien méritée po"
 image: /actualites/2026-12-04-l-usp-saint-omer-s-offre-le-droit-de-rever-en-coupe-de-france.webp
 imageAlt: "L'USP Saint-Omer s'offre le droit de rêver en Coupe de France !"
 credit: "Union Spotive du Pays de Saint Omer"

@@ -1,7 +1,7 @@
 ---
 titre: "Hautes-Pyrénées : 6 364 licenciés et un football qui pèse bien plus lourd que son territoire"
 date: 2026-12-04T15:43:41.380Z
-chapo: "Moins de trente clubs, plus de 6000 licenciés et un département historiquement associé au rugby. Sur le papier, les Hautes-Pyrénées font figure de petit poucet sur la carte du football français. Pourtant, des…"
+chapo: "Moins de trente clubs, plus de 6000 licenciés et un département historiquement associé au rugby. Sur le papier, les Hautes-Pyrénées font figure de petit poucet sur la carte du football français. Pourtant, des terrains amateurs jusqu’au Mexique, de la Ligue 1 à la Ligue 2, des staffs professionnels au Comex de la FFF, le football bigourdan rayonne aujourd’hui bien au-delà des frontières du 65."
 image: /actualites/2026-12-04-hautes-pyrenees-6-364-licencies-et-un-football-qui-pese-bien-plus-lour.webp
 imageAlt: "Hautes-Pyrénées : 6 364 licenciés et un football qui pèse bien plus lourd que son territoire"
 credit: "Facebook FCLXI"

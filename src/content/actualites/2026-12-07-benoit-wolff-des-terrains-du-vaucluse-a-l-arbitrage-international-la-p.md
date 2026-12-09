@@ -1,7 +1,7 @@
 ---
 titre: "Benoît Wolff : des terrains du Vaucluse à l’arbitrage international, la passion en héritage"
 date: 2026-12-07T15:04:28.638Z
-chapo: "Ancien arbitre international FIFA de beach soccer, Benoît Wolff incarne un parcours remarquable, des terrains du Vaucluse aux compétitions internationales. Aujourd’hui engagé dans la formation et la transmission, il…"
+chapo: "Ancien arbitre international FIFA de beach soccer, Benoît Wolff incarne un parcours remarquable, des terrains du Vaucluse aux compétitions internationales. Aujourd’hui engagé dans la formation et la transmission, il deme"
 image: /actualites/2026-12-07-benoit-wolff-des-terrains-du-vaucluse-a-l-arbitrage-international-la-p.webp
 imageAlt: "Benoît Wolff : des terrains du Vaucluse à l’arbitrage international, la passion en héritage"
 credit: "Benoît Wolff"

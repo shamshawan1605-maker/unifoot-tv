@@ -1,7 +1,7 @@
 ---
 titre: "Amandine Dossard : « Le football féminin doit être considéré comme une composante à part entière de son avenir"
 date: 2026-12-08T11:39:00.030Z
-chapo: "Amandine Dossard affiche une ambition claire : faire du football féminin une force incontournable du Grand Vaucluse. Entre formation, structuration des clubs et ambitions pour 2030, elle veut que chaque jeune fille…"
+chapo: "Amandine Dossard affiche une ambition claire : faire du football féminin une force incontournable du Grand Vaucluse. Entre formation, structuration des clubs et ambitions pour 2030, elle veut que chaque jeune fille puisse vivre pleinement sa passion du ballon rond."
 image: /actualites/2026-12-08-amandine-dossard-le-football-feminin-doit-etre-considere-comme-une-com.webp
 imageAlt: "Amandine Dossard : « Le football féminin doit être considéré comme une composante à part entière de son avenir"
 credit: "Amandine Dossard"

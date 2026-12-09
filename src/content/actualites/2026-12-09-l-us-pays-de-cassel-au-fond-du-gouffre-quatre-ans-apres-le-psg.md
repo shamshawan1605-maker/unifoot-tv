@@ -1,7 +1,7 @@
 ---
 titre: "L'US Pays de Cassel au fond du gouffre quatre ans après le PSG"
 date: 2026-12-09T14:26:43.711Z
-chapo: "Il y a quelques jours, le bureau casse lois a reçu un message de la municipalité de Noordpeene qui indique au club qu'il doit libérer le terrain avant le 31 décembre. Cette situation laisse donc l'USPC orpheline d'un…"
+chapo: "Il y a quelques jours, le bureau casse lois a reçu un message de la municipalité de Noordpeene qui indique au club qu'il doit libérer le terrain avant le 31 décembre. Cette situation laisse donc l'USPC orpheline d'un ter"
 image: /actualites/2026-12-09-l-us-pays-de-cassel-au-fond-du-gouffre-quatre-ans-apres-le-psg.webp
 imageAlt: "L'US Pays de Cassel au fond du gouffre quatre ans après le PSG"
 credit: "US Pays de Cassel"

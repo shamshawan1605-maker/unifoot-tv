@@ -1,7 +1,7 @@
 ---
 titre: "À Carpentras, le football féminin fête Noël !"
 date: 2026-12-07T14:58:55.510Z
-chapo: "À Carpentras, le futsal de Noël féminin rassemble les jeunes footballeuses U6 à U11 autour du plaisir de jouer, du partage et de la convivialité. Une belle occasion de saluer l’engagement des bénévoles, éducateurs et…"
+chapo: "À Carpentras, le futsal de Noël féminin rassemble les jeunes footballeuses U6 à U11 autour du plaisir de jouer, du partage et de la convivialité. Une belle occasion de saluer l’engagement des bénévoles, éducateurs et dir"
 image: /actualites/2026-12-07-a-carpentras-le-football-feminin-fete-noel.webp
 imageAlt: "À Carpentras, le football féminin fête Noël !"
 credit: "Stéphane Ouahnich"

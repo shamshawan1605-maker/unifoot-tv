@@ -1,7 +1,7 @@
 ---
 titre: "L'Iris Club de Croix dans l'attente de la validation de sa situation financière de la DNCG"
 date: 2026-12-04T00:23:29.188Z
-chapo: "Le Club nordiste fait partie des pensionnaires de National 2 qui n'ont toujours pas vu leur dossier financier validé par la DNCG, appelé familièrement le gendarme financier du football. Cette situation laisse donc…"
+chapo: "Le Club nordiste fait partie des pensionnaires de National 2 qui n'ont toujours pas vu leur dossier financier validé par la DNCG, appelé familièrement le gendarme financier du football. Cette situation laisse donc planer le doute sur une possible sanction à venir pour le club croisien."
 image: /actualites/2026-12-04-l-iris-club-de-croix-dans-l-attente-de-la-validation-de-sa-situation-f.webp
 imageAlt: "L'Iris Club de Croix dans l'attente de la validation de sa situation financière de la DNCG"
 credit: "IC Croix"

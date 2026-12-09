@@ -1,7 +1,7 @@
 ---
 titre: "Football amateur dans les Hauts-de-France : des clubs sous pression financière"
 date: 2026-12-09T14:21:28.128Z
-chapo: "Derrière la passion du football régional se cache une réalité plus difficile. Dans les Hauts-de-France, de nombreux clubs amateurs doivent composer avec des budgets limités, des dépenses croissantes et une dépendance…"
+chapo: "Derrière la passion du football régional se cache une réalité plus difficile. Dans les Hauts-de-France, de nombreux clubs amateurs doivent composer avec des budgets limités, des dépenses croissantes et une dépendance aux subventions. Une situation qui menace parfois leur équilibre sportif et financier."
 image: /actualites/2026-12-09-football-amateur-dans-les-hauts-de-france-des-clubs-sous-pression-fina.webp
 imageAlt: "Football amateur dans les Hauts-de-France : des clubs sous pression financière"
 credit: "Ligue de Football des Hauts-de-France"

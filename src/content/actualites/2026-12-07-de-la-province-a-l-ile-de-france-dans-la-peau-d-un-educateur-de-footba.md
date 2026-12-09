@@ -1,7 +1,7 @@
 ---
 titre: "De la province à l'Ile-de-France - Dans la peau d'un éducateur de football"
 date: 2026-12-07T15:09:50.329Z
-chapo: "Cet article résume les différentes difficultés rencontrées par un éducateur de football lorsqu’il passe d’un environnement provincial au berceau du football français, à savoir l’Île-de-France, avec ses codes, ses…"
+chapo: "Cet article résume les différentes difficultés rencontrées par un éducateur de football lorsqu’il passe d’un environnement provincial au berceau du football français, à savoir l’Île-de-France, avec ses codes, ses différences et ses inconvénients, mais également ses nombreuses opportunités."
 image: /actualites/2026-12-07-de-la-province-a-l-ile-de-france-dans-la-peau-d-un-educateur-de-footba.webp
 imageAlt: "De la province à l'Ile-de-France - Dans la peau d'un éducateur de football"
 credit: "BORROL AXEL"

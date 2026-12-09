@@ -1,7 +1,7 @@
 ---
 titre: "Ligue Méditerranée : la formation des acteurs du football amateur au cœur des priorités"
 date: 2026-12-09T14:21:27.309Z
-chapo: "Le football se construit aussi en dehors des terrains ! Avec dix sessions de formation en décembre et janvier, la Ligue Méditerranée mise sur les compétences des bénévoles, dirigeants et éducateurs pour bâtir un…"
+chapo: "Le football se construit aussi en dehors des terrains ! Avec dix sessions de formation en décembre et janvier, la Ligue Méditerranée mise sur les compétences des bénévoles, dirigeants et éducateurs pour bâtir un football amateur plus solide et mieux structuré."
 image: /actualites/2026-12-09-ligue-mediterranee-la-formation-des-acteurs-du-football-amateur-au-c-u.webp
 imageAlt: "Ligue Méditerranée : la formation des acteurs du football amateur au cœur des priorités"
 credit: "Stéphane Ouahnich"

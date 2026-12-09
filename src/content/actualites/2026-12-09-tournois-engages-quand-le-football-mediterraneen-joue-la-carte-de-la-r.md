@@ -1,7 +1,7 @@
 ---
 titre: "Tournois engagés : quand le football méditerranéen joue la carte de la responsabilité ?"
 date: 2026-12-09T14:21:25.176Z
-chapo: "La Ligue Méditerranée de Football donne une nouvelle dimension à la compétition avec ses « Tournois Engagés », où performance sportive, responsabilité environnementale et engagement citoyen jouent désormais…"
+chapo: "La Ligue Méditerranée de Football donne une nouvelle dimension à la compétition avec ses « Tournois Engagés », où performance sportive, responsabilité environnementale et engagement citoyen jouent désormais collectif. Un"
 image: /actualites/2026-12-09-tournois-engages-quand-le-football-mediterraneen-joue-la-carte-de-la-r.webp
 imageAlt: "Tournois engagés : quand le football méditerranéen joue la carte de la responsabilité ?"
 credit: "Stéphane Ouahnich"

@@ -1,7 +1,7 @@
 ---
 titre: "D1 Yvelines : « Un derby, ça ne se joue pas, ça se gagne » — Voisins FC fait tomber l'ES Guyancourt"
 date: 2026-12-09T14:21:28.446Z
-chapo: "Ce dimanche 6 décembre, le Voisins Football Club (VFC) s’est imposé 3-1 sur la pelouse de l’Étoile Sportive de Guyancourt. au stade Maurice-Baquet, lors de la 7e journée de Division 1 des Yvelines. Au terme d’un…"
+chapo: "Ce dimanche 6 décembre, le Voisins Football Club (VFC) s’est imposé 3-1 sur la pelouse de l’Étoile Sportive de Guyancourt. au stade Maurice-Baquet, lors de la 7e journée de Division 1 des Yvelines. Au terme d’un derby engagé, les Vicinois ont fait la différence grâce à une seconde période maîtrisée."
 image: /actualites/2026-12-09-d1-yvelines-un-derby-ca-ne-se-joue-pas-ca-se-gagne-voisins-fc-fait-tom.webp
 imageAlt: "D1 Yvelines : « Un derby, ça ne se joue pas, ça se gagne » — Voisins FC fait tomber l'ES Guyancourt"
 credit: "@esthy.prod"

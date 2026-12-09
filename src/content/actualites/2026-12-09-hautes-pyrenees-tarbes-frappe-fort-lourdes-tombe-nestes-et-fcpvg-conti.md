@@ -1,7 +1,7 @@
 ---
 titre: "Hautes-Pyrénées : Tarbes frappe fort, Lourdes tombe, Nestes- et FCPVG continuent leur marche en avant"
 date: 2026-12-09T14:21:25.451Z
-chapo: "Du National aux championnats départementaux, le week-end des 5 et 6 décembre a encore offert son lot de confirmations, de coups d’arrêt et de mouvements au classement. Tour d’horizon du week-end du football…"
+chapo: "Du National aux championnats départementaux, le week-end des 5 et 6 décembre a encore offert son lot de confirmations, de coups d’arrêt et de mouvements au classement. Tour d’horizon du week-end du football Haut-Pyrénéen"
 image: /actualites/2026-12-09-hautes-pyrenees-tarbes-frappe-fort-lourdes-tombe-nestes-et-fcpvg-conti.webp
 imageAlt: "Hautes-Pyrénées : Tarbes frappe fort, Lourdes tombe, Nestes- et FCPVG continuent leur marche en avant"
 credit: "Facebook : HOFC"
@@ -41,6 +41,8 @@ En D1, Nestes continue d’imposer son rythme. Le leader est allé s’imposer 1
 
 Aureilhan réalise également une belle opération en battant Juillan 2-0 et grimpe à la quatrième place. Le FC Plateau s’offre de son côté Ger 2-1 et obtient sa quatrième victoire de la saison! La rencontre entre Soues II et l’UST a été reportée.
 
+<figure class="art__fig art__fig--in"><img src="/actualites/2026-12-09-hautes-pyrenees-tarbes-frappe-fort-lourdes-tombe-nestes-et-fcpvg-conti-2.webp" alt="Hautes-Pyrénées : Tarbes frappe fort, Lourdes tombe, Nestes- et FCPVG continuent leur marche en avant" width="1600" height="1200" loading="lazy" /><figcaption>Photo : Facebook : FC Nestes</figcaption></figure>
+
 À mesure que les semaines passent, un trio Nestes-Lourdes II-TPF III commence donc à se détacher en tête. Mais avec seulement trois points séparant le premier du troisième, rien n’est joué.
 
 ## Départemental 2 : Horgues-Odos ralentit Nestes II
@@ -64,4 +66,3 @@ L’un des chocs du week-end se déroulait également en D4. Et Horgues-Odos II 
 En dominant l’UST 2-0, les Horguais reviennent à hauteur des Tarbais en tête du championnat. Derrière, la troisième équipe du HOFC réalise également une excellente opération avec un succès 4-1 sur le terrain des Coteaux.
 
 Bazillac s’est largement imposé à Aureilhan 6-2, Sarrancolin a battu Séméac 4-2 et le FC Val d’Adour a pris le dessus sur l’ELPY 1-0.
-

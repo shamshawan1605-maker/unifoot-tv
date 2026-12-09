@@ -1,7 +1,7 @@
 ---
 titre: "RÉGIONAL 1 HOMIRIS – POULE C : SAINT-DIÉ FRAPPE FORT, RAON CONSERVE LA TÊTE ET LA COURSE AU PODIUM SE RESSERRE"
 date: 2026-12-07T12:42:23.960Z
-chapo: "La 13e journée de Régional 1 Homiris a livré ses enseignements avec plusieurs résultats marquants. Les SR Saint-Dié Kellermann ont signé une large victoire face à Lunéville (5-2), tandis que Raon-l'Étape a conforté…"
+chapo: "La 13e journée de Régional 1 Homiris a livré ses enseignements avec plusieurs résultats marquants. Les SR Saint-Dié Kellermann ont signé une large victoire face à Lunéville (5-2), tandis que Raon-l'Étape a conforté sa première place. Derrière, Illzach et Villers restent au contact dans un classement où les matchs en retard continuent de peser."
 image: /actualites/2026-12-07-regional-1-homiris-poule-c-saint-die-frappe-fort-raon-conserve-la-tete.webp
 imageAlt: "RÉGIONAL 1 HOMIRIS – POULE C : SAINT-DIÉ FRAPPE FORT, RAON CONSERVE LA TÊTE ET LA COURSE AU PODIUM SE RESSERRE"
 credit: "Violaine photo pro"
