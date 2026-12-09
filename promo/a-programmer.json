@@ -601,10 +601,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-09-saint-jean-le-blanc-le-petit-poucet-devenu-leader/post.jpg",
   "ajoute": "2026-12-09T14:07:12Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-09T17:05:00+01:00"
  },
  {
   "slug": "2026-12-09-clement-deneu-devient-le-nouvel-entraineur-de-compiegne",
@@ -616,10 +617,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-09-clement-deneu-devient-le-nouvel-entraineur-de-compiegne/post.jpg",
   "ajoute": "2026-12-09T14:11:49Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-09T18:30:00+01:00"
  },
  {
   "slug": "2026-12-09-coupe-nationale-futsal-les-finales-regionales",
@@ -631,10 +633,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-09-coupe-nationale-futsal-les-finales-regionales/post.jpg",
   "ajoute": "2026-12-09T14:11:49Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-09T19:05:00+01:00"
  },
  {
   "slug": "2026-12-09-quand-le-reve-d-un-enfant-embarque-toute-une-famille",
@@ -646,10 +649,11 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-09-quand-le-reve-d-un-enfant-embarque-toute-une-famille/post.jpg",
   "ajoute": "2026-12-09T14:11:49Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-09T20:30:00+01:00"
  },
  {
   "slug": "2026-12-09-bordeaux-chaban-delmas-regional-1",
