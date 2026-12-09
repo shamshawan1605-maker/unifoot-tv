@@ -331,7 +331,7 @@ if ($admin && $action === 'statut') {
 if ($admin && $action === 'soum_modifier') {
     $x = soumission((string) ($_POST['id'] ?? ''));
     if (!$x) sortie(['ok' => false, 'message' => 'article introuvable'], 404);
-    foreach (['titre' => 120, 'chapo' => 220, 'texte' => 30000] as $k => $max) if (isset($_POST[$k])) $x[$k] = texteChamp($k, $max);
+    foreach (['titre' => 120, 'chapo' => 400, 'texte' => 30000] as $k => $max) if (isset($_POST[$k])) $x[$k] = texteChamp($k, $max);
     $x['historique'][] = ['date' => date('c'), 'statut' => 'modifie_par_la_redaction'];
     sauverSoumission($x); sortie(['ok' => true, 'soumission' => $x]);
 }
@@ -648,6 +648,12 @@ if ($action === 'a_publier') {
     $ret = [];
     foreach (soumissions() as $x) if (($x['statut'] ?? '') === 'retire' && !empty($x['slug']) && empty($x['retire_fait'])) $ret[] = ['id' => $x['id'], 'slug' => $x['slug']];
     sortie(['ok' => true, 'articles' => $l, 'retirer' => $ret]);
+}
+if ($action === 'publies_infos') { // articles déjà en ligne : chapô complet et photos (infos publiques), pour remettre à jour le site
+    $l = [];
+    foreach (soumissions() as $x) if (($x['statut'] ?? '') === 'publie' && !empty($x['slug']))
+        $l[] = ['id' => $x['id'], 'slug' => $x['slug'], 'chapo' => $x['chapo'] ?? '', 'photos' => array_map(fn($p) => ['f' => $p['f'], 'credit' => $p['credit'] ?? ''], $x['photos'] ?? [])];
+    sortie(['ok' => true, 'articles' => $l]);
 }
 if ($action === 'photo_pub') {
     $x = soumission((string) ($_GET['id'] ?? ''));

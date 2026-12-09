@@ -21,6 +21,33 @@ function intertitres(texte) {
   }).join('\n\n');
 }
 
+// Photos dans le texte : une ligne « [photo 2] » devient la photo 2 ; les photos sans marqueur sont réparties entre les paragraphes
+function figure(ph, titre) {
+  const alt = String(titre || '').replace(/[<>"]/g, '');
+  return `<figure class="art__fig art__fig--in"><img src="${ph.src}" alt="${alt}" width="${ph.w}" height="${ph.h}" loading="lazy" />${ph.credit ? `<figcaption>Photo : ${String(ph.credit).replace(/[<>]/g, '')}</figcaption>` : ''}</figure>`;
+}
+export function placerPhotos(texte, photos, titre) {
+  const parN = new Map(photos.map((p) => [p.n, p]));
+  const places = new Set();
+  let t = String(texte).replace(/^[ \t]*\[[ \t]*photo[ \t]*(\d+)[ \t]*\][ \t]*$/gim, (m, n) => {
+    const ph = parN.get(Number(n));
+    if (!ph || places.has(ph.n)) return '';
+    places.add(ph.n); return figure(ph, titre);
+  }).replace(/\n{3,}/g, '\n\n');
+  const reste = photos.filter((p) => !places.has(p.n));
+  if (!reste.length) return t;
+  const blocs = t.split(/\n{2,}/);
+  // points d'insertion : après un paragraphe de texte (pas un intertitre, pas une photo)
+  const ok = blocs.map((b, i) => i < blocs.length - 1 && !/^#|^<figure/.test(b.trim()) && !/^#|^<figure/.test((blocs[i + 1] || '').trim()) ? i : -1).filter((i) => i >= 0);
+  const cibles = ok.length ? ok : [blocs.length - 1];
+  const choix = new Map();
+  reste.forEach((ph, k) => {
+    const i = cibles[Math.min(cibles.length - 1, Math.floor(((k + 1) * cibles.length) / (reste.length + 1)))];
+    choix.set(i, [...(choix.get(i) || []), ph]);
+  });
+  return blocs.map((b, i) => (choix.has(i) ? [b, ...choix.get(i).map((ph) => figure(ph, titre))].join('\n\n') : b)).join('\n\n');
+}
+
 const API = 'https://unifoottv.fr/api/espace.php';
 const r = await fetch(`${API}?action=a_publier`, { headers: { 'User-Agent': 'unifoot-publication' } });
 const d = await r.json();
@@ -36,7 +63,8 @@ for (const a of d.articles || []) {
   const md = `src/content/actualites/${slug}.md`;
   if (await existe(md)) { ids.push(a.id); continue; } // déjà écrit : il reste à confirmer
   const texte = intertitres(a.texte || '').replace(/\r/g, '').replace(/^#\s+/gm, '## ').replace(/^(##\s*)\*\*(.+?)\*\*\s*$/gm, '$1$2').trim();
-  let chapo = couper(a.chapo || texte.replace(/^##.*$/gm, ''), 218);
+  let texteFinal = texte;
+  let chapo = a.chapo ? couper(a.chapo, 400) : couper(texte.replace(/^##.*$/gm, ''), 218);
   if (chapo.length < 40) chapo = couper(texte.replace(/^##.*$/gm, ''), 218);
   // Photo : la première qui se convertit (les HEIC peuvent échouer)
   let image = '', credit = '';
@@ -48,6 +76,18 @@ for (const a of d.articles || []) {
       break;
     } catch (e) { console.log('photo ignorée', p.f, e.message); }
   }
+  // Photos suivantes : placées dans le texte (marqueur [photo 2]…) ou réparties entre les paragraphes
+  const autres = [];
+  for (const [i, p] of (a.photos || []).entries()) {
+    if (i === 0 && image) continue;
+    const n = i + 1;
+    try {
+      const b = Buffer.from(await (await fetch(`${API}?action=photo_pub&id=${a.id}&f=${encodeURIComponent(p.f)}`)).arrayBuffer());
+      const info = await sharp(b).rotate().resize(1600, 1600, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(`public/actualites/${slug}-${n}.webp`);
+      autres.push({ n, src: `/actualites/${slug}-${n}.webp`, w: info.width, h: info.height, credit: p.credit || '' });
+    } catch (e) { console.log('photo ignorée', p.f, e.message); }
+  }
+  texteFinal = placerPhotos(texte, autres, a.titre);
   const titre = couper(a.titre, 118);
   const fm = [
     '---',
@@ -62,7 +102,7 @@ for (const a of d.articles || []) {
     'brouillon: false',
     '---',
     '',
-    texte,
+    texteFinal,
     a.propre_club ? `\n*Article écrit par un membre du club.*` : '',
     '',
   ].filter((l) => l !== null).join('\n');

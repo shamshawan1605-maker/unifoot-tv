@@ -201,7 +201,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <p class="lc__engage es__cand-astuce"></p>
         <form class="lc__edit">
           <label class="fld"><span>Titre</span><input name="titre" maxlength="120" /></label>
-          <label class="fld"><span>Chapô (1 à 2 phrases, 220 caractères max)</span><textarea name="chapo" rows="3" maxlength="220"></textarea></label>
+          <label class="fld"><span>Chapô (1 à 2 phrases, 400 caractères max)</span><textarea name="chapo" rows="3" maxlength="400"></textarea></label>
           <div class="lc__photos"></div>
           <div class="rc" hidden>
             <p class="rc__titre">✂️ Recadrer la photo : enlève les signatures et logos écrits dessus (le nom du photographe reste affiché sous la photo).</p>
@@ -359,7 +359,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             <label class="ed__chk"><input type="checkbox" name="propre_club" /> J'écris sur mon propre club</label>
 
             <h3 class="ed__etape"><b>4</b>Tes photos</h3>
-            <div class="fld ed__zone-photos"><span>Photos : au moins 1 obligatoire (5 max, 12 Mo chacune). La 1re sera la photo principale de l'article. Toujours le nom du photographe.</span>
+            <div class="fld ed__zone-photos"><span>Photos : au moins 1 obligatoire (5 max, 12 Mo chacune). La 1re est la photo principale, en haut de l'article. Les autres apparaissent dans le texte : clique dans ton texte là où tu veux une photo, puis sur « 📍 Placer dans le texte ». Sinon, on les répartit entre tes paragraphes. Toujours le nom du photographe.</span>
               <div class="ed__photos"></div>
               <label class="btn ed__add">+ Ajouter des photos<input type="file" accept="image/*" multiple hidden /></label>
             </div>
@@ -693,10 +693,26 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   }
   function photos() {
     const box = $('.ed__photos');
-    box.replaceChildren(...(cur?.photos || []).map((p: any) => el('div', { className: 'ed__ph' },
+    box.replaceChildren(...(cur?.photos || []).map((p: any, i: number) => el('div', { className: 'ed__ph' },
       el('img', { src: photoUrl(cur.id, p.f), alt: '' }),
+      el('span', { className: 'ed__ph-n', textContent: i === 0 ? 'Photo principale' : `Photo ${i + 1}` }),
+      i > 0 && modifiable() ? el('button', { type: 'button', className: 'btn ed__placer', textContent: '📍 Placer dans le texte', title: 'Met la photo à l’endroit où se trouve ton curseur dans le texte', onclick: () => placerPhoto(i + 1) }) : '',
       el('input', { value: p.credit || '', placeholder: 'Nom du photographe', className: 'ed__credit', oninput: (e: any) => { p.credit = e.target.value; planifier(); }, disabled: !modifiable() }),
       modifiable() ? el('button', { type: 'button', className: 'ed__x', textContent: '✕', title: 'Retirer', onclick: () => retirerPhoto(p.f) }) : '')));
+  }
+  // Place « [photo N] » sur sa propre ligne, à l'endroit du curseur dans le texte
+  let curseurTexte = -1;
+  ['click', 'keyup', 'select', 'blur'].forEach((ev) => champ('texte').addEventListener(ev, () => { curseurTexte = champ('texte').selectionStart; }));
+  function placerPhoto(n: number) {
+    const ta = champ('texte'), marque = `[photo ${n}]`;
+    let v = ta.value.replace(new RegExp(`\\n*\\[photo ${n}\\]\\n*`, 'gi'), '\n\n').trim();
+    let pos = curseurTexte >= 0 ? Math.min(curseurTexte, v.length) : v.length;
+    const fin = v.indexOf('\n', pos); pos = fin === -1 ? v.length : fin; // après le paragraphe en cours
+    v = (v.slice(0, pos).trimEnd() + `\n\n${marque}\n\n` + v.slice(pos).trimStart()).trim();
+    ta.value = v; curseurTexte = v.indexOf(marque) + marque.length;
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    ta.focus(); ta.setSelectionRange(curseurTexte, curseurTexte);
+    etat(`Photo ${n} placée dans le texte (tu vois « ${marque} » à cet endroit). Tu peux la déplacer en déplaçant cette ligne.`);
   }
   async function post(o: Record<string, string>, fichier?: File) {
     const fd = new FormData();
@@ -1878,6 +1894,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .ed__ph { position: relative; display: grid; gap: 0.35rem; }
   .ed__ph img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-s); background: var(--trait); }
   .ed__ph input { padding: 0.45rem 0.6rem !important; font-size: 0.85rem !important; }
+  .ed__ph-n { font: 700 0.75rem/1.2 var(--f-info); color: var(--texte-2); }
+  .ed__placer { font-size: 0.8rem !important; padding: 0.35rem 0.5rem !important; }
   .ed__x { position: absolute; top: 0.3rem; right: 0.3rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.65); color: #fff; cursor: pointer; }
   .ed__add { justify-self: start; cursor: pointer; }
   .es__btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }

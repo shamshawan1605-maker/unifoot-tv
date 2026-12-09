@@ -10,7 +10,7 @@ const schema = z.object({
   titre: z.string().min(10).max(120),
   date: z.coerce.date(),
   /** Chapô : 1 à 2 phrases, affiché en liste et utilisé comme description Google */
-  chapo: z.string().min(40).max(220),
+  chapo: z.string().min(40).max(420),
   /** Photo : chemin dans /public/actualites/ (ex. /actualites/2026-11-06-arbitre.jpg) */
   image: z.string().optional(),
   imageAlt: z.string().optional(),
