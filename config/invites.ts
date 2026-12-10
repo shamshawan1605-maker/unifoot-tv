@@ -14,6 +14,7 @@ export interface Invite {
 }
 
 export const invites: Invite[] = [
+  { name: 'Souleymane Cissé', role: 'Coach des U19 Nationaux du Racing CFF', video: 'ZZDJqYUn5Z8', photo: '/invites/souleymane-cisse.webp', link: 'https://www.youtube.com/watch?v=ZZDJqYUn5Z8' },
   { name: 'Kévin Gallou', role: 'Coach des U19 Nationaux du FC Versailles', video: 'mNcnI4gb4bE', photo: '/invites/kevin-gallou.webp', link: 'https://www.youtube.com/watch?v=mNcnI4gb4bE' },
   { name: 'Mohamed Sissako', role: 'Formé au FC Lorient', video: 'su31wdK0fLA', photo: '/invites/mohamed-sissako.webp', link: 'https://www.youtube.com/watch?v=su31wdK0fLA' },
   { name: 'Sylvain De Wirdt', role: '20 ans dans le football espagnol', video: 'hOZ-fENkFoE', photo: '/invites/sylvain-de-wirdt.webp', link: 'https://www.youtube.com/watch?v=hOZ-fENkFoE' },
