@@ -57,7 +57,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
 
 <script>
   import { slugNom } from '~/lib/slug';
-  import { intertitres } from '~/lib/intertitres';
+  import { intertitres, marquesPhotos, placerPhotos } from '~/lib/intertitres';
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const inline = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   // Même typographie que les actus publiées (apostrophes et espaces fines avant ? ! : ;)
@@ -89,8 +89,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
     (document.querySelector('.ap__img') as HTMLImageElement).src = d.photo;
     $('.ap__credit').textContent = d.credit ? `Photo : ${d.credit}` : '';
   }
-  $('.ap__texte').innerHTML = intertitres(d.texte || '').split(/\n{2,}/).map((b: string) => b.trim()).filter(Boolean)
-    .map((b: string) => (b.startsWith('## ') ? `<h2>${inline(fr(b.slice(3)))}</h2>` : `<p>${inline(fr(b)).replace(/\n/g, '<br>')}</p>`)).join('');
+  const autres = (d.photos || []).map((p: any, i: number) => ({ n: i + 1, html: `<figure class="art__fig art__fig--in"><img src="${esc(p.url)}" alt="" loading="lazy" />${p.credit ? `<figcaption>Photo : ${esc(p.credit)}</figcaption>` : ''}</figure>` })).filter((p: any) => p.n > 1);
+  $('.ap__texte').innerHTML = placerPhotos(intertitres(marquesPhotos(d.texte || '')), autres).split(/\n{2,}/).map((b: string) => b.trim()).filter(Boolean)
+    .map((b: string) => (b.startsWith('<figure') ? b : b.startsWith('## ') ? `<h2>${inline(fr(b.slice(3)))}</h2>` : `<p>${inline(fr(b)).replace(/\n/g, '<br>')}</p>`)).join('');
   if (d.source) { $('.ap__source').hidden = false; $('.ap__source').textContent = `Source : ${d.source}`; }
   // « À lire aussi » remonté avant le 2e intertitre, comme sur les vraies actus
   const box = document.getElementById('lire-aussi'), h2s = $('.ap__texte').querySelectorAll(':scope > h2');
@@ -114,6 +115,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
   .art__chapo { font: 600 var(--t-l)/1.45 var(--f-texte); margin-top: 1.1rem; }
   .art__fig { margin: 2rem 0 0; }
   .art__fig img { width: 100%; border-radius: var(--r-m); aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
+  .ap__texte :global(.art__fig--in) { margin: 1.75rem 0; }
+  .ap__texte :global(.art__fig--in img) { width: 100%; height: auto; max-height: 85vh; object-fit: contain; border-radius: 6px; }
+  .ap__texte :global(.art__fig--in figcaption) { margin-top: 0.5rem; font: 700 0.875rem/1.3 var(--f-info); color: var(--texte-2); }
   .art__fig figcaption { margin-top: 0.5rem; font: 700 0.875rem/1.3 var(--f-info); color: var(--texte-2); }
   .art__text { margin-top: 2rem; }
   .art__auteur { margin: 0.9rem 0 0; font: 600 0.9375rem/1.3 var(--f-info); color: var(--texte-2); }

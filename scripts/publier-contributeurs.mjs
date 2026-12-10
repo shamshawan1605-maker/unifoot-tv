@@ -5,10 +5,22 @@
 // Après la mise en ligne, le workflow appelle « confirmer » pour chaque id (statut publié + mail au contributeur).
 import { writeFile, access, mkdir, appendFile, rm, readdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+// Lignes où le contributeur indique une photo à sa façon (« et photo3 », « [photo 4] et photo 5 », « ## Photo 2 »…)
+// → une ligne « [photo N] » par photo, seule entre deux paragraphes
+function marquesPhotos(texte) {
+  return String(texte || '').replace(/\r/g, '').split('\n').map((ligne) => {
+    const l = ligne.replace(/^\s*#+\s*/, '').replace(/\*\*/g, '').trim().toLowerCase();
+    if (!/photo/.test(l) || !/\d/.test(l) || l.length > 60) return ligne;
+    if (l.replace(/photos?|\bet\b|[\[\]()\d\s,&+.:;n°-]/g, '') !== '') return ligne;
+    return '\n' + (l.match(/\d+/g) || []).map((n) => `[photo ${Number(n)}]`).join('\n\n') + '\n';
+  }).join('\n').replace(/\n{3,}/g, '\n\n');
+}
+const estMarquePhoto = (b) => /^\[photo \d+\]$/.test(b.trim());
+
 function intertitres(texte) {
   return String(texte || '').replace(/\r/g, '').split(/\n{2,}/).map((b) => {
     const l = b.trim();
-    if (!l || l.includes('\n') || l.startsWith('#')) return b;
+    if (!l || l.includes('\n') || l.startsWith('#') || estMarquePhoto(l)) return b;
     const gras = l.match(/^\*\*(.+)\*\*$/);
     const t = (gras ? gras[1] : l).trim();
     if (t.length < 3 || t.length > 90) return b;
@@ -62,7 +74,7 @@ for (const a of d.articles || []) {
   const slug = String(a.slug).replace(/[^a-z0-9-]/g, '').slice(0, 90);
   const md = `src/content/actualites/${slug}.md`;
   if (await existe(md)) { ids.push(a.id); continue; } // déjà écrit : il reste à confirmer
-  const texte = intertitres(a.texte || '').replace(/\r/g, '').replace(/^#\s+/gm, '## ').replace(/^(##\s*)\*\*(.+?)\*\*\s*$/gm, '$1$2').trim();
+  const texte = intertitres(marquesPhotos(a.texte || '')).replace(/\r/g, '').replace(/^#\s+/gm, '## ').replace(/^(##\s*)\*\*(.+?)\*\*\s*$/gm, '$1$2').trim();
   let texteFinal = texte;
   let chapo = a.chapo ? couper(a.chapo, 400) : couper(texte.replace(/^##.*$/gm, ''), 218);
   if (chapo.length < 40) chapo = couper(texte.replace(/^##.*$/gm, ''), 218);

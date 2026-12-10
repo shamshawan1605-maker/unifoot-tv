@@ -853,7 +853,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   function apercu(x: any, auteur: string, slug = '', fondateur = false) {
     const ph = (x.photos || [])[0];
     const data = { titre: x.titre, chapo: x.chapo, texte: x.texte, auteur, slug, fondateur, source: x.source,
-      photo: ph ? new URL(photoUrl(x.id, ph.f), location.origin).href : '', credit: ph?.credit || '', date: new Date().toISOString() };
+      photo: ph ? new URL(photoUrl(x.id, ph.f), location.origin).href : '', credit: ph?.credit || '', date: new Date().toISOString(),
+      photos: (x.photos || []).map((p: any) => ({ url: new URL(photoUrl(x.id, p.f), location.origin).href, credit: p.credit || '' })) };
     try { localStorage.setItem('uftv_apercu', JSON.stringify(data)); } catch {}
     window.open('/espace/apercu/', '_blank');
   }
