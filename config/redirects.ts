@@ -27,4 +27,6 @@ export const legacyRedirects: [string, string][] = [
   ['/wp-login.php', '/'],
   ['/mentions-legales-2/', '/mentions-legales/'],
   ['/politique-de-confidentialite/', '/confidentialite/'],
+  // Doublon retiré : l'article du correspondant Tanguy (même sujet) reste seul en ligne
+  ['/actualites/2026-12-09-ethan-clavreul-ligue-2-entraineur-district/', '/actualites/2026-12-09-le-vendredi-en-ligue-2-le-dimanche-en-d4-ethan-clavreul-reste-fidele-a/'],
 ];

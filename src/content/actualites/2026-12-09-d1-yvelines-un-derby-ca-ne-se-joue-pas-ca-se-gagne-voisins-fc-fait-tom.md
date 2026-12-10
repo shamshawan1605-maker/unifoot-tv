@@ -15,15 +15,15 @@ En face, Mamadou, numéro 9 de l’ES Guyancourt, n’avait pas non plus caché 
 
 ## Un premier acte disputé
 
-Voisins FC prend progressivement le contrôle de la rencontre et se montre le plus entreprenant. Les visiteurs multiplient les situations dangereuses, mais manquent de réalisme. Kahis, numéro 9 du VFC, **manque notamment un penalty.** Guyancourt se **procure également une énorme occasion**, mais la frappe des locaux vient s’écraser sur la barre transversale. Malgré plusieurs opportunités de part et d’autre, les deux équipes regagnent les vestiaires sur un score nul et vierge (0-0).
+Voisins FC prend progressivement le contrôle de la rencontre et se montre le plus entreprenant. Les visiteurs multiplient les situations dangereuses, mais manquent de réalisme. Khayis, numéro 9 du VFC, **manque notamment un penalty.** Guyancourt se **procure également une énorme occasion**, mais la frappe des locaux vient s’écraser sur la barre transversale. Malgré plusieurs opportunités de part et d’autre, les deux équipes regagnent les vestiaires sur un score nul et vierge (0-0).
 
 ## Voisins FC fait la différence après la pause
 
-Au retour des vestiaires, Voisins FC ne tarde pas à concrétiser sa domination. À la 50e minute, Kahis se rattrape de son penalty manqué et **ouvre le score à la suite d’un corner** (0-1).
+Au retour des vestiaires, Voisins FC ne tarde pas à concrétiser sa domination. À la 50e minute, Khayis se rattrape de son penalty manqué et **ouvre le score à la suite d’un corner** (0-1).
 
 Mais Guyancourt ne compte pas laisser son rival repartir tranquillement. Huit minutes plus tard, les locaux reviennent à hauteur grâce à une **superbe action individuelle de Cristiano**. L’ailier guyancourtois fait parler sa qualité technique sur le côté droit avant de trouver le chemin des filets (1-1, 58e).
 
-Le derby prend alors une autre dimension. L’intensité monte et les cartons blancs, synonymes d’exclusions temporaires, s’enchaînent. Malgré une infériorité numérique, Voisins FC parvient à reprendre l’avantage dans une fin de rencontre électrique. À la 84e minute, **Mathis profite d’une erreur défensive pour inscrire le deuxième but des visiteurs** (1-2). Fraîchement entré en jeu, Ayrton vient définitivement sceller le sort de la rencontre à la 90e minute. **Le numéro 14 profite d’une erreur du gardien adverse pour inscrire le troisième but **et offrir une victoire 3-1 à Voisins FC.
+Le derby prend alors une autre dimension. L’intensité monte et les cartons blancs, synonymes d’exclusions temporaires, s’enchaînent. Malgré une infériorité numérique, Voisins FC parvient à reprendre l’avantage dans une fin de rencontre électrique. À la 84e minute, **Mathis profite d’une erreur défensive pour inscrire le deuxième but des visiteurs** (1-2). Fraîchement entré en jeu, Ayrton vient définitivement sceller le sort de la rencontre à la 90e minute. **Le numéro 14 profite d’une erreur du gardien adverse pour inscrire le troisième but** et offrir une victoire 3-1 à Voisins FC.
 
 ## Au caractère
 
