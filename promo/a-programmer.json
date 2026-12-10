@@ -1004,9 +1004,10 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-09-loic-chaline-sans-centre-de-formation-il-a-reussi-a-atteindre-le-nivea/post.jpg",
   "ajoute": "2026-12-10T05:59:05Z",
   "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "programme_le": "2026-12-11T21:05:00+01:00"
  }
 ]
