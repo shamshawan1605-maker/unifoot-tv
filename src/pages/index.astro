@@ -22,6 +22,7 @@ const invitesLabel = `${Math.floor(invites.length / 10) * 10}+`;
 import { latestEpisode, episodes, shorts, episodesOfShow, videoPath, showOf, formatDate, formatShortDate, durationLabel, fr, watchUrl } from '~/lib/content';
 import { podcastSeriesLd } from '~/lib/seo';
 import { allShows } from '@config/shows';
+import { sansDiffusion } from '@config/semaine';
 import { getNews, newsPath, newsImage, newsSrcset, miseEnAvant, rubriqueOf, rubriqueSlug, lieuCourt, titreCourt } from '~/lib/news';
 
 const hero = latestEpisode;
@@ -36,6 +37,7 @@ const mainEps = episodesOfShow(allShows[0].slug);
 let week: { day: number; video?: (typeof episodes)[number] }[] = [];
 let weekIsCurrent = true;
 let weekLabel = '';
+let weekSkipped: number[] = [];
 if (hero && hero.show === allShows[0].slug) {
   const h = parisDay(hero.publishedAt);
   const wed = new Date(h);
@@ -45,6 +47,8 @@ if (hero && hero.show === allShows[0].slug) {
   const inWeek = mainEps.filter((v) => { const d = parisDay(v.publishedAt); return d >= wed && d < end; });
   weekIsCurrent = parisDay(new Date().toISOString()) < end;
   weekLabel = wed.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  const wedKey = `${wed.getFullYear()}-${String(wed.getMonth() + 1).padStart(2, '0')}-${String(wed.getDate()).padStart(2, '0')}`;
+  weekSkipped = sansDiffusion.find((s) => s.semaine === wedKey)?.parties ?? [];
   // Les prolongations peuvent sortir le samedi ou plus tard dans la semaine (dimanche, lundi, mardi)
   const daysFor: Record<number, number[]> = { 3: [3], 4: [4], 5: [5], 6: [6, 0, 1, 2] };
   week = [3, 4, 5, 6].map((day) => ({ day, video: [...inWeek].reverse().find((v) => daysFor[day].includes(parisDay(v.publishedAt).getDay())) }));
@@ -153,7 +157,7 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
                 ) : (
                   <div class="fil__txt">
                     <span class="fil__part">{partNames[w.day]} <span class="fil__day">/ {dayNames[w.day]}</span></span>
-                    <span class="fil__t">{weekIsCurrent ? `À venir, ${dayNames[w.day].toLowerCase()} à 18h` : 'Pas de diffusion'}</span>
+                    <span class="fil__t">{weekSkipped.includes(w.day) ? 'Pas de diffusion cette semaine' : weekIsCurrent ? `À venir, ${dayNames[w.day].toLowerCase()} à 18h` : 'Pas de diffusion'}</span>
                   </div>
                 )}
               </li>

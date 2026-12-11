@@ -4,6 +4,9 @@ import Icon from './Icon.astro';
 import { links, site } from '@config/site';
 import { episodesOfShow } from '~/lib/content';
 import { allShows } from '@config/shows';
+import { sansDiffusion } from '@config/semaine';
+// Jours sans diffusion (AAAA-MM-JJ) : le compte à rebours les saute
+const skipDates = sansDiffusion.flatMap(({ semaine, parties }) => parties.map((d) => { const t = new Date(`${semaine}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + (d - 3)); return t.toISOString().slice(0, 10); }));
 const { weekdays, hour, minute, label, reprise } = site.rendezVous;
 // Dernier épisode de l'émission principale : « C'est en ligne » seulement s'il vient vraiment de sortir
 const latest = episodesOfShow(allShows[0].slug)[0]?.publishedAt ?? '';
@@ -11,7 +14,7 @@ const repriseLabel = reprise ? new Date(`${reprise}T12:00:00`).toLocaleDateStrin
 ---
 <div class="sb">
   <p class="sb__title">{label}</p>
-  <div class="sb__board" data-weekdays={weekdays.join(",")} data-hour={hour} data-minute={minute} data-reprise={reprise} data-latest={latest}>
+  <div class="sb__board" data-weekdays={weekdays.join(",")} data-hour={hour} data-minute={minute} data-reprise={reprise} data-latest={latest} data-skip={skipDates.join(',')}>
     <p class="sb__label" id="sb-label" data-reprise-label={repriseLabel ? `Reprise le ${repriseLabel}, dans` : undefined}>Prochaine sortie dans</p>
     <div class="sb__digits" role="timer" aria-labelledby="sb-label">
       <span class="sb__cell"><b data-u="d">–</b><small>jours</small></span>
@@ -45,6 +48,8 @@ const repriseLabel = reprise ? new Date(`${reprise}T12:00:00`).toLocaleDateStrin
     // Heures "murales" de Paris : indépendant du fuseau du visiteur
     const paris = (d: Date) => new Date(d.toLocaleString('en-US', { timeZone: 'Europe/Paris' }));
     const reprise = board.dataset.reprise ? new Date(`${board.dataset.reprise}T00:00:00`) : null;
+    const skip = (board.dataset.skip || '').split(',').filter(Boolean);
+    const key = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const latest = board.dataset.latest ? new Date(board.dataset.latest).getTime() : 0;
     const labelEl = board.querySelector<HTMLElement>('.sb__label')!;
     function state(now: Date) {
@@ -58,7 +63,7 @@ const repriseLabel = reprise ? new Date(`${reprise}T12:00:00`).toLocaleDateStrin
         const t = new Date(p);
         t.setDate(p.getDate() + add);
         t.setHours(hh, mm, 0, 0);
-        if (!days.includes(t.getDay())) continue;
+        if (!days.includes(t.getDay()) || skip.includes(key(t))) continue;
         if (add === 0 && p >= t) { continue; }
         return { ms: t.getTime() - real.getTime(), live };
       }
