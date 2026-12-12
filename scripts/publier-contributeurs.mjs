@@ -5,6 +5,7 @@
 // Après la mise en ligne, le workflow appelle « confirmer » pour chaque id (statut publié + mail au contributeur).
 import { writeFile, access, mkdir, appendFile, rm, readdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import heicConvert from 'heic-convert';
 // Lignes où le contributeur indique une photo à sa façon (« et photo3 », « [photo 4] et photo 5 », « ## Photo 2 »…)
 // → une ligne « [photo N] » par photo, seule entre deux paragraphes
 function marquesPhotos(texte) {
@@ -60,6 +61,12 @@ export function placerPhotos(texte, photos, titre) {
   return blocs.map((b, i) => (choix.has(i) ? [b, ...choix.get(i).map((ph) => figure(ph, titre))].join('\n\n') : b)).join('\n\n');
 }
 
+// Photos d'iPhone (HEIC) : sharp ne sait pas toujours les lire, on les convertit d'abord en JPEG
+const lirePhoto = async (b) => {
+  try { await sharp(b).metadata(); return b; } catch {}
+  try { return Buffer.from(await heicConvert({ buffer: b, format: 'JPEG', quality: 0.92 })); } catch { return b; }
+};
+
 const API = 'https://unifoottv.fr/api/espace.php';
 const r = await fetch(`${API}?action=a_publier`, { headers: { 'User-Agent': 'unifoot-publication' } });
 const d = await r.json();
@@ -82,7 +89,7 @@ for (const a of d.articles || []) {
   let image = '', credit = '';
   for (const p of a.photos || []) {
     try {
-      const b = Buffer.from(await (await fetch(`${API}?action=photo_pub&id=${a.id}&f=${encodeURIComponent(p.f)}`)).arrayBuffer());
+      const b = await lirePhoto(Buffer.from(await (await fetch(`${API}?action=photo_pub&id=${a.id}&f=${encodeURIComponent(p.f)}`)).arrayBuffer()));
       await sharp(b).rotate().resize(1600, 900, { fit: 'cover', withoutEnlargement: false }).webp({ quality: 82 }).toFile(`public/actualites/${slug}.webp`);
       image = `/actualites/${slug}.webp`; credit = p.credit || '';
       break;
@@ -94,7 +101,7 @@ for (const a of d.articles || []) {
     if (i === 0 && image) continue;
     const n = i + 1;
     try {
-      const b = Buffer.from(await (await fetch(`${API}?action=photo_pub&id=${a.id}&f=${encodeURIComponent(p.f)}`)).arrayBuffer());
+      const b = await lirePhoto(Buffer.from(await (await fetch(`${API}?action=photo_pub&id=${a.id}&f=${encodeURIComponent(p.f)}`)).arrayBuffer()));
       const info = await sharp(b).rotate().resize(1600, 1600, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(`public/actualites/${slug}-${n}.webp`);
       autres.push({ n, src: `/actualites/${slug}-${n}.webp`, w: info.width, h: info.height, credit: p.credit || '' });
     } catch (e) { console.log('photo ignorée', p.f, e.message); }
