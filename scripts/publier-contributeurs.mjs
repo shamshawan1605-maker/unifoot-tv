@@ -63,8 +63,8 @@ export function placerPhotos(texte, photos, titre) {
 
 // Photos d'iPhone (HEIC) : sharp ne sait pas toujours les lire, on les convertit d'abord en JPEG
 const lirePhoto = async (b) => {
-  try { await sharp(b).metadata(); return b; } catch {}
-  try { return Buffer.from(await heicConvert({ buffer: b, format: 'JPEG', quality: 0.92 })); } catch { return b; }
+  try { await sharp(b).resize(64, 64, { fit: 'inside' }).raw().toBuffer(); return b; } catch {} // décodage complet, pas seulement l'en-tête
+  try { return Buffer.from(await heicConvert({ buffer: b, format: 'JPEG', quality: 0.92 })); } catch (e) { console.log('conversion HEIC impossible :', e.message); return b; }
 };
 
 const API = 'https://unifoottv.fr/api/espace.php';

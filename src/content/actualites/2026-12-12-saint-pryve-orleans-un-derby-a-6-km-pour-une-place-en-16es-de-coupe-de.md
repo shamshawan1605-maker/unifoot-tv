@@ -2,6 +2,9 @@
 titre: "Saint-Pryvé - Orléans : un derby à 6 km pour une place en 16es de Coupe de France"
 date: 2026-12-12T14:17:24.809Z
 chapo: "Le tirage au sort des 32es de finale de la Coupe de France a réuni lundi 30 novembre deux voisins du Loiret. Saint-Pryvé Saint-Hilaire (N1) recevra l'US Orléans (L3) le samedi 19 décembre à 15h30, au Grand Clos."
+image: /actualites/2026-12-12-saint-pryve-orleans-un-derby-a-6-km-pour-une-place-en-16es-de-coupe-de.webp
+imageAlt: "Saint-Pryvé - Orléans : un derby à 6 km pour une place en 16es de Coupe de France"
+credit: "Tom Bonnin"
 auteur: "Tom"
 themes: [vie-des-clubs]
 brouillon: false
