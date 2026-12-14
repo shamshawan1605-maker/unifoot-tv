@@ -83,8 +83,14 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <div class="es__panneau" data-panneau="demandes">
           <p class="es__cand-astuce">Chaque demande est rangée selon ce que la personne a choisi sur la page Participer. Quand elle te répond par mail, sa réponse arrive ici, dans sa demande (💬), et tu lui réponds directement. Une fois finie, la demande part dans « 🗂️ Terminées ».</p>
           <div class="es__cand-chips" aria-label="Filtrer les demandes"></div>
-          <ul class="es__soum es__adm-cand"></ul>
-          <p class="es__vide es__adm-cand-vide" hidden>Rien à afficher ici pour l'instant.</p>
+          <div class="dm-boite">
+            <aside class="dm-col">
+              <div class="dm-outils"><input type="search" class="dm-cherche" placeholder="🔎 Chercher un nom, un club, un mot…" /><select class="dm-type" aria-label="Type de demande"></select></div>
+              <ul class="dm-liste" aria-label="Demandes"></ul>
+              <p class="es__vide es__adm-cand-vide" hidden>Rien à afficher ici pour l'instant.</p>
+            </aside>
+            <section class="dm-detail" aria-live="polite"><ul class="es__soum es__adm-cand"></ul><p class="dm-choisir">← Choisis une demande dans la liste.</p></section>
+          </div>
         </div>
         <div class="es__panneau" data-panneau="valider" hidden>
           <p class="es__cand-astuce">Uniquement les articles prêts : auteur vérifié et photo présente. Lis-le, corrige si besoin, puis « ✅ Valider et publier » : il est en ligne en 3 minutes, puis stories et posts sont programmés tout seuls.</p>
@@ -915,7 +921,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   });
 
   // ---------- Admin ----------
-  let filtreCand = 'nouvelle', filtreSoum = 'relire', ongletAdm = 'demandes';
+  let filtreCand = 'repondre', filtreSoum = 'relire', ongletAdm = 'demandes', typeCand = '', chercheCand = '', selCand = '', dmOuvert = false;
   try { ongletAdm = sessionStorage.getItem('uftv_onglet') || 'demandes'; } catch {}
   const montrerOnglet = (o: string) => { ongletAdm = o; try { sessionStorage.setItem('uftv_onglet', o); } catch {} document.querySelectorAll<HTMLElement>('[data-panneau]').forEach((p) => { p.hidden = p.dataset.panneau !== o; }); document.querySelectorAll<HTMLElement>('[data-onglet]').forEach((b) => { b.classList.toggle('is-on', b.dataset.onglet === o); b.setAttribute('aria-pressed', String(b.dataset.onglet === o)); }); if (o === 'mails') messagerie(); if (o === 'messages') dmListe(); };
   document.querySelectorAll<HTMLElement>('[data-onglet]').forEach((b) => b.addEventListener('click', () => montrerOnglet(b.dataset.onglet!)));
@@ -1040,33 +1046,37 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const cands = (c.candidatures || []).sort((a: any, b: any) => (aRep(b) ? 1 : 0) - (aRep(a) ? 1 : 0) || (a.statut === 'nouvelle' ? 0 : 1) - (b.statut === 'nouvelle' ? 0 : 1));
     const fini = (x: any) => ['acceptee', 'refusee', 'traitee'].includes(x.statut) && !aRep(x);
     const TYPES: Record<string, string> = { sujet: '💡 J’ai un sujet', temoignage: '🎙️ Je veux témoigner', topbut: '⚽ J’ai un top but', photo: '📷 J’ai une photo', invite: '🙋 Je propose un invité', contributeur: '✍️ Je veux écrire pour le site', chroniqueur: '🤝 Je veux rejoindre l’équipe' };
+    const nouv = (x: any) => x.statut === 'nouvelle' && !aRep(x) && !(x.reponses || []).length;
     const FILTRES: [string, string, (x: any) => boolean][] = [
-      ['nouvelle', '🔔 À traiter', (x) => x.statut === 'nouvelle' || aRep(x)],
-      ['repondu', '💬 T’ont répondu', (x) => aRep(x)],
-      ['attente', '⏳ En attente de leur réponse', (x) => (x.reponses || []).length > 0 && !aRep(x) && x.statut !== 'refusee' && x.statut !== 'traitee'],
-      ['tout', 'Tout', () => true],
+      ['repondre', '💬 Ils t’ont répondu', (x) => aRep(x)],
+      ['nouvelle', '🆕 Nouvelles', (x) => nouv(x)],
+      ['attente', '⏳ En attente de leur réponse', (x) => (x.reponses || []).length > 0 && !aRep(x) && !fini(x)],
       ['terminees', '🗂️ Terminées', (x) => fini(x)],
-      ['sujet', '💡 J’ai un sujet', (x) => x.type === 'sujet' && !fini(x)],
-      ['temoignage', '🎙️ Je veux témoigner', (x) => x.type === 'temoignage' && !fini(x)],
-      ['topbut', '⚽ J’ai un top but', (x) => x.type === 'topbut' && !fini(x)],
-      ['photo', '📷 J’ai une photo', (x) => x.type === 'photo' && !fini(x)],
-      ['invite', '🙋 Je propose un invité', (x) => x.type === 'invite' && !fini(x)],
-      ['contributeur', '✍️ Je veux écrire pour le site', (x) => (x.type || 'contributeur') === 'contributeur' && !fini(x)],
-      ['chroniqueur', '🤝 Je veux rejoindre l’équipe', (x) => x.type === 'chroniqueur' && !fini(x)],
-      ['vocal', '🔊 Avec un vocal', (x) => !!x.vocal && !fini(x)],
+      ['tout', 'Tout', () => true],
     ];
+    if (!FILTRES.find(([k]) => k === filtreCand)) filtreCand = 'repondre';
     const chips = $('.es__cand-chips');
     chips.replaceChildren(...FILTRES.map(([k, lab, f]) => {
       const n = cands.filter(f).length;
-      const b = el('button', { type: 'button', className: 'es__chip' + (k === filtreCand ? ' is-on' : ''), textContent: `${lab} ${n}`, onclick: () => { filtreCand = k; admin(); } });
+      const b = el('button', { type: 'button', className: 'es__chip' + (k === filtreCand ? ' is-on' : ''), textContent: `${lab} ${n}`, onclick: () => { filtreCand = k; selCand = ''; dmOuvert = false; admin(); } });
       b.setAttribute('aria-pressed', String(k === filtreCand));
-      if (!n && (k === 'vocal' || k === 'repondu') && k !== filtreCand) b.hidden = true;
-      if (k === 'repondu' && n) b.classList.add('es__chip--alerte');
+      if (k === 'repondre' && n) b.classList.add('es__chip--alerte');
       return b;
     }));
+    const selT = $<HTMLSelectElement>('.dm-type');
+    selT.replaceChildren(el('option', { value: '', textContent: 'Tous les types' }), ...Object.entries(TYPES).map(([k, v]) => el('option', { value: k, textContent: v })), el('option', { value: 'vocal', textContent: '🔊 Avec un vocal' }));
+    selT.value = typeCand; selT.onchange = () => { typeCand = selT.value; selCand = ''; admin(); };
+    const inpC = $<HTMLInputElement>('.dm-cherche');
+    if (inpC.value !== chercheCand) inpC.value = chercheCand;
+    inpC.oninput = () => { chercheCand = inpC.value; clearTimeout((inpC as any)._t); (inpC as any)._t = setTimeout(() => admin(), 250); };
     const fsel = (FILTRES.find(([k]) => k === filtreCand) || FILTRES[0])[2];
-    const vis = cands.filter(fsel);
-    $('.es__adm-cand').replaceChildren(...vis.map((x: any) => {
+    const norm = (t: string) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const okType = (x: any) => !typeCand || (typeCand === 'vocal' ? !!x.vocal : (x.type || 'contributeur') === typeCand);
+    const okCherche = (x: any) => !chercheCand.trim() || norm([x.nom, x.email, x.club, x.region, x.ville, x.sujet, x.message, x.role, x.profil].join(' ')).includes(norm(chercheCand.trim()));
+    const derAct = (x: any) => [x.date || '', derniereRep(x), fil(x)?.dernier || ''].sort().pop() || '';
+    const vis = cands.filter((x: any) => fsel(x) && okType(x) && okCherche(x)).sort((a: any, b: any) => derAct(b).localeCompare(derAct(a)));
+    const etat = (x: any): [string, string] => aRep(x) ? ['À répondre', 'rouge'] : nouv(x) ? ['Nouvelle', 'bleu'] : fini(x) ? ['Terminée', 'gris'] : (x.reponses || []).length ? ['En attente', 'jaune'] : ['À traiter', 'bleu'];
+    const carteCand = (x: any) => {
       const type = x.type || 'contributeur';
       const st = { nouvelle: 'envoye', acceptee: 'publie', refusee: 'refuse', traitee: 'publie' }[x.statut as string] || 'brouillon';
       const lab = { nouvelle: 'Nouvelle', acceptee: 'Acceptée', refusee: 'Refusée', traitee: 'Traitée' }[x.statut as string] || x.statut;
@@ -1085,7 +1095,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       if (x.invite_contact) liens.append(el('span', { className: 'es__cand-lien', textContent: '👤 Contact invité : ' + x.invite_contact }));
       if (liens.childNodes.length) li.append(liens);
       const txt = [x.sujet, x.message].filter(Boolean).join(' · ');
-      if (txt) li.append(el('p', { className: 'es__soum-retour', textContent: txt }));
+      if (txt) li.append(el('div', { className: 'es__mail-fil dm-fil' }, el('div', { className: 'es__mail-bulle is-eux' }, el('small', { textContent: `${x.nom || '?'} · ${date(x.date)} · sa demande` }), el('div', { textContent: txt }))));
       if (x.vocal) {
         const au = el('audio', { controls: true, preload: 'none', className: 'es__cand-audio' }) as HTMLAudioElement;
         au.src = q({ action: 'candidature_fichier', id: x.id, quoi: 'vocal' });
@@ -1096,15 +1106,16 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         li.append(el('a', { href: u, target: '_blank', className: 'es__cand-photo' }, el('img', { src: u, alt: 'Photo envoyée', loading: 'lazy' })));
       }
       if (x.avis) li.append(el('p', { className: 'es__cand-avis es__cand-avis--' + (/^✅/.test(x.avis) ? 'ok' : /^❌/.test(x.avis) ? 'non' : 'info'), textContent: '🧭 Avis : ' + x.avis }));
-      (x.reponses || []).filter((r: any, i: number, a: any[]) => a.findIndex((z: any) => z.texte === r.texte && String(z.date).slice(0, 10) === String(r.date).slice(0, 10)) === i).forEach((r: any) => { const pr = el('p', { className: 'es__cand-rep', title: 'Cliquer pour lire en entier', textContent: `↩️ Répondu le ${date(r.date)} : ${r.texte}` }); pr.onclick = () => pr.classList.toggle('is-open'); li.append(pr); });
+      if (!(x.email && mailOk && fil(x))) { const reps = (x.reponses || []).filter((r: any, i: number, a: any[]) => a.findIndex((z: any) => z.texte === r.texte && String(z.date).slice(0, 10) === String(r.date).slice(0, 10)) === i); if (reps.length) li.append(el('div', { className: 'es__mail-fil dm-fil' }, ...reps.map((r: any) => el('div', { className: 'es__mail-bulle is-nous' }, el('small', { textContent: `Toi · ${date(r.date)}` }), el('div', { textContent: r.texte }))))); }
       if (x.email && mailOk && fil(x)) {
         const box = el('div', { className: 'es__mail-fil' });
         const f = fil(x);
         const autres = cands.filter((c2: any) => c2 !== x && String(c2.email || '').toLowerCase().trim() === String(x.email).toLowerCase().trim());
         const noteAutres = autres.length ? ` (attention : ${x.nom || 'cette personne'} a fait ${autres.length + 1} demandes, ces mails peuvent concerner une autre : ${autres.map((c2: any) => TYPES[c2.type || 'contributeur'] || c2.type).join(', ')})` : '';
         if (autres.length) li.querySelector('.es__soum-top')?.append(el('span', { className: 'es__badge es__badge--a_corriger', textContent: `👥 ${autres.length + 1} demandes de cette personne` }));
-        if (aRep(x)) { li.append(el('p', { className: 'es__cand-astuce', textContent: `💬 ${x.nom || 'Cette personne'} t’a répondu le ${date(f.dernier)}${noteAutres} :` }), box); filMail(x.email, box); }
-        else { const bt = el('button', { type: 'button', className: 'es__cand-lien es__mail-voir', textContent: `📬 Voir nos échanges par mail (${f.nb} reçu${f.nb > 1 ? 's' : ''}${autres.length ? ', toutes ses demandes' : ''})` }); bt.onclick = async () => { bt.disabled = true; bt.textContent = '⏳ Chargement…'; await filMail(x.email, box); bt.remove(); }; li.append(bt, box); }
+        if (noteAutres) li.append(el('p', { className: 'es__cand-astuce', textContent: '👥' + noteAutres }));
+        box.classList.add('dm-fil'); box.append(el('p', { className: 'es__cand-astuce', textContent: '⏳ Chargement de vos échanges…' }));
+        li.append(box); filMail(x.email, box);
       }
       const post = async (params: Record<string, string>) => {
         const fd = new FormData(); if (cle) fd.append('k', cle); Object.entries(params).forEach(([k, v]) => fd.append(k, v));
@@ -1121,7 +1132,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       if (x.statut === 'nouvelle' && type !== 'contributeur') act.append(el('button', { type: 'button', className: 'btn', textContent: 'Marquer comme traité', onclick: () => post({ action: 'candidature', id: x.id, decision: 'traiter' }) }));
       if (x.email) {
         const attente = (x.reponses || []).length > 0 && !aRep(x);
-        const zone = el('div', { className: 'es__cand-repondre' + ((x.brouillon && !attente) || aRep(x) ? ' is-prete' : ''), hidden: attente || (!x.brouillon && !aRep(x)) });
+        const zone = el('div', { className: 'es__cand-repondre' + ((x.brouillon && !attente) || aRep(x) ? ' is-prete' : ''), hidden: false });
         const ta = el('textarea', { rows: 6, placeholder: `Ta réponse à ${x.nom || 'cette personne'}… (ta signature est ajoutée automatiquement)` }) as HTMLTextAreaElement;
         const derTxt = (x.reponses || []).length ? x.reponses[x.reponses.length - 1].texte : ''; const brou = (attente || (aRep(x) && x.brouillon === derTxt)) ? '' : x.brouillon; ta.value = brou || `Salut ${x.nom || ''},\n\n`;
         const dejaEnv = (x.reponses || []).length ? (x.reponses[x.reponses.length - 1]) : null;
@@ -1143,12 +1154,36 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             el('button', { type: 'button', className: 'btn btn--menthe', textContent: '✅ Envoyer et accepter', title: 'Envoie ta réponse, crée son compte et lui envoie le mail de bienvenue', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'accepter' }); } }),
             el('button', { type: 'button', className: 'btn', textContent: '❌ Envoyer et refuser', title: 'Envoie ta réponse et classe la candidature comme refusée (sans autre mail)', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'refuser', prevenir: '0' }); } })] : []),
           ...(x.statut === 'nouvelle' && type !== 'contributeur' ? [el('button', { type: 'button', className: 'btn', textContent: '✔️ Envoyer et terminer', title: 'Envoie ta réponse et range la demande dans « Terminées »', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'traiter' }); } })] : []),
-          el('button', { type: 'button', className: 'btn', textContent: 'Annuler', onclick: () => { zone.hidden = true; } })));
-        act.append(el('button', { type: 'button', className: 'btn', textContent: attente ? '✉️ Lui écrire un nouveau message' : x.brouillon ? '✉️ Masquer / afficher la réponse' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
-        act.append(suppr); li.append(act, zone);
+          ));
+        act.append(suppr); li.append(zone, act);
       } else { act.append(suppr); li.append(act); }
       return li;
-    }));
+    };
+    // Liste compacte à gauche, conversation à droite
+    if (!vis.find((x: any) => x.id === selCand)) selCand = vis[0]?.id || '';
+    const ligne = (x: any) => {
+      const [lab, coul] = etat(x);
+      const f = fil(x);
+      const dernier = aRep(x) && f ? `💬 Nouveau message le ${date(f.dernier)}` : (x.reponses || []).length ? `↩️ Toi : ${String(x.reponses[x.reponses.length - 1].texte || '').replace(/^Salut[^,\n]*,?\s*/i, '').slice(0, 70)}` : String([x.sujet, x.message].filter(Boolean).join(' · ')).slice(0, 80);
+      const b = el('button', { type: 'button', className: 'dm-ligne' + (x.id === selCand ? ' is-on' : '') + (coul === 'rouge' ? ' is-alerte' : '') },
+        el('span', { className: 'dm-av', textContent: String(x.nom || '?').trim().slice(0, 1).toUpperCase() }),
+        el('span', { className: 'dm-l1' }, el('strong', { textContent: x.nom || '?' }), el('small', { textContent: date(derAct(x)) })),
+        el('span', { className: 'dm-l2', textContent: (TYPES[x.type || 'contributeur'] || x.type) + (x.club ? ' · ' + x.club : x.region ? ' · ' + x.region : '') }),
+        el('span', { className: 'dm-l3', textContent: dernier }),
+        el('span', { className: 'dm-etat dm-etat--' + coul, textContent: lab }));
+      b.onclick = () => { selCand = x.id; dmOuvert = true; document.querySelectorAll('.dm-ligne').forEach((z) => z.classList.remove('is-on')); b.classList.add('is-on'); montrer(); };
+      return el('li', {}, b);
+    };
+    $('.dm-liste').replaceChildren(...vis.map(ligne));
+    const montrer = () => {
+      const x = vis.find((z: any) => z.id === selCand);
+      $('.dm-boite').classList.toggle('is-detail', dmOuvert && !!x);
+      $('.dm-choisir').hidden = !!x;
+      if (!x) { $('.es__adm-cand').replaceChildren(); return; }
+      const retour = el('button', { type: 'button', className: 'dm-retour', textContent: '← Toutes les demandes', onclick: () => { dmOuvert = false; $('.dm-boite').classList.remove('is-detail'); } });
+      $('.es__adm-cand').replaceChildren(el('li', { className: 'dm-retour-li' }, retour), carteCand(x));
+    };
+    montrer();
     $('.es__adm-cand-vide').hidden = vis.length > 0;
     const nTraiter = cands.filter(FILTRES[0][2]).length;
     $('[data-n=demandes]').textContent = nTraiter ? String(nTraiter) : '';
@@ -2022,6 +2057,40 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .es__mail-cite { font-size: var(--t-s); color: #555; }
   .es__mail-cite > div { white-space: pre-line; margin-top: 0.4rem; padding-left: 0.8rem; border-left: 3px solid #d5d9e0; overflow-wrap: anywhere; }
   .es__mail-voir { border: 0; cursor: pointer; font: inherit; font-size: var(--t-s); font-weight: 600; justify-self: start; margin-top: 0.3rem; }
+  /* Demandes : boîte de réception (liste à gauche, conversation à droite) */
+  .dm-boite { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .dm-col { position: sticky; top: 5rem; display: grid; gap: 0.6rem; max-height: calc(100vh - 6rem); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .dm-outils { display: grid; gap: 0.4rem; }
+  .dm-cherche, .dm-type { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--trait); border-radius: 0.6rem; font: inherit; font-size: 0.92rem; background: #fff; }
+  .dm-liste { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: grid; gap: 0.35rem; align-content: start; }
+  .dm-ligne { width: 100%; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 0.6rem; row-gap: 0.1rem; text-align: left; padding: 0.6rem 0.7rem; border: 1px solid var(--trait); border-radius: 0.7rem; background: #fff; cursor: pointer; font: inherit; color: inherit; }
+  .dm-ligne:hover { border-color: #9ad; }
+  .dm-ligne.is-on { border-color: #12b5a5; box-shadow: 0 0 0 2px rgba(18, 181, 165, 0.25); background: #f3fbfa; }
+  .dm-ligne.is-alerte { border-left: 4px solid #e5484d; }
+  .dm-av { grid-row: span 4; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: #0b1340; color: #fff; font-weight: 800; }
+  .dm-l1 { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+  .dm-l1 strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dm-l1 small { color: #667; white-space: nowrap; font-size: 0.75rem; }
+  .dm-l2 { font-size: 0.8rem; color: #445; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dm-l3 { font-size: 0.8rem; color: #778; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dm-etat { justify-self: start; margin-top: 0.15rem; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.12rem 0.45rem; border-radius: 99px; }
+  .dm-etat--rouge { background: #fde8e8; color: #c22; } .dm-etat--bleu { background: #e6efff; color: #2453c7; } .dm-etat--jaune { background: #fff4d6; color: #8a6100; } .dm-etat--gris { background: #eef0f3; color: #667; }
+  .dm-detail { min-width: 0; }
+  .dm-detail .es__soum { margin: 0; }
+  .dm-choisir { color: #778; padding: 2rem 1rem; text-align: center; }
+  .dm-fil { display: grid; gap: 0.5rem; }
+  .dm-fil .es__mail-bulle { max-width: 85%; font-size: 0.92rem; }
+  .dm-detail .es__cand-repondre { position: sticky; bottom: 0; background: #fff; padding-top: 0.6rem; border-top: 1px solid var(--trait); }
+  .dm-retour-li { list-style: none; display: none; }
+  .dm-retour { border: 0; background: none; font: inherit; font-weight: 700; color: #0b1340; cursor: pointer; padding: 0.3rem 0; }
+  @media (max-width: 900px) {
+    .dm-boite { grid-template-columns: minmax(0, 1fr); }
+    .dm-col { position: static; max-height: none; }
+    .dm-detail { display: none; }
+    .dm-boite.is-detail .dm-col { display: none; }
+    .dm-boite.is-detail .dm-detail { display: block; }
+    .dm-retour-li { display: block; }
+  }
   .es__mail-fil { display: grid; gap: 0.5rem; margin-top: 0.3rem; }
   .es__mail-bulle { padding: 0.6rem 0.8rem; border-radius: var(--r-s); font-size: var(--t-s); white-space: pre-line; overflow-wrap: anywhere; max-width: 92%; }
   .es__mail-bulle small { display: block; font-weight: 700; color: #555; margin-bottom: 0.25rem; white-space: normal; }
