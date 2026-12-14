@@ -1783,7 +1783,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Bourges s'offre le derby du Berry",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-national-1-le-bourges-fc-s-offre-le-derby-du-berry-et-retrouve-des-cou/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-regional-3-l-emaf-les-angles-impose-son-rythme-et-regarde-vers-le-regi",
@@ -1799,7 +1801,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Invaincus et lancés vers la R2",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-regional-3-l-emaf-les-angles-impose-son-rythme-et-regarde-vers-le-regi/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-rania-secretaire-du-betheny-fc-18-ans-de-passion-et-d-engagement",
@@ -1815,7 +1819,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "18 ans au service de son club",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-rania-secretaire-du-betheny-fc-18-ans-de-passion-et-d-engagement/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-national-1-rumilly-vallieres-domine-toulon-et-reste-dans-la-course-au-",
@@ -1826,12 +1832,15 @@
   "story": "https://unifoottv.fr/promo/contributeurs/2026-12-14-national-1-rumilly-vallieres-domine-toulon-et-reste-dans-la-course-au-/story.jpg",
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-14-national-1-rumilly-vallieres-domine-toulon-et-reste-dans-la-course-au-/post.jpg",
   "ajoute": "2026-12-14T16:44:17Z",
-  "instagram": false,
-  "facebook_story": false,
-  "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "instagram": true,
+  "facebook_story": true,
+  "snapchat": true,
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "Rumilly à 3 points du sommet",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-national-1-rumilly-vallieres-domine-toulon-et-reste-dans-la-course-au-/post-titre.jpg",
+  "note": "doublon du 13/12 (même match), pas de promo"
  },
  {
   "slug": "2026-12-14-coupe-de-france-feminine-sofia-bekhaled-propulse-nice-en-16es-de-final",
@@ -1847,7 +1856,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Un triplé pour les 16es",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-coupe-de-france-feminine-sofia-bekhaled-propulse-nice-en-16es-de-final/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-gambardella-aubagne-air-bel-remporte-le-derby-provencal-et-poursuit-so",
@@ -1863,7 +1874,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Aubagne gagne le derby en Gambardella",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-gambardella-aubagne-air-bel-remporte-le-derby-provencal-et-poursuit-so/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-national-2-le-sc-berre-un-promu-qui-passera-noel-dans-le-fauteuil-de-l",
@@ -1879,7 +1892,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Promu et leader à Noël",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-national-2-le-sc-berre-un-promu-qui-passera-noel-dans-le-fauteuil-de-l/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-le-football-amateur-a-l-heure-des-reseaux-sociaux-des-professionnels-a",
@@ -1895,7 +1910,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Des pros avant l'âge ?",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-le-football-amateur-a-l-heure-des-reseaux-sociaux-des-professionnels-a/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-liverpool-juventus-psg-carpentras-s-offre-un-plateau-europeen-pour-son",
@@ -1911,7 +1928,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Liverpool et la Juve à Carpentras",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-liverpool-juventus-psg-carpentras-s-offre-un-plateau-europeen-pour-son/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-football-regional-les-angles-gardent-le-cap-vedene-le-pontet-ii-reagit",
@@ -1927,7 +1946,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Les Angles ne lâchent rien",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-football-regional-les-angles-gardent-le-cap-vedene-le-pontet-ii-reagit/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-coupe-de-france-feminine-saint-didier-pernes-quitte-la-competition-ave",
@@ -1943,7 +1964,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Éliminées avec les honneurs",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-coupe-de-france-feminine-saint-didier-pernes-quitte-la-competition-ave/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-regional-2-saint-didier-pernes-du-maintien-aux-ambitions-de-montee",
@@ -1959,7 +1982,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Du maintien à la montée",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-regional-2-saint-didier-pernes-du-maintien-aux-ambitions-de-montee/post-titre.jpg"
  },
  {
   "slug": "2026-12-14-walking-foot-a-l-us-colomiers-les-papis-font-de-la-resistance",
@@ -1975,6 +2000,8 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Les papis font de la résistance",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-14-walking-foot-a-l-us-colomiers-les-papis-font-de-la-resistance/post-titre.jpg"
  }
 ]
