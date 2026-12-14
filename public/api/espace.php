@@ -278,7 +278,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot', 'github_config', 'publier_maintenant', 'candidature_suppr', 'discussions', 'discussion_voir', 'discussion_ecrire'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot', 'github_config', 'publier_maintenant', 'candidature_suppr', 'discussions', 'discussion_voir', 'discussion_ecrire', 'ia_config', 'ia_reponse'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 // Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
 if ($admin) require __DIR__ . '/messages.inc.php';
@@ -512,6 +512,53 @@ if ($admin && $action === 'discussion_ecrire' && ($_SERVER['REQUEST_METHOD'] ?? 
     $nom = explode(' ', trim((string) ($contributeurs[$e]['nom'] ?? '')))[0];
     envoyerMail($e, 'UNIFOOT TV : nouveau message de la rédaction', "Salut $nom,\n\n$t\n\n---\nPour répondre, va dans ton espace, onglet « 💬 Messages » : " . SITE . "/espace/#messages" . SIGNATURE_MAIL);
     sortie(['ok' => true, 'messages' => $d['messages']]);
+}
+// Réponse proposée par l'IA (Claude) pour une demande : lue par l'admin, jamais envoyée toute seule
+const IA_MODELE = 'claude-sonnet-5-5';
+function iaAppel(string $cle, string $systeme, string $message, int $max = 900): array {
+    $ch = curl_init('https://api.anthropic.com/v1/messages');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 60,
+        CURLOPT_HTTPHEADER => ['content-type: application/json', 'anthropic-version: 2023-06-01', 'x-api-key: ' . $cle],
+        CURLOPT_POSTFIELDS => json_encode(['model' => IA_MODELE, 'max_tokens' => $max, 'system' => $systeme, 'messages' => [['role' => 'user', 'content' => $message]]], JSON_UNESCAPED_UNICODE)]);
+    $brut = curl_exec($ch); $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    $j = json_decode((string) $brut, true) ?: [];
+    $txt = '';
+    foreach ($j['content'] ?? [] as $b) if (($b['type'] ?? '') === 'text') $txt .= $b['text'];
+    return ['code' => $code, 'texte' => trim($txt), 'erreur' => $j['error']['message'] ?? ''];
+}
+if ($admin && $action === 'ia_config' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $cle = trim((string) ($_POST['cle'] ?? ''));
+    if (!preg_match('/^sk-ant-[A-Za-z0-9_\-]{20,}$/', $cle)) sortie(['ok' => false, 'message' => 'Ce n’est pas une clé API Anthropic (elle commence par sk-ant-).'], 422);
+    $t = iaAppel($cle, 'Réponds juste OK.', 'Test', 5);
+    if ($t['code'] !== 200) sortie(['ok' => false, 'message' => 'Anthropic refuse cette clé' . ($t['erreur'] ? ' : ' . $t['erreur'] : '.')], 422);
+    ecrire("$data/ia.json", ['cle' => $cle, 'date' => date('c')]);
+    sortie(['ok' => true]);
+}
+if ($admin && $action === 'ia_reponse' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $cle = (string) (lire("$data/ia.json")['cle'] ?? '');
+    if ($cle === '') sortie(['ok' => false, 'cle' => false, 'message' => 'Clé API Anthropic manquante'], 428);
+    $id = (string) ($_POST['id'] ?? '');
+    if (!preg_match('/^\d{8}-\d{6}-[a-f0-9]{6}$/', $id)) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $x = lire("$data/candidatures/$id.json");
+    if (!$x) sortie(['ok' => false, 'message' => 'demande introuvable'], 404);
+    $types = ['sujet' => 'propose un sujet pour l’émission', 'temoignage' => 'veut témoigner dans l’émission', 'topbut' => 'envoie un top but (vidéo)', 'photo' => 'envoie une photo', 'invite' => 'propose un invité pour l’émission', 'contributeur' => 'veut écrire des articles pour le site (contributeur)', 'chroniqueur' => 'veut rejoindre l’équipe de l’émission (chroniqueur)'];
+    $champs = ['nom' => 'Nom', 'ville' => 'Ville', 'region' => 'Région', 'club' => 'Club', 'role' => 'Rôle', 'profil' => 'Profil', 'sujet' => 'Sujet', 'message' => 'Message', 'lien' => 'Lien envoyé', 'disponibilite' => 'Disponibilités', 'participation' => 'Participation', 'propose' => 'Propose', 'invite_contact' => 'Contact de l’invité', 'concerne' => 'Concerne', 'accord_paris' => 'Accord pour venir tourner à Paris', 'date' => 'Reçue le'];
+    $d = 'Type de demande : la personne ' . ($types[$x['type'] ?? 'contributeur'] ?? ($x['type'] ?? '')) . "\n";
+    foreach ($champs as $k => $l) if (!empty($x[$k]) && is_scalar($x[$k])) $d .= "$l : " . mb_substr((string) $x[$k], 0, 2000) . "\n";
+    if (!empty($x['vocal'])) $d .= "Elle a aussi laissé un message vocal (pas encore transcrit).\n";
+    if (!empty($x['photo'])) $d .= "Elle a joint une photo.\n";
+    if (!empty($x['avis'])) $d .= "Note interne de Shamsh (ne pas citer) : " . $x['avis'] . "\n";
+    foreach ($x['reponses'] ?? [] as $r) $d .= "\nRéponse déjà envoyée par Shamsh le " . substr((string) $r['date'], 0, 10) . " :\n" . mb_substr((string) $r['texte'], 0, 1500) . "\n";
+    $fil = trim(mb_substr((string) ($_POST['fil'] ?? ''), 0, 12000));
+    if ($fil !== '') $d .= "\nÉchanges par mail avec cette personne (du plus ancien au plus récent) :\n$fil\n";
+    $sys = "Tu écris, à la place de Shamsh Awan, fondateur d’UNIFOOT TV (le média du football amateur, émission Kick in the Foot Amateur sur YouTube, site unifoottv.fr), la réponse par mail à une personne qui a fait une demande sur la page Participer du site.\n"
+        . "Ce qu’il faut savoir : les émissions se tournent à Paris ; les frais de déplacement des invités et intervenants sont à leur charge ; pour un sujet ou un témoignage, on peut aussi intervenir à distance (téléphone ou visio). Les contributeurs écrivent des articles depuis leur espace sur unifoottv.fr, l’identité de chacun est vérifiée (selfie avec un code), ils touchent 30 % des revenus pub de leurs articles (peu pour l’instant, on le fait surtout par passion), et chaque article validé est publié sur le site puis partagé sur nos réseaux. La programmation des invités est gérée avec Alexis (programmation@unifoottv.fr).\n"
+        . "Règles : écris en français, tutoiement, ton direct, chaleureux et pro, phrases courtes. Commence par « Salut Prénom, » (prénom seul). Réponds précisément à ce que la personne demande ou propose, et donne la prochaine étape concrète (ce qu’elle doit envoyer, quand, comment). S’il y a déjà des échanges, réponds à son dernier message, sans répéter ce qui a déjà été dit. N’invente aucune date, aucun prix ni aucune promesse : si une info manque, pose-lui la question. N’utilise jamais le tiret long (—). Pas de signature (elle est ajoutée automatiquement). Pas d’objet. Réponds uniquement avec le texte du mail.";
+    $r = iaAppel($cle, $sys, $d);
+    if ($r['code'] === 401) sortie(['ok' => false, 'cle' => false, 'message' => 'La clé API Anthropic ne marche plus : remets-en une.'], 428);
+    if ($r['code'] !== 200 || $r['texte'] === '') sortie(['ok' => false, 'message' => 'L’IA n’a pas pu répondre' . ($r['erreur'] ? ' : ' . $r['erreur'] : '. Réessaie dans un instant.')], 502);
+    $texte = str_replace(['—', '–'], [',', '-'], $r['texte']);
+    sortie(['ok' => true, 'texte' => $texte]);
 }
 if ($admin && $action === 'brouillon') {
     $id = (string) ($_POST['id'] ?? '');

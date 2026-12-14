@@ -1157,6 +1157,35 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
             el('button', { type: 'button', className: 'btn', textContent: '❌ Envoyer et refuser', title: 'Envoie ta réponse et classe la candidature comme refusée (sans autre mail)', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'refuser', prevenir: '0' }); } })] : []),
           ...(x.statut === 'nouvelle' && type !== 'contributeur' ? [el('button', { type: 'button', className: 'btn', textContent: '✔️ Envoyer et terminer', title: 'Envoie ta réponse et range la demande dans « Terminées »', onclick: async () => { if (!(await envoyer(false))) return; await post({ action: 'candidature', id: x.id, decision: 'traiter' }); } })] : []),
           ));
+        act.append(el('button', { type: 'button', className: 'btn', textContent: attente ? '✉️ Lui écrire un nouveau message' : x.brouillon ? '✉️ Masquer / afficher la réponse' : '✉️ Répondre', onclick: () => { zone.hidden = !zone.hidden; if (!zone.hidden) ta.focus(); } }));
+        const iaBt = el('button', { type: 'button', className: 'btn es__ia', textContent: '✨ Réponse de l’IA', title: 'L’IA lit la demande et vos mails, puis prépare une réponse. Rien ne part sans ton clic.' }) as HTMLButtonElement;
+        iaBt.onclick = async () => {
+          if (ta.value.trim().length > 20 && !/^Salut [^\n]*,\s*$/.test(ta.value.trim()) && !zone.hidden && !confirm('Remplacer ce qui est déjà écrit par la réponse de l’IA ?')) return;
+          iaBt.disabled = true; iaBt.textContent = '⏳ L’IA écrit…';
+          try {
+            let filTxt = '';
+            if (mailOk) {
+              const dm = await (await fetch(q({ action: 'messages_de', email: x.email }), { credentials: 'same-origin' })).json().catch(() => ({}));
+              filTxt = (dm.messages || []).slice(-10).map((m: any) => `[${m.sens === 'envoye' ? 'Shamsh' : x.nom || 'La personne'}, ${String(m.date).slice(0, 10)}] ${m.texte}`).join('\n\n');
+            }
+            let r = await mpost({ action: 'ia_reponse', id: x.id, fil: filTxt });
+            if (r.cle === false) {
+              const cleIa = prompt('Colle ta clé API Anthropic (elle commence par sk-ant-). Elle reste sur le serveur du site, jamais affichée. Tu la crées sur console.anthropic.com > API Keys.');
+              if (!cleIa) return;
+              const c = await mpost({ action: 'ia_config', cle: cleIa.trim() });
+              if (!c.ok) { alert(c.message || 'Clé refusée'); return; }
+              r = await mpost({ action: 'ia_reponse', id: x.id, fil: filTxt });
+            }
+            if (!r.ok) { alert(r.message || 'L’IA n’a pas pu répondre'); return; }
+            ta.value = r.texte; zone.hidden = false; zone.classList.add('is-prete', 'is-ia');
+            zone.querySelector('.es__ia-note')?.remove();
+            zone.prepend(el('p', { className: 'es__cand-astuce es__ia-note', textContent: '✨ Réponse proposée par l’IA : relis-la, modifie ce que tu veux, puis envoie. Rien ne part sans ton clic.' }));
+            ta.style.height = 'auto'; ta.style.height = Math.min(640, ta.scrollHeight + 6) + 'px';
+            await mpost({ action: 'brouillon', id: x.id, texte: ta.value });
+            zone.scrollIntoView({ behavior: 'smooth', block: 'center' }); ta.focus(); ta.setSelectionRange(0, 0);
+          } finally { iaBt.disabled = false; iaBt.textContent = '✨ Réponse de l’IA'; }
+        };
+        act.append(iaBt);
         act.append(suppr); li.append(zone, act);
       } else { act.append(suppr); li.append(act); }
       return li;
@@ -2536,6 +2565,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   .dm__form { display: flex; gap: .6rem; align-items: flex-end; padding: .8rem; border-top: 1px solid #e3e7f0; background: #fff; }
   .dm__btns { display: flex; flex-direction: column; gap: .4rem; }
   .dm__ia { white-space: nowrap; font-size: .85rem; }
+  .es__cand-repondre.is-ia textarea { font-size: 1.05rem; line-height: 1.55; min-height: 16rem; }
   .dm__form textarea { flex: 1; resize: vertical; min-height: 3rem; padding: .65rem .8rem; border: 1px solid #d9dee8; border-radius: 12px; font: inherit; }
   .dm__form textarea:focus-visible, .dm__cherche:focus-visible { outline: 3px solid #22c3d3; outline-offset: 1px; }
   .dm__badge:empty { display: none; }
