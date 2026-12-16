@@ -2182,7 +2182,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "MOUGINS PASSE L'HIVER AU SOMMET",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-15-regional-2-le-fc-mougins-termine-2026-en-patron-et-affiche-ses-ambitio/post-titre.jpg"
  },
  {
   "slug": "2026-12-16-foot-clubs-le-football-amateur-face-a-une-menace-invisible",
@@ -2198,6 +2200,8 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "LES DONNÉES DES CLUBS EN DANGER",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-16-foot-clubs-le-football-amateur-face-a-une-menace-invisible/post-titre.jpg"
  }
 ]
