@@ -703,7 +703,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
       el('img', { src: photoUrl(cur.id, p.f), alt: '' }),
       el('span', { className: 'ed__ph-n', textContent: i === 0 ? 'Photo principale' : `Photo ${i + 1}` }),
       i > 0 && modifiable() ? el('button', { type: 'button', className: 'btn ed__placer', textContent: '📍 Placer dans le texte', title: 'Met la photo à l’endroit où se trouve ton curseur dans le texte', onclick: () => placerPhoto(i + 1) }) : '',
-      el('input', { value: p.credit || '', placeholder: 'Nom du photographe', className: 'ed__credit', oninput: (e: any) => { p.credit = e.target.value; planifier(); }, disabled: !modifiable() }),
+      el('input', { value: p.credit || '', placeholder: 'Nom du photographe', className: 'ed__credit', _f: p.f, oninput: (e: any) => { const v = e.target.value; p.credit = v; const q = (cur?.photos || []).find((y: any) => y.f === p.f); if (q) q.credit = v; planifier(); }, disabled: !modifiable() }),
       modifiable() ? el('button', { type: 'button', className: 'ed__x', textContent: '✕', title: 'Retirer', onclick: () => retirerPhoto(p.f) }) : '')));
   }
   // Place « [photo N] » sur sa propre ligne, à l'endroit du curseur dans le texte
@@ -737,7 +737,11 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     o.type = typeEd();
     o.accord_photo = champ('accord_photo').checked ? '1' : '';
     o.demande_illustration = champ('demande_illustration').checked ? '1' : '';
-    o.credits = JSON.stringify(Object.fromEntries((cur?.photos || []).map((p: any) => [p.f, p.credit || ''])));
+    // Crédits lus dans les champs affichés : après un enregistrement automatique, « cur » est remplacé par la réponse du serveur
+    // et les champs restaient liés aux anciens objets, d'où des crédits perdus (« il manque le nom du photographe »).
+    const saisis: Record<string, string> = {};
+    $('.ed__photos').querySelectorAll<HTMLInputElement>('.ed__credit').forEach((i: any) => { if (i._f) saisis[i._f] = i.value; });
+    o.credits = JSON.stringify(Object.fromEntries((cur?.photos || []).map((p: any) => [p.f, saisis[p.f] ?? p.credit ?? ''])));
     return o;
   }
   async function enregistrer() {
