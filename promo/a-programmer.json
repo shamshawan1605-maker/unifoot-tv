@@ -1727,13 +1727,14 @@
   "story": "https://unifoottv.fr/promo/contributeurs/2026-12-13-national-1-hyeres-frappe-fort-lyon-la-duchere-dans-la-difficulte/story.jpg",
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-13-national-1-hyeres-frappe-fort-lyon-la-duchere-dans-la-difficulte/post.jpg",
   "ajoute": "2026-12-13T15:07:50Z",
-  "instagram": false,
+  "instagram": true,
   "facebook_story": true,
   "snapchat": true,
   "facebook_post": true,
   "x_post": true,
   "programme_le": "2026-12-13T19:05:00+01:00",
-  "linkedin_post": true
+  "linkedin_post": true,
+  "programme_le_instagram": "2026-12-18T09:05:00+01:00"
  },
  {
   "slug": "2026-12-13-les-terrains-du-centre-val-de-loire-face-au-climat",
@@ -1744,13 +1745,14 @@
   "story": "https://unifoottv.fr/promo/contributeurs/2026-12-13-les-terrains-du-centre-val-de-loire-face-au-climat/story.jpg",
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-13-les-terrains-du-centre-val-de-loire-face-au-climat/post.jpg",
   "ajoute": "2026-12-13T15:16:59Z",
-  "instagram": false,
+  "instagram": true,
   "facebook_story": true,
   "snapchat": true,
   "facebook_post": true,
   "x_post": true,
   "programme_le": "2026-12-13T19:05:00+01:00",
-  "linkedin_post": true
+  "linkedin_post": true,
+  "programme_le_instagram": "2026-12-18T09:05:00+01:00"
  },
  {
   "slug": "2026-12-13-kevin-fortune-de-retour-sur-le-parquet-avec-lens-futsal",
@@ -1761,13 +1763,14 @@
   "story": "https://unifoottv.fr/promo/contributeurs/2026-12-13-kevin-fortune-de-retour-sur-le-parquet-avec-lens-futsal/story.jpg",
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-13-kevin-fortune-de-retour-sur-le-parquet-avec-lens-futsal/post.jpg",
   "ajoute": "2026-12-13T15:23:32Z",
-  "instagram": false,
+  "instagram": true,
   "facebook_story": true,
   "snapchat": true,
   "facebook_post": true,
   "x_post": true,
   "programme_le": "2026-12-13T20:30:00+01:00",
-  "linkedin_post": true
+  "linkedin_post": true,
+  "programme_le_instagram": "2026-12-18T11:05:00+01:00"
  },
  {
   "slug": "2026-12-14-national-1-le-bourges-fc-s-offre-le-derby-du-berry-et-retrouve-des-cou",
