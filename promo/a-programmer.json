@@ -2387,13 +2387,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-17-tiktok-instagram-polemiques-les-reseaux-sociaux-ont-ils-bouleverse-le-/post.jpg",
   "ajoute": "2026-12-17T20:14:32Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false,
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
   "titre_visuel": "Filmé, partagé, puis la polémique",
-  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-17-tiktok-instagram-polemiques-les-reseaux-sociaux-ont-ils-bouleverse-le-/post-titre.jpg"
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-17-tiktok-instagram-polemiques-les-reseaux-sociaux-ont-ils-bouleverse-le-/post-titre.jpg",
+  "programme_le": "2026-12-17T22:05:00+01:00"
  },
  {
   "slug": "2026-12-17-hautes-pyrenees-panorama-des-championnats-a-la-treve",
@@ -2405,12 +2406,13 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-17-hautes-pyrenees-panorama-des-championnats-a-la-treve/post.jpg",
   "ajoute": "2026-12-17T20:14:32Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false,
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
   "titre_visuel": "Séméac corrige le leader 5-1",
-  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-17-hautes-pyrenees-panorama-des-championnats-a-la-treve/post-titre.jpg"
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-17-hautes-pyrenees-panorama-des-championnats-a-la-treve/post-titre.jpg",
+  "programme_le": "2026-12-17T22:05:00+01:00"
  }
 ]
