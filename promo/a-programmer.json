@@ -2391,7 +2391,9 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Filmé, partagé, puis la polémique",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-17-tiktok-instagram-polemiques-les-reseaux-sociaux-ont-ils-bouleverse-le-/post-titre.jpg"
  },
  {
   "slug": "2026-12-17-hautes-pyrenees-panorama-des-championnats-a-la-treve",
@@ -2407,6 +2409,8 @@
   "snapchat": false,
   "facebook_post": false,
   "x_post": false,
-  "linkedin_post": false
+  "linkedin_post": false,
+  "titre_visuel": "Séméac corrige le leader 5-1",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-17-hautes-pyrenees-panorama-des-championnats-a-la-treve/post-titre.jpg"
  }
 ]
