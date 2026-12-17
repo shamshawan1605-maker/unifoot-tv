@@ -266,8 +266,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
           <div class="es__tiles vx__score">
             <div class="es__tile"><span>Vues au total</span><strong data-k="vues"></strong></div>
             <div class="es__tile"><span>Vues ce mois-ci</span><strong data-k="vues_mois"></strong></div>
-            <div class="es__tile"><span>Revenus générés</span><strong data-k="revenus"></strong></div>
-            <div class="es__tile es__tile--main"><span>Ta part (<b data-k="pourcent"></b> %)</span><strong data-k="part"></strong></div>
+            <div class="es__tile es__tile--main"><span>Tes gains</span><strong data-k="part"></strong></div>
           </div>
         </header>
 
@@ -429,7 +428,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
         <h2>Tes articles publiés</h2>
         <div class="es__scroll">
           <table class="es__table">
-            <thead><tr><th>Article</th><th>Publié le</th><th class="num">Vues</th><th class="num">Ce mois</th><th class="num">Revenus</th><th class="num">Ta part</th></tr></thead>
+            <thead><tr><th>Article</th><th>Publié le</th><th class="num">Vues</th><th class="num">Ce mois</th><th class="num">Tes gains</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -530,7 +529,6 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     set('nom', d.nom.split(' ')[0]);
     set('vues', nb(d.totaux.vues));
     set('vues_mois', nb(d.totaux.vues_mois));
-    set('revenus', euros(d.totaux.revenus));
     set('part', euros(d.totaux.part));
     set('pourcent', String(d.part_pourcent));
     set('pourcent2', String(d.part_pourcent));
@@ -549,7 +547,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const tb = $('.es__table:not(.es__adm-contrib) tbody');
     tb.replaceChildren(...d.articles.map((a: any) => {
       const td = (t: string, cls = '') => el('td', { textContent: t, className: cls });
-      return el('tr', {}, el('td', {}, el('a', { href: `/actualites/${a.slug}/`, textContent: a.titre })), td(date(a.date)), td(nb(a.vues), 'num'), td(nb(a.vues_mois), 'num'), td(euros(a.revenus), 'num'), td(euros(a.part), 'num'));
+      return el('tr', {}, el('td', {}, el('a', { href: `/actualites/${a.slug}/`, textContent: a.titre })), td(date(a.date)), td(nb(a.vues), 'num'), td(nb(a.vues_mois), 'num'), td(euros(a.part), 'num'));
     }));
     $('.es__vide-pub').hidden = d.articles.length > 0;
     $('.es__table:not(.es__adm-contrib)').parentElement!.hidden = d.articles.length === 0;
