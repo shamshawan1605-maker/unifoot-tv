@@ -17,8 +17,8 @@ Le match contre **Noyal** a été négocié avec beaucoup d’envie et s’est c
 
 ## U14 : les fondations d'un groupe pas comme les autres
 
-Tout commence notamment avec **Quentin Hubert**, qui a accompagné cette génération pendant trois années, des **U12-U13** jusqu'à la découverte du football à 11 en **U14**. À cette époque, le groupe est encore en construction, notamment à la suite de la fusion avec **Montreuil-le-Gast**.**
-« Le souvenir que j'ai de ce groupe, c'est qu'il était hétérogène »** explique-t-il. Pourtant, une véritable alchimie se crée rapidement entre les joueurs. Deux clubs, deux bandes de copains qui finissent par ne former qu'un seul collectif. Une cohésion qui, plusieurs années plus tard, est toujours présente. 
+Tout commence notamment avec **Quentin Hubert**, qui a accompagné cette génération pendant trois années, des **U12-U13** jusqu'à la découverte du football à 11 en **U14**. À cette époque, le groupe est encore en construction, notamment à la suite de la fusion avec **Montreuil-le-Gast**.
+**« Le souvenir que j'ai de ce groupe, c'est qu'il était hétérogène »** explique-t-il. Pourtant, une véritable alchimie se crée rapidement entre les joueurs. Deux clubs, deux bandes de copains qui finissent par ne former qu'un seul collectif. Une cohésion qui, plusieurs années plus tard, est toujours présente. 
 Sportivement aussi, les premiers signes sont encourageants. **Quentin** se souvient d'une génération déjà prometteuse, avec des joueurs à l'aise techniquement, mais également capables de comprendre le jeu et de faire les 
 bons déplacements. Certains avaient déjà retenu son attention, tandis que d'autres ont su le surprendre au fil du temps.
 Au-delà du terrain, il retient surtout un groupe investi, fait de rigolades, de sérieux et d'écoute. Des qualités qui ont permis de construire les premières bases de cette aventure. 
@@ -26,16 +26,16 @@ Aujourd'hui, avec plusieurs entraîneurs passés à la tête de l'équipe, **Que
 
 ## Youen Lebrun, au plus près de la vie du groupe
 
-Présent aux côtés de cette génération de **U14 à U17** en tant qu'adjoint,** Youen Lebrun **a connu les joueurs dans leur quotidien, aussi bien sur les terrains qu'en dehors. Son témoignage met particulièrement en avant ce qui fait la particularité de cette équipe : les liens entre les joueurs.**
-« On retrouve une vraie bande de potes qui jouent les uns pour les autres »** souligne-t-il. Une ambiance qui dépasse largement le cadre des entraînements et des rencontres du week-end.
+Présent aux côtés de cette génération de **U14 à U17** en tant qu'adjoint, **Youen Lebrun** a connu les joueurs dans leur quotidien, aussi bien sur les terrains qu'en dehors. Son témoignage met particulièrement en avant ce qui fait la particularité de cette équipe : les liens entre les joueurs.
+**« On retrouve une vraie bande de potes qui jouent les uns pour les autres »** souligne-t-il. Une ambiance qui dépasse largement le cadre des entraînements et des rencontres du week-end.
  Les souvenirs ne manquent pas : des déplacements, des moments passés au camping, des repas de Noël réunissant joueurs et parents… Autant d'expériences qui ont participé à souder le groupe au fil des années. **Youen** se souvient également de joueurs investis lors des séances, même si, comme dans toutes les équipes de jeunes, quelques moments de déconcentration pouvaient parfois apparaître. 
 Mais c'est surtout l'évolution des garçons qui le marque. Il a notamment vécu avec eux les débuts sur grand terrain, alors que l'équipe évoluait encore en **D3**. Depuis, le chemin parcouru est considérable, aussi bien dans le jeu que dans la maturité. 
 Aujourd'hui, cette accession en **R2** représente donc une récompense particulière pour celui qui a vu grandir une grande partie de ces joueurs. Il tient également à souligner le rôle des familles : **« Leur présence a été très importante pour les gars ainsi que les coachs. »** Avant de conclure avec un message destiné à la génération : continuer à travailler, prendre du plaisir et se préparer progressivement à découvrir le monde senior.
 
 ## Florian Besnard, trois saisons pour franchir un cap
 
-Après Quentin,** Florian Besnard** a lui aussi participé à la construction sportive de cette génération, en l'accompagnant de **U15 à U17**. Trois saisons durant lesquelles les progrès ont été visibles, aussi bien individuellement que collectivement.**
-« Les joueurs ont progressé aussi bien individuellement que collectivement, sur les plans technique et tactique » ** constate-t-il. Une progression qui s'est notamment traduite par de meilleurs résultats, mais aussi par les premières apparitions de certains joueurs avec les équipes seniors. 
+Après Quentin, **Florian Besnard** a lui aussi participé à la construction sportive de cette génération, en l'accompagnant de **U15 à U17**. Trois saisons durant lesquelles les progrès ont été visibles, aussi bien individuellement que collectivement.
+**« Les joueurs ont progressé aussi bien individuellement que collectivement, sur les plans technique et tactique »** constate-t-il. Une progression qui s'est notamment traduite par de meilleurs résultats, mais aussi par les premières apparitions de certains joueurs avec les équipes seniors. 
 Parmi les nombreux souvenirs de cette période, **Florian** retient particulièrement la deuxième phase du championnat **U16**, marquée par une série d'invincibilité et une deuxième place au classement. Mais au-delà des résultats, c'est surtout le contenu proposé par son équipe qui l'avait marqué. 
 Il se souvient d'un **collectif uni**, capable de ne rien lâcher, avec une véritable solidarité entre les joueurs. Pour lui, cette cohésion reste l'une des principales forces de cette génération. 
 Sur le plan du jeu, le travail avait principalement porté, lors des deux premières saisons, sur la maîtrise du ballon et la volonté de construire les actions. La dernière année avait davantage été consacrée à l'aspect mental, avec une transition vers une nouvelle approche au moment du passage de relais à Clément. 
