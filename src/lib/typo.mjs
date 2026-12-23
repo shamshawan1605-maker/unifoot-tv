@@ -2,6 +2,15 @@
 //   espace insécable avant ? ! : ; » et après «, entre un nombre et % ou €
 //   scores (« 2-1 », « 3 – 0 ») et saisons (« 2026-2027 ») jamais coupés en deux
 const NB = '\u00a0';
+/** Légende sous une photo, à partir du crédit écrit par l'auteur : jamais « Photo : Photo Pexels » ni « Photo : Illustration… » */
+export function legendePhoto(credit) {
+  const c = String(credit || '').trim();
+  if (!c) return '';
+  if (/^(ia|image ia)$/i.test(c)) return 'Illustration générée par IA';
+  if (/^(illustration|image|visuel)/i.test(c)) return c.charAt(0).toUpperCase() + c.slice(1);
+  const nom = c.replace(/^(photos?|cr[ée]dits?( photos?)?|©)\s*[:\-]?\s*/i, '').replace(/^(facebook|instagram)\s*:\s*/i, (_, r) => `${r.charAt(0).toUpperCase()}${r.slice(1).toLowerCase()} `);
+  return `Photo${NB}: ${nom || c}`;
+}
 const espaces = (s) => s
   .replace(/[ \u00a0]+([?!:;»])/g, `${NB}$1`)
   .replace(/«[ \u00a0]+/g, `«${NB}`)
@@ -24,6 +33,12 @@ function visiter(noeud) {
   if (!noeud.children || SAUTER.has(noeud.tagName)) return;
   noeud.children = noeud.children.flatMap((e) => {
     if (e.type === 'text') return decouper(e.value);
+    // Photos placées dans le texte (HTML écrit tel quel dans la fiche) : même règle de légende que la photo principale
+    if (e.type === 'raw') { e.value = e.value.replace(/(<figcaption>)Photo : (.*?)(?=<\/figcaption>)/g, (_, b, c) => b + legendePhoto(c)); return [e]; }
+    if (e.tagName === 'figcaption' && e.children?.length === 1 && e.children[0].type === 'text') {
+      e.children[0].value = legendePhoto(e.children[0].value.replace(/^\s*Photo\s*:\s*/, ''));
+      return [e];
+    }
     visiter(e);
     return [e];
   });

@@ -303,12 +303,15 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
   @media (min-width: 64rem) {
     .tt { grid-template-columns: minmax(0, 2.1fr) minmax(20rem, 1fr); padding-top: 1.75rem; gap: 1.75rem; }
     /* la photo reste entière : le texte est dessous, jamais sur les visages */
-    .tt__une > img { aspect-ratio: 2 / 1; object-position: 50% 60%; }
+    .tt__une { grid-template-rows: minmax(0, 1fr) auto; }
+    .tt__une > img { aspect-ratio: 2 / 1; min-height: 100%; object-position: 50% 60%; }
     .tt__txt { padding: 1.4rem 1.75rem 1.6rem; align-content: start; }
     .tt__chapo { -webkit-line-clamp: 2; }
-    .tt__side { grid-template-rows: repeat(4, 1fr); }
-    .tt__side > :global(.nc) { grid-template-columns: 10rem 1fr; align-content: center; }
-    .tt__side > :global(.nc:first-child) { border-top: 0; }
+    /* la 1re carte démarre en haut de la une, la 4e finit en bas, les espaces entre les deux sont égaux */
+    .tt__side { display: flex; flex-direction: column; }
+    .tt__side > :global(.nc) { flex: 2 1 auto; grid-template-columns: clamp(7.5rem, 11.8vw, 11rem) 1fr; align-content: center; padding-block: 0.75rem; }
+    .tt__side > :global(.nc:first-child) { flex-grow: 1; border-top: 0; align-content: start; padding-top: 0; }
+    .tt__side > :global(.nc:last-child) { flex-grow: 1; align-content: end; padding-bottom: 0; }
   }
   .emi__h { padding-top: clamp(2.5rem, 2rem + 2vw, 4rem); }
   .emi__h .section-head { margin-bottom: 0; }
@@ -329,6 +332,7 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
     .fa__g > :global(.nc) { grid-template-columns: 7.5rem 1fr; gap: 0.9rem; align-items: start; padding-block: 1rem; border-bottom: 1px solid var(--trait); }
     .fa__g > :global(.nc:first-child) { padding-top: 0; }
     .fa__g > :global(.nc .nc__title) { font-size: 0.9375rem; }
+    .fa__g :global(time) { display: none; } /* tout est de la semaine : la place va à la rubrique et au lieu */
   }
 
   /* ---- À la une ---- */
@@ -350,16 +354,13 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
   .une__ctas .btn { flex: 1 1 9rem; min-height: 3.25rem; }
   .une__note { font-size: 0.75rem; color: var(--texte-2); margin: 0.6rem 0 0; }
   @media (min-width: 48rem) { .une__ctas .btn { flex: 0 0 auto; min-width: 11rem; } }
-  /* grand écran : le texte se pose sur l'image, comme une une de journal */
+  /* grand écran : même présentation que l'actu à la une, le texte sous la photo, jamais sur les visages */
   @media (min-width: 64rem) {
-    .une__main { display: block; border-radius: var(--r-m); overflow: hidden; }
-    .une__media { aspect-ratio: auto; height: 100%; min-height: 26rem; border-radius: 0; }
-    .une__media::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-      background: linear-gradient(to top, rgb(10 12 44 / 0.97) 0%, rgb(10 12 44 / 0.7) 38%, transparent 70%); }
-    .une__play { inset: 1.25rem 1.25rem auto auto; width: 4rem; height: 4rem; }
-
-    .une__txt { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; padding: 1.5rem 2rem 1.25rem; color: #fff; pointer-events: none; }
-    .une__txt a, .une__txt .btn { pointer-events: auto; }
+    .une__main { grid-template-rows: auto 1fr; gap: 0; border-radius: var(--r-m); overflow: hidden; background: var(--marine); }
+    .une__media { aspect-ratio: 2 / 1; border-radius: 0; }
+    .une__play { inset: auto 1.5rem 1.5rem auto; width: 4rem; height: 4rem; }
+    .une__txt { padding: 1.4rem 1.75rem 1.4rem; color: #fff; }
+    .une__title { max-width: none; font-size: clamp(1.6rem, 1.1rem + 1.2vw, 2rem); }
     .une__meta, .une__note { color: #c9cde3; }
     .une__title a { color: #fff; }
     .une__guest { color: var(--menthe); }

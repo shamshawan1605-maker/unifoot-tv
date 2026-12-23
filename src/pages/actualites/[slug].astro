@@ -17,6 +17,7 @@ import SponsorSlot from '~/components/SponsorSlot.astro';
 import AdSlot from '~/components/AdSlot.astro';
 import { placements } from '@config/sponsors';
 import { slugNom } from '~/lib/slug';
+import { legendePhoto } from '~/lib/typo.mjs';
 
 export async function getStaticPaths() {
   const all = await getNews();
@@ -72,7 +73,7 @@ const ld = {
         {d.image && (
           <figure class="art__fig">
             <img src={d.image} srcset={newsSrcset(news)} sizes="(min-width: 64rem) 46rem, 88vw" alt={d.imageAlt || ''} width="1200" height="675" fetchpriority="high" />
-            {d.credit && <figcaption>Photo : {d.credit}</figcaption>}
+            {d.credit && <figcaption>{legendePhoto(d.credit)}</figcaption>}
           </figure>
         )}
         <div class="art__sig">
@@ -148,11 +149,12 @@ const ld = {
   <ShortsDialog />
 </Base>
 <script>
-  // « À lire aussi » : remonté dans l'article, là où beaucoup de lecteurs décrochent, juste avant le 3e intertitre
+  // « À lire aussi » : remonté dans l'article, là où beaucoup de lecteurs décrochent, avant le 3e intertitre
+  // (ou le suivant si la partie est trop courte : la pub est juste avant le 2e, on ne les colle pas)
   const box = document.getElementById('lire-aussi');
   const text = document.querySelector('.art__text');
-  const h2s = text ? text.querySelectorAll(':scope > h2') : [];
-  if (box && h2s.length >= 3) h2s[2].before(box);
+  const h2s = text ? [...text.querySelectorAll<HTMLElement>(':scope > h2')] : [];
+  if (box && h2s.length >= 3) h2s.slice(2).find((h) => h.offsetTop - h2s[1].offsetTop > 200)?.before(box);
   // Compteur de vues (sans cookie) pour les statistiques des contributeurs
   const slug = location.pathname.split('/').filter(Boolean).pop();
   if (slug && navigator.sendBeacon && !navigator.webdriver) navigator.sendBeacon('/api/vue.php', new Blob([slug], { type: 'text/plain' }));

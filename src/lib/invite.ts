@@ -34,5 +34,8 @@ export function nomInvite(v: Pick<Video, 'id' | 'kind' | 'title' | 'description'
   return undefined;
 }
 
-/** Parenthèse ouverte et jamais refermée (titre YouTube coupé à 100 caractères) : on la referme */
-export const titrePropre = (t: string) => (t.lastIndexOf('(') > t.lastIndexOf(')') ? `${t.replace(/[\s,;:]+$/, '')})` : t);
+/** Titre YouTube prêt pour le site : sans « #shorts » ni autre mot-dièse, et avec sa parenthèse fermée si elle a été oubliée */
+export function titrePropre(titre: string) {
+  const t = titre.replace(/(^|\s)#[\p{L}\p{N}_]+/gu, ' ').replace(/\s{2,}/g, ' ').trim() || titre;
+  return t.lastIndexOf('(') > t.lastIndexOf(')') ? `${t.replace(/[\s,;:]+$/, '')})` : t;
+}
