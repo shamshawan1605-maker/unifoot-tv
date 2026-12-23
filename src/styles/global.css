@@ -63,6 +63,7 @@
 
 /* ============ Base ============ */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; } /* un élément caché le reste, même si une classe lui donne un affichage */
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
 body {
   margin: 0;

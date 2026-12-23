@@ -44,6 +44,7 @@ const wa = `https://wa.me/?text=${t}%20${u}`;
   .share__gros { --bg: #25d366; --fg: var(--marine); flex: 0 1 19rem; min-height: 3.1rem; }
   @media (max-width: 40rem) { .share__gros { flex: 1 0 100%; } }
   .share--dark .share__l { color: #b9bedb; }
+  .share--dark .share__native:not([hidden]) ~ .share__copy { display: none; } /* « Partager » du téléphone sait déjà copier : tout tient sur une ligne */
   .share--dark .share__b { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.16); color: #fff; }
   .share--dark .share__b:hover { background: var(--menthe); border-color: var(--menthe); color: var(--marine); }
 </style>
