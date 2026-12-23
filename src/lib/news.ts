@@ -55,13 +55,13 @@ export function newsMini(n: News): string | undefined {
   return n.data.image?.startsWith('/actualites/') ? n.data.image.replace(/^\/actualites\/(.+)\.(webp|png|jpe?g)$/i, '/actualites/mini/$1.webp') : newsImage(n);
 }
 
-/** L'accueil : la une (une: 1), puis 3 actus fortes (une: 2), complétées par les plus récentes hors règlement */
+/** L'accueil : la une (une: 1), puis 4 actus fortes (une: 2), complétées par les plus récentes hors règlement */
 export function miseEnAvant(all: News[]) {
   const recent = all[0] ? all[0].data.date.getTime() - 5 * 86_400_000 : 0;
   const r = all.filter((n) => n.data.date.getTime() >= recent);
   const vivant = r.filter((n) => rubriqueSlug(n) !== 'reglement' && newsImage(n));
   const une = r.find((n) => n.data.une === 1) ?? r.find((n) => n.data.une === 2) ?? vivant[0] ?? all[0];
-  const fortes = [...r.filter((n) => n.data.une), ...vivant, ...all].filter((n, i, t) => n !== une && t.indexOf(n) === i).slice(0, 3);
+  const fortes = [...r.filter((n) => n.data.une), ...vivant, ...all].filter((n, i, t) => n !== une && t.indexOf(n) === i).slice(0, 4);
   return { une, fortes };
 }
 

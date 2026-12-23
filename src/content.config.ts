@@ -29,7 +29,7 @@ const schema = z.object({
   /** Lieu : région (slug) et numéro de département (« 65 », « 2A ») */
   region: z.string().refine((r) => r in regions, 'région inconnue').optional(),
   dept: z.string().refine((r) => r in departements, 'département inconnu').optional(),
-  /** Mise en avant sur l'accueil : 1 = la une, 2 = les 3 actus fortes à côté */
+  /** Mise en avant sur l'accueil : 1 = la une, 2 = les 4 actus fortes à côté */
   une: z.union([z.literal(1), z.literal(2)]).optional(),
   brouillon: z.boolean().default(false),
 });

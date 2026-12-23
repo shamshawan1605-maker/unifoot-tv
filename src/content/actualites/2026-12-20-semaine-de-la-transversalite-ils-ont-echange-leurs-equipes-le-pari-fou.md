@@ -9,6 +9,7 @@ auteur: "Thibaut"
 themes: [vie-des-clubs]
 brouillon: false
 rubrique: clubs
+une: 2
 region: nouvelle-aquitaine
 dept: "16"
 ---

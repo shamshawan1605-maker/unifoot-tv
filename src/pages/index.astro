@@ -73,7 +73,7 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
 
   <RubNav />
 
-  <!-- L'actu à la une : 1 choisie + 3 fortes -->
+  <!-- L'actu à la une : 1 choisie + 4 fortes -->
   {une && (
     <section class="wrap tt" aria-label="L'actu à la une">
       <article class="tt__une">
@@ -292,7 +292,7 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
     .tt__une > img { aspect-ratio: 2 / 1; object-position: 50% 60%; }
     .tt__txt { padding: 1.4rem 1.75rem 1.6rem; align-content: start; }
     .tt__chapo { -webkit-line-clamp: 2; }
-    .tt__side { grid-template-rows: repeat(3, 1fr); }
+    .tt__side { grid-template-rows: repeat(4, 1fr); }
     .tt__side > :global(.nc) { grid-template-columns: 10rem 1fr; align-content: center; }
     .tt__side > :global(.nc:first-child) { border-top: 0; }
   }
