@@ -34,8 +34,8 @@ export function nomInvite(v: Pick<Video, 'id' | 'kind' | 'title' | 'description'
   return undefined;
 }
 
-/** Titre YouTube prêt pour le site : sans « #shorts » ni autre mot-dièse, et avec sa parenthèse fermée si elle a été oubliée */
+/** Titre YouTube prêt pour le site : sans « #shorts » ni autre mot-dièse (« KITF #23 », un numéro d'épisode, reste), et avec sa parenthèse fermée si elle a été oubliée */
 export function titrePropre(titre: string) {
-  const t = titre.replace(/(^|\s)#[\p{L}\p{N}_]+/gu, ' ').replace(/\s{2,}/g, ' ').trim() || titre;
+  const t = titre.replace(/(^|\s)#\p{L}[\p{L}\p{N}_]*/gu, ' ').replace(/\s{2,}/g, ' ').trim() || titre;
   return t.lastIndexOf('(') > t.lastIndexOf(')') ? `${t.replace(/[\s,;:]+$/, '')})` : t;
 }

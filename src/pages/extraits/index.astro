@@ -1,0 +1,103 @@
+---
+import Base from '~/layouts/Base.astro';
+import ShortCard from '~/components/ShortCard.astro';
+import ShortsDialog from '~/components/ShortsDialog.astro';
+import Icon from '~/components/Icon.astro';
+import { shorts, themeBySlug } from '~/lib/content';
+import { links } from '@config/site';
+const used = [...new Set(shorts.flatMap((s) => s.themes))].map((t) => themeBySlug.get(t)!).filter(Boolean);
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Extraits' }];
+// Les 1 400 extraits écrits dans la page la rendaient lourde (1,5 Mo) et figeaient les téléphones 2 secondes
+const PREMIERS = 48;
+---
+<Base title="Les meilleurs extraits en vidéo courte" description="Les meilleurs moments de Kick in the Foot et des émissions UNIFOOT TV en format court : débats, coups de gueule et témoignages du foot amateur." breadcrumbs={crumbs} noindex={shorts.length === 0}>
+  <header class="wrap page-head">
+    <h1>Les extraits</h1>
+    <p>Les moments forts des émissions, en moins de 3 minutes.</p>
+  </header>
+  <section class="wrap section" style="padding-top:0" aria-label="Extraits">
+    {shorts.length === 0 ? (
+      <p>Les extraits sont publiés chaque semaine sur nos réseaux. <a href={links.tiktok} rel="noopener" target="_blank">Voir sur TikTok</a></p>
+    ) : (
+      <>
+        {used.length > 1 && (
+          <div class="filters" role="group" aria-label="Filtrer par thème">
+            <button class="chip" type="button" aria-pressed="true" data-filter="">Tous</button>
+            {used.map((t) => <button class="chip" type="button" aria-pressed="false" data-filter={t.slug}>{t.name}</button>)}
+          </div>
+        )}
+        <p class="sr-only" aria-live="polite" id="filter-status"></p>
+        <ul class="grid-9x16 shorts-grid" data-total={shorts.length}>
+          {shorts.slice(0, PREMIERS).map((v) => <li><ShortCard video={v} /></li>)}
+        </ul>
+        {shorts.length > PREMIERS && <p class="more-wrap"><button class="btn btn--ink" type="button" id="more-shorts">Voir plus d'extraits</button></p>}
+        <p class="follow"><a class="btn btn--ghost" href={links.tiktok} rel="noopener" target="_blank"><Icon name="tiktok" size={18} />Suivre sur TikTok</a></p>
+      </>
+    )}
+  </section>
+  <ShortsDialog />
+</Base>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .shorts-grid { list-style: none; margin: 0; padding: 0; }
+  .follow { margin-top: 1.5rem; text-align: center; max-width: none; }
+  .more-wrap { margin-top: 2rem; text-align: center; max-width: none; }
+  /* Téléphone : les filtres sur une seule ligne qui défile */
+  @media (max-width: 47.99rem) {
+    .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gouttiere) * -1); padding-inline: var(--gouttiere); }
+    .filters::-webkit-scrollbar { display: none; }
+    .filters .chip { flex: none; }
+  }
+</style>
+<script>
+  // Les premiers extraits sont dans la page. « Voir plus », un filtre, un lien direct ou le lecteur chargent la liste complète.
+  type E = { i: string; t: string; h: string; d: string; f: string };
+  const PAS = 48;
+  const grille = document.querySelector<HTMLElement>('.shorts-grid');
+  const plus = document.getElementById('more-shorts') as HTMLButtonElement | null;
+  const boutons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const etat = document.getElementById('filter-status');
+  if (grille) {
+    const modele = grille.querySelector('li')!;
+    let tous: E[] = [], liste: E[] = [], affiches = grille.children.length, filtre = '';
+    let demande: Promise<void> | undefined;
+    const charger = () => (demande ??= fetch('/extraits/liste.json').then((r) => r.json()).then((l: E[]) => { tous = l; liste = l; }).catch(() => { demande = undefined; }));
+    const carte = (e: E) => {
+      const li = modele.cloneNode(true) as HTMLElement, a = li.querySelector<HTMLAnchorElement>('a')!, img = document.createElement('img');
+      a.href = `https://www.youtube.com/shorts/${e.i}`; a.dataset.short = e.i; a.dataset.title = e.t; a.dataset.themes = e.h;
+      const secours = e.f.startsWith('http') ? e.f : `https://i.ytimg.com/vi/${e.i}/${e.f}`;
+      const ancienne = li.querySelector('img');
+      if (ancienne) for (const x of [...ancienne.attributes]) if (x.name.startsWith('data-astro') || x.name === 'width' || x.name === 'height') img.setAttribute(x.name, x.value);
+      img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+      // La miniature verticale n'existe pas toujours : YouTube renvoie alors une image grise de 120 px
+      img.onload = () => { if (img.naturalWidth <= 120 && img.src !== secours) img.src = secours; };
+      img.onerror = () => { if (img.src !== secours) img.src = secours; else img.remove(); };
+      img.src = `https://i.ytimg.com/vi/${e.i}/oar2.jpg`;
+      if (ancienne) ancienne.replaceWith(img); else li.querySelector('.thumb')!.prepend(img);
+      const titre = li.querySelector('.short__title')!; titre.firstChild!.textContent = e.t;
+      const duree = li.querySelector('.thumb__time'); if (duree) duree.lastChild!.textContent = e.d;
+      return li;
+    };
+    const bouton = () => { if (!plus) return; const n = liste.length - affiches; plus.parentElement!.hidden = tous.length > 0 && n <= 0; if (tous.length) plus.textContent = `Voir plus d'extraits (${n} restants)`; };
+    const suite = () => { const l = liste.slice(affiches, affiches + PAS); grille.append(...l.map(carte)); affiches += l.length; bouton(); };
+    plus?.addEventListener('click', async () => { plus.disabled = true; await charger(); suite(); plus.disabled = false; });
+    boutons.forEach((b) => b.addEventListener('click', async () => {
+      filtre = b.dataset.filter!;
+      boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      await charger();
+      if (!tous.length || filtre !== b.dataset.filter) return;
+      liste = filtre ? tous.filter((e) => e.h.split(' ').includes(filtre)) : tous;
+      affiches = 0; grille.replaceChildren(); grille.dataset.total = String(liste.length); suite();
+      if (etat) etat.textContent = `${liste.length} extrait${liste.length > 1 ? 's' : ''}`;
+    }));
+    // Le lecteur approche du dernier extrait affiché : on prépare les suivants
+    document.addEventListener('extraits:suite', () => { if (tous.length) suite(); else charger().then(suite); });
+    // Lien direct vers un extrait (partage, recherche) : /extraits/?v=ID ouvre le lecteur
+    const vid = new URLSearchParams(location.search).get('v');
+    if (vid) addEventListener('load', async () => {
+      const lien = () => grille.querySelector<HTMLAnchorElement>(`a[data-short="${CSS.escape(vid)}"]`);
+      if (!lien()) { await charger(); const e = tous.find((x) => x.i === vid); if (e) grille.prepend(carte(e)); }
+      lien()?.click();
+    });
+  }
+</script>

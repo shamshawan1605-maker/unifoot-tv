@@ -36,11 +36,13 @@ const long = (news.body?.match(/^## /gm) ?? []).length >= 3;
 const proches = procheDe(news, all, 6);
 const inlineNews = long ? proches.slice(0, 2) : [];
 const suite = long ? proches.slice(2, 6) : proches.slice(0, 4);
-// Extraits de l'émission sur le même sujet : les plus commentés d'abord
+// Extraits de l'émission sur le même sujet, sortis dans les 60 jours avant l'article, les plus commentés d'abord.
+// Par paliers (3, 15, 63 commentaires) : la page ne change pas à chaque nouveau commentaire ni à chaque nouvel extrait
+const jour = 86_400_000;
+const palier = (n = 0) => Math.floor(Math.log2(n + 1) / 2);
 const extraits = shorts
-  .filter((v) => v.id !== d.video && v.themes.some((t) => rub.themes.includes(t)))
-  .slice(0, 60)
-  .sort((a, b) => (b.commentCount ?? 0) - (a.commentCount ?? 0))
+  .filter((v) => { const age = (d.date.getTime() - new Date(v.publishedAt).getTime()) / jour; return age > -1 && age < 60 && v.id !== d.video && v.themes.some((t) => rub.themes.includes(t)); })
+  .sort((a, b) => palier(b.commentCount) - palier(a.commentCount) || b.publishedAt.localeCompare(a.publishedAt))
   .slice(0, 8);
 const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/actualites/' }, { name: rub.nom, href: rubriqueHref(rub.slug) }, { name: d.titre }];
 const ld = {

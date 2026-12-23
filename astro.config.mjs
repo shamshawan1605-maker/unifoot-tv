@@ -12,6 +12,8 @@ export default defineConfig({
   compressHTML: true,
   markdown: { rehypePlugins: [typoArticles] },
   vite: {
+    // Polices jamais écrites dans la page (« data: ») : la règle de sécurité du serveur les refuse
+    build: { assetsInlineLimit: (f) => (/\.woff2?$/.test(f) ? false : undefined) },
     resolve: {
       alias: {
         '~': fileURLToPath(new URL('./src', import.meta.url)),

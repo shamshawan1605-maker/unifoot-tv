@@ -4,10 +4,6 @@
 import Icon from './Icon.astro';
 import Share from './Share.astro';
 import { abs } from '~/lib/seo';
-import { shorts } from '~/lib/content';
-// Commentaires récupérés par la synchronisation (extraits récents uniquement)
-const commentsById: Record<string, { n: number; c: NonNullable<(typeof shorts)[number]['comments']> }> = {};
-for (const v of shorts) if (v.comments?.length) commentsById[v.id] = { n: v.commentCount ?? v.comments.length, c: v.comments };
 ---
 <dialog class="sd" aria-labelledby="sd-title">
   <div class="sd__box">
@@ -37,11 +33,11 @@ for (const v of shorts) if (v.comments?.length) commentsById[v.id] = { n: v.comm
     </div>
   </div>
 </dialog>
-<script type="application/json" id="sd-comments" set:html={JSON.stringify(commentsById).replace(/</g, '\\u003c')} />
 <style>
   .sd__share { margin-top: 1rem; }
   .sd__share :global(.share__b[data-k="li"]) { display: none; }
-  .sd__share :global(.share) { flex-wrap: nowrap; }
+  .sd__share :global(.share) { gap: 0.35rem; }
+  .sd__share :global(.share__native:not([hidden]) ~ .share__copy) { display: none; } /* tablette : tout tient sur une ligne */
   .sd { padding: 0; border: 0; background: transparent; color: var(--texte); max-width: none; max-height: none; }
   .sd { overscroll-behavior: contain; max-height: 100dvh; overflow-y: auto; scrollbar-width: none; }
   .sd::-webkit-scrollbar { display: none; }
@@ -52,7 +48,7 @@ for (const v of shorts) if (v.comments?.length) commentsById[v.id] = { n: v.comm
   .sd__title { font: 700 1.0625rem/1.3 var(--f-texte); flex: 1; color: #fff; }
   .sd__close { background: var(--surface); color: var(--texte); border: 0; border-radius: 50%; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; cursor: pointer; flex: none; }
   .sd__body { display: grid; gap: 1rem; }
-  @media (min-width: 52rem) { .sd__body { grid-template-columns: 26rem 1fr; align-items: start; } }
+  @media (min-width: 52rem) { .sd__body { grid-template-columns: 26rem minmax(0, 1fr); align-items: start; } }
   /* Vidéo + flèches verticales sur le côté, comme TikTok */
   .sd__stage { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: center; }
   .sd__frame { position: relative; aspect-ratio: 9 / 16; width: min(100%, calc((100dvh - 9rem) * 9 / 16)); justify-self: center; background: #000; border-radius: var(--r-m); overflow: hidden; }
@@ -119,7 +115,8 @@ for (const v of shorts) if (v.comments?.length) commentsById[v.id] = { n: v.comm
     const comBtn = dlg.querySelector<HTMLAnchorElement>('.sd__com-btn')!;
     type C = { author: string; avatar?: string; text: string; likes: number; date: string };
     let data: Record<string, { n: number; c: C[] }> = {};
-    try { data = JSON.parse(document.getElementById('sd-comments')?.textContent || '{}'); } catch {}
+    let charge: Promise<void> | undefined, pret = false;
+    const charger = () => (charge ??= fetch('/extraits/commentaires.json').then((r) => r.json()).then((d) => { data = d; }).catch(() => {}).finally(() => { pret = true; }));
     const ago = (iso: string) => {
       const d = (Date.now() - new Date(iso).getTime()) / 86400e3;
       if (d < 1) return "aujourd'hui";
@@ -131,7 +128,7 @@ for (const v of shorts) if (v.comments?.length) commentsById[v.id] = { n: v.comm
       const entry = data[id];
       list.replaceChildren();
       count.textContent = entry ? String(entry.n) : '';
-      empty.hidden = !!entry?.c.length;
+      empty.hidden = !!entry?.c.length || !pret;
       (entry?.c || []).forEach((c, i) => {
         const li = document.createElement('li');
         li.style.setProperty('--i', String(i));
@@ -172,7 +169,15 @@ for (const v of shorts) if (v.comments?.length) commentsById[v.id] = { n: v.comm
       });
       index = Math.max(0, items.findIndex((x) => x.dataset.short === from.dataset.short));
     };
+    // Page Extraits : la suite de la liste se charge avant d'arriver au bout
+    const suite = () => {
+      if (index < items.length - 4) return;
+      document.dispatchEvent(new CustomEvent('extraits:suite'));
+      const a = items[index];
+      if (a?.isConnected) collect(a);
+    };
     const go = (step: number) => {
+      suite();
       const n = index + step;
       if (n < 0 || n >= items.length) return;
       index = n;
@@ -227,6 +232,7 @@ for (const v of shorts) if (v.comments?.length) commentsById[v.id] = { n: v.comm
       dlg!.querySelector('.share')?.dispatchEvent(new CustomEvent('share:update', { detail: { url: `${location.origin}/extraits/?v=${a.dataset.short}`, title: a.dataset.title || 'UNIFOOT TV' } }));
       comBtn.href = `https://www.youtube.com/watch?v=${id}`;
       renderComments(id);
+      if (!pret) charger().then(() => { if (yt.href === a.href) renderComments(id); });
       frame.querySelector('iframe')?.remove();
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`;
@@ -237,7 +243,8 @@ for (const v of shorts) if (v.comments?.length) commentsById[v.id] = { n: v.comm
       frame.append(f);
       prevBtn.disabled = index <= 0;
       nextBtn.disabled = index >= items.length - 1;
-      pos.textContent = items.length > 1 ? `${index + 1} / ${items.length}` : '';
+      const total = Number(a.closest<HTMLElement>('[data-total]')?.dataset.total) || items.length;
+      pos.textContent = total > 1 ? `${index + 1} / ${total}` : '';
     }
 
     document.addEventListener('click', (e) => {

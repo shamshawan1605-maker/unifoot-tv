@@ -502,7 +502,7 @@ const profils = ['Éducateur', 'Entraîneur', 'Joueur', 'Ancien pro', 'Dirigeant
       next.hidden = isChoice || isEnd || isMerci;
       enterHint.hidden = next.hidden || !!s.querySelector('textarea');
       const total = path.length - 1;
-      const pct = isMerci ? 100 : Math.round((cur / total) * 100);
+      const pct = isMerci ? 100 : total ? Math.round((cur / total) * 100) : 0;
       bar.style.width = `${pct}%`;
       barWrap.setAttribute('aria-valuenow', String(pct));
       count.textContent = isChoice || isMerci ? '' : `${cur} / ${total}`;
