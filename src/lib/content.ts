@@ -7,6 +7,7 @@ import { allShows, type ShowConfig } from '@config/shows';
 import { themes, type ThemeConfig } from '@config/themes';
 import prodStore from '../../data/content.json';
 import { nomInvite, titrePropre } from './invite';
+import { espaces } from './typo.mjs';
 
 /** DEMO_CONTENT=1 : construit l'aperçu avec data/demo/content.json (données fictives signalées) */
 export const isDemo = import.meta.env.DEMO_CONTENT === '1' || process.env.DEMO_CONTENT === '1';
@@ -201,8 +202,4 @@ export function descriptionHtml(v: Video): string {
 }
 
 /** Typographie française : espace insécable avant ? ! : ; et à l'intérieur des guillemets */
-export function fr(text: string): string {
-  return text
-    .replace(/\s+([?!:;»])/g, '\u00a0$1')
-    .replace(/«\s+/g, '«\u00a0');
-}
+export const fr = (text: string): string => espaces(text);

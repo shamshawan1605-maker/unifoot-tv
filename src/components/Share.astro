@@ -29,6 +29,7 @@ const wa = `https://wa.me/?text=${t}%20${u}`;
   .share__wa:hover { background: #25d366; border-color: #25d366; color: #fff; }
   .share__native { background: var(--menthe); border-color: var(--menthe); color: var(--marine); }
   .share__b:focus-visible { box-shadow: var(--focus); }
+  .share__ok:empty { display: none; }
   .share__ok:not(:empty) { position: absolute; bottom: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 0.3rem 0.55rem; border-radius: 6px; background: var(--marine); color: #fff; font: 700 0.75rem/1 var(--f-info); }
   /* Téléphone : « Partager » du téléphone + WhatsApp en premier, le reste plus compact */
   @media (max-width: 30rem) { .share { gap: 0.35rem; } .share__b { width: 2.4rem; height: 2.4rem; } .share__b[data-k="li"] { display: none; } }

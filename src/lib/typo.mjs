@@ -1,5 +1,5 @@
 // Typographie des articles (texte Markdown) : pas de « ? » ni de « 1 » d'un score tout seul au début d'une ligne.
-//   espace insécable avant ? ! : ; » et après «, entre un nombre et % ou €
+//   espace insécable avant ? ! : ; » et après «, dans les grands nombres (« 450 000 »), entre un nombre et son unité, entre le jour et le mois
 //   scores (« 2-1 », « 3 – 0 ») et saisons (« 2026-2027 ») jamais coupés en deux
 const NB = '\u00a0';
 /** Légende sous une photo, à partir du crédit écrit par l'auteur : jamais « Photo : Photo Pexels » ni « Photo : Illustration… » */
@@ -11,10 +11,14 @@ export function legendePhoto(credit) {
   const nom = c.replace(/^(photos?|cr[ée]dits?( photos?)?|©)\s*[:\-]?\s*/i, '').replace(/^(facebook|instagram)\s*:\s*/i, (_, r) => `${r.charAt(0).toUpperCase()}${r.slice(1).toLowerCase()} `);
   return `Photo${NB}: ${nom || c}`;
 }
-const espaces = (s) => s
-  .replace(/[ \u00a0]+([?!:;»])/g, `${NB}$1`)
-  .replace(/«[ \u00a0]+/g, `«${NB}`)
-  .replace(/(\d)[ ]+([%€])/g, `$1${NB}$2`);
+const MOIS = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
+/** Sert aussi aux titres et aux chapôs (fonction fr de content.ts) */
+export const espaces = (s) => String(s)
+  .replace(/\s+([?!:;»])/g, `${NB}$1`)
+  .replace(/«\s+/g, `«${NB}`)
+  .replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NB}`)
+  .replace(/(\d) +(?=(?:%|€|euros?|km|ans?|min)(?![\p{L}]))/gu, `$1${NB}`)
+  .replace(new RegExp(`(\\d|1er) (?=(?:${MOIS})(?!\\p{L}))`, 'gu'), `$1${NB}`);
 const SCORE = /\d{1,4} ?[-–] ?\d{1,4}(?!\d)/g;
 function decouper(valeur) {
   const t = espaces(valeur), r = [];
