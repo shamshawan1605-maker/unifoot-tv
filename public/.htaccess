@@ -261,6 +261,10 @@ RedirectMatch 301 "^/emissions/hors-serie/le-meilleur-entre-haaland-et-mbappe-la
 RedirectMatch 301 "^/emissions/hors-serie/accs-futsal-retour-sur-barca-accs-2-1-abdessamad-mohammed-joueur-et-capitaine/?$" "/emissions/kick-in-the-foot/accs-futsal-retour-sur-barca-accs-2-1-abdessamad-mohammed-joueur-et-capitaine/"
 RedirectMatch 301 "^/emissions/hors-serie/james-nutrition-devenir-un-bon-footballeur-grace-a-une-bonne-nutrition/?$" "/emissions/entre-2/james-nutrition-devenir-un-bon-footballeur-grace-a-une-bonne-nutrition/"
 RedirectMatch 301 "^/emissions/hors-serie/anthony-lopes-repond-aux-questions-des-internautes/?$" "/emissions/entre-2/anthony-lopes-repond-aux-questions-des-internautes/"
+# Dossiers qui n'ont pas de page à eux (adresse raccourcie à la main) : on remonte d'un cran au lieu d'afficher « Forbidden »
+RedirectMatch 301 "^/auteurs/?$" "/contributeurs/"
+RedirectMatch 301 "^/actualites/(?:rubrique|region)/?$" "/actualites/"
+RedirectMatch 301 "^/(actualites|themes/[^/]+|emissions/[^/]+|actualites/(?:rubrique|region)/[^/]+)/page/?$" "/$1/"
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

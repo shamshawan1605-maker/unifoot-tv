@@ -145,7 +145,7 @@ const titleTag = video.title.length > 58 ? video.title : `${video.title} (${show
   .ep__suite { margin-top: 0.75rem; }
   .ep__pl { padding-block: 2.5rem; }
   .ep__player { padding-top: 1.25rem; max-width: 64rem; }
-  @media (max-width: 47.99rem) { .ep__player { padding-inline: 0; } .ep__player :global(.yt) { border-radius: 0; } }
+  @media (max-width: 47.99rem) { .ep__player { padding-inline: 0; } .ep__player :global(.yt) { border-radius: 0; } .ep__player :global(.yt__note) { padding-inline: var(--gouttiere); } }
   .ep__grid { display: grid; gap: 2.5rem; padding-block: 1.5rem 3rem; max-width: 64rem; }
   @media (min-width: 64rem) { .ep__grid { grid-template-columns: minmax(0, 1fr) 18rem; max-width: var(--max); } .ep__player { max-width: var(--max); } }
   .ep .meta a { color: var(--accent); text-decoration: none; }
