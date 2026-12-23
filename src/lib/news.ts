@@ -55,6 +55,13 @@ export function newsMini(n: News): string | undefined {
   return n.data.image?.startsWith('/actualites/') ? n.data.image.replace(/^\/actualites\/(.+)\.(webp|png|jpe?g)$/i, '/actualites/mini/$1.webp') : newsImage(n);
 }
 
+/** Grande photo : 640, 1080 ou 1600 px selon l'écran. Avec « 88vw », un téléphone très fin prend la 1080 (2 fois plus légère que l'originale) */
+export function newsSrcset(n: News): string | undefined {
+  if (!n.data.image?.startsWith('/actualites/')) return undefined;
+  const moyen = n.data.image.replace(/^\/actualites\/(.+)\.(webp|png|jpe?g)$/i, '/actualites/moyen/$1.webp');
+  return `${newsMini(n)} 640w, ${moyen} 1080w, ${n.data.image} 1600w`;
+}
+
 /** L'accueil : la une (une: 1), puis 4 actus fortes (une: 2), complétées par les plus récentes hors règlement */
 export function miseEnAvant(all: News[]) {
   const recent = all[0] ? all[0].data.date.getTime() - 5 * 86_400_000 : 0;

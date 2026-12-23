@@ -21,7 +21,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/a
   <header class="wrap page-head"><h1>{c.nom}</h1><p>{intro}</p></header>
   <RubNav actif={c.slug} />
   <section class="wrap section" style="padding-top:2rem" aria-label="Actualités">
-    {p.page === 1 ? <><div class="lead"><NewsCard news={lead} lead headingLevel="h2" /></div>{rest.length > 0 && <NewsGrid items={rest} page={1} pages={p.pages} base={base} />}</> : <NewsGrid items={p.items} page={p.page} pages={p.pages} base={base} />}
+    {p.page === 1 ? <><div class="lead"><NewsCard news={lead} lead headingLevel="h2" sansRubrique /></div>{rest.length > 0 && <NewsGrid items={rest} page={1} pages={p.pages} base={base} sansRubrique />}</> : <NewsGrid items={p.items} page={p.page} pages={p.pages} base={base} sansRubrique />}
   </section>
   <RegionsNav />
 </Base>

@@ -3,9 +3,9 @@
 import Icon from './Icon.astro';
 const tabs = [
   { href: '/', label: 'Accueil', icon: 'home' },
+  { href: '/actualites/', label: 'Actus', icon: 'news' },
   { href: '/emissions/kick-in-the-foot/', label: 'Émissions', icon: 'tv' },
   { href: '/extraits/', label: 'Extraits', icon: 'shorts' },
-  { href: '/actualites/', label: 'Actus', icon: 'news' },
   { href: '/participer/', label: 'Participer', icon: 'mic' },
 ];
 const path = Astro.url.pathname;
@@ -31,7 +31,7 @@ const active = (h: string) => (h === '/' ? path === '/' : h.startsWith('/emissio
     .tabs a[aria-current] .tabs__ic { background: rgb(34 195 211 / 0.18); color: var(--menthe); }
     .tabs__mic .tabs__ic { background: var(--menthe); color: var(--marine); }
     .tabs__mic[aria-current] .tabs__ic { background: var(--menthe); color: var(--marine); box-shadow: 0 0 0 3px rgb(34 195 211 / 0.3); }
-    .tabs a:active .tabs__ic { transform: scale(0.92); }
+    .tabs a:active .tabs__ic { opacity: 0.7; }
     :global(body) { padding-bottom: calc(4.1rem + env(safe-area-inset-bottom)); }
     :global(.consent) { bottom: calc(5rem + env(safe-area-inset-bottom)) !important; }
   }

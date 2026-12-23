@@ -1,9 +1,19 @@
 ---
 import type { News } from '~/lib/news';
-import { newsPath, newsImage, newsMini, rubriqueOf, lieuCourt, titreCourt } from '~/lib/news';
+import { newsPath, newsImage, newsMini, newsSrcset, rubriqueOf, lieuCourt, titreCourt } from '~/lib/news';
 import { formatShortDate, fr } from '~/lib/content';
-interface Props { news: News; lead?: boolean; headingLevel?: 'h2' | 'h3' }
-const { news, lead = false, headingLevel = 'h3' } = Astro.props;
+interface Props {
+  news: News;
+  /** Grande carte en tête de liste : photo chargée en priorité, chapô affiché */
+  lead?: boolean;
+  headingLevel?: 'h2' | 'h3';
+  /** Sur une page de rubrique, la rubrique est déjà dans le titre de la page */
+  sansRubrique?: boolean;
+  sansDate?: boolean;
+  /** Nom de l'événement Google Analytics envoyé au clic */
+  suivi?: string;
+}
+const { news, lead = false, headingLevel = 'h3', sansRubrique = false, sansDate = false, suivi } = Astro.props;
 const d = news.data;
 const H = headingLevel;
 const img = lead ? newsImage(news) : newsMini(news);
@@ -12,36 +22,35 @@ const lieu = lieuCourt(news);
 ---
 <article class:list={['nc', { 'nc--lead': lead, 'nc--noimg': !img }]}>
   {img
-    ? <div class="nc__img"><img src={img} alt="" width="640" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+    ? <div class="nc__img"><img src={img} srcset={lead ? newsSrcset(news) : undefined} sizes={lead ? '(min-width: 56rem) 44rem, 88vw' : undefined} alt="" width="640" height="360" loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : undefined} decoding="async" referrerpolicy="no-referrer" /></div>
     : <div class="nc__img nc__img--txt" aria-hidden="true"><span>{rub.nom}</span></div>}
   <div class="nc__body">
-    <p class="meta">
-      <span class="nc__rub">{rub.nom}</span>
-      {lieu && <span>{lieu}</span>}
-      <time datetime={d.date.toISOString()}>{formatShortDate(d.date.toISOString())}</time>
+    <p class="meta meta--l">
+      {!(sansRubrique && lieu) && <span class="nc__rub">{rub.nom}</span>}
+      {lieu && <span class:list={{ nc__rub: sansRubrique }}>{lieu}</span>}
+      {!sansDate && <time datetime={d.date.toISOString()}>{formatShortDate(d.date.toISOString())}</time>}
     </p>
-    <H class="nc__title"><a href={newsPath(news)}>{fr(titreCourt(news))}</a></H>
+    <H class="nc__title"><a href={newsPath(news)} data-track={suivi}>{fr(titreCourt(news))}</a></H>
     {lead && <p class="nc__chapo">{fr(d.chapo)}</p>}
   </div>
 </article>
 <style>
   .nc { position: relative; display: grid; gap: 0.7rem; align-content: start; }
   .nc__img { aspect-ratio: 16 / 9; border-radius: var(--r-s); overflow: hidden; background: var(--surface); }
-  .nc__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .nc__img img { width: 100%; height: 100%; object-fit: cover; }
   .nc__img--txt { display: grid; align-items: end; padding: 0.9rem; background: var(--marine); }
   .nc__img--txt span { font: 800 1.25rem/1.1 var(--f-titre); color: var(--menthe); }
-  .nc .meta { margin: 0; }
-  .nc time { white-space: nowrap; }
+  .nc .meta { margin-block: 0; }
   .nc__rub { color: var(--accent); font-weight: 800; }
   .nc__title { font: 700 1rem/1.35 var(--f-texte); }
   .nc__title a { text-decoration: none; }
   .nc__title a::after { content: ''; position: absolute; inset: 0; }
   .nc:hover .nc__title { color: var(--accent); }
-  .nc:hover img { transform: scale(1.04); }
   .nc:has(:focus-visible) .nc__img { box-shadow: var(--focus); }
   .nc :focus-visible { box-shadow: none; }
-  .nc__body { display: grid; gap: 0.4rem; align-content: start; }
+  .nc__body { display: grid; gap: 0.4rem; align-content: start; min-width: 0; }
   .nc__chapo { color: var(--texte-2); margin: 0.2rem 0 0; }
   .nc--lead .nc__title { font: 800 var(--t-hero)/1.15 var(--f-titre); letter-spacing: -0.02em; }
+  @media (max-width: 55.99rem) { .nc__chapo { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } }
   @media (min-width: 56rem) { .nc--lead { grid-template-columns: 1.25fr 1fr; gap: 1.75rem; align-items: center; } }
 </style>

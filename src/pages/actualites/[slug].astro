@@ -8,7 +8,7 @@ import Icon from '~/components/Icon.astro';
 import Share from '~/components/Share.astro';
 import Newsletter from '~/components/Newsletter.astro';
 import { render } from 'astro:content';
-import { getNews, newsPath, newsMini, procheDe, rubriqueOf, rubriqueHref, lieuOf, regionHref, titreCourt } from '~/lib/news';
+import { getNews, newsPath, newsMini, newsSrcset, procheDe, rubriqueOf, rubriqueHref, lieuOf, regionHref, titreCourt } from '~/lib/news';
 import PlusLus from '~/components/PlusLus.astro';
 import { videos, shorts, formatDate, fr, clip } from '~/lib/content';
 import { abs } from '~/lib/seo';
@@ -29,10 +29,12 @@ const { Content } = await render(news);
 const rub = rubriqueOf(news);
 const lieu = lieuOf(news);
 const linkedVideo = d.video ? videos.find((v) => v.id === d.video) : undefined;
-// Actus proches : 2 au milieu de l'article (« À lire aussi »), les 4 suivantes juste après le texte
+// « À lire aussi » au milieu du texte seulement si l'article est assez long (3 intertitres ou plus) :
+// la pub se place avant le 2e intertitre, ce bloc avant le 3e, jamais l'un sur l'autre
+const long = (news.body?.match(/^## /gm) ?? []).length >= 3;
 const proches = procheDe(news, all, 6);
-const inlineNews = proches.slice(0, 2);
-const bottomNews = proches.slice(2, 6);
+const inlineNews = long ? proches.slice(0, 2) : [];
+const suite = long ? proches.slice(2, 6) : proches.slice(0, 4);
 // Extraits de l'émission sur le même sujet : les plus commentés d'abord
 const extraits = shorts
   .filter((v) => v.id !== d.video && v.themes.some((t) => rub.themes.includes(t)))
@@ -55,69 +57,84 @@ const ld = {
   ...(lieu.nom ? { contentLocation: { '@type': 'Place', name: lieu.nom } } : {}),
 };
 ---
-<Base title={d.titre} description={clip(d.chapo)} path={newsPath(news)} image={d.image?.startsWith('/actualites/') ? d.image.replace(/^\/actualites\/(.+)\.(webp|png|jpe?g)$/i, '/actualites/og/$1.jpg') : d.image} imageAlt={d.imageAlt} ogType="article" breadcrumbs={crumbs} jsonLd={[ld]}>
-  <article class="wrap art">
-    <header class="art__head">
-      <p class="meta">
-        <a class="art__rub" href={rubriqueHref(rub.slug)}>{rub.nom}</a>
-        {lieu.region && <a href={regionHref(lieu.region)}>{lieu.nom}</a>}
-        <time datetime={d.date.toISOString()}>{formatDate(d.date.toISOString())}</time>
-      </p>
-      <h1>{fr(d.titre)}</h1>
-      <p class="art__chapo">{fr(d.chapo)}</p>
-      <p class="art__auteur"><img class="art__mini" data-auteur-photo src={estFondateur ? '/equipe/shamsh.webp' : '/brand/logo-480.png'} alt="" width="32" height="32" />Par <a href={`/auteurs/${slugNom(d.auteur)}/`}><strong>{d.auteur}</strong></a>, UNIFOOT TV</p>
-    </header>
-    {d.image && (
-      <figure class="art__fig">
-        <img src={d.image} alt={d.imageAlt || ''} width="1200" height="675" fetchpriority="high" />
-        {d.credit && <figcaption>Photo : {d.credit}</figcaption>}
-      </figure>
-    )}
-    <div class="art__share"><Share url={abs(newsPath(news))} title={d.titre} /></div>
-    <div class="prose art__text"><Content /></div>
-    {inlineNews.length > 0 && (
-      <aside class="lire" id="lire-aussi" data-nosnippet aria-label="À lire aussi">
-        <p class="lire__t">À lire aussi</p>
-        <ul>{inlineNews.map((n) => <li><a href={newsPath(n)} data-track="clic_lire_aussi">{newsMini(n) && <img src={newsMini(n)} alt="" width="112" height="63" loading="lazy" decoding="async" />}<span>{fr(titreCourt(n))}</span></a></li>)}</ul>
-      </aside>
-    )}
-    <AdSlot mid />
-    {d.source && (
-      <p class="art__source">Source : {d.source.url ? <a href={d.source.url} rel="noopener nofollow" target="_blank">{d.source.nom}</a> : d.source.nom}</p>
-    )}
-    <SponsorSlot sponsor={placements.contenus} variant="inline" seed={news.id.length} />
-    {linkedVideo && (
-      <aside class="art__video" data-nosnippet aria-labelledby="av">
-        <h2 id="av" class="art__h2">On en parle dans l'émission</h2>
-        <div class="art__videobox">{linkedVideo.kind === 'short' ? <div class="art__short"><ShortCard video={linkedVideo} /></div> : <EpisodeCard video={linkedVideo} />}</div>
-      </aside>
-    )}
-    <ul class="chips art__themes">
-      <li><a class="chip" href={rubriqueHref(rub.slug)}>{rub.nom}</a></li>
-      {lieu.region && <li><a class="chip" href={regionHref(lieu.region)}>{lieu.regionNom}</a></li>}
-    </ul>
-    <aside class="art__bio" data-auteur-slug={slugNom(d.auteur)} data-fondateur={estFondateur ? '1' : ''} aria-label="À propos de l'auteur">
-      <img class="art__bio-photo" data-auteur-photo src={estFondateur ? '/equipe/shamsh.webp' : '/brand/logo-480.png'} alt={d.auteur} width="96" height="96" loading="lazy" />
-      <div>
-        <p class="art__bio-k">À propos de l'auteur</p>
-        <p class="art__bio-nom"><a href={`/auteurs/${slugNom(d.auteur)}/`}>{d.auteur}</a><span class="art__bio-region"></span></p>
-        <p class="art__bio-txt">{estFondateur ? "Fondateur d'UNIFOOT TV et présentateur de Kick in the Foot. Responsable de l'école de foot de l'Académie Club Asnières, il participe aussi au développement du club. Il donne la parole à celles et ceux qui font vivre le foot amateur." : ''}</p>
-        <p class="art__bio-liens"><a href={`/auteurs/${slugNom(d.auteur)}/`}>Tous ses articles →</a></p>
-      </div>
-    </aside>
-    <p class="art__cta"><Icon name="mic" size={18} /><span>Tu as vécu une situation similaire&nbsp;? <a href="/participer/?type=temoignage">Raconte-la-nous</a>.</span></p>
-    <p class="art__cta"><Icon name="mic" size={18} /><span>Tu suis le foot amateur de ta région&nbsp;? <a href="/contributeurs/">Écris pour UNIFOOT TV</a>, tes articles signés de ton nom.</span></p>
-  </article>
+<Base title={d.titre} description={clip(d.chapo)} path={newsPath(news)} image={d.image?.startsWith('/actualites/') ? d.image.replace(/^\/actualites\/(.+)\.(webp|png|jpe?g)$/i, '/actualites/og/$1.jpg') : d.image} imageAlt={d.imageAlt} ogType="article" breadcrumbs={crumbs} jsonLd={[ld]} filOrdi>
+  <div class="wrap pg">
+    <div class="pg__main">
+      <article class="art">
+        {/* Titre puis photo : le lecteur qui arrive de Facebook retrouve tout de suite ce sur quoi il a cliqué */}
+        <header>
+          <p class="meta meta--l art__meta">
+            <span><a class="art__rub" href={rubriqueHref(rub.slug)}>{rub.nom}</a></span>
+            {lieu.region && <span><a href={regionHref(lieu.region)}>{lieu.nom}</a></span>}
+          </p>
+          <h1>{fr(d.titre)}</h1>
+        </header>
+        {d.image && (
+          <figure class="art__fig">
+            <img src={d.image} srcset={newsSrcset(news)} sizes="(min-width: 64rem) 46rem, 88vw" alt={d.imageAlt || ''} width="1200" height="675" fetchpriority="high" />
+            {d.credit && <figcaption>Photo : {d.credit}</figcaption>}
+          </figure>
+        )}
+        <div class="art__sig">
+          <p class="art__auteur">
+            <img class="art__mini" data-auteur-photo src={estFondateur ? '/equipe/shamsh.webp' : '/brand/logo-480.png'} alt="" width="40" height="40" />
+            <span>
+              <span class="art__par">Par <a href={`/auteurs/${slugNom(d.auteur)}/`}><strong>{d.auteur}</strong></a></span>
+              <time datetime={d.date.toISOString()}>{formatDate(d.date.toISOString())}</time>
+            </span>
+          </p>
+          <Share url={abs(newsPath(news))} title={d.titre} variant="court" />
+        </div>
+        <p class="art__chapo">{fr(d.chapo)}</p>
+        <div class="prose art__text"><Content /></div>
+        {inlineNews.length > 0 && (
+          <aside class="lire" id="lire-aussi" data-suite data-nosnippet aria-label="À lire aussi">
+            <p class="lire__t">À lire aussi</p>
+            <ul>{inlineNews.map((n) => <li><a href={newsPath(n)} data-track="clic_lire_aussi">{newsMini(n) && <img src={newsMini(n)} alt="" width="112" height="63" loading="lazy" decoding="async" />}<span>{fr(titreCourt(n))}</span></a></li>)}</ul>
+          </aside>
+        )}
+        <AdSlot mid />
+        {d.source && (
+          <p class="art__source">Source : {d.source.url ? <a href={d.source.url} rel="noopener nofollow" target="_blank">{d.source.nom}</a> : d.source.nom}</p>
+        )}
+        {linkedVideo && (
+          <aside class="art__video" data-nosnippet aria-labelledby="av">
+            <h2 id="av" class="art__h2">On en parle dans l'émission</h2>
+            <div class="art__videobox">{linkedVideo.kind === 'short' ? <div class="art__short"><ShortCard video={linkedVideo} /></div> : <EpisodeCard video={linkedVideo} />}</div>
+          </aside>
+        )}
+        <Share url={abs(newsPath(news))} title={d.titre} variant="grand" />
+      </article>
 
-  {bottomNews.length > 0 && (
-    <section class="section alt" aria-labelledby="ra" data-nosnippet>
-      <div class="wrap">
-        <div class="section-head"><h2 id="ra">Continue ta lecture</h2><a class="more" href={rubriqueHref(rub.slug)}>{rub.nom}</a></div>
-        <div class="grid3 rel-news">{bottomNews.map((n) => <NewsCard news={n} />)}</div>
-      </div>
-    </section>
-  )}
-  <div class="wrap art__pl"><PlusLus max={6} exclure={news.id} large /></div>
+      {/* L'article suivant juste après le texte : c'est le moment où on décide de rester ou de partir */}
+      {suite.length > 0 && (
+        <section class="suite" aria-labelledby="ra" data-suite data-nosnippet>
+          <div class="section-head"><h2 id="ra">Continue ta lecture</h2></div>
+          <div class="suite__g">{suite.map((n) => <NewsCard news={n} suivi="clic_suite" />)}</div>
+          <p class="suite__plus"><span>Toute l'actu :</span>
+            <a class="chip" href={rubriqueHref(rub.slug)}>{rub.nom}</a>
+            {lieu.region && <a class="chip" href={regionHref(lieu.region)}>{lieu.regionNom}</a>}
+          </p>
+        </section>
+      )}
+      <SponsorSlot sponsor={placements.contenus} variant="inline" seed={news.id.length} />
+      <aside class="art__bio" data-auteur-slug={slugNom(d.auteur)} data-fondateur={estFondateur ? '1' : ''} aria-label="À propos de l'auteur">
+        <img class="art__bio-photo" data-auteur-photo src={estFondateur ? '/equipe/shamsh.webp' : '/brand/logo-480.png'} alt={d.auteur} width="96" height="96" loading="lazy" />
+        <div>
+          <p class="art__bio-k">À propos de l'auteur</p>
+          <p class="art__bio-nom"><a href={`/auteurs/${slugNom(d.auteur)}/`}>{d.auteur}</a><span class="art__bio-region"></span></p>
+          <p class="art__bio-txt">{estFondateur ? "Fondateur d'UNIFOOT TV et présentateur de Kick in the Foot. Responsable de l'école de foot de l'Académie Club Asnières, il participe aussi au développement du club. Il donne la parole à celles et ceux qui font vivre le foot amateur." : ''}</p>
+          <p class="art__bio-liens"><a href={`/auteurs/${slugNom(d.auteur)}/`}>Tous ses articles</a></p>
+        </div>
+      </aside>
+      <ul class="art__cta">
+        <li><Icon name="mic" size={20} /><span>Tu as vécu une situation similaire&nbsp;? <a href="/participer/?type=temoignage">Raconte-la-nous</a>.</span></li>
+        <li><Icon name="news" size={20} /><span>Tu suis le foot amateur de ta région&nbsp;? <a href="/contributeurs/">Écris pour UNIFOOT TV</a>, tes articles signés de ton nom.</span></li>
+      </ul>
+    </div>
+    <div class="pg__side"><PlusLus max={6} exclure={news.id} /></div>
+  </div>
+
   {extraits.length >= 4 && (
     <section class="section art__ex" aria-labelledby="rx" data-nosnippet>
       <div class="wrap">
@@ -131,12 +148,11 @@ const ld = {
   <ShortsDialog />
 </Base>
 <script>
-  // « À lire aussi » : remonté au milieu de l'article, là où beaucoup de lecteurs décrochent,
-  // juste avant le 2e intertitre (sans couper un paragraphe et sa liste)
+  // « À lire aussi » : remonté dans l'article, là où beaucoup de lecteurs décrochent, juste avant le 3e intertitre
   const box = document.getElementById('lire-aussi');
   const text = document.querySelector('.art__text');
   const h2s = text ? text.querySelectorAll(':scope > h2') : [];
-  if (box && h2s.length >= 2) h2s[1].before(box);
+  if (box && h2s.length >= 3) h2s[2].before(box);
   // Compteur de vues (sans cookie) pour les statistiques des contributeurs
   const slug = location.pathname.split('/').filter(Boolean).pop();
   if (slug && navigator.sendBeacon && !navigator.webdriver) navigator.sendBeacon('/api/vue.php', new Blob([slug], { type: 'text/plain' }));
@@ -163,60 +179,78 @@ const ld = {
   .certif { display: inline-flex; vertical-align: -0.12em; margin-left: 0.3em; line-height: 1; }
 </style>
 <style>
-  .art { max-width: 48rem; padding-block: 2rem 3rem; }
-  .art .meta a { color: var(--accent); text-decoration: none; }
-  .art .meta .art__rub { font-weight: 800; }
-  .art__pl { padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0; }
-  .art__ex { padding-bottom: 2.5rem; }
-  .art h1 { font-size: var(--t-xxl); margin-top: 0.6rem; }
-  .art__share { margin-top: 1.25rem; }
-  .art__chapo { font: 600 var(--t-l)/1.45 var(--f-texte); margin-top: 1.1rem; }
-  .art__fig { margin: 2rem 0 0; }
+  /* Ordinateur : l'article à gauche, les plus lus à droite, alignés sur l'en-tête du site */
+  .pg { display: grid; gap: 2.5rem; padding-block: 1rem clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .pg__main { min-width: 0; }
+  @media (min-width: 48rem) { .pg { padding-top: 1.5rem; } }
+  @media (min-width: 64rem) {
+    .pg { grid-template-columns: minmax(0, 46rem) minmax(17rem, 22rem); justify-content: space-between; column-gap: 3rem; }
+    .pg__side > :global(.pl) { position: sticky; top: 5.5rem; }
+  }
+  .art__meta { margin-block: 0; }
+  .art__meta a { color: var(--accent); text-decoration: none; }
+  .art__meta a:hover { text-decoration: underline; }
+  .art__rub { font-weight: 800; }
+  .art h1 { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem); margin-top: 0.5rem; }
+  .art__fig { margin: 1rem 0 0; }
   .art__fig img { width: 100%; border-radius: var(--r-m); aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
-  .art__fig--in { margin: 1.75rem 0; }
-  .art__fig--in img { aspect-ratio: auto; height: auto; max-height: 85vh; object-fit: contain; }
-  .art__fig figcaption { margin-top: 0.5rem; font: 700 0.875rem/1.3 var(--f-info); color: var(--texte-2); }
-  .art__text { margin-top: 2rem; }
-  .art__auteur { margin: 0.9rem 0 0; font: 600 0.9375rem/1.3 var(--f-info); color: var(--texte-2); }
-  .art__auteur strong { color: var(--texte); }
+  .art__fig figcaption { margin-top: 0.5rem; font: 600 0.8125rem/1.3 var(--f-info); color: var(--texte-2); }
+  /* Téléphone : photo bord à bord */
+  @media (max-width: 47.99rem) { .art__fig { margin-inline: calc(-1 * var(--gouttiere)); } .art__fig img { border-radius: 0; } .art__fig figcaption { padding-inline: var(--gouttiere); } }
+  .art__sig { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.9rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--trait); }
+  .art__auteur { display: flex; align-items: center; gap: 0.6rem; margin: 0; min-width: 0; font: 600 0.875rem/1.35 var(--f-info); color: var(--texte-2); }
+  .art__auteur > span { display: grid; gap: 0.1rem; min-width: 0; }
+  .art__auteur strong { color: var(--texte); font-size: 0.9375rem; }
   .art__auteur a { text-decoration: none; }
-  .art__auteur { display: flex; align-items: center; gap: 0.5rem; }
-  .art__mini { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--marine); flex: none; }
-  .art__bio { display: flex; gap: 1rem; align-items: flex-start; margin: 2rem 0 1rem; padding: 1.25rem; border-top: 1px solid #e3e6ec; border-bottom: 1px solid #e3e6ec; }
-  .art__bio-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--marine); flex: none; }
-  .art__bio-k { margin: 0; font: 700 0.75rem/1.2 var(--f-info); text-transform: uppercase; letter-spacing: 0.06em; color: var(--texte-2); }
-  .certif { display: inline-flex; vertical-align: -0.12em; margin-left: 0.3em; line-height: 1; }
-  .art__bio-nom { margin: 0.2rem 0 0.35rem; font-weight: 800; font-size: 1.15rem; }
-  .art__bio-nom a { color: var(--texte); text-decoration: none; }
-  .art__bio-nom a:hover { text-decoration: underline; }
-  .art__bio-region { font-weight: 600; font-size: 0.95rem; color: var(--texte-2); }
-  .art__bio-txt { margin: 0 0 0.4rem; line-height: 1.55; color: var(--texte-2); }
-  .art__bio-txt:empty { display: none; }
-  .art__bio-liens { margin: 0; font-weight: 700; font-size: 0.9rem; }
-  @media (max-width: 520px) { .art__bio { flex-direction: column; } }
-  .art__auteur a:hover strong { text-decoration: underline; }
-  .art__source { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--trait); font: 700 1rem/1.3 var(--f-info); color: var(--texte-2); }
+  .art__auteur a:hover strong { color: var(--accent); }
+  .art__mini { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--marine); flex: none; }
+  .art__chapo { font: 600 1.0625rem/1.5 var(--f-texte); margin: 1.1rem 0 0; max-width: none; }
+  .art__text { margin-top: 1.25rem; }
+  .art__text > :global(p), .art__text > :global(ul), .art__text > :global(ol) { max-width: none; }
+  @media (min-width: 64rem) { .art__chapo { font-size: 1.1875rem; } .art__text { font-size: 1.125rem; } }
+  /* Photos placées dans le texte par les contributeurs */
+  .art__text :global(.art__fig--in) { margin: 1.75rem 0; }
+  .art__text :global(.art__fig--in img) { width: 100%; height: auto; max-height: 85vh; object-fit: contain; border-radius: var(--r-m); background: var(--fond-2); }
+  .art__text :global(.art__fig--in figcaption) { margin-top: 0.5rem; font: 600 0.8125rem/1.3 var(--f-info); color: var(--texte-2); }
+  .lire { margin: 1.75rem 0; padding: 1rem 1.1rem; border-left: 4px solid var(--accent); background: var(--fond-2); border-radius: 0 var(--r-s) var(--r-s) 0; }
+  .lire__t { margin: 0 0 0.6rem; font: 800 0.75rem/1 var(--f-info); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .lire ul { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: 0.7rem; }
+  .lire a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.8rem; align-items: center; font: 700 0.9375rem/1.35 var(--f-texte); color: var(--texte); text-decoration: none; }
+  .lire a img { width: 6.5rem; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+  .lire a:hover { color: var(--accent); }
+  .art__source { margin: 1.5rem 0 0; font: 700 0.9375rem/1.3 var(--f-info); color: var(--texte-2); }
   .art__source a { color: var(--accent); }
   .art__video { margin-top: 2.5rem; }
   .art__h2 { font: 700 1.125rem/1.2 var(--f-info); color: var(--texte-2); margin-bottom: 0.9rem; }
   .art__videobox { max-width: 24rem; }
   .art__short { max-width: 12rem; }
-  .art__themes { margin-top: 2rem; }
+
+  .suite .section-head { margin-bottom: 1.1rem; }
+  .suite__g { display: grid; gap: 1.75rem 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 40rem) {
-    .rel-news { gap: 0 !important; }
-    .rel-news > :global(.nc) { grid-template-columns: 7.5rem 1fr; gap: 0.9rem; align-items: start; padding-block: 1.1rem; border-bottom: 1px solid var(--trait); }
-    .rel-news > :global(.nc:first-child) { padding-top: 0; }
-    .rel-news > :global(.nc .nc__title) { font-size: 0.9375rem; }
+    .suite__g { grid-template-columns: 1fr; gap: 0; }
+    .suite__g > :global(.nc) { grid-template-columns: 7.5rem 1fr; gap: 0.9rem; align-items: start; padding-block: 1rem; border-bottom: 1px solid var(--trait); }
+    .suite__g > :global(.nc:first-child) { padding-top: 0; }
+    .suite__g > :global(.nc .nc__title) { font-size: 0.9375rem; }
   }
-  .lire { margin: 1.75rem 0; padding: 1rem 1.1rem; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--r-s) var(--r-s) 0; }
-  .lire__t { margin: 0 0 0.5rem; font: 800 0.75rem/1 var(--f-info); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
-  .lire ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-  .lire a { display: grid; grid-template-columns: 7rem 1fr; gap: 0.8rem; align-items: center; font: 700 1rem/1.35 var(--f-texte); color: var(--texte); text-decoration: none; }
-  .lire a img { width: 7rem; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
-  .lire a:hover { color: var(--accent); text-decoration: underline; }
-  .art__cta { display: flex; gap: 0.6rem; align-items: center; margin-top: 2rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--r-s); max-width: none; }
+  .suite__plus { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1.25rem 0 2.25rem; max-width: none; font: 600 0.875rem/1.3 var(--f-info); color: var(--texte-2); }
+
+  .art__bio { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; margin: 2rem 0 0; padding-block: 1.25rem; border-block: 1px solid var(--trait); }
+  .art__bio-photo { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; background: var(--marine); }
+  @media (max-width: 40rem) { .art__bio { gap: 0.8rem; } .art__bio-photo { width: 3.5rem; height: 3.5rem; } }
+  .art__bio-k { margin: 0; font: 700 0.75rem/1.2 var(--f-info); text-transform: uppercase; letter-spacing: 0.06em; color: var(--texte-2); }
+  .art__bio-nom { margin: 0.2rem 0 0.3rem; font-weight: 800; font-size: 1.0625rem; line-height: 1.35; }
+  .art__bio-nom a { color: var(--texte); text-decoration: none; }
+  .art__bio-nom a:hover { color: var(--accent); }
+  .art__bio-region { font-weight: 600; font-size: 0.875rem; color: var(--texte-2); }
+  .art__bio-txt { margin: 0 0 0.35rem; font-size: 0.9375rem; line-height: 1.5; color: var(--texte-2); }
+  .art__bio-txt:empty { display: none; }
+  .art__bio-liens { margin: 0; font-weight: 700; font-size: 0.875rem; }
+  .art__bio-liens :global(a) { color: var(--accent); }
+  .art__cta { list-style: none; margin: 1.25rem 0 0; padding: 0.35rem 1.1rem; border-radius: var(--r-m); background: var(--fond-2); }
+  .art__cta li { display: flex; gap: 0.75rem; align-items: center; padding-block: 0.8rem; font-size: 0.9375rem; line-height: 1.45; }
+  .art__cta li + li { border-top: 1px solid var(--trait); }
   .art__cta a { color: var(--accent); font-weight: 700; }
-  .art__cta :global(svg) { flex: none; }
-  .alt { background: var(--fond-2); }
-  .grid3 { display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .art__cta :global(svg) { flex: none; color: var(--accent); }
+  .art__ex { padding-top: 0; }
 </style>

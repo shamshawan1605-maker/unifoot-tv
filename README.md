@@ -41,7 +41,15 @@ Chaque actu est un fichier dans `src/content/actualites/`. La rubrique Actualit�
 2. Dans le même dossier, clique sur *Add file > Create new file*. Donne-lui un nom de la forme `2026-11-06-titre-court.md` : ce nom devient l'adresse de la page.
 3. Colle le modèle, remplis les champs et mets `brouillon: false`.
 4. Photo (facultatif) : dépose-la dans `public/actualites/` (*Add file > Upload files*) et indique son chemin dans `image:`.
-5. *Commit changes* : l'actu est en ligne 1 à 2 minutes plus tard.
+5. *Commit changes* : l'actu est en ligne quelques minutes plus tard.
+
+**Rubrique et lieu.** `rubrique`, `region` et `dept` rangent l'article dans les pages `/actualites/rubrique/…` et `/actualites/region/…`. S'ils manquent, le site les devine (`src/lib/classer.mjs`, juste environ 7 fois sur 10) : à corriger à la relecture.
+
+**La une.** Sur l'accueil : l'article `une: 1` en grand, puis les `une: 2` (4 maximum) à côté. Une mise en avant dure 5 jours. Sans choix, le site prend les articles les plus récents avec photo, hors « Règlement ». Pense à retirer l'ancien `une: 1` quand tu en mets un nouveau.
+
+**Les plus lus.** `public/api/plus-lus.php` compte les vues des 7 derniers jours. Un nouveau fichier PHP doit être autorisé dans `public/api/.htaccess`, sinon le serveur répond 403.
+
+**Règle pour les pages.** Une page d'article ou d'épisode ne doit rien afficher qui dépende du dernier article publié (liste « derniers articles », compteur…) : chaque publication renverrait les 700 pages par FTP. Ces listes se remplissent dans le navigateur, comme `PlusLus.astro`.
 
 ## 5. Ce qui se modifie à la main (seulement si ça change)
 
@@ -56,7 +64,7 @@ Chaque actu est un fichier dans `src/content/actualites/`. La rubrique Actualit�
 | `config/faq.ts` | FAQ (5 questions maximum) |
 | `public/brand/` | logo et images de partage |
 
-Toute modification poussée sur GitHub est mise en ligne par Netlify en 1 à 2 minutes.
+Toute modification poussée sur la branche `main` est mise en ligne sur o2switch (de 1 minute à 25 minutes si toutes les pages changent).
 
 ## Commandes utiles
 

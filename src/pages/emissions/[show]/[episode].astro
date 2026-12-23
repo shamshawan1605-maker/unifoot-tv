@@ -5,7 +5,7 @@ import YouTubePlayer from '~/components/YouTubePlayer.astro';
 import ListenLinks from '~/components/ListenLinks.astro';
 import EpisodeCard from '~/components/EpisodeCard.astro';
 import Icon from '~/components/Icon.astro';
-import { nomPropre, episodes, showOf, videoPath, watchUrl, related, neighbours, themeBySlug, formatDate, durationLabel, formatDuration, metaDescription, descriptionHtml, excerpt, thumbSrcset, fr } from '~/lib/content';
+import { episodes, showOf, videoPath, watchUrl, related, neighbours, themeBySlug, formatDate, durationLabel, formatDuration, metaDescription, descriptionHtml, excerpt, thumbSrcset, fr } from '~/lib/content';
 import { videoLd, podcastEpisodeLd, podcastSeriesLd, abs } from '~/lib/seo';
 import { links } from '@config/site';
 import SponsorSlot from '~/components/SponsorSlot.astro';
@@ -50,13 +50,13 @@ const titleTag = video.title.length > 58 ? video.title : `${video.title} (${show
 
     <div class="wrap ep__grid">
       <div class="ep__main">
-        <p class="meta">
+        <p class="meta meta--l">
           <a href={`/emissions/${show.slug}/`}>{show.name}</a>
           <time datetime={video.publishedAt}>{formatDate(video.publishedAt)}</time>
           <span>{durationLabel(video.durationSec)}</span>
         </p>
         <h1 class="ep__title">{fr(video.title)}</h1>
-        {video.guest && <p class="ep__guest">Invité : {nomPropre(video.guest)}</p>}
+        {video.guest && <p class="ep__guest">Invité : {video.guest}</p>}
 
         <div class="ep__actions">
           <a class="btn" href={watchUrl(video)} data-play={video.id}><Icon name="play" size={20} />Regarder</a>

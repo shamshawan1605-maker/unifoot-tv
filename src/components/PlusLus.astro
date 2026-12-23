@@ -1,45 +1,54 @@
 ---
-// Les plus lus de la semaine. La page affiche d'abord des actus récentes, puis le vrai classement (api/plus-lus.php) les remplace.
+// Les plus lus de la semaine, remplis dans le navigateur par api/plus-lus.php.
+// Rien ici ne dépend du dernier article publié : sinon chaque nouvel article obligerait à renvoyer les 700 pages du site.
+// secours = true (accueil seulement) : des actus récentes sont écrites dans la page en attendant le classement.
 import { getNews, newsPath, newsMini, rubriqueSlug, rubriqueOf, lieuCourt, titreCourt } from '~/lib/news';
 import { fr } from '~/lib/content';
-interface Props { max?: number; exclure?: string; large?: boolean; id?: string }
-const { max = 5, exclure = '', large = false, id = 'plus-lus' } = Astro.props;
-const secours = (await getNews()).filter((n) => n.id !== exclure && rubriqueSlug(n) !== 'reglement').slice(0, max);
+interface Props { max?: number; exclure?: string; large?: boolean; id?: string; secours?: boolean }
+const { max = 5, exclure = '', large = false, id = 'plus-lus', secours = false } = Astro.props;
+const recents = secours ? (await getNews()).filter((n) => n.id !== exclure && rubriqueSlug(n) !== 'reglement').slice(0, max) : [];
 ---
-<aside class:list={['pl', { 'pl--large': large }]} data-max={max} data-exclure={exclure} aria-labelledby={id} data-nosnippet>
-  <h2 id={id} class="pl__h">À lire en ce moment</h2>
+<aside class:list={['pl', { 'pl--large': large }]} data-max={max} data-exclure={exclure} data-vide={secours ? undefined : ''} aria-labelledby={id} data-nosnippet>
+  <h2 id={id} class="pl__h">{secours ? 'À lire en ce moment' : 'Les plus lus de la semaine'}</h2>
   <ol>
-    {secours.map((n) => (
-      <li><a href={newsPath(n)} data-track="clic_plus_lus"><span class="pl__txt"><span class="pl__m">{[rubriqueOf(n).nom, lieuCourt(n)].filter(Boolean).join(' / ')}</span><span class="pl__t">{fr(titreCourt(n))}</span></span>{newsMini(n) && <img src={newsMini(n)} alt="" width="96" height="72" loading="lazy" decoding="async" />}</a></li>
+    {recents.map((n) => (
+      <li><a href={newsPath(n)} data-track="clic_plus_lus"><span class="pl__txt"><span class="pl__m">{[rubriqueOf(n).nom, lieuCourt(n)].filter(Boolean).join(' / ')}</span><span class="pl__t">{fr(titreCourt(n))}</span></span><img src={newsMini(n)} alt="" width="96" height="72" loading="lazy" decoding="async" /></a></li>
     ))}
+    {!secours && Array.from({ length: max }, () => <li class="pl__v" aria-hidden="true"><i /><b /></li>)}
   </ol>
 </aside>
 <script>
   type A = { s: string; t: string; m: string; i: string };
+  const json = (u: string) => fetch(u).then((r) => r.json());
+  // Déjà proposés ailleurs dans la page (« Continue ta lecture », « À lire aussi ») : pas deux fois
+  const deja = () => new Set([...document.querySelectorAll<HTMLAnchorElement>('[data-suite] a')].map((a) => a.pathname.split('/')[2]));
   document.querySelectorAll<HTMLElement>('.pl').forEach((box) => {
+    const max = Number(box.dataset.max);
+    const ol = box.querySelector('ol')!;
     const go = async () => {
-      try {
-        const [r, idx] = await Promise.all([fetch('/api/plus-lus.php').then((x) => x.json()), fetch('/actualites/index.json').then((x) => x.json() as Promise<A[]>)]);
-        const par = new Map(idx.map((a) => [a.s, a]));
-        const max = Number(box.dataset.max);
-        const top = (r.slugs as string[]).filter((s) => s !== box.dataset.exclure && par.has(s)).slice(0, max).map((s) => par.get(s)!);
-        if (top.length < max) return;
-        const lis = box.querySelectorAll('li');
-        top.forEach((a, k) => {
-          const l = lis[k]?.querySelector('a'); if (!l) return;
-          l.href = `/actualites/${a.s}/`;
-          l.querySelector('.pl__t')!.textContent = a.t;
-          l.querySelector('.pl__m')!.textContent = a.m;
-          const img = l.querySelector('img'); if (img) { if (a.i) img.src = a.i; else img.remove(); }
-        });
-        box.querySelector('.pl__h')!.textContent = 'Les plus lus de la semaine';
-      } catch { /* on garde les actus récentes */ }
+      let liste: A[] = [], classes = 0;
+      try { const r = await json('/api/plus-lus.php'); liste = r.liste ?? []; classes = r.classes; } catch { /* serveur indisponible */ }
+      if (!liste.length) { if (!('vide' in box.dataset)) return; try { liste = (await json('/actualites/index.json')).slice(0, 12); } catch { /* hors ligne */ } }
+      const vus = deja();
+      const l = liste.filter((a) => a.s !== box.dataset.exclure && !vus.has(a.s)).slice(0, max);
+      if (!l.length) { box.hidden = true; return; }
+      ol.replaceChildren(...l.map((a) => {
+        const li = document.createElement('li'), lien = document.createElement('a'), txt = document.createElement('span'), m = document.createElement('span'), t = document.createElement('span');
+        lien.href = `/actualites/${a.s}/`; lien.dataset.track = 'clic_plus_lus';
+        txt.className = 'pl__txt'; m.className = 'pl__m'; t.className = 'pl__t'; m.textContent = a.m; t.textContent = a.t;
+        txt.append(m, t); lien.append(txt);
+        if (a.i) { const img = new Image(96, 72); img.alt = ''; img.decoding = 'async'; img.src = a.i; lien.append(img); }
+        li.append(lien); return li;
+      }));
+      box.querySelector('.pl__h')!.textContent = classes >= max ? 'Les plus lus de la semaine' : 'À lire en ce moment';
     };
-    new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: '600px' }).observe(box);
+    new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: '800px' }).observe(box);
   });
 </script>
-<style>
+<noscript><style is:inline>.pl[data-vide] { display: none; }</style></noscript>
+<style is:global>
   .pl { border: 1px solid var(--trait); border-radius: var(--r-m); padding: 1.1rem 1.1rem 0.4rem; background: var(--fond); }
+  .pl[hidden] { display: none; }
   .pl__h { font-size: 1.125rem; margin-bottom: 0.7rem; }
   .pl ol { list-style: none; margin: 0; padding: 0; counter-reset: r; }
   .pl li { counter-increment: r; border-top: 1px solid var(--trait); }
@@ -50,5 +59,9 @@ const secours = (await getNews()).filter((n) => n.id !== exclure && rubriqueSlug
   .pl__t { font: 700 0.9375rem/1.3 var(--f-texte); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .pl img { width: 5rem; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 6px; background: var(--surface); }
   .pl a:hover .pl__t { color: var(--accent); }
+  /* Place réservée pendant le chargement */
+  .pl__v { display: grid; grid-template-columns: 1fr 5rem; gap: 1rem; align-items: center; height: 5.75rem; }
+  .pl__v i { height: 2.6rem; border-radius: 6px; background: var(--fond-2); }
+  .pl__v b { aspect-ratio: 4 / 3; border-radius: 6px; background: var(--fond-2); }
   @media (min-width: 48rem) { .pl--large ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
 </style>

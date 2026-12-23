@@ -1,11 +1,11 @@
 ---
 import type { News } from '~/lib/news';
 import NewsCard from './NewsCard.astro';
-interface Props { items: News[]; page?: number; pages?: number; base?: string }
-const { items, page = 1, pages = 1, base = '/actualites/' } = Astro.props;
+interface Props { items: News[]; page?: number; pages?: number; base?: string; sansRubrique?: boolean }
+const { items, page = 1, pages = 1, base = '/actualites/', sansRubrique = false } = Astro.props;
 const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
 ---
-<div class="ng">{items.map((n) => <NewsCard news={n} headingLevel="h2" />)}</div>
+<div class="ng">{items.map((n) => <NewsCard news={n} headingLevel="h2" sansRubrique={sansRubrique} />)}</div>
 {pages > 1 && (
   <nav class="pager" aria-label="Pages des actualités">
     {page > 1 && <a href={href(page - 1)} rel="prev">Précédent<span class="sr-only">e page</span></a>}

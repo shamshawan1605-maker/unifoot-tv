@@ -6,6 +6,7 @@ import type { ContentStore, Video } from '~/types';
 import { allShows, type ShowConfig } from '@config/shows';
 import { themes, type ThemeConfig } from '@config/themes';
 import prodStore from '../../data/content.json';
+import { nomInvite, titrePropre } from './invite';
 
 /** DEMO_CONTENT=1 : construit l'aperçu avec data/demo/content.json (données fictives signalées) */
 export const isDemo = import.meta.env.DEMO_CONTENT === '1' || process.env.DEMO_CONTENT === '1';
@@ -15,7 +16,7 @@ const demoStore = Object.values(demoFiles)[0] as ContentStore | undefined;
 
 export const store: ContentStore = (isDemo && demoStore ? demoStore : prodStore) as ContentStore;
 
-export const videos: Video[] = [...store.videos].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+export const videos: Video[] = store.videos.map((v) => ({ ...v, title: titrePropre(v.title), guest: nomInvite(v) })).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 export const episodes = videos.filter((v) => v.kind === 'episode');
 export const shorts = videos.filter((v) => v.kind === 'short');
 export const latestEpisode: Video | undefined =
@@ -205,6 +206,3 @@ export function fr(text: string): string {
     .replace(/\s+([?!:;»])/g, '\u00a0$1')
     .replace(/«\s+/g, '«\u00a0');
 }
-
-/** « YACINE HAMENED » → « Yacine Hamened » : seulement si tout est en majuscules */
-export const nomPropre = (s: string) => (s.length > 4 && s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()) : s);

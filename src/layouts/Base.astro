@@ -27,8 +27,10 @@ interface Props {
   preloadImage?: { srcset: string; sizes: string };
   /** 'gris' : la page commence par un fond gris, le fil d'Ariane prend le même fond */
   fond?: 'blanc' | 'gris';
+  /** Fil d'Ariane seulement sur ordinateur : sur téléphone, la photo de l'article remonte d'autant */
+  filOrdi?: boolean;
 }
-const { title, description: rawDescription, path = Astro.url.pathname, image = site.ogImage, imageAlt, noindex = false, ogType = 'website', jsonLd = [], breadcrumbs, rawTitle = false, preloadImage, fond = 'blanc' } = Astro.props;
+const { title, description: rawDescription, path = Astro.url.pathname, image = site.ogImage, imageAlt, noindex = false, ogType = 'website', jsonLd = [], breadcrumbs, rawTitle = false, preloadImage, fond = 'blanc', filOrdi = false } = Astro.props;
 const description = clip(rawDescription);
 const t0 = title;
 // Au-delà de ~60 caractères Google coupe : on retire alors « | UNIFOOT TV »
@@ -96,7 +98,7 @@ const analyticsSrc = import.meta.env.PUBLIC_ANALYTICS_SRC;
     <a class="skip" href="#contenu">Aller au contenu</a>
     {isDemo && <p class="demo-flag">Aperçu : vidéos et descriptions de démonstration. Le site réel se remplit automatiquement depuis YouTube.</p>}
     <Header />
-    {breadcrumbs && <div class:list={{ papier: fond === 'gris' }}><Breadcrumbs items={breadcrumbs} /></div>}
+    {breadcrumbs && <div class:list={{ papier: fond === 'gris', 'fil-ordi': filOrdi }}><Breadcrumbs items={breadcrumbs} /></div>}
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
@@ -154,4 +156,5 @@ const analyticsSrc = import.meta.env.PUBLIC_ANALYTICS_SRC;
 <style is:global>
   .demo-flag { margin: 0; max-width: none; padding: 0.45rem var(--gouttiere); background: var(--jaune); color: var(--marine); font: 700 0.8125rem/1.3 var(--f-info); text-align: center; }
   main:focus { outline: none; }
+  @media (max-width: 47.99rem) { .fil-ordi { display: none; } }
 </style>

@@ -22,7 +22,7 @@ const invitesLabel = `${Math.floor(invites.length / 10) * 10}+`;
 import { latestEpisode, episodes, shorts, episodesOfShow, videoPath, showOf, formatDate, formatShortDate, durationLabel, fr, watchUrl } from '~/lib/content';
 import { podcastSeriesLd } from '~/lib/seo';
 import { allShows } from '@config/shows';
-import { getNews, newsPath, newsImage, newsMini, miseEnAvant, rubriqueOf, rubriqueSlug, lieuCourt, titreCourt } from '~/lib/news';
+import { getNews, newsPath, newsImage, newsSrcset, miseEnAvant, rubriqueOf, rubriqueSlug, lieuCourt, titreCourt } from '~/lib/news';
 
 const hero = latestEpisode;
 const heroShow = hero ? showOf(hero) : undefined;
@@ -77,15 +77,15 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
   {une && (
     <section class="wrap tt" aria-label="L'actu à la une">
       <article class="tt__une">
-        {newsImage(une) && <img src={newsImage(une)} srcset={`${newsMini(une)} 640w, ${newsImage(une)} 1600w`} sizes="(min-width: 64rem) 52rem, 100vw" alt="" width="1600" height="900" fetchpriority="high" />}
+        {newsImage(une) && <img src={newsImage(une)} srcset={newsSrcset(une)} sizes="(min-width: 64rem) 52rem, 88vw" alt="" width="1600" height="900" fetchpriority="high" />}
         <div class="tt__txt">
-          <p class="meta">{meta(une).map((x, i) => <span class:list={{ badge: i === 0, 'badge--menthe': i === 0 }}>{x}</span>)}<time datetime={une.data.date.toISOString()}>{formatShortDate(une.data.date.toISOString())}</time></p>
+          <p class="meta meta--l">{meta(une).map((x, i) => <span>{i === 0 ? <b class="badge badge--menthe">{x}</b> : x}</span>)}<time datetime={une.data.date.toISOString()}>{formatShortDate(une.data.date.toISOString())}</time></p>
           <h2><a href={newsPath(une)}>{fr(titreCourt(une))}</a></h2>
           <p class="tt__chapo">{fr(une.data.chapo)}</p>
         </div>
       </article>
       <div class="tt__side">
-        {fortes.map((n) => <NewsCard news={n} headingLevel="h2" />)}
+        {fortes.map((n) => <NewsCard news={n} headingLevel="h2" sansDate suivi="clic_une" />)}
       </div>
     </section>
   )}
@@ -172,7 +172,7 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
         <div class="fa__g">{filActu.map((n) => <NewsCard news={n} />)}</div>
       </div>
       <div class="fa__c">
-        <PlusLus max={5} />
+        <PlusLus max={5} secours />
         <a class="cm" hidden><span class="cm__k">🏆 Correspondant du mois</span><strong></strong><small>Le contributeur le plus lu du mois dernier</small></a>
       </div>
     </section>
@@ -289,7 +289,7 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
   .tt__une { position: relative; display: grid; border-radius: var(--r-m); overflow: hidden; background: var(--marine); }
   .tt__une > img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
   .tt__txt { display: grid; gap: 0.6rem; padding: 1.1rem 1.1rem 1.25rem; color: #fff; align-content: end; }
-  .tt__txt .meta { display: flex; flex-wrap: wrap; align-items: center; margin: 0; color: #d5d9ec; }
+  .tt__txt .meta { align-items: center; row-gap: 0.4rem; margin-block: 0; color: #d5d9ec; }
   .tt__txt h2 { font-size: var(--t-hero); line-height: 1.15; }
   .tt__txt h2 a { color: #fff; text-decoration: none; }
   .tt__txt h2 a::after { content: ''; position: absolute; inset: 0; }
@@ -340,8 +340,8 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
   .une__badge { position: absolute; z-index: 4; left: 1rem; top: 1rem; }
   /* bouton lecture dans le coin, pour ne pas cacher les visages */
   .une__play { position: absolute; z-index: 4; inset: auto 1rem 1rem auto; margin: 0; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 0; display: grid; place-items: center;
-    background: var(--menthe); color: var(--marine); cursor: pointer; padding-left: 4px; box-shadow: 0 0 0 10px rgb(34 195 211 / 0.25); transition: transform .15s ease; }
-  .une__play:hover { transform: scale(1.06); }
+    background: var(--menthe); color: var(--marine); cursor: pointer; padding-left: 4px; box-shadow: 0 0 0 10px rgb(34 195 211 / 0.25); }
+  .une__play:hover { background: #5fd8e4; }
   .une__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0; font: 600 var(--t-xs)/1.3 var(--f-info); color: var(--texte-2); }
   .une__title { font-size: var(--t-hero); margin-top: 0.6rem; max-width: 26ch; }
   .une__title a { text-decoration: none; }

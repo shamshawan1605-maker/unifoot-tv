@@ -18,7 +18,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Quand toutes les pages changent (nouvel en-tête, nouveau design), l'envoi FTP prend 15 à 25 min :
+    # coupé avant la fin, il laisserait le site à moitié à jour
+    timeout-minutes: 60
     env:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:

@@ -1,15 +1,21 @@
 ---
 // Boutons de partage : sur téléphone, « Partager » ouvre le menu du téléphone (WhatsApp, Insta, SMS…)
+//   ligne : une rangée avec l'étiquette « Partager » (pages d'épisode)
+//   court : 3 ou 4 boutons sans étiquette, à côté de l'auteur (haut d'article)
+//   grand : gros bouton WhatsApp, à la fin d'un article : c'est là qu'on a envie de l'envoyer
 import Icon from './Icon.astro';
-interface Props { url: string; title: string; dark?: boolean }
-const { url, title, dark = false } = Astro.props;
+interface Props { url: string; title: string; dark?: boolean; variant?: 'ligne' | 'court' | 'grand' }
+const { url, title, dark = false, variant = 'ligne' } = Astro.props;
 const u = encodeURIComponent(url);
 const t = encodeURIComponent(title);
+const wa = `https://wa.me/?text=${t}%20${u}`;
 ---
-<div class:list={['share', { 'share--dark': dark }]} data-share-url={url} data-share-title={title}>
-  <span class="share__l">Partager</span>
+<div class:list={['share', `share--${variant}`, { 'share--dark': dark }]} data-share-url={url} data-share-title={title}>
+  {variant === 'ligne' && <span class="share__l">Partager</span>}
+  {variant === 'grand' && <p class="share__t">Partage à un pote de ton club 📲</p>}
+  {variant === 'grand' && <a class="btn share__gros" data-k="wa" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} />Envoyer sur WhatsApp</a>}
   <button type="button" class="share__b share__native" hidden aria-label="Partager"><Icon name="share" size={18} /></button>
-  <a class="share__b share__wa" data-k="wa" href={`https://wa.me/?text=${t}%20${u}`} target="_blank" rel="noopener" aria-label="Partager sur WhatsApp"><Icon name="whatsapp" size={18} /></a>
+  {variant !== 'grand' && <a class="share__b share__wa" data-k="wa" href={wa} target="_blank" rel="noopener" aria-label="Partager sur WhatsApp"><Icon name="whatsapp" size={18} /></a>}
   <a class="share__b" data-k="x" href={`https://x.com/intent/post?text=${t}&url=${u}&via=UNIFOOTTV`} target="_blank" rel="noopener" aria-label="Partager sur X"><Icon name="x" size={16} /></a>
   <a class="share__b" data-k="fb" href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener" aria-label="Partager sur Facebook"><Icon name="facebook" size={18} /></a>
   <a class="share__b" data-k="li" href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener" aria-label="Partager sur LinkedIn"><Icon name="linkedin" size={17} /></a>
@@ -18,14 +24,25 @@ const t = encodeURIComponent(title);
 <style>
   .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
   .share__l { font: 800 0.75rem/1 var(--f-info); text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-2); margin-right: 0.25rem; }
-  .share__b { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--trait); background: var(--fond); color: var(--texte); cursor: pointer; text-decoration: none; transition: background .2s, color .2s, border-color .2s, transform .15s; }
-  .share__b:hover { background: var(--marine); border-color: var(--marine); color: var(--menthe); transform: translateY(-2px); }
+  .share__b { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--trait); background: var(--fond); color: var(--texte); cursor: pointer; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+  .share__b:hover { background: var(--marine); border-color: var(--marine); color: var(--menthe); }
   .share__wa:hover { background: #25d366; border-color: #25d366; color: #fff; }
   .share__native { background: var(--menthe); border-color: var(--menthe); color: var(--marine); }
   .share__b:focus-visible { box-shadow: var(--focus); }
   .share__ok:not(:empty) { position: absolute; bottom: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 0.3rem 0.55rem; border-radius: 6px; background: var(--marine); color: #fff; font: 700 0.75rem/1 var(--f-info); }
   /* Téléphone : « Partager » du téléphone + WhatsApp en premier, le reste plus compact */
   @media (max-width: 30rem) { .share { gap: 0.35rem; } .share__b { width: 2.4rem; height: 2.4rem; } .share__b[data-k="li"] { display: none; } }
+  /* Haut d'article : l'essentiel, sur une ligne */
+  .share--court { flex: none; flex-wrap: nowrap; }
+  .share--court [data-k="li"] { display: none; }
+  .share--court .share__native { order: 9; }
+  .share--court .share__native:not([hidden]) ~ .share__copy { display: none; }
+  @media (max-width: 40rem) { .share--court [data-k="x"] { display: none; } }
+  /* Fin d'article : WhatsApp en grand (les groupes des clubs), le reste en petit */
+  .share--grand { justify-content: center; gap: 0.6rem; margin-block: 2rem; padding: 1.25rem 1rem; border-radius: var(--r-m); background: var(--fond-2); }
+  .share__t { flex: 1 0 100%; max-width: none; margin: 0 0 0.35rem; text-align: center; font: 800 1.125rem/1.3 var(--f-titre); }
+  .share__gros { --bg: #25d366; --fg: var(--marine); flex: 0 1 19rem; min-height: 3.1rem; }
+  @media (max-width: 40rem) { .share__gros { flex: 1 0 100%; } }
   .share--dark .share__l { color: #b9bedb; }
   .share--dark .share__b { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.16); color: #fff; }
   .share--dark .share__b:hover { background: var(--menthe); border-color: var(--menthe); color: var(--marine); }

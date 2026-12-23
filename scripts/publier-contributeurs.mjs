@@ -70,8 +70,22 @@ const lirePhoto = async (b) => {
 };
 
 const API = 'https://unifoottv.fr/api/espace.php';
-const r = await fetch(`${API}?action=a_publier`, { headers: { 'User-Agent': 'unifoot-publication' } });
-const d = await r.json();
+// L'hébergeur répond parfois par une page anti-robot au lieu des données : on réessaie, puis on laisse le prochain passage s'en charger
+let d = null;
+for (let essai = 1; essai <= 4 && !d; essai++) {
+  try {
+    const r = await fetch(`${API}?action=a_publier`, { headers: { 'User-Agent': 'unifoot-publication' } });
+    d = await r.json();
+  } catch (e) {
+    console.log(`essai ${essai} : réponse illisible (${e.message.slice(0, 60)})`);
+    if (essai < 4) await new Promise((ok) => setTimeout(ok, 15000));
+  }
+}
+if (!d) {
+  console.log('Serveur injoignable pour le moment : rien de publié, nouvel essai au prochain passage');
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'nouveaux=false\n');
+  process.exit(0);
+}
 const ids = [];
 const existe = (f) => access(f).then(() => true, () => false);
 const yaml = (s) => JSON.stringify(String(s ?? ''));

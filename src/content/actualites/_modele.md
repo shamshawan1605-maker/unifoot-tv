@@ -11,6 +11,10 @@ source:
   nom: "Ouest-France"
   url: "https://www.ouest-france.fr/..."
 themes: [arbitrage, vie-des-clubs]           # formation, educateurs, arbitrage, benevoles, parents, vie-des-clubs
+rubrique: violences                          # coupes, championnats, histoires, violences, jeunes, feminines, arbitrage, reglement, clubs, futsal
+region: hauts-de-france                      # facultatif : auvergne-rhone-alpes, bretagne, ile-de-france, occitanie… (liste dans config/lieux.mjs)
+dept: "62"                                   # facultatif : numéro du département, entre guillemets
+# une: 1                                     # 1 = à la une de l'accueil, 2 = une des 4 actus fortes à côté. Pendant 5 jours maximum.
 video: ""                                    # identifiant YouTube d'un extrait sur le sujet (facultatif)
 brouillon: true                              # mettre false pour publier
 ---

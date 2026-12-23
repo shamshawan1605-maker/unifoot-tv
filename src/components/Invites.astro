@@ -58,9 +58,9 @@ const rows = [items];
   .inv__track li { flex: none; width: 9.5rem; }
   @media (min-width: 48rem) { .inv__track li { width: 11rem; } }
   .inv__card { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--marine); text-decoration: none; }
-  .inv__card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .3s ease; }
+  .inv__card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .inv__card::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgb(10 12 44 / 0.95), transparent); }
-  .inv__card:hover img { transform: scale(1.05); }
+  .inv__card:hover .inv__name { color: var(--menthe); }
   .inv__txt { position: absolute; z-index: 2; left: 0.6rem; right: 0.6rem; bottom: 0.65rem; display: grid; gap: 0.15rem; text-align: center; }
   .inv__name { font: 800 0.9375rem/1.2 var(--f-texte); color: #fff; }
   .inv__role { font: 600 0.75rem/1.25 var(--f-info); color: var(--menthe); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
