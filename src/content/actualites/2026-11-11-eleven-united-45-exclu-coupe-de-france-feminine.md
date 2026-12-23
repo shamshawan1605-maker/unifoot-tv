@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/le-mans-fc/coupe-de-france-les-feminines-du-mans-fc-qualifiees-sans-jouer-pour-le-2e-tour-federal-recit-dun-imbroglio-bca0ce98-ddba-11f1-86b6-0a2fbb1d8ed9"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: centre-val-de-loire
+dept: "45"
 ---
 
 Pour un petit club, recevoir une équipe de haut niveau en Coupe de France, c'est un rêve. Pour **Eleven United 45**, ce rêve s'est arrêté avant même le coup d'envoi.

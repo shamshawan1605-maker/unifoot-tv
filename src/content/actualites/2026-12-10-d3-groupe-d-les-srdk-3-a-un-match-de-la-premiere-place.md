@@ -8,6 +8,9 @@ credit: "Violaine Photo pro"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: grand-est
+dept: "88"
 ---
 
 ## UNE DERNIÈRE RENCONTRE POUR TERMINER EN TÊTE

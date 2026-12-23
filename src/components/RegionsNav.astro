@@ -1,0 +1,28 @@
+---
+// « Près de chez toi » : l'actu par région
+import { getNews, regionsActives, regionHref } from '~/lib/news';
+interface Props { actif?: string; titre?: string }
+const { actif, titre = "L'actu près de chez toi" } = Astro.props;
+const regs = regionsActives(await getNews()).filter((r) => r.slug !== actif);
+---
+<section class="wrap rg" aria-labelledby="rg-t">
+  <div class="section-head"><h2 id="rg-t">{titre}</h2><a class="more" href="/contributeurs/">Écrire sur ta région</a></div>
+  <ul>{regs.map((r) => <li><a href={regionHref(r.slug)}><span>{r.nom}</span><small>{r.n}<span class="rg__u"> actu{r.n > 1 ? 's' : ''}</span></small></a></li>)}</ul>
+</section>
+<style>
+  .rg { padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .rg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  .rg li { border-top: 1px solid var(--trait); }
+  .rg a { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 3rem; text-decoration: none; font: 700 0.9375rem/1.25 var(--f-texte); }
+  .rg small { font: 600 0.8125rem/1 var(--f-info); color: var(--texte-2); white-space: nowrap; }
+  @media (max-width: 40rem) { .rg__u { display: none; } }
+  .rg a:hover { color: var(--accent); }
+  /* Téléphone : 2 lignes de pastilles à faire défiler */
+  @media (max-width: 40rem) {
+    .rg .more { display: none; }
+    .rg ul { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: max-content; gap: 0.6rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gouttiere)); padding-inline: var(--gouttiere); }
+    .rg li { border: 0; }
+    .rg a { min-height: 2.75rem; padding-inline: 1rem; border: 1px solid var(--trait); border-radius: 99px; font-size: 0.875rem; }
+    .rg small { font-size: 0.75rem; }
+  }
+</style>

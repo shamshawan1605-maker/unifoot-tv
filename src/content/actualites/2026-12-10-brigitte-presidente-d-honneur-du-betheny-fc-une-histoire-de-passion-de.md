@@ -8,6 +8,9 @@ credit: "Betheny Fc"
 auteur: "Melvin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "51"
 ---
 
 Brigitte, présidente d’honneur du Bétheny FC : près de 20 ans au service du club

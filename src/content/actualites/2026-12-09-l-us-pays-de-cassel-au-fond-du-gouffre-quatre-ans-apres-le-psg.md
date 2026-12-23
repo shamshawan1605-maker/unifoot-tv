@@ -8,6 +8,9 @@ credit: "US Pays de Cassel"
 auteur: "Mathieu"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: hauts-de-france
+dept: "59"
 ---
 
 Quatre ans après un 16es de finale contre le **Paris Saint-Germain de Kylian Mbappé ou de Neymar**, l'US Pays de Cassel vit une véritable** descente aux enfers**. Après une rétrogradation administrative en **Régional 2**, le club qui évolue principalement à Noordpeene n'a maintenant plus de terrain et devra, si possible, trouver une solution de répit très rapidement.

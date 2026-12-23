@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Confier l'encadrement de jeunes footballeurs à un éducateur, professionnel ou bénévole, répond à des exigences légales précises. Le contrôle d'honorabilité constitue l'un des dispositifs destinés à protéger les pratiquants, notamment les mineurs, contre les violences.

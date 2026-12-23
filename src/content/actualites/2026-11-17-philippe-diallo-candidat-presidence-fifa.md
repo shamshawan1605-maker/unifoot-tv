@@ -10,6 +10,7 @@ source:
   url: "https://www.fff.fr/article/17800-le-comite-executif-de-la-fff-approuve-a-l-unanimite-la-candidature-de-philippe-diallo-a-la-presidence-de-la-fifa.html"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
 ---
 
 C'est une annonce qui concerne aussi le foot amateur. **Philippe Diallo**, président de la **Fédération française de football**, sera candidat à la **présidence de la FIFA** lors de l'élection de **mars 2027**, face au président sortant **Gianni Infantino**.

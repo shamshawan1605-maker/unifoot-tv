@@ -10,6 +10,9 @@ source:
 themes: [arbitrage]
 video: "EgaLsp5wl3c"
 brouillon: false
+rubrique: violences
+region: ile-de-france
+dept: "93"
 ---
 
 Nouvelle agression d'arbitre en Seine-Saint-Denis. Le week-end dernier, en D4 de district, la réserve du FC Le Bourget recevait l'Union Montreuil FC. Montreuil menait 4-0 quand l'arbitre a décidé d'arrêter la rencontre, autour de la 80e minute.

@@ -10,6 +10,9 @@ source:
   url: "https://www.fff.fr/article/17780-les-principales-surprises-du-7e-tour.html"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: centre-val-de-loire
+dept: "18"
 ---
 
 Le **SC Massay**, club du Cher qui évolue en **Régional 3**, a signé l'un des exploits du 7e tour de Coupe de France. Face au **FC Montlouis**, pensionnaire de **National 1**, le match s'est terminé sur un **2-2**. Il a fallu une séance de tirs au but à rallonge pour départager les deux équipes : **7-6 pour Massay**.

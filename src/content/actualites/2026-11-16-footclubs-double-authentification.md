@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/une-double-authentification-obligatoire-pour-acceder-a-footclubs/"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: reglement
 ---
 
 Si tu gères les licences de ton club, tu as dû recevoir un mail de la FFF ces derniers jours. **Footclubs**, l'outil de gestion des clubs, passe à la **double authentification** (MFA). C'est **obligatoire**, avec une activation demandée **avant le 11 novembre**.

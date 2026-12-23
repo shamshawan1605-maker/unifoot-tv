@@ -6,8 +6,9 @@ image: /actualites/2026-12-12-football-le-pouvoir-des-habitudes-cette-force-invi
 imageAlt: "Football : le pouvoir des habitudes, cette force invisible qui façonne le joueur"
 credit: "IA"
 auteur: "Sophia"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 On admire le talent, on applaudit la performance, mais on s’intéresse rarement à ce que le joueur répète chaque jour, loin des regards.

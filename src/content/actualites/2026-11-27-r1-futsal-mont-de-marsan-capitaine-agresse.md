@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/match-arrete-joueur-agresse-une-rencontre-de-r1-futsal-degenere-966012"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: nouvelle-aquitaine
+dept: "40"
 ---
 
 Nouvelle soirée de violence dans le sport amateur. **Lundi soir**, à **Mont-de-Marsan** (Landes), le match de **Régional 1 futsal** entre le **FC Moun** et l'**Union Charentes Futsal Club** a été **définitivement arrêté**.

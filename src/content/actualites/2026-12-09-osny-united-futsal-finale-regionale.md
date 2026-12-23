@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/mourad-mouchane-nous-sommes-la-pour-ecrire-lhistoire-du-club/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: futsal
+region: ile-de-france
+dept: "95"
 ---
 
 C'est un rendez-vous que le club n'a pas vécu depuis plus de cinq ans. **Osny United** dispute la **finale régionale** face à **Aulnay Futsal**, à domicile, devant ses supporters.

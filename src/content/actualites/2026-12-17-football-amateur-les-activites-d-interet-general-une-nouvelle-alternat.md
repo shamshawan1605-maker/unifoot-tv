@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Depuis la saison 2026-2027, le règlement disciplinaire de la Fédération française de football prévoit la possibilité de remplacer ou de compléter certaines sanctions infligées aux clubs par des activités d'intérêt général. Une évolution réglementaire qui introduit une dimension éducative supplémentaire dans le traitement des manquements disciplinaires.

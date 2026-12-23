@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Lorsqu'un incident nécessite une instruction disciplinaire, la commission ne dispose pas toujours immédiatement de tous les éléments nécessaires pour statuer.

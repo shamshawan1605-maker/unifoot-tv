@@ -10,6 +10,9 @@ source:
   url: "https://www.sudouest.fr/gironde/bordeaux/bordeaux-un-militaire-hors-service-agresse-dans-les-tribunes-du-stade-atlantique-lors-du-match-des-girondins-contre-boulazac-31629906.php"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: nouvelle-aquitaine
+dept: "33"
 ---
 
 Il était venu voir un match de foot. Il a fini aux urgences. Samedi **21 novembre**, un **militaire hors service**, en civil, a été agressé dans les tribunes du **Stade Atlantique** pendant la rencontre de **Régional 1** entre les **Girondins de Bordeaux** et **Boulazac**.

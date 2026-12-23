@@ -8,6 +8,9 @@ credit: "vIOL"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "88"
 ---
 
 LA KALIDOU KOULIBALY CUP REVIENT POUR UNE TROISIÈME ÉDITION DAVANTAGE TOURNÉE VERS LE LOCAL

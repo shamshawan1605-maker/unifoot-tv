@@ -8,6 +8,9 @@ credit: "Pauline Mamer / ACFC"
 auteur: "Thibaut"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: nouvelle-aquitaine
+dept: "16"
 ---
 
 Dans certains clubs, à force de vivre sa saison dans sa catégorie, un éducateur finit par créer un club dans le club : ses joueurs, ses parents, ses habitudes, et parfois un mur invisible avec les autres équipes. Pourtant, avant d'être l'éducateur d'une catégorie, on est d'abord membre d'une association, au service d'un projet commun. C'est exactement ce que l'Angoulême Charente Football Club a voulu rappeler avec sa « semaine de la transversalité ».

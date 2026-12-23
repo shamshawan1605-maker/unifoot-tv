@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/foot-amateur/foot-amateur-terrain-impraticable-et-joueurs-blesses-rouillon-enchaine-les-galeres-dans-le-championnat-de-r3-c60f0dd6-e35b-11f1-a3b1-0c6de532ce7d"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: pays-de-la-loire
+dept: "72"
 ---
 
 Jouer à domicile, c'est devenu un luxe pour l'**Étoile de la Germinière de Rouillon**. Le club sarthois de **Régional 3** a dû quitter son stade : la pelouse, très abîmée notamment par la **canicule de l'été**, est **impraticable**, selon Le Maine Libre.

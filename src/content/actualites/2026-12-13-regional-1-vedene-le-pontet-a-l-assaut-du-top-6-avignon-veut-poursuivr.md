@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 À l’approche de la trêve hivernale, l’AC Vedène/Le Pontet entend se rapprocher des six premières places du championnat de Régional 1. De son côté, le FC Avignon, particulièrement séduisant depuis son accession à l’élite régionale, ambitionne de consolider sa position parmi les prétendants au haut de tableau.

@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: auvergne-rhone-alpes
+dept: "74"
 ---
 
 Vainqueur du Sporting Club Toulon (2-0), ce samedi 12 décembre 2026, le GFA Rumilly-Vallières termine son année civile sur une note positive. Les Haut-Savoyards confirment leurs ambitions dans le haut du tableau et abordent la trêve hivernale avec une confiance retrouvée.

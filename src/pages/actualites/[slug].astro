@@ -8,8 +8,9 @@ import Icon from '~/components/Icon.astro';
 import Share from '~/components/Share.astro';
 import Newsletter from '~/components/Newsletter.astro';
 import { render } from 'astro:content';
-import { getNews, newsPath } from '~/lib/news';
-import { themeBySlug, videos, episodes, formatDate, fr, clip } from '~/lib/content';
+import { getNews, newsPath, newsMini, procheDe, rubriqueOf, rubriqueHref, lieuOf, regionHref, titreCourt } from '~/lib/news';
+import PlusLus from '~/components/PlusLus.astro';
+import { videos, shorts, formatDate, fr, clip } from '~/lib/content';
 import { abs } from '~/lib/seo';
 import { site } from '@config/site';
 import SponsorSlot from '~/components/SponsorSlot.astro';
@@ -25,19 +26,20 @@ const { news, all } = Astro.props;
 const d = news.data;
 const estFondateur = slugNom(d.auteur || '') === 'shamsh-awan';
 const { Content } = await render(news);
-const nThemes = d.themes.map((t) => themeBySlug.get(t)).filter(Boolean);
+const rub = rubriqueOf(news);
+const lieu = lieuOf(news);
 const linkedVideo = d.video ? videos.find((v) => v.id === d.video) : undefined;
-const relatedEpisodes = episodes.filter((e) => e.themes.some((t) => d.themes.includes(t))).slice(0, 4);
-const relatedNews = all
-  .filter((n) => n.id !== news.id)
-  .map((n) => ({ n, s: n.data.themes.filter((t) => d.themes.includes(t)).length }))
-  .sort((a, b) => b.s - a.s || b.n.data.date.getTime() - a.n.data.date.getTime())
-  .slice(0, 5)
-  .map((x) => x.n);
-// 2 actus proposées au milieu de l'article (« À lire aussi »), les 3 suivantes en bas de page
-const inlineNews = relatedNews.slice(0, 2);
-const bottomNews = relatedNews.length > 3 ? relatedNews.slice(2, 5) : relatedNews.slice(0, 3);
-const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/actualites/' }, { name: d.titre }];
+// Actus proches : 2 au milieu de l'article (« À lire aussi »), les 4 suivantes juste après le texte
+const proches = procheDe(news, all, 6);
+const inlineNews = proches.slice(0, 2);
+const bottomNews = proches.slice(2, 6);
+// Extraits de l'émission sur le même sujet : les plus commentés d'abord
+const extraits = shorts
+  .filter((v) => v.id !== d.video && v.themes.some((t) => rub.themes.includes(t)))
+  .slice(0, 60)
+  .sort((a, b) => (b.commentCount ?? 0) - (a.commentCount ?? 0))
+  .slice(0, 8);
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/actualites/' }, { name: rub.nom, href: rubriqueHref(rub.slug) }, { name: d.titre }];
 const ld = {
   '@type': 'NewsArticle',
   headline: d.titre.slice(0, 110),
@@ -49,20 +51,21 @@ const ld = {
   image: [abs(d.image || site.ogImage)],
   author: { '@type': 'Person', name: d.auteur, url: abs(`/auteurs/${slugNom(d.auteur)}/`) },
   publisher: { '@id': `${abs('/').replace(/\/$/, '')}/#organization` },
-  ...(d.themes.length ? { articleSection: nThemes.map((t) => t!.name).join(', ') } : {}),
+  articleSection: rub.nom,
+  ...(lieu.nom ? { contentLocation: { '@type': 'Place', name: lieu.nom } } : {}),
 };
 ---
 <Base title={d.titre} description={clip(d.chapo)} path={newsPath(news)} image={d.image?.startsWith('/actualites/') ? d.image.replace(/^\/actualites\/(.+)\.(webp|png|jpe?g)$/i, '/actualites/og/$1.jpg') : d.image} imageAlt={d.imageAlt} ogType="article" breadcrumbs={crumbs} jsonLd={[ld]}>
   <article class="wrap art">
     <header class="art__head">
       <p class="meta">
-        {nThemes[0] && <a href={`/themes/${nThemes[0]!.slug}/`}>{nThemes[0]!.name}</a>}
+        <a class="art__rub" href={rubriqueHref(rub.slug)}>{rub.nom}</a>
+        {lieu.region && <a href={regionHref(lieu.region)}>{lieu.nom}</a>}
         <time datetime={d.date.toISOString()}>{formatDate(d.date.toISOString())}</time>
       </p>
       <h1>{fr(d.titre)}</h1>
       <p class="art__chapo">{fr(d.chapo)}</p>
       <p class="art__auteur"><img class="art__mini" data-auteur-photo src={estFondateur ? '/equipe/shamsh.webp' : '/brand/logo-480.png'} alt="" width="32" height="32" />Par <a href={`/auteurs/${slugNom(d.auteur)}/`}><strong>{d.auteur}</strong></a>, UNIFOOT TV</p>
-      <div class="art__share"><Share url={abs(newsPath(news))} title={d.titre} /></div>
     </header>
     {d.image && (
       <figure class="art__fig">
@@ -70,11 +73,12 @@ const ld = {
         {d.credit && <figcaption>Photo : {d.credit}</figcaption>}
       </figure>
     )}
+    <div class="art__share"><Share url={abs(newsPath(news))} title={d.titre} /></div>
     <div class="prose art__text"><Content /></div>
     {inlineNews.length > 0 && (
       <aside class="lire" id="lire-aussi" data-nosnippet aria-label="À lire aussi">
         <p class="lire__t">À lire aussi</p>
-        <ul>{inlineNews.map((n) => <li><a href={newsPath(n)} data-track="clic_lire_aussi">{fr(n.data.titre)}</a></li>)}</ul>
+        <ul>{inlineNews.map((n) => <li><a href={newsPath(n)} data-track="clic_lire_aussi">{newsMini(n) && <img src={newsMini(n)} alt="" width="112" height="63" loading="lazy" decoding="async" />}<span>{fr(titreCourt(n))}</span></a></li>)}</ul>
       </aside>
     )}
     <AdSlot mid />
@@ -88,9 +92,10 @@ const ld = {
         <div class="art__videobox">{linkedVideo.kind === 'short' ? <div class="art__short"><ShortCard video={linkedVideo} /></div> : <EpisodeCard video={linkedVideo} />}</div>
       </aside>
     )}
-    {nThemes.length > 0 && (
-      <ul class="chips art__themes">{nThemes.map((t) => <li><a class="chip" href={`/themes/${t!.slug}/`}>{t!.name}</a></li>)}</ul>
-    )}
+    <ul class="chips art__themes">
+      <li><a class="chip" href={rubriqueHref(rub.slug)}>{rub.nom}</a></li>
+      {lieu.region && <li><a class="chip" href={regionHref(lieu.region)}>{lieu.regionNom}</a></li>}
+    </ul>
     <aside class="art__bio" data-auteur-slug={slugNom(d.auteur)} data-fondateur={estFondateur ? '1' : ''} aria-label="À propos de l'auteur">
       <img class="art__bio-photo" data-auteur-photo src={estFondateur ? '/equipe/shamsh.webp' : '/brand/logo-480.png'} alt={d.auteur} width="96" height="96" loading="lazy" />
       <div>
@@ -104,24 +109,25 @@ const ld = {
     <p class="art__cta"><Icon name="mic" size={18} /><span>Tu suis le foot amateur de ta région&nbsp;? <a href="/contributeurs/">Écris pour UNIFOOT TV</a>, tes articles signés de ton nom.</span></p>
   </article>
 
-  <Newsletter titre="Ne rate plus l'actu du foot amateur" texte="Chaque semaine dans ta boîte mail : les actus qui font parler, les meilleurs extraits de l'émission et les infos utiles pour ton club. Gratuit, désinscription en un clic." origine="article" />
-
   {bottomNews.length > 0 && (
     <section class="section alt" aria-labelledby="ra" data-nosnippet>
       <div class="wrap">
-        <div class="section-head"><h2 id="ra">Autres actus</h2><a class="more" href="/actualites/">Toute l'actu</a></div>
+        <div class="section-head"><h2 id="ra">Continue ta lecture</h2><a class="more" href={rubriqueHref(rub.slug)}>{rub.nom}</a></div>
         <div class="grid3 rel-news">{bottomNews.map((n) => <NewsCard news={n} />)}</div>
       </div>
     </section>
   )}
-  {relatedEpisodes.length > 0 && (
-    <section class="section" aria-labelledby="re" data-nosnippet>
+  <div class="wrap art__pl"><PlusLus max={6} exclure={news.id} large /></div>
+  {extraits.length >= 4 && (
+    <section class="section art__ex" aria-labelledby="rx" data-nosnippet>
       <div class="wrap">
-        <div class="section-head"><h2 id="re">Les émissions sur le sujet</h2></div>
-        <div class="rail rail--16x9">{relatedEpisodes.map((v) => <EpisodeCard video={v} />)}</div>
+        <div class="section-head"><h2 id="rx">À voir dans l'émission</h2><a class="more" href="/extraits/">Tous les extraits</a></div>
+        <div class="rail rail--9x16">{extraits.map((v) => <ShortCard video={v} />)}</div>
       </div>
     </section>
   )}
+  <Newsletter titre="Ne rate plus l'actu du foot amateur" texte="Chaque semaine dans ta boîte mail : les actus qui font parler, les meilleurs extraits de l'émission et les infos utiles pour ton club. Gratuit, désinscription en un clic." origine="article" />
+
   <ShortsDialog />
 </Base>
 <script>
@@ -159,6 +165,9 @@ const ld = {
 <style>
   .art { max-width: 48rem; padding-block: 2rem 3rem; }
   .art .meta a { color: var(--accent); text-decoration: none; }
+  .art .meta .art__rub { font-weight: 800; }
+  .art__pl { padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0; }
+  .art__ex { padding-bottom: 2.5rem; }
   .art h1 { font-size: var(--t-xxl); margin-top: 0.6rem; }
   .art__share { margin-top: 1.25rem; }
   .art__chapo { font: 600 var(--t-l)/1.45 var(--f-texte); margin-top: 1.1rem; }
@@ -202,11 +211,12 @@ const ld = {
   .lire { margin: 1.75rem 0; padding: 1rem 1.1rem; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--r-s) var(--r-s) 0; }
   .lire__t { margin: 0 0 0.5rem; font: 800 0.75rem/1 var(--f-info); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
   .lire ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-  .lire a { font: 700 1rem/1.35 var(--f-texte); color: var(--texte); text-decoration: none; }
+  .lire a { display: grid; grid-template-columns: 7rem 1fr; gap: 0.8rem; align-items: center; font: 700 1rem/1.35 var(--f-texte); color: var(--texte); text-decoration: none; }
+  .lire a img { width: 7rem; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
   .lire a:hover { color: var(--accent); text-decoration: underline; }
   .art__cta { display: flex; gap: 0.6rem; align-items: center; margin-top: 2rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--r-s); max-width: none; }
   .art__cta a { color: var(--accent); font-weight: 700; }
   .art__cta :global(svg) { flex: none; }
   .alt { background: var(--fond-2); }
-  .grid3 { display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .grid3 { display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
 </style>

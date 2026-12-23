@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/coupe-gambardella/gambardella-qui-est-kometrib-qualifie-pour-la-premiere-fois-pour-le-premier-tour-federal-965888"
 themes: [formation, educateurs, vie-des-clubs]
 brouillon: false
+rubrique: jeunes
+region: grand-est
+dept: "67"
 ---
 
 C'est une première dans son histoire. Samedi dernier, **Kometrib** a battu **Pagny-sur-Moselle (2-0)** en finale régionale et s'est qualifié pour le **premier tour fédéral de la Coupe Gambardella**, celui où entrent les clubs du championnat National U19.

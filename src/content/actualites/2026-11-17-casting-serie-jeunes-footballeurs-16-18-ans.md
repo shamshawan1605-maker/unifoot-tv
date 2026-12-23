@@ -10,6 +10,8 @@ source:
   url: "https://footamateur.ouest-france.fr/une-serie-recherche-des-garcons-de-16-a-18-ans-sachant-jouer-au-football/"
 themes: [formation, parents]
 brouillon: false
+rubrique: jeunes
+region: ile-de-france
 ---
 
 Tu as entre **16 et 18 ans** et tu sais jouer au foot ? Une **série** en tournage en **Île-de-France** recherche des **figurants footballeurs**. L'annonce a été publiée lundi 16 novembre sur **Figurants.com**.

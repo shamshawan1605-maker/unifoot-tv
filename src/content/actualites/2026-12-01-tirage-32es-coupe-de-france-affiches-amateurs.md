@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-les-affiches-des-trente-deuxiemes-de-finale-en-direct-2026/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 Les club-houses ont vibré lundi soir. Le **tirage au sort des 32es de finale** de la Coupe de France s'est déroulé à Lens, avec l'entrée en jeu des clubs de Ligue 1. Pour plusieurs clubs amateurs, le rêve d'un gros est devenu réalité. Les matchs se joueront le week-end des **19 et 20 décembre**.

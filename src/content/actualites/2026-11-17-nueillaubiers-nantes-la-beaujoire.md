@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/coupe-de-france/football-coupe-de-france-le-lieu-de-laffiche-de-reve-du-fc-nueillaubiers-face-au-fc-nantes-officialise-236e4526-e264-11f1-9a72-32f9104dab1b"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: nouvelle-aquitaine
+dept: "79"
 ---
 
 C'est le match d'une vie pour le **FC Nueillaubiers**. Le club des **Deux-Sèvres**, qui évolue en **Régional 1**, affrontera le **FC Nantes** (Ligue 2) au **8e tour de la Coupe de France**. Et ce sera au **stade de La Beaujoire**.

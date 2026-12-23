@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/foot-amateur-ils-sont-alles-jusqua-defequer-dans-les-urinoirs-son-club-house-saccage-ce-president-de-club-est-exaspere-31dc7916-e755-11f1-afa7-9a0bb82a33d1"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: clubs
+region: normandie
+dept: "50"
 ---
 
 Dans la nuit du **9 au 10 novembre**, les club-houses de l'**US Saint-Martin - Saint-Jean-de-la-Haize** (Manche), qui accueille le foot et le rugby, ont été **vandalisés**. Et ce n'est pas la première fois.

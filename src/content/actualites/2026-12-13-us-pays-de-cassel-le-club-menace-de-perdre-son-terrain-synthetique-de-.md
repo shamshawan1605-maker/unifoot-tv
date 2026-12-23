@@ -8,6 +8,9 @@ credit: "La Voix du Nord"
 auteur: "Mathieu"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: hauts-de-france
+dept: "59"
 ---
 
 « C’est un coup de couteau », confie Christian Mouillon, vice-président de l’USPC. Après sa rétrogradation administrative de National 3 en Régional 2 en juillet dernier, l’US Pays de Cassel risque de se retrouver sans complexe praticable pour accueillir ses 250 licenciés à partir du 31 décembre.

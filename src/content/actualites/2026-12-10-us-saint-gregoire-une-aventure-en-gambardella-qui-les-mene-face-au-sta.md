@@ -6,8 +6,11 @@ image: /actualites/2026-12-10-us-saint-gregoire-une-aventure-en-gambardella-qui-
 imageAlt: "US Saint-Grégoire : une aventure en Gambardella qui les mène face au Stade Rennais"
 credit: "US Saint Grégoire"
 auteur: "Rémi"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: bretagne
+dept: "35"
 ---
 
 ## Une génération qui porte les couleurs du club

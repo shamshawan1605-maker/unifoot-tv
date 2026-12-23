@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/saumur-ofc/jai-entendu-crac-et-jai-tout-de-suite-compris-deuxieme-grave-blessure-en-un-an-pour-ce-footballeur-saumurois-2e851c2e-e3f8-11f1-a3b1-0c6de532ce7d"
 themes: [formation]
 brouillon: false
+rubrique: histoires
+region: pays-de-la-loire
+dept: "49"
 ---
 
 « J'ai entendu crac et j'ai tout de suite compris. » **Artur Viaud**, milieu du **Saumur OFC (National 1)**, s'est de nouveau gravement blessé au **genou droit** en octobre, selon Ouest-France. Une deuxième grosse blessure au même endroit en à peine plus d'un an.

@@ -8,6 +8,9 @@ credit: "Alexandre D'Ascanio"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 Battues par le FC Rousset Sainte-Victoire (3-0), ce dimanche 13 décembre, les féminines de Saint-Didier/Pernes voient leur aventure en Coupe de France s’achever au deuxième tour fédéral. Malgré cette élimination, les protégées d’Alexandre D’Ascanio peuvent mesurer le chemin parcouru et tirer de précieux enseignements de leur confrontation avec le niveau national.

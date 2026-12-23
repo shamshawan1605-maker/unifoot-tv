@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/sante-le-footballeur-amateur-doit-il-savoir-bien-manger/"
 themes: [formation]
 brouillon: false
+rubrique: reglement
 ---
 
 Entre le boulot, les entraînements le soir et le match du week-end, l'alimentation passe souvent au second plan chez les amateurs. Pourtant, bien manger peut faire la différence sur le terrain.

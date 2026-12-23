@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/tirs-de-mortiers-bus-degrade-un-match-de-r3-arrete-a-grenoble-968071"
 themes: [arbitrage]
 brouillon: false
+rubrique: violences
+region: auvergne-rhone-alpes
+dept: "38"
 ---
 
 Encore un week-end noir pour l'arbitrage. Samedi 5 décembre, lors de la **9e journée de Régional 3** (poule G, Ligue Auvergne-Rhône-Alpes), le match entre l'**USVO Grenoble** et l'**ESB Foot Marboz** n'est pas allé au bout.

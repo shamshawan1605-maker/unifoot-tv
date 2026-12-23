@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/dncg-8-decembre-un-club-de-d3f-en-sursis-a-statuer/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
 ---
 
 La commission fédérale de contrôle de la **DNCG** a rendu ses décisions après les auditions du **mardi 8 décembre**. Voici qui est concerné.

@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/foot-amateur/cest-un-reve-de-laccueillir-stadito-aux-120-000-abonnes-sur-youtube-a-filme-une-equipe-du-stade-mayennais-38cf0280-e5d3-11f1-afa7-9a0bb82a33d1"
 themes: [formation, vie-des-clubs]
 brouillon: false
+rubrique: jeunes
+region: pays-de-la-loire
+dept: "53"
 ---
 
 Un match pas comme les autres pour les **U18 du Stade Mayennais**. Samedi **21 novembre**, le créateur de contenu **Basile Brigandet**, alias **Stadito**, suivi par plus de **120 000 abonnés sur YouTube**, a passé la journée avec eux pour la **finale régionale de la Coupe Gambardella**.

@@ -8,6 +8,9 @@ credit: "Alexandre D’Ascanio"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 **Coupe de France féminine : Alexandre D’Ascanio et Saint-Didier/Pernes prêts à écrire une nouvelle page de leur histoire**

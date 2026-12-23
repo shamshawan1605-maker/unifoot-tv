@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 ## Régional 1 : le football vauclusien signe un dimanche à neuf points

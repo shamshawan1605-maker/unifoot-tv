@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: auvergne-rhone-alpes
+dept: "74"
 ---
 
 Le GFA Rumilly Vallières a conclu son année 2026 par une victoire face au Sporting Club Toulon (2-0), samedi 12 décembre, au stade des Grangettes. Portés par les réalisations de Saïd et Fortier, les Haut-Savoyards restent au contact des prétendants à la première place, tandis que les Varois devront retrouver davantage de constance après la trêve hivernale.

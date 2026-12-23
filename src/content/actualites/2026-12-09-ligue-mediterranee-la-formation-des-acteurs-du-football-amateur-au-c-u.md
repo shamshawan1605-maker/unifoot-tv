@@ -6,8 +6,10 @@ image: /actualites/2026-12-09-ligue-mediterranee-la-formation-des-acteurs-du-foo
 imageAlt: "Ligue Méditerranée : la formation des acteurs du football amateur au cœur des priorités"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: provence-alpes-cote-d-azur
 ---
 
 ## Ligue Méditerranée : dix formations pour accompagner les acteurs du football amateur

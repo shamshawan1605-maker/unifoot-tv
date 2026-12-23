@@ -10,6 +10,7 @@ source:
   url: "https://www.allezpaillade.com/cdf/latlas-paillade-recoit-las-cannes-au-stade-de-la-mosson-en-coupe-de-france-les-infos-billetterie/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 C'est le grand moment de la saison pour beaucoup de petits clubs : le **7e tour de la Coupe de France**, avec l'entrée des clubs professionnels. Voici les affiches qu'on a repérées.

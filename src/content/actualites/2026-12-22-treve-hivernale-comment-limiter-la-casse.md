@@ -8,6 +8,7 @@ credit: "Thibaut Jacquart"
 auteur: "Thibaut"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 On connaît tous le scénario : à peine le dernier match de décembre sifflé, on range les chasubles, on ferme le local matériel, et c'est le grand vide. Le vrai problème, c'est que cette coupure n'en finit plus de s'allonger. Ces dernières années, avec l'augmentation des précipitations hivernales, nos terrains en herbe deviennent vite impraticables.

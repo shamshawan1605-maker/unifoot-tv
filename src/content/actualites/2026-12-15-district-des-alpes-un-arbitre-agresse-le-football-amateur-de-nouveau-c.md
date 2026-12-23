@@ -8,6 +8,8 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: provence-alpes-cote-d-azur
 ---
 
 La rencontre de District 2 opposant la réserve de l’entente Vinon-sur-Verdon/Gréoux-les-Bains au FC Malijai a été définitivement interrompue, dimanche 13 décembre 2026, à la suite d’une agression physique sur un arbitre, selon Le Dauphiné Libéré. Un nouvel incident qui rappelle l’urgence de protéger le corps arbitral, malgré le renforcement des sanctions disciplinaires fédérales.

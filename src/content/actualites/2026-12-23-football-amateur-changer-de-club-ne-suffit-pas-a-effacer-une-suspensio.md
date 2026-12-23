@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Un changement de club en cours de saison ne fait pas disparaître une sanction disciplinaire.

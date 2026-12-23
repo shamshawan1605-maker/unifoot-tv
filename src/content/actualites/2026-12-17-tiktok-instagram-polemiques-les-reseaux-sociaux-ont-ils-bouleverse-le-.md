@@ -8,6 +8,7 @@ credit: "Unifoot"
 auteur: "Mathieu"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
 ---
 
 Instagram, Facebook et TikTok sont devenus des outils de communication incontournables pour de nombreuses associations sportives. Dans le football amateur, ces plateformes occupent désormais une place importante dans la vie des clubs. Résultats, compositions d'équipe, annonces de rencontres, présentations de recrues ou encore vidéos des meilleurs moments : les possibilités de communication se multiplient. Une évolution qui permet aux petites structures de gagner en visibilité, mais qui soulève également de nouvelles questions.

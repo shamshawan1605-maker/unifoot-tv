@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 Le football des divisions nationales a rappelé toute sa force en éliminant trois adversaires hiérarchiquement supérieurs. 

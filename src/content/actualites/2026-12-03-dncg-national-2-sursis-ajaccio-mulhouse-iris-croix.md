@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/dncg-2-decembre-trois-clubs-de-national-2-en-sursis-a-statuer/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
 ---
 
 Nouvelle journée d'auditions devant la **DNCG** ce **mercredi 2 décembre** pour des clubs de **National 1** (ex-N2) et de **National 2** (ex-N3). Le gendarme financier n'a pas eu la main lourde, mais trois clubs restent dans l'attente.

@@ -1,9 +1,9 @@
 ---
 import type { News } from '~/lib/news';
 import NewsCard from './NewsCard.astro';
-interface Props { items: News[]; page?: number; pages?: number }
-const { items, page = 1, pages = 1 } = Astro.props;
-const href = (n: number) => (n === 1 ? '/actualites/' : `/actualites/page/${n}/`);
+interface Props { items: News[]; page?: number; pages?: number; base?: string }
+const { items, page = 1, pages = 1, base = '/actualites/' } = Astro.props;
+const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
 ---
 <div class="ng">{items.map((n) => <NewsCard news={n} headingLevel="h2" />)}</div>
 {pages > 1 && (

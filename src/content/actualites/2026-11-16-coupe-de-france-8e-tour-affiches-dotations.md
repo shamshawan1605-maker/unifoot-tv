@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-toutes-les-affiches-du-huitieme-tour-2026/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 Le 7e tour est terminé, place au **8e tour**, programmé le **week-end des 28 et 29 novembre**. C'est le dernier tour avant les 32es de finale et l'entrée des clubs de Ligue 1.

@@ -10,6 +10,7 @@ source:
   url: "https://indre-et-loire.fff.fr/simple/la-fff-soutient-les-clubs-avec-loperation-bons-carburant/"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: clubs
 ---
 
 Le prix de l'essence pèse lourd sur les budgets des clubs, entre les déplacements des seniors et les trajets des jeunes chaque week-end. La **Fédération française de football** a lancé une aide directe : l'opération **« Bons Carburant »**.

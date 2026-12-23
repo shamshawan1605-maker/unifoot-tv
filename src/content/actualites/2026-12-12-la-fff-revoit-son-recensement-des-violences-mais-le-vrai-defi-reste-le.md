@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
 ---
 
 Après plusieurs années d’alertes émanant des acteurs du football amateur, la Fédération française de football engage une refonte de son Observatoire des comportements. Une évolution nécessaire pour mieux mesurer les violences et les incivilités, dont l’efficacité dépendra désormais de son application sur le terrain et des réponses apportées par les instances.

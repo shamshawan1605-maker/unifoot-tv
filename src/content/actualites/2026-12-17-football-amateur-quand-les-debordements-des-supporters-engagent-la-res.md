@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Les incidents provoqués par des supporters peuvent entraîner de lourdes conséquences disciplinaires pour les clubs amateurs. Qu'ils évoluent à domicile ou à l'extérieur, les clubs sont soumis à des obligations de sécurité définies par la Fédération française de football.

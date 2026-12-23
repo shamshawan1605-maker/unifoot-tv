@@ -6,8 +6,10 @@ image: /actualites/2026-12-07-championnats-territoire-le-chainon-qui-peut-faire-
 imageAlt: "Championnats Territoire : le chaînon qui peut faire grandir la formation"
 credit: "Facebook HOFC"
 auteur: "Puk"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: occitanie
 ---
 
 En permettant à des clubs qui n’ont pas forcément les moyens ou le niveau pour évoluer durablement à l’échelle régionale de dépasser leurs frontières départementales, cet échelon intermédiaire peut devenir un véritable outil de formation. À condition encore d’en gommer quelques imperfections.

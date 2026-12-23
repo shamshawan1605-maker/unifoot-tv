@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
 ---
 
 De la Mayenne à la Corse, en passant par la Haute-Savoie et le Centre-Val de Loire, quatre affaires illustrent les difficultés auxquelles le football amateur français reste confronté. 

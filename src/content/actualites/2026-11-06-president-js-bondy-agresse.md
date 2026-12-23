@@ -10,6 +10,9 @@ source:
 themes: [vie-des-clubs, benevoles]
 video: "6R3dOf-3gMI"
 brouillon: false
+rubrique: violences
+region: ile-de-france
+dept: "93"
 ---
 
 Le samedi 3 octobre, le président de la Jeunesse Sportive de Bondy (Seine-Saint-Denis) a été agressé au stade Robert-Gazzi. Selon la presse, il a été frappé par plusieurs personnes. Bilan : une mâchoire fracturée, un poignet gravement touché et 45 jours d'incapacité totale de travail.

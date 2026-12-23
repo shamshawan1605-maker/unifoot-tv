@@ -10,6 +10,7 @@ source:
   url: "https://quatretroistrois.fr/combien-gagne-un-joueur-de-football-amateur-en-regional-1/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
 ---
 
 C'est la question qu'on se pose tous sans oser la poser : **combien touche un joueur de Régional 1** ? Un article de QuatreTroisTrois fait le point, et la réponse est simple : **ça dépend énormément du club**.

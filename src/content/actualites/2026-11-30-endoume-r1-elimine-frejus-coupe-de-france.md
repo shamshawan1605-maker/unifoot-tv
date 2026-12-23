@@ -10,6 +10,9 @@ source:
   url: "https://maritima.fr/actualites/sports/marseille/17131/coupe-de-france-endoume-cree-lexploit-face-a-frejus-et-se-hisse-en-32es-de-finale"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: provence-alpes-cote-d-azur
+dept: "13"
 ---
 
 Marseille a son petit poucet. Dimanche, au **stade Malpassé**, l'**US Marseille Endoume Catalans**, club de **Régional 1**, a battu l'**Étoile FC Fréjus Saint-Raphaël** (**National 1**) au 8e tour de la Coupe de France : **2-1**, devant un millier de personnes.

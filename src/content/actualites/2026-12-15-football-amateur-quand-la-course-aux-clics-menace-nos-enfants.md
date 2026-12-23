@@ -6,8 +6,9 @@ image: /actualites/2026-12-15-football-amateur-quand-la-course-aux-clics-menace-
 imageAlt: "Football amateur : quand la course aux clics menace nos enfants"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 Le football amateur n'échappe plus aux dérives des réseaux sociaux. À Osny, dans le Val-d'Oise, la suppression du compte TikTok d'un club de football après des commentaires haineux visant de jeunes joueurs, révélée le 28 novembre 2026, soulève une question fondamentale : jusqu'où faut-il exposer les enfants pour valoriser la vie associative ?

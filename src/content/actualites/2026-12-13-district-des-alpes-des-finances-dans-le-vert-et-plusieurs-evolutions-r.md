@@ -8,6 +8,8 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: provence-alpes-cote-d-azur
 ---
 
 L’assemblée générale d’hiver du District des Alpes de football, organisée ce samedi 12 décembre 2026 à Sisteron, s’inscrit dans une volonté d’adaptation aux réalités du football amateur. Redressement financier, mise en conformité des statuts, organisation des compétitions et formation des éducateurs figurent parmi les principaux dossiers inscrits au programme.

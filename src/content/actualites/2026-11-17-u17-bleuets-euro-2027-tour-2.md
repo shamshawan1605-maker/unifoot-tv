@@ -10,6 +10,7 @@ source:
   url: "https://www.fff.fr/article/17797-les-bleuets-terminent-deuxiemes.html"
 themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 L'**équipe de France U17** a terminé son premier tour des **éliminatoires de l'Euro 2027** à la **deuxième place** de son groupe. Ce mardi 17 novembre, à **Abovyan** en Arménie, les Bleuets se sont inclinés **1-0 face à l'Italie**.

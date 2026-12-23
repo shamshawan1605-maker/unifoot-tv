@@ -10,6 +10,7 @@ source:
   url: "https://www.foot-national.com/coupe-de-france/coupe-de-france-la-commission-de-discipline-de-la-fff-rend-son-verdict-reims-connait-son-adversaire-au-huitieme-tour-964957"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 Le suspense est terminé. Réunie le **jeudi 19 novembre**, la **commission de discipline de la FFF** a **confirmé la qualification de l'OCPAM (National 2)** pour le **8e tour de la Coupe de France**.

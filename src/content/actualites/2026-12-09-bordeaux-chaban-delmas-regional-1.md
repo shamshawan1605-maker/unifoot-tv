@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/regional-1-plus-de-onze-ans-apres-bordeaux-va-disputer-un-match-au-stade-chaban-delmas-968422"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: nouvelle-aquitaine
+dept: "33"
 ---
 
 Un retour aux sources pour finir l'année. Les **Girondins de Bordeaux**, aujourd'hui en **Régional 1**, vont disputer un match au **stade Chaban-Delmas**, l'enceinte de leurs plus grandes heures.

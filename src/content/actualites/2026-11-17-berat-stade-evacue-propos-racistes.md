@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/un-club-de-haute-garonne-evacue-son-stade-apres-des-propos-racistes/"
 themes: [vie-des-clubs, arbitrage]
 brouillon: false
+rubrique: violences
+region: occitanie
+dept: "31"
 ---
 
 Samedi soir, en **Haute-Garonne**, l'**US Bérat** recevait **Encausse** en **Départemental 2**. En plein match, une **spectatrice** a tenu des **propos racistes** envers des joueurs de l'équipe adverse.

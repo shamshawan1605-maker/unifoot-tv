@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: occitanie
+dept: "30"
 ---
 
 Invaincue après neuf journées de championnat, l’EMAF Les Angles réalise un début de saison remarquable. Leader de la poule A de Régional 3, la formation gardoise affiche une solidité défensive et une régularité qui en font un candidat sérieux à l’accession.

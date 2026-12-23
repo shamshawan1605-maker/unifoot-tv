@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-les-affiches-des-trente-deuxiemes-de-finale-en-direct-2026/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: bretagne
+dept: "29"
 ---
 
 Le Finistère tient son match de l'année. La **Saint-Pierre de Milizac**, club de **National 2**, affrontera le **Paris Saint-Germain** en 32es de finale de la Coupe de France.

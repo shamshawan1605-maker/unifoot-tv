@@ -8,6 +8,9 @@ credit: "Amandine Dossard"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 **Amandine Dossard : « Le football féminin doit être considéré comme une composante à part entière de son avenir »**

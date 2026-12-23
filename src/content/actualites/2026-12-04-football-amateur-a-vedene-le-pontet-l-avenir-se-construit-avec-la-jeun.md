@@ -6,8 +6,11 @@ image: /actualites/2026-12-04-football-amateur-a-vedene-le-pontet-l-avenir-se-co
 imageAlt: "Football amateur : à Vedène-Le Pontet, l’avenir se construit avec la jeunesse"
 credit: "Eliot Bernard"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 ## Football amateur : à Vedène-Le Pontet, l’avenir se construit avec la jeunesse

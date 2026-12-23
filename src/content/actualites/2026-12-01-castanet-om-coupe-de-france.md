@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-les-affiches-des-trente-deuxiemes-de-finale-en-direct-2026/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: occitanie
+dept: "31"
 ---
 
 À Castanet-Tolosan, personne ne s'attendait à ça. Le club de **National 2**, déjà tombeur d'un club de Ligue 2 au tour précédent, affrontera l'**Olympique de Marseille** en 32es de finale de la Coupe de France.

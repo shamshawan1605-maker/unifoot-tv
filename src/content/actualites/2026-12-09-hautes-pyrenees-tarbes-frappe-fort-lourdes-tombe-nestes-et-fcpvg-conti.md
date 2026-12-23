@@ -8,6 +8,9 @@ credit: "Facebook : HOFC"
 auteur: "Puk"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: occitanie
+dept: "65"
 ---
 
 ## N1 :Tarbes répond présent

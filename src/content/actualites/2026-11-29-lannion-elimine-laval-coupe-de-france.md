@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/coupe-de-france/direct-coupe-de-france-le-lannion-fc-veut-reediter-lexploit-contre-le-stade-lavallois-suivez-le-match-du-8e-tour-ffd69499-d005-40b9-8b38-ec69f5ae6c24"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: bretagne
+dept: "22"
 ---
 
 Deux Ligue 2 en deux tours. Le **Lannion FC**, club de **National 2**, a éliminé le **Stade lavallois** ce samedi 28 novembre au stade **René-Guillou**, aux tirs au but (**1-1, 5-4**). Deux semaines plus tôt, il avait déjà sorti **Guingamp**, lui aussi aux tirs au but.

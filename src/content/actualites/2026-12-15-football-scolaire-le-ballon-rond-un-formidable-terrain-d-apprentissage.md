@@ -6,8 +6,9 @@ image: /actualites/2026-12-15-football-scolaire-le-ballon-rond-un-formidable-ter
 imageAlt: "Football scolaire : le ballon rond, un formidable terrain d’apprentissage"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 Avec plus de 100 000 élèves concernés lors de la saison précédente, le football scolaire confirme son attractivité. Pour 2026-2027, la Fédération française de football reconduit ses trois concours nationaux, dont le District des Alpes vient de rappeler les modalités ce lundi 14 décembre.

@@ -6,8 +6,9 @@ image: /actualites/2026-12-09-quand-le-reve-d-un-enfant-embarque-toute-une-famil
 imageAlt: "Quand le rêve d’un enfant embarque toute une famille."
 credit: "Sophia I."
 auteur: "Sophia"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 « Plus tard, je veux faire du football mon métier. » 

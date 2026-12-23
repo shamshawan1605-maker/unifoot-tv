@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: ile-de-france
+dept: "77"
 ---
 
 À seulement 13 ans, un jeune arbitre a été victime d’une agression physique lors d’une rencontre de championnat U14, disputée le samedi 28 novembre 2026 en Seine-et-Marne. Un événement particulièrement préoccupant qui remet au premier plan la question de la protection des arbitres mineurs dans le football amateur.

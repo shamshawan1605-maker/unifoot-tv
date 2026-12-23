@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: nouvelle-aquitaine
+dept: "40"
 ---
 
 Le conseil d'administration du District des Landes de football a adopté, le 15 décembre 2026, une motion visant à renforcer la lutte contre les violences, les incivilités et les discriminations.

@@ -8,6 +8,8 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
+region: auvergne-rhone-alpes
 ---
 
 Interrompue à la 27e minute en raison de la rupture d’un montant de but, la rencontre de Régional 3 entre l’Entente Val d’Hyères et l’ES Chilly sera rejouée dimanche 20 décembre. 

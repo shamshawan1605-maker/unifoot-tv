@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Équipements indispensables à la pratique du football, les cages de but sont soumises à des exigences réglementaires de sécurité. 

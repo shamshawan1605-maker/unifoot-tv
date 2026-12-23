@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/cest-un-defi-comme-je-les-aime-andy-delort-justifie-sa-signature-en-regional-2-966101"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: corse
+dept: "2A"
 ---
 
 Le foot amateur corse s'offre un nom bien connu. **Andy Delort**, 35 ans, a signé le **19 novembre** au **FC Eccica-Suarella**, club de **Régional 2**.

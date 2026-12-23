@@ -8,6 +8,10 @@ credit: "facebook : HOFC"
 auteur: "Puk"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: occitanie
+dept: "65"
+une: 1
 ---
 
 Habituellement, un derby oppose deux clubs voisins qui se disputent la suprématie locale. À Horgues Odos, on a décidé de simplifier les déplacements : pourquoi aller chercher un rival chez le voisin quand on en possède déjà un dans son propre vestiaire ?

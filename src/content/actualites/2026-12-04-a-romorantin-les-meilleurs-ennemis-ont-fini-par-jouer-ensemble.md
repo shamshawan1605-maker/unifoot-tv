@@ -8,6 +8,9 @@ credit: "Lucie Bédard"
 auteur: "Tom"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: centre-val-de-loire
+dept: "41"
 ---
 
 ## Romo, son histoire… et son club

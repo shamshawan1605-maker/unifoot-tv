@@ -8,6 +8,9 @@ credit: "jordi DI DOMENICO"
 auteur: "Jordi"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: occitanie
+dept: "66"
 ---
 
 Il est près de 22H30 en ce lundi 30 novembre, lorsque les représentants des clubs des Pyrénées Orientales quittent la salle des fêtes de Banyuls Dels Aspres, où se tenait l’assemblée générale du District. 

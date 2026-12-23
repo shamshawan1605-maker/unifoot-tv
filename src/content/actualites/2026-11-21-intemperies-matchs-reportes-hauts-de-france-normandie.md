@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/intemperies-de-nombreux-matchs-reportes-les-21-et-22-novembre-2026/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
 ---
 
 Les crampons sont restés au sac. Après plusieurs jours de **fortes pluies**, de nombreuses instances ont décidé de **reporter les matchs du week-end des 21 et 22 novembre**, pour ne pas abîmer des pelouses déjà saturées d'eau.

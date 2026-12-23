@@ -10,6 +10,7 @@ source:
   url: "https://france3-regions.franceinfo.fr/grand-est/haut-rhin/un-blesse-lors-d-une-violente-bagarre-apres-un-match-de-football-en-alsace-c-etait-hors-de-controle-3446547.html"
 themes: [vie-des-clubs, arbitrage]
 brouillon: false
+rubrique: violences
 ---
 
 Le foot amateur, c'est censé être le terrain de tout le monde. Ce week-end des 7 et 8 novembre, il a pourtant été sali à plusieurs endroits de France par le même fléau : le racisme venu des mains courantes.

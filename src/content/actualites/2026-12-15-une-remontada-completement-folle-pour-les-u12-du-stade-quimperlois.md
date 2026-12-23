@@ -6,8 +6,11 @@ image: /actualites/2026-12-15-une-remontada-completement-folle-pour-les-u12-du-s
 imageAlt: "Une remontada complètement folle pour les U12 du Stade Quimperlois !"
 credit: "Mainguy Yvan"
 auteur: "Kevin"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: bretagne
+dept: "29"
 ---
 
 Menés 5-0 à la pause, les jeunes Quimperlois ont trouvé les ressources pour renverser une situation qui semblait désespérée et passer devant au score (6-5), avant de se faire rejoindre dans les dernières minutes. Un scénario complètement fou !

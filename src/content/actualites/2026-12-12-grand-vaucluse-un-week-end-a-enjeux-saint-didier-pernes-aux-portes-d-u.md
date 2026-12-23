@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 Entre les championnats régionaux masculins, un derby féminin et le deuxième tour fédéral de la Coupe de France féminine, les représentants du District Grand Vaucluse s’apprêtent à vivre un week-end particulièrement intéressant. Treize rencontres figurent au programme, avec des enjeux de confirmation, de maintien et de qualification.

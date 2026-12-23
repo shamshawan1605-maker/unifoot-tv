@@ -10,6 +10,8 @@ source:
   url: "https://www.horizonactu.fr/actualite-50440-aide-carburant-la-region-hauts-de-france-debloque-un-million-d-euros-pour-les-clubs-sportifs-comment-en-beneficier"
 themes: [vie-des-clubs, benevoles, parents]
 brouillon: false
+rubrique: clubs
+region: hauts-de-france
 ---
 
 Les déplacements coûtent de plus en plus cher aux clubs amateurs. La **Région Hauts-de-France** a voté le **12 novembre** un nouveau dispositif, **« Essence du Sport »**, doté d'**un million d'euros**.

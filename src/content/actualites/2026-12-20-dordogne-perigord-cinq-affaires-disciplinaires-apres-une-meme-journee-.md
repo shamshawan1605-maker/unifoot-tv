@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: nouvelle-aquitaine
+dept: "24"
 ---
 
 Acte de brutalité, bousculade volontaire, suspicions de menaces et d'intimidation : cinq rencontres disputées le dimanche 13 décembre 2026 ont donné lieu à des mesures disciplinaires dans le District Dordogne-Périgord. 

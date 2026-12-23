@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
 ---
 
 La 13e journée de National 1, dans le groupe C, met en lumière les trajectoires contrastées de deux formations en difficulté. Tandis qu’Istres demeure à la recherche de son premier succès en championnat, Bourges semble amorcer un redressement sportif avec une victoire sur la pelouse de Châteauroux.

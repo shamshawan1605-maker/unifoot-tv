@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Lieu de convivialité et source de recettes pour de nombreuses associations sportives, la buvette occupe une place particulière dans la vie des clubs amateurs.

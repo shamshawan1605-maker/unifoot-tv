@@ -6,8 +6,9 @@ image: /actualites/2026-12-10-ce-qu-un-joueur-garde-de-son-coach-bien-apres-le-c
 imageAlt: "Ce qu’un joueur garde de son coach, bien après le coup de sifflet."
 credit: "Ia"
 auteur: "Sophia"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 Il faut avoir passé quelques mercredis et week-ends au bord de la pelouse pour remarquer qui fait monter un groupe, un joueur et qui construit l’identité d’un club.  

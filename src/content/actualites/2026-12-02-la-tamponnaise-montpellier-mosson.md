@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/coupe-de-france/pas-question-daller-a-paris-la-tamponnaise-va-tenter-lexploit-contre-montpellier-a-la-mosson-967117"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: outre-mer
+dept: "974"
 ---
 
 Le tirage des 32es de finale a offert à **La Tamponnaise**, club de **Régional 1** de **La Réunion**, un gros morceau : le **Montpellier HSC**, actuel 3e de Ligue 2. Et le club a déjà fait un choix fort pour l'organisation du match.

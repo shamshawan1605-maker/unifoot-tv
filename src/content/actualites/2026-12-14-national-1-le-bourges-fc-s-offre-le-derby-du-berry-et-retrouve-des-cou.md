@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: centre-val-de-loire
+dept: "18"
 ---
 
 Vainqueur de la Berrichonne de Châteauroux (1-0), vendredi 11 décembre au stade Gaston-Petit, le Bourges FC termine l’année 2026 sur une dynamique particulièrement encourageante. Avec dix points récoltés lors de leurs quatre dernières rencontres, les hommes de Davy Merabti ont sensiblement redressé leur situation sportive.

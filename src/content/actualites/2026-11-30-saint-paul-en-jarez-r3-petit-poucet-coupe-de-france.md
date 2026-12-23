@@ -10,6 +10,9 @@ source:
   url: "https://www.tonicradio.fr/coupe-de-france-saint-paul-en-jarez-devient-le-petit-poucet-national-apres-son-exploit-face-a-chassieu-decines/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: auvergne-rhone-alpes
+dept: "42"
 ---
 
 C'est officiel : le **petit poucet** de la Coupe de France 2026-2027 vient de la Loire. Dimanche, le **FC Saint-Paul-en-Jarez**, club de **Régional 3**, a éliminé **Chassieu-Décines**, pensionnaire de **Régional 1**, au 8e tour : **1-0**.

@@ -8,6 +8,8 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: provence-alpes-cote-d-azur
 ---
 
 Les incidents survenus le dimanche 13 décembre 2026 dans le District des Alpes de Football prennent une nouvelle dimension judiciaire et disciplinaire. Alors que l'UNAF annonce le dépôt de plusieurs plaintes, le FC Malijai met en cause le comportement des officiels et le District confirme l'ouverture d'une procédure disciplinaire.

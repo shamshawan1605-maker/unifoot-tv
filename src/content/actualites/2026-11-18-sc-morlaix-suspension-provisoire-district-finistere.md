@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/foot-amateur/cest-notre-droit-le-district-du-finistere-assume-la-suspension-provisoire-de-deux-footballeurs-apres-une-altercation-6695a644-e34c-11f1-a3b1-0c6de532ce7d"
 themes: [arbitrage, vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: bretagne
+dept: "29"
 ---
 
 Le **Sporting Club de Morlaix** n'a pas digéré la décision. Après une **altercation** survenue à l'issue d'un match de **Coupe du Finistère** contre l'**ES Saint-Thégonnec**, le **11 octobre**, deux de ses joueurs seniors ont été **suspendus à titre conservatoire** par la commission de discipline du **District du Finistère**, le temps de mener l'enquête.

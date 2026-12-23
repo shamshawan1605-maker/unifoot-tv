@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: auvergne-rhone-alpes
+dept: "69"
 ---
 
 Une rencontre de championnat U17 entre Saint-Fons et Grézieu-la-Varenne fait désormais l'objet d'une instruction disciplinaire. 

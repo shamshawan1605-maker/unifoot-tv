@@ -8,6 +8,9 @@ credit: "Jordi Di Domenico"
 auteur: "Jordi"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: occitanie
+dept: "31"
 ---
 
 Le football est capable d’offrir des moments inoubliables dans une vie. Cette semaine, l’ambiance est particulière au complexe sportif de Lautard à Castanet. Des journalistes s’affairent aux abords des vestiaires et des terrains. Le public aussi s’est déplacé en nombre, bien plus que d’habitude. Il faut dire que depuis leur victoire surprise au tour précédent face au Pau FC, pensionnaire de Ligue 2 (0-0, 4-3 tab), puis le tirage au sort qui leur a réservé un adversaire de prestige en la personne de l’OM, les Castanéens, qui évoluent en National 2, attirent tous les regards dans la région.

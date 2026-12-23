@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/bordeaux-les-girondins-sur-le-point-de-retrouver-chaban-delmas-967288"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: nouvelle-aquitaine
+dept: "33"
 ---
 
 Un retour aux sources pour les **Girondins de Bordeaux**. Le **samedi 19 décembre à 19h**, le club au scapulaire reçoit les **Croisés de Bayonne** pour la **13e journée de Régional 1**.

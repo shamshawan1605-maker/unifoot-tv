@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/le-feuilleton-plus-belle-la-vie-cherche-une-jeune-footballeuse-a-marseille/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: provence-alpes-cote-d-azur
+dept: "13"
 ---
 
 Joueuses, c'est peut-être votre chance de passer à la télé. **« Plus belle la vie, encore plus belle »**, le feuilleton diffusé sur **TF1**, cherche une **jeune footballeuse** pour un de ses personnages.

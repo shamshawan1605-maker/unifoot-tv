@@ -10,6 +10,9 @@ source:
   url: "https://www.vosgesmatin.fr/sport/2026/11/24/ils-font-le-deplacement-s-echauffent-prennent-la-douche-et-repartent-sans-jouer-scenario-loufoque-entre-le-bcv-et-charmes"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "88"
 ---
 
 Ils ont fait la route, enfilé les crampons, commencé l'échauffement… puis pris la douche et sont rentrés chez eux. Samedi **21 novembre**, le match de **Régional 3** entre **Bulgnéville/Contrexéville/Vittel (BCV)** et **Charmes** n'a tout simplement jamais eu lieu.

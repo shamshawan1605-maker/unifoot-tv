@@ -8,6 +8,9 @@ credit: "Football Club Saint Martin lez Tatinghem"
 auteur: "Mathieu"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: hauts-de-france
+dept: "62"
 ---
 
 Il y a quelques années encore, le **FCSMLT** évoluait en Départementale 3, bien loin du niveau auquel se trouve son équipe aujourd'hui ! Mais il y a cinq ans précisément, Rachid Fellahi, dirigeant de l'entreprise AFTEL s'est lancé un défi difficile à relever : **reprendre en charge ce club et le monter le plus haut possible ! **

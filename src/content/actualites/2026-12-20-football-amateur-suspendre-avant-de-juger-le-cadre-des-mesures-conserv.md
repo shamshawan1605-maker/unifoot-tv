@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Après des incidents graves, une commission de discipline peut prendre des mesures provisoires sans attendre de rendre sa décision définitive. 

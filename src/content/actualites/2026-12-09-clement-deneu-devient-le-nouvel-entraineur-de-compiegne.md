@@ -8,6 +8,9 @@ credit: "Le Parisien"
 auteur: "Gabin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: hauts-de-france
+dept: "60"
 ---
 
 ## La fin de l'ère Aouni

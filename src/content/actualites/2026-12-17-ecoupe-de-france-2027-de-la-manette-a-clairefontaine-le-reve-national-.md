@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: futsal
 ---
 
 La Coupe de France ne se joue plus uniquement sur les pelouses. Les passionnés de football virtuel vont désormais pouvoir défendre les couleurs de leur club et tenter de décrocher un titre national à Clairefontaine.

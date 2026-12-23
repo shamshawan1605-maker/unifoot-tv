@@ -8,6 +8,9 @@ credit: "La Nouvelle République"
 auteur: "Tom"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: centre-val-de-loire
+dept: "36"
 ---
 
 Il y a les derbys qu'on attend pour le prestige, et ceux qu'on redoute pour l'enjeu. Celui de vendredi au stade Gaston-Petit est clairement de la deuxième catégorie. L'Indre contre le Cher, Châteauroux contre Bourges : deux clubs voisins, séparés d'environ 70 km, qui se retrouvent dans le même groupe C de National 1, et tous les deux dans le bas du classement. Bourges est 13e avec 11 points, Châteauroux 15e avec 10 points. Le vainqueur prendra de l'air, le perdant regardera nerveusement derrière lui.

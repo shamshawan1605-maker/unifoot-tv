@@ -8,6 +8,9 @@ credit: "LaTribune_Pics"
 auteur: "Marius ou LaTribune"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: futsal
+region: hauts-de-france
+dept: "62"
 ---
 
 **dimanche, à domicile, les U18 d’Avion Futsal ont validé leur qualification pour les demi-finales régionales de la Coupe Nationale en dominant Longuenesse Futsal (4-2). Privés de plusieurs éléments, les hommes d’Alexis Depaul ont dû s’employer face à une formation visiteuse accrocheuse, portée par un grand Erwan L. dans les cages.**

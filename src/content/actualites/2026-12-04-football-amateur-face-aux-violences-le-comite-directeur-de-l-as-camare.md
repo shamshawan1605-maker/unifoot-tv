@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 **Football amateur : face aux violences, le comité directeur de l’AS Camaret prend une décision forte**

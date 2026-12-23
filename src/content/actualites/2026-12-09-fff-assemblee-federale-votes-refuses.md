@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/assemblee-federale-met-philippe-diallo-et-la-gouvernance-de-la-fff-en-difficulte/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
 ---
 
 On vous en parlait lundi : l'assemblée fédérale des 8 et 9 décembre s'annonçait tendue. Le résultat est tombé ce mercredi matin, et c'est un **non** franc.

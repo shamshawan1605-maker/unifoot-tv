@@ -1,0 +1,27 @@
+---
+// Barre des rubriques d'actu (défile au doigt sur téléphone)
+import { getNews, rubriquesActives, rubriqueHref } from '~/lib/news';
+interface Props { actif?: string }
+const { actif } = Astro.props;
+const rubs = rubriquesActives(await getNews());
+---
+<nav class="rn" aria-label="Rubriques de l'actu">
+  <ul class="wrap">
+    <li><a href="/actualites/" aria-current={actif === 'toutes' ? 'page' : undefined}>Toute l'actu</a></li>
+    {rubs.map((r) => <li><a href={rubriqueHref(r.slug)} aria-current={actif === r.slug ? 'page' : undefined}>{r.nom}</a></li>)}
+  </ul>
+</nav>
+<script>
+  // La rubrique ouverte est visible sans avoir à faire défiler la barre
+  const ul = document.querySelector<HTMLElement>('.rn ul');
+  const a = ul?.querySelector<HTMLElement>('[aria-current]');
+  if (ul && a) ul.scrollLeft = a.offsetLeft - 24;
+</script>
+<style>
+  .rn { border-bottom: var(--ligne); background: var(--fond); }
+  .rn ul { position: relative; list-style: none; padding-block: 0; margin-block: 0; display: flex; gap: 1.4rem; overflow-x: auto; scrollbar-width: none; }
+  .rn ul::-webkit-scrollbar { display: none; }
+  .rn a { display: flex; align-items: center; min-height: 3rem; white-space: nowrap; text-decoration: none; font: 700 0.875rem/1 var(--f-info); color: var(--texte-2); border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
+  .rn a:hover { color: var(--texte); }
+  .rn a[aria-current] { color: var(--texte); border-bottom-color: var(--menthe); }
+</style>

@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/coupe-de-france/coupe-de-france-le-lieu-du-match-entre-le-riviera-fc-et-monaco-connu-la-capitale-azureenne-choisie-967234"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: provence-alpes-cote-d-azur
+dept: "06"
 ---
 
 Pour son entrée en Coupe de France, l'**AS Monaco** affronte le **Riviera FC**, club de **National 2**. Le match aura lieu le **dimanche 20 décembre à 17h30**. Restait à trouver le stade.

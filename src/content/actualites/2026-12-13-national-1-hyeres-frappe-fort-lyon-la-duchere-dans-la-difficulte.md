@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "83"
 ---
 
 **National 1 : Hyères frappe fort, Lyon-La Duchère dans la difficulté

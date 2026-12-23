@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "06"
 ---
 
 L’US Mandelieu-La Napoule a concédé une défaite à domicile (1-2), ce samedi 12 décembre 2026, face au Stade Beaucairois FC, lanterne rouge du championnat avant cette confrontation. Ce deuxième revers consécutif place les Azuréens devant leurs responsabilités à l’approche de la trêve hivernale.

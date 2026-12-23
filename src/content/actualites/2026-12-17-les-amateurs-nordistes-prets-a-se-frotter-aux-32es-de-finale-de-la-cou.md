@@ -8,6 +8,8 @@ credit: "USPSO"
 auteur: "Mathieu"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: hauts-de-france
 ---
 
 La Coupe de France Crédit Agricole a déjà fait parler d'elle comme chaque année où les plus petits s'offrent des rencontres de haut prestige contre un adversaire de division supérieure à lui. Dans les Hauts-de-France, c'est le RC Lille Bois Blancs qui a signé un beau parcours en se hissant au 4e tour. Pensionnaire de Départementale 5, le club lillois avait difficilement sorti le FC Eecke au 1er tour. En sortant respectivement Craywick et Quarouble, les Lillois se sont offert un match historique face au FC Loon-Plage, pensionnaire de R1. Score à l'arrivée: défaite 12 à 0 pour le RCBB mais que de beaux souvenirs !

@@ -3,6 +3,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { themes } from '../config/themes';
+import { rubriques } from '../config/rubriques.mjs';
+import { regions, departements } from '../config/lieux.mjs';
 
 const themeSlugs = themes.map((t) => t.slug) as [string, ...string[]];
 
@@ -22,6 +24,13 @@ const schema = z.object({
   themes: z.array(z.enum(themeSlugs)).default([]),
   /** Identifiant YouTube d'un épisode ou extrait qui parle du sujet (facultatif) */
   video: z.string().optional(),
+  /** Rubrique de l'actu. Absente : classée automatiquement (src/lib/classer.mjs) */
+  rubrique: z.string().refine((r) => rubriques.some((x) => x.slug === r), 'rubrique inconnue').optional(),
+  /** Lieu : région (slug) et numéro de département (« 65 », « 2A ») */
+  region: z.string().refine((r) => r in regions, 'région inconnue').optional(),
+  dept: z.string().refine((r) => r in departements, 'département inconnu').optional(),
+  /** Mise en avant sur l'accueil : 1 = la une, 2 = les 3 actus fortes à côté */
+  une: z.union([z.literal(1), z.literal(2)]).optional(),
   brouillon: z.boolean().default(false),
 });
 

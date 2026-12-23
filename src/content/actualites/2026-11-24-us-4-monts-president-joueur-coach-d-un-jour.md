@@ -10,6 +10,9 @@ source:
   url: "https://www.estrepublicain.fr/sport/2026/11/24/ce-n-est-pas-facile-de-faire-des-choix-romain-bulle-president-joueur-de-l-us-4-monts-et-coach-d-un-jour"
 themes: [vie-des-clubs, benevoles, educateurs]
 brouillon: false
+rubrique: histoires
+region: bourgogne-franche-comte
+dept: "25"
 ---
 
 Dans le foot amateur, on porte souvent plusieurs casquettes. **Romain Bulle**, lui, en a enfilé une de plus ce dimanche. Président et joueur de l'**US 4 Monts** (Doubs), actuellement **blessé**, il s'est retrouvé **coach d'un jour** au stade de Trépot.

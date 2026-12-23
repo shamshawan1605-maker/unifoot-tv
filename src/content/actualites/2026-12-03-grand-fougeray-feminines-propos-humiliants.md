@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/foot-amateur-un-club-denonce-des-propos-deplaces-et-humiliants-a-lencontre-de-ses-feminines-967227"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: bretagne
+dept: "35"
 ---
 
 Le **vendredi 27 novembre**, les féminines du **FC Grand-Fougeray Sainte-Anne (GFSA)** disputaient un simple match amical face à **Saint-Séglin**. Une rencontre qui aurait dû rester un moment de plaisir.

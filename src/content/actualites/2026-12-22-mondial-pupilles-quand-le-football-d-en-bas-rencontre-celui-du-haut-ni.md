@@ -6,8 +6,12 @@ image: /actualites/2026-12-22-mondial-pupilles-quand-le-football-d-en-bas-rencon
 imageAlt: "Mondial Pupilles : quand le football d'en bas rencontre celui du haut niveau"
 credit: "mondialplomelin.net"
 auteur: "Kevin"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: bretagne
+dept: "29"
+une: 2
 ---
 
 Bien plus qu'un simple tournoi, cet événement est une véritable rencontre entre deux mondes qui, finalement, partagent les mêmes valeurs. D'un côté, le football professionnel, ses infrastructures, ses méthodes de travail et ses jeunes talents en devenir. De l'autre, le football amateur, celui des bénévoles, des éducateurs passionnés, des clubs de proximité et de ces jeunes qui jouent avant tout par amour du maillot et du ballon.

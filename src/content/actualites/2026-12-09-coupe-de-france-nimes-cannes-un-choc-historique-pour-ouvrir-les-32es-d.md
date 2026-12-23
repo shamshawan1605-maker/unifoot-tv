@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: occitanie
+dept: "30"
 ---
 
 ## Coupe de France : Nîmes–Cannes, un choc historique pour ouvrir les 32es de finale

@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-la-polemique-sur-les-recettes-est-de-retour/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 Chaque saison, c'est le même débat. Avec l'arrivée des clubs de **Ligue 2** au **7e tour de la Coupe de France**, plusieurs d'entre eux ont **demandé leur part de la recette** aux clubs amateurs qui les recevaient. Rien ne les en empêche : **aucun règlement n'oblige un club pro à la laisser**. Mais la plupart le font, pour récompenser le « petit ».

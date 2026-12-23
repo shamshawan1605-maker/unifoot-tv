@@ -8,6 +8,7 @@ credit: "Ligue Haut-De-France"
 auteur: "Marius ou LaTribune"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: futsal
 ---
 
 Les Commissions Régionaux de Futsal ont procédé aux tirages des finales régionales de la Coupe Nationale Futsal. Au total, 76 équipes disputeront cette finale régionale. Les rencontres se joueront entre le 09 et 13 dé, maise

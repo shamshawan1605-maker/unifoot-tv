@@ -8,6 +8,7 @@ credit: "Thibaut Jacquart"
 auteur: "Thibaut"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 ## Enquête au cœur des vestiaires

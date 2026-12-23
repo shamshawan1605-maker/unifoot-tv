@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/chateaubriant-voltigeurs/football-exploit-des-voltigeurs-de-chateaubriant-qualifies-pour-les-32es-de-finale-de-la-coupe-de-france-chez-le-leader-de-ligue-3-30d67f02-eb57-11f1-bb2d-c71dc7920c2a"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: pays-de-la-loire
+dept: "44"
 ---
 
 Il fallait aller chercher la qualification chez le meilleur. Samedi 28 novembre, les **Voltigeurs de Châteaubriant** se sont qualifiés sur la pelouse du **Vendée FC La Roche-sur-Yon**, leader de **Ligue 3**, aux tirs au but (**0-0, 5-4**).

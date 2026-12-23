@@ -8,6 +8,8 @@ credit: "Tom Bonnin"
 auteur: "Tom"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: centre-val-de-loire
 ---
 
 Une pelouse jaunie en août, un terrain gorgé d'eau en janvier : dans les clubs amateurs, ces scènes deviennent la norme. Pour la première fois, la Fédération française de football a chiffré ce que le changement climatique va coûter à la pratique. D'ici 2050, aucune installation du pays ne sera à l'abri.

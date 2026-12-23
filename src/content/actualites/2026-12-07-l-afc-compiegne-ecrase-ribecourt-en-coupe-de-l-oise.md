@@ -8,6 +8,9 @@ credit: "Axel Verze"
 auteur: "Gabin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: hauts-de-france
+dept: "60"
 ---
 
 ## Un début de match serré

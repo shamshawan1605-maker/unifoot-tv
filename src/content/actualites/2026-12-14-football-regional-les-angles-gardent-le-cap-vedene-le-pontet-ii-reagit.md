@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 Les représentants du District Grand Vaucluse ont connu de diverses fortunes ce week-end des 12 et 13 décembre 2026 dans les championnats régionaux de la Ligue Méditerranée. L’EMAF Les Angles poursuit son remarquable parcours, tandis que Vedène Le Pontet II, Montfavet et Val Durance obtiennent des résultats encourageants à l’extérieur.

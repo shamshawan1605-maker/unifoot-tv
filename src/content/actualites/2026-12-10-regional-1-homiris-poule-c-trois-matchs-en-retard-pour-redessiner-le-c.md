@@ -8,6 +8,8 @@ credit: "AS Sundoffhen"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: grand-est
 ---
 
 La poule C de Régional 1 Homiris s'apprête à vivre un nouveau week-end important avec trois rencontres en retard programmées les 12 et 13 décembre. De Villers COS à Sundhoffen, en passant par Colmar, plusieurs formations auront l'occasion de faire évoluer leur position au classement. Des points précieux sont en jeu à tous les étages du championnat.

@@ -8,6 +8,7 @@ credit: "Thomas Serer"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Un smartphone peut enregistrer une rencontre, mais il ne donne pas le droit de disposer de l'image des autres.

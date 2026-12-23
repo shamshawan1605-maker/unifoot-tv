@@ -8,6 +8,9 @@ credit: "violaine photo pro"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: grand-est
+dept: "88"
 ---
 
 Ils auront tout donné. Ils auront résisté, combattu et fait douter une nouvelle formation professionnelle. Mais cette fois, la magie de la Coupe de France n'a pas choisi le camp déodatien. Au terme d'une rencontre intense et indécise, les SR Saint-Dié Kellermann se sont inclinés face au FC Sochaux-Montbéliard lors de la séance des tirs au but (0-0, 1-3). Une élimination forcément douloureuse, tant les hommes d'Hakim Belhadj ont une nouvelle fois montré qu'ils étaient capables de rivaliser avec des adversaires évoluant à un niveau supérieur.

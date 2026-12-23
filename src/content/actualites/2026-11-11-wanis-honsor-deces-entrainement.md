@@ -10,6 +10,9 @@ source:
   url: "https://actu.fr/normandie/flers_61169/deces-de-wanis-honsor-ancien-joueur-du-fc-flers-victime-dune-crise-cardiaque-lors-dun-entrainement_65043465.html"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: outre-mer
+dept: "974"
 ---
 
 Le football amateur est en deuil. Wanis Honsor est décédé ce mercredi 11 novembre au matin, victime d'un arrêt cardiaque pendant un entraînement de son club, le Saint-Denis FC, sur le terrain de la Jamaïque à Saint-Denis de La Réunion. Il avait 22 ans.

@@ -10,6 +10,9 @@ source:
   url: "https://liguefoot-reunion.fff.fr/simple/coupe-de-france-8e-tour-j-1-angouleme-charente-fc-est-arrive-a-la-reunion/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: outre-mer
+dept: "974"
 ---
 
 Plus de 9 000 kilomètres pour un match de Coupe de France. La délégation d'**Angoulême Charente FC** a posé ses valises à **La Réunion** ce lundi **23 novembre**, pour le **8e tour** de la compétition.

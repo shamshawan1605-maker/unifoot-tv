@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/societe/faits-divers/incidents-a-la-fin-dun-match-de-departemental-5-de-football-les-faits-bientot-evoques-en-commission-de-discipline-1dfad262-e1ab-11f1-b029-43a761592972"
 themes: [arbitrage]
 brouillon: false
+rubrique: violences
+region: nouvelle-aquitaine
+dept: "79"
 ---
 
 Le match de **Départemental 5** entre l'équipe 4 du **FC Autize** et l'équipe 2 de l'**US Niort Clou-Bouchet**, le **mercredi 11 novembre**, a mal fini. Selon Le Courrier de l'Ouest, l'**arbitre bénévole** de la rencontre aurait **subi des violences** à l'issue du match.

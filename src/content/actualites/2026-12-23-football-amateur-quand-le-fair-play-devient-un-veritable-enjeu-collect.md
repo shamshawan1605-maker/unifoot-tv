@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: ile-de-france
+dept: "95"
 ---
 
 Le District du Val-d'Oise s'appuie sur son challenge du fair-play pour responsabiliser les équipes face aux comportements antisportifs.

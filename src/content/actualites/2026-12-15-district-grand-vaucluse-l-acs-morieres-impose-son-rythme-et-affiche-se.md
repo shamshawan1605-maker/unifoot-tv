@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 Invaincue après dix rencontres de championnat, l’ACS Morières-lès-Avignon confirme son statut de leader de Départemental 2. Dimanche 13 décembre, les hommes de Mourad Rakeb se sont imposés à Bédarrides (3-0), tandis que les deux autres formations seniors ont également ramené un résultat positif de leur déplacement.

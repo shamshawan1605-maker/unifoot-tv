@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/foot-amateur/la-caisse-a-ete-cramee-en-deux-ans-le-plus-gros-club-de-foot-amateur-de-sarthe-est-au-bord-du-gouffre-financier-d981526c-e1c5-11f1-b029-43a761592972"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: clubs
+region: pays-de-la-loire
+dept: "72"
 ---
 
 C'est un géant du foot sarthois qui vacille. L'**AS Le Mans Villaret**, plus de **600 licenciés**, équipe première en **Régional 1**, est en **cessation de paiements**. Son **déficit cumulé** atteint **140 000 euros** sur 2025 et 2026, selon **Le Maine Libre**.

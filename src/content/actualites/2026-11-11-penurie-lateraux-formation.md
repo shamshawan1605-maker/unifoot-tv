@@ -10,6 +10,7 @@ source:
   url: "https://rmcsport.bfmtv.com/football/equipe-de-france/c-est-un-poste-qui-est-usant-mais-d-ou-vient-l-inquietante-penurie-de-lateraux-en-equipe-de-france_AV-202611110436.html"
 themes: [formation, educateurs]
 brouillon: false
+rubrique: jeunes
 ---
 
 Jeudi soir, l'équipe de France affronte l'Italie à Milan. Et Zinédine Zidane a un vrai casse-tête : avec les absences de **Jules Koundé** et **Pierre Kalulu**, il manque de latéraux. Ce n'est pas un hasard. Et ça concerne directement nos écoles de foot.

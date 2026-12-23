@@ -10,6 +10,9 @@ source:
   url: "https://actu.fr/normandie/rai_61342/football-a-rai-alors-que-les-matchs-etaient-annules-les-u7-ont-tout-de-meme-pu-jouer_65089656.html"
 themes: [formation, educateurs, benevoles]
 brouillon: false
+rubrique: jeunes
+region: normandie
+dept: "61"
 ---
 
 Le week-end dernier, la pluie a eu raison de tout le programme dans l'Orne : le **district a annulé toutes les compétitions**. Toutes ? Pas tout à fait. À **Rai**, les **U7** ont quand même joué au foot.

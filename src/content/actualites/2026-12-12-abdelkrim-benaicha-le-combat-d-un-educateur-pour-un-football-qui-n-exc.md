@@ -8,6 +8,9 @@ credit: "Laaraichi Academy 84 ADMFA Grand Vaucluse Entretien exclusif accordé �
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 Éducateur de football depuis près de trente ans et président de l’Association de Défense et de Médiation du Football Amateur du Grand Vaucluse (ADMFA), Abdelkrim Benaicha défend une conception profondément humaine du sport. À travers son engagement, il entend faire du football un véritable instrument d’inclusion, de solidarité et d’éducation à la citoyenneté.

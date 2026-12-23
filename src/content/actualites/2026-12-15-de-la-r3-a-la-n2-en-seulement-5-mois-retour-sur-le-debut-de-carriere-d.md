@@ -8,6 +8,9 @@ credit: "Audrey"
 auteur: "Gabin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: hauts-de-france
+dept: "80"
 ---
 
 ## Un début tout en bas de l'échelle

@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Longtemps soumis à une interdiction générale, les bijoux et certains accessoires portés par les footballeurs font désormais l'objet d'une réglementation différente. 

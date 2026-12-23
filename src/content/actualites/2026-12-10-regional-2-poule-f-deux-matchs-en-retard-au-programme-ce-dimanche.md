@@ -8,6 +8,8 @@ credit: "Vosges matin"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: grand-est
 ---
 
 La poule F de Régional 2 poursuit son championnat avec deux rencontres au programme de ce dimanche 13 décembre. Pour les SR Saint-Dié Kellermann 2, le déplacement sur la pelouse de Hœrdt AS représenté un nouveau rendez-vous important dans la course au maintien. Dans une poule où les écarts restent serrés, cette journée pourrait également avoir des conséquences sur le haut du classement.

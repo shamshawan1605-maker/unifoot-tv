@@ -8,6 +8,7 @@ credit: "Puk"
 auteur: "Puk"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
 ---
 
 ## Mateta, un but, un poteau et un grand « BOOM ! »

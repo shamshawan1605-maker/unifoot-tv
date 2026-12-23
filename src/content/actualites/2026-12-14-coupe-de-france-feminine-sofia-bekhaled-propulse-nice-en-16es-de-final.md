@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: provence-alpes-cote-d-azur
+dept: "06"
 ---
 
 Grâce à un triplé de Sofia Bekhaled, l’OGC Nice, pensionnaire de Seconde Ligue, s’est imposé (3-1) face au Monaco United, ce dimanche 13 décembre 2026, à l’occasion du deuxième tour fédéral de la Coupe de France féminine. La formation de Marco Simone, engagée en Régional 1, voit son aventure nationale prendre fin face à un adversaire évoluant deux divisions au-dessus.

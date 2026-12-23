@@ -10,6 +10,8 @@ source:
   url: "https://ouest-france.fr/sport/football/foot-amateur/faux-certificats-dans-le-foot-amateur-un-joueur-normand-innocente-sanctions-reduites-pour-plusieurs-dirigeants-183ac132-e32e-11f1-9a72-32f9104dab1b"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: reglement
+region: normandie
 ---
 
 L'affaire des **faux certificats médicaux** dans deux clubs normands connaît un nouveau rebondissement. Réunie le **29 octobre**, la **commission supérieure d'appel de la FFF** a **innocenté le joueur El Habib Boinali** et a **nettement réduit les suspensions** des dirigeants de l'**US Ducey Isigny** et de l'**AS Côte de Nacre**, selon Ouest-France.

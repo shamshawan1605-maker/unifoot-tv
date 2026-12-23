@@ -8,6 +8,8 @@ credit: "Violaine photo pro"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: grand-est
 ---
 
 ## UNE VICTOIRE QUI RELANCE SAINT-DIÉ DANS LA COURSE AU SOMMET

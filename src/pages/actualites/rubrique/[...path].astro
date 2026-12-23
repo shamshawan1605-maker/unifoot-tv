@@ -1,0 +1,28 @@
+---
+import Base from '~/layouts/Base.astro';
+import NewsCard from '~/components/NewsCard.astro';
+import NewsGrid from '~/components/NewsGrid.astro';
+import RubNav from '~/components/RubNav.astro';
+import RegionsNav from '~/components/RegionsNav.astro';
+import { getNews, rubriquesActives, rubriqueSlug, rubriqueHref } from '~/lib/news';
+import { paginate } from '~/lib/content';
+export async function getStaticPaths() {
+  const all = await getNews();
+  return (rubriquesActives(all) as any[]).flatMap((c) => paginate(all.filter((n) => rubriqueSlug(n) === c.slug), 19).map((p) => ({ params: { path: p.page === 1 ? c.slug : `${c.slug}/page/${p.page}` }, props: { c, p } })));
+}
+const { c, p } = Astro.props;
+const base = rubriqueHref(c.slug);
+const suite = p.page > 1 ? `, page ${p.page}` : '';
+const intro: string = c.intro;
+const [lead, ...rest] = p.items;
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités', href: '/actualites/' }, p.page > 1 ? { name: c.nom, href: base } : { name: c.nom }, ...(p.page > 1 ? [{ name: `Page ${p.page}` }] : [])];
+---
+<Base title={`${c.nom} : l'actu du foot amateur` + suite} description={intro + suite} path={p.page === 1 ? base : `${base}page/${p.page}/`} breadcrumbs={crumbs} noindex={c.n < 3}>
+  <header class="wrap page-head"><h1>{c.nom}</h1><p>{intro}</p></header>
+  <RubNav actif={c.slug} />
+  <section class="wrap section" style="padding-top:2rem" aria-label="Actualités">
+    {p.page === 1 ? <><div class="lead"><NewsCard news={lead} lead headingLevel="h2" /></div>{rest.length > 0 && <NewsGrid items={rest} page={1} pages={p.pages} base={base} />}</> : <NewsGrid items={p.items} page={p.page} pages={p.pages} base={base} />}
+  </section>
+  <RegionsNav />
+</Base>
+<style>.lead { padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: var(--ligne); } @media (max-width: 40rem) { .lead { padding-bottom: 1.5rem; margin-bottom: 1.5rem; } }</style>

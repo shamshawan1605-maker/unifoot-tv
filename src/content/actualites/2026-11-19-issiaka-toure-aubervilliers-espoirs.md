@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/issiaka-toure-aubagne-la-seconde-vie-qui-mene-aux-espoirs/"
 themes: [formation, educateurs]
 brouillon: false
+rubrique: histoires
 ---
 
 Il y a quelques mois, **Issiaka Touré** envisageait sérieusement d'arrêter le foot. Aujourd'hui, le gardien de **22 ans** enchaîne les titularisations avec **Aubagne Air Bel en Ligue 3** et vient d'être **rappelé chez les Espoirs**.

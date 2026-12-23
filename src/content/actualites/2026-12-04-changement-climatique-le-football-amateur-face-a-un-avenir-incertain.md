@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 ## Changement climatique : le football amateur face à un avenir incertain

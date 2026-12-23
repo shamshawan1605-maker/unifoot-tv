@@ -8,6 +8,8 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: futsal
+region: provence-alpes-cote-d-azur
 ---
 
 La Fédération française de football inaugure cette saison la première Coupe de France Futnet de son histoire. La Ligue Méditerranée donne rendez-vous à ses clubs le 15 mai 2027 à Meyreuil, avec une qualification pour la finale nationale en jeu.

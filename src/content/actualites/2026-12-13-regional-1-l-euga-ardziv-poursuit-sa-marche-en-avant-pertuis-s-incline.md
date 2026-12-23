@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "13"
 ---
 
 L’EUGA Ardziv Marseille a conforté sa position de leader du championnat de Régional 1 en s’imposant face à l’USR Pertuis (1-0), ce samedi 12 décembre 2026. Pour les Vauclusiens, ce déplacement chez le premier du classement se termine sans point, mais ne remet pas en cause leur intéressante première partie de saison.

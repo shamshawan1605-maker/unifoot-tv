@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/deauville-trouville/football-national-2-las-trouville-deauville-villers-se-separe-de-cedric-hoarau-fb38c920-e8b5-11f1-9b33-2f81462d3339"
 themes: [educateurs, vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: normandie
+dept: "14"
 ---
 
 Changement sur le banc en **National 2**. L'**AS Trouville Deauville Villers** (ASTDV) a annoncé ce **mardi 25 novembre** se séparer de son entraîneur, **Cédric Hoarau**.

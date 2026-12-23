@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Blessures, accidents, dommages causés à autrui ou violences : la question de l'assurance concerne l'ensemble des acteurs du football amateur. 

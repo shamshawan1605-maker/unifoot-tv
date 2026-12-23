@@ -10,6 +10,8 @@ source:
   url: "https://www.foot-national.com/foot-amateur/foot-amateur-accuse-de-propos-sexistes-un-dirigeant-de-la-ligue-de-nouvelle-aquitaine-exclu-965239"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: nouvelle-aquitaine
 ---
 
 Nouvelle affaire au siège de la **Ligue de football de Nouvelle-Aquitaine (LFNA)**, à Puymoyen. **Georges Cascarino**, 72 ans, membre de la **commission de discipline** et délégué officiel depuis dix ans, a été **exclu le 27 août** après la plainte d'une **salariée** de la Ligue.

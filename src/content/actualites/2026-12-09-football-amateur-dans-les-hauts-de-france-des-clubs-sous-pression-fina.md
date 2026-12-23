@@ -8,6 +8,8 @@ credit: "Ligue de Football des Hauts-de-France"
 auteur: "Mathieu"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: hauts-de-france
 ---
 
 ## Des finances de plus en plus fragiles

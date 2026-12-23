@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/coupe-de-france/football-en-coupe-de-france-un-parcours-tout-benefice-pour-le-fc-bressuire-qui-a-deja-recu-trois-fois-a-metayer-7c1b9e0a-e80c-11f1-9b33-2f81462d3339"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: nouvelle-aquitaine
+dept: "79"
 ---
 
 La Coupe de France, c'est l'aventure sportive. Mais pour un club amateur, c'est aussi une **bouffée d'oxygène financière**. Le **FC Bressuire** (Régional 1, Deux-Sèvres) en fait l'expérience cette saison.

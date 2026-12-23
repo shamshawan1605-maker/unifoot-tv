@@ -8,6 +8,9 @@ credit: "Alexandre D'Ascanio"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 **Coupe de France féminine : vingt matchs pour prolonger le rêve, Saint-Didier/Pernes veut écrire son histoire**

@@ -10,6 +10,7 @@ source:
   url: "https://www.fff.fr/article/17780-les-principales-surprises-du-7e-tour.html"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 Les clubs de Ligue 2 faisaient leur entrée en Coupe de France ce week-end. Pour six d'entre eux, l'aventure s'est arrêtée tout de suite. Et ce sont souvent des clubs amateurs qui ont fait le coup.

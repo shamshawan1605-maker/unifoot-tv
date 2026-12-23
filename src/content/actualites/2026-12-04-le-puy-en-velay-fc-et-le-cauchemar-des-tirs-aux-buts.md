@@ -8,6 +8,9 @@ credit: "Sébastien Ricou"
 auteur: "Matheo"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: auvergne-rhone-alpes
+dept: "43"
 ---
 
 Encore inconnu du paysage footballistique français voila quelques années, le club du Puy-en-Velay FC, anciennement Puy Foot 43, a vu ses différents exploits en Coupe de France lui offrir une véritable vitrine médiatique. Des campagnes plus que réussies, malgré un gros point noir : la malédiction des tirs aux buts.

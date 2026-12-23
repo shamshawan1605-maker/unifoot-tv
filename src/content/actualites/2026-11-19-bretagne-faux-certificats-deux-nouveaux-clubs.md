@@ -10,6 +10,8 @@ source:
   url: "https://footamateur.letelegramme.fr/a-la-une/on-na-pas-signe-zinedine-zidane-deux-nouveaux-clubs-de-foot-amateur-bretons-soupconnes-davoir-fourni-de-faux-certificats-medicaux-7162319.php"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: reglement
+region: bretagne
 ---
 
 Après la Normandie et deux premiers clubs d'Ille-et-Vilaine, la **Ligue de Bretagne** épingle **deux nouveaux clubs** pour de présumés **faux certificats médicaux** déposés en début de saison. Les dossiers ont été transmis à la **commission régionale de discipline**, selon Le Télégramme.

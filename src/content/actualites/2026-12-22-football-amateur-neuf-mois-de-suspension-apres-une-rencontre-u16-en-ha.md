@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: occitanie
+dept: "31"
 ---
 
 La commission de discipline du District de Haute-Garonne a prononcé une suspension ferme de neuf mois pour un comportement intimidant envers un officiel.

@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: occitanie
+dept: "32"
 ---
 
 La rencontre de Départemental 4 opposant la réserve de Saint-Clar à Miradoux, samedi 5 décembre 2026, n'est pas allée à son terme. 

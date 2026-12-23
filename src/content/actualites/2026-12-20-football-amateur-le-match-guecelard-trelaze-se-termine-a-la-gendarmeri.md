@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: pays-de-la-loire
+dept: "72"
 ---
 
 La rencontre de Régional 3 opposant l'US Guécélard au Foyer de Trélazé, dimanche 13 décembre 2026, a été interrompue dans le temps additionnel à la suite d'incidents. 

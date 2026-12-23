@@ -8,6 +8,9 @@ credit: "@nolpvisuals"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "88"
 ---
 
 ## Un parcours riche, de la région parisienne au Grand Est

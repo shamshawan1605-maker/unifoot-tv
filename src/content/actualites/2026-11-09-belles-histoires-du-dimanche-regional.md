@@ -10,6 +10,7 @@ source:
   url: "https://lesnouvellesdufoot.fr/grand-est/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
 ---
 
 Le dimanche, dans le foot amateur, il se passe toujours quelque chose. Voici les histoires qu'on a retenues ce 8 novembre.

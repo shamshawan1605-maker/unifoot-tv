@@ -6,8 +6,11 @@ image: /actualites/2026-12-20-ep-manosque-les-u18-montrent-l-exemple-en-soutenan
 imageAlt: "EP Manosque : les U18 montrent l’exemple en soutenant les arbitres"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [arbitrage]
 brouillon: false
+rubrique: arbitrage
+region: provence-alpes-cote-d-azur
+dept: "04"
 ---
 
 Face aux incivilités qui fragilisent le football amateur, les U18 de l’EP Manosque ont choisi la solidarité en réalisant une banderole en soutien au corps arbitral des Alpes. 

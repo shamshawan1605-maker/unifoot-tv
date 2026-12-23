@@ -10,6 +10,9 @@ source:
   url: "https://www.ici.fr/occitanie/tarn-81/castanet/coupe-de-france-de-football-castanet-tolosan-reussit-l-exploit-et-sort-un-club-de-ligue-2-7332778"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: occitanie
+dept: "31"
 ---
 
 Encore une Ligue 2 qui tombe. Samedi 28 novembre, l'**US Castanet-Tolosan**, club de **National 2** de la banlieue toulousaine, a éliminé le **Pau FC** au 8e tour de la Coupe de France. Score final : **0-0**, puis **4-3 aux tirs au but**.

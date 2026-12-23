@@ -18,6 +18,7 @@ const { video, size = 'small', badge, badgeColor = '', sizes = '(min-width: 64re
   .oc { position: relative; border-radius: 10px; overflow: hidden; background: var(--marine); }
   .oc .badge { position: absolute; z-index: 3; top: 0.75rem; left: 0.75rem; }
   .oc :global(.thumb) { border-radius: 0; height: 100%; aspect-ratio: auto; position: absolute; inset: 0; }
+  @media (max-width: 40rem) { .oc--small .badge { display: none; } }
   .oc--small { aspect-ratio: 4 / 3; }
   .oc--big { aspect-ratio: 4 / 5; }
   .oc::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgb(10 12 44 / 0.96) 0%, rgb(10 12 44 / 0.55) 45%, transparent 75%); pointer-events: none; }

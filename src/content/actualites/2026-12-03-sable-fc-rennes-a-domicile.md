@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/coupe-de-france/lhistoire-va-secrire-a-nouveau-dans-notre-stade-le-sable-fc-previent-le-stade-rennais-avant-le-32e-de-finale-de-coupe-de-france-967278"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: pays-de-la-loire
+dept: "72"
 ---
 
 C'est officiel : le **Sablé FC**, club de la Sarthe qui joue en **National 2** (l'ancien National 3), affrontera le **Stade Rennais** à domicile, le **dimanche 20 décembre à 14h45**.

@@ -8,6 +8,7 @@ credit: "Foot amateur"
 auteur: "Mathieu"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
 ---
 
 ## Le football amateur est-il devenu trop cher ?

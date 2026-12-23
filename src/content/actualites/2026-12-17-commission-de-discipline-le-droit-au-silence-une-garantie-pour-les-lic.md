@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Dans le football amateur, un licencié faisant l'objet de poursuites disciplinaires dispose du droit de garder le silence. 

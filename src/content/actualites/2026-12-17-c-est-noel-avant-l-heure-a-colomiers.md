@@ -8,6 +8,9 @@ credit: "Jordi Di Domenico"
 auteur: "Jordi"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: occitanie
+dept: "31"
 ---
 
 Ce samedi soir, au complexe sportif de Capitany à Colomiers, l’équipe fanion de l’USC recevait le Chamalières FC pour le compte de la 10e journée de National 2. Le club columérin a souhaité profiter de cette rencontre pour organiser l’un des rendez-vous incontournables de sa saison : le Noël de l’école de football.

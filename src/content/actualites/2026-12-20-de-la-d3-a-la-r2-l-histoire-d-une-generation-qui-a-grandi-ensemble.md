@@ -6,8 +6,11 @@ image: /actualites/2026-12-20-de-la-d3-a-la-r2-l-histoire-d-une-generation-qui-a
 imageAlt: "De la D3 à la R2 : l'histoire d'une génération qui a grandi ensemble"
 credit: "ASVHG"
 auteur: "Rémi"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: bretagne
+dept: "35"
 ---
 
 ## Une montée qui récompense plusieurs années de travail

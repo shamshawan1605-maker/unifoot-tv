@@ -8,6 +8,9 @@ credit: "IC Croix"
 auteur: "Mathieu"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: hauts-de-france
+dept: "59"
 ---
 
 Le football amateur n'échappe pas aux autorités financières du football. Ce** mercredi 2 décembre 2026**, la** DNCG ** (Direction Nationale du contrôle de gestion) a rendu ses décisions pour plusieurs clubs qui évoluent dans les championnats nationaux. Parmi ces clubs, l'**Iris Club de Croix, **évoluant en** Nationale 2** devra attendre avant de connaître la décision rendue par la DNCG .

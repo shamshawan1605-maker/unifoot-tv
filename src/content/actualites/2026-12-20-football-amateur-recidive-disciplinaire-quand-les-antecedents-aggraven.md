@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Dans le football amateur, une nouvelle faute disciplinaire peut avoir des conséquences plus importantes lorsqu'elle s'inscrit dans la répétition de comportements répréhensibles. 

@@ -10,6 +10,9 @@ source:
   url: "https://actu.fr/normandie/caen_14118/cest-agreable-detre-sollicite-mais-je-suis-bien-a-lag-caen-benjamin-morel-a-dit-non-a-un-club-de-national-2_65146016.html"
 themes: [educateurs]
 brouillon: false
+rubrique: championnats
+region: normandie
+dept: "14"
 ---
 
 Un coach de R1 qui refuse la N2, ça ne se voit pas tous les jours. **Benjamin Morel**, entraîneur de l'**AG Caen** (Régional 1), a décliné l'offre de l'**AS Trouville-Deauville-Villers**, lanterne rouge de **National 2**, qui cherchait un remplaçant à Cédric Hoarau.

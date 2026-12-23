@@ -8,6 +8,7 @@ credit: "Thibaut Jacquart"
 auteur: "Thibaut"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Au bord des terrains le dimanche, le débat revient presque toujours. D'un côté, ceux qui ne jurent que par la vraie pelouse. De l'autre, ceux qui voient dans le synthétique le seul moyen de s'entraîner tout l'hiver sans arrêté municipal. On entend beaucoup de choses, souvent par habitude. Pourtant, quand on regarde les chiffres et qu'on écoute son corps après une séance, la réalité est plus nuancée.

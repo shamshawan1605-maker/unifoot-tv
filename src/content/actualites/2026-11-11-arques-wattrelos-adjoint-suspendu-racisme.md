@@ -10,6 +10,9 @@ source:
   url: "https://france3-regions.franceinfo.fr/hauts-de-france/pas-calais/saint-omer/football-insulte-raciste-lors-du-match-arques-wattrelos-l-adjoint-aux-sports-d-arques-suspendu-de-ses-fonctions-3447612.html"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: hauts-de-france
+dept: "62"
 ---
 
 Le week-end dernier a été marqué par plusieurs matchs amateurs arrêtés pour racisme. Dans le Pas-de-Calais, l'un d'eux a désormais des suites.

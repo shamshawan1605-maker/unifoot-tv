@@ -8,6 +8,9 @@ credit: "Alain Navarro"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 ## Football amateur : le Vaucluse mise de plus en plus sur les terrains synthétiques

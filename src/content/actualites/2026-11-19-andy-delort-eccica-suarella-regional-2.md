@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/foot-amateur-andy-delort-quitte-ajaccio-et-sengage-en-regional-2-964942"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: corse
+dept: "2A"
 ---
 
 C'est une petite surprise en Corse. **Andy Delort** ne fera pas une deuxième saison à l'**AC Ajaccio**, revenu en championnat régional. L'attaquant de **35 ans** a annoncé le **jeudi 19 novembre** qu'il rejoignait le **FC Eccica-Suarella**, **deuxième de son groupe de Régional 2** après six journées.

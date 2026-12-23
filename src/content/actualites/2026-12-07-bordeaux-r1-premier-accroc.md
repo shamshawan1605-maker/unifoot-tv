@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/on-a-rate-enormement-la-frustration-de-bordeaux-apres-son-premier-accroc-de-la-saison-en-regional-1-967954"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: nouvelle-aquitaine
+dept: "33"
 ---
 
 La série parfaite s'arrête. Les **Girondins de Bordeaux**, qui avaient gagné leurs **six premiers matchs** de **Régional 1**, ont été accrochés à domicile par **Marmande** (**1-1**).

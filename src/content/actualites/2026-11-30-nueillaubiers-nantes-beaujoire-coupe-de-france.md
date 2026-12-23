@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/sport/football/coupe-de-france/direct/direct-video-fc-nantes-fc-nueillaubiers-suivez-le-match-du-8e-tour-de-la-coupe-de-france-en-live-567fa709-0239-4f6b-bfdc-0183eadc1339"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: nouvelle-aquitaine
+dept: "79"
 ---
 
 Pas d'exploit, mais un souvenir pour la vie. Dimanche, le **FC Nueillaubiers**, club de **Régional 1** des Deux-Sèvres, a affronté le **FC Nantes** (Ligue 2) au **stade de la Beaujoire**, au 8e tour de la Coupe de France. Score final : **3-1** pour les Canaris.

@@ -6,8 +6,9 @@ image: /actualites/2026-12-14-le-football-amateur-a-l-heure-des-reseaux-sociaux-
 imageAlt: "Le football amateur à l’heure des réseaux sociaux : des professionnels avant l’âge ?"
 credit: "S.I"
 auteur: "Sophia"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 De plus en plus jeune, certains jeunes footballeurs voient leurs performances relayées sur les réseaux sociaux, tandis que leurs habitudes d’entraînement s’inspirent déjà des méthodes du football professionnel. 

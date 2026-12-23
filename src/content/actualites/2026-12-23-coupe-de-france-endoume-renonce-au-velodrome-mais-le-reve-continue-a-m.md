@@ -8,6 +8,10 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: provence-alpes-cote-d-azur
+dept: "13"
+une: 2
 ---
 
 L’US Marseille Endoume Catalans recevra finalement l’Olympique Lyonnais au stade Francis-Turcan de Martigues. Entre impératifs de sécurité et réalités financières, le club amateur marseillais a privilégié la préservation de ses intérêts sans renoncer à son ambition sportive.

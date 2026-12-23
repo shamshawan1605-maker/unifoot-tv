@@ -10,6 +10,9 @@ source:
   url: "https://www.ouest-france.fr/pays-de-la-loire/cholet-49300/pour-remettre-en-etat-la-pelouse-du-stade-omnisports-la-ville-de-cholet-a-depense-plus-de-20-000-euros-c1f543f0-e7ed-11f1-86c1-70195b4d2e52"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: pays-de-la-loire
+dept: "49"
 ---
 
 Les clubs amateurs l'ont tous vécu cet été : terrains brûlés, arrosage interdit, reprises compliquées. À **Cholet** (Maine-et-Loire), la Ville a fait les comptes, et ils piquent.

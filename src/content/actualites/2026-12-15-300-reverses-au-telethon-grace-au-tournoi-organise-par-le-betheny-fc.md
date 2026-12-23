@@ -8,6 +8,9 @@ credit: "Lulu_photo_sport"
 auteur: "Melvin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "51"
 ---
 
 Le samedi 12 décembre, le Bétheny FC a organisé un tournoi de football au profit du Téléthon. Répartis entre les catégories U12 le matin et U16 l’après-midi, les jeunes joueurs se sont retrouvés autour d’une journée sportive placée sous le signe de la solidarité.

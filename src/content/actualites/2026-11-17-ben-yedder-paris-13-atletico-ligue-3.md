@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/ligue-3-wissam-ben-yedder-sengage-avec-le-paris-13-atletico/"
 themes: [vie-des-clubs, formation]
 brouillon: false
+rubrique: championnats
+region: ile-de-france
+dept: "75"
 ---
 
 C'est un gros coup pour la **Ligue 3**. Comme l'a révélé **Le Parisien** ce mardi 17 novembre, l'attaquant **Wissam Ben Yedder**, 36 ans, s'est engagé avec le **Paris 13 Atlético** jusqu'à la **fin de la saison 2026-2027**.

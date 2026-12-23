@@ -6,8 +6,11 @@ image: /actualites/2026-12-10-betheny-fc-de-la-reconstruction-a-l-ambition-un-gr
 imageAlt: "Bétheny FC : de la reconstruction à l'ambition, un groupe qui grandit ensemble"
 credit: "B.visual.studio"
 auteur: "Melvin"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: grand-est
+dept: "51"
 ---
 
 ## Un nouveau groupe, une nouvelle histoire

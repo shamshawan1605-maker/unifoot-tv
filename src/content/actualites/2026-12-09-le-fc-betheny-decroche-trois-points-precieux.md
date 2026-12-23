@@ -8,6 +8,9 @@ credit: "B.visual.studio"
 auteur: "Melvin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: grand-est
+dept: "51"
 ---
 
 Le FC Bétheny s’impose face au FC Porcien (2-0) et sort de la zone rouge !

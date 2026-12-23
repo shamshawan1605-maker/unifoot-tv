@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 ## PORTRAIT | FOOTBALL AMATEUR

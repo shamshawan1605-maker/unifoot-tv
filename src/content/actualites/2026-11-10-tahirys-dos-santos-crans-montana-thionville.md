@@ -10,6 +10,9 @@ source:
   url: "https://www.ladepeche.fr/2026/11/10/incendie-de-crans-montana-onze-mois-apres-avoir-frole-la-mort-un-jeune-footballeur-brule-au-troisieme-degre-va-connaitre-sa-premiere-experience-13645275.php"
 themes: [formation]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "57"
 ---
 
 Certaines histoires de foot dépassent largement le terrain. Celle de **Tahirys Dos Santos** en fait partie.

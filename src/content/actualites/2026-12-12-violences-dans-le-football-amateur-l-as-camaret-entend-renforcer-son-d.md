@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 **Violences dans le football amateur : l’AS Camaret entend renforcer son dispositif de prévention**

@@ -8,6 +8,9 @@ credit: "Facebook FCLXI"
 auteur: "Puk"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: occitanie
+dept: "65"
 ---
 
 Quand on évoque le sport dans les Hautes-Pyrénées, le premier réflexe conduit rarement vers un terrain de football. Il mène plutôt vers le rugby. Difficile de faire autrement dans un territoire où Tarbes et Lourdes ont écrit quelques-unes des grandes pages de l’ovalie française. Pendant des décennies, le département s’est construit une véritable identité autour du ballon ovale. Et pourtant...

@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/contrats-federaux-creteil-loin-devant-chambly-et-saint-malo-sur-le-podium/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
 ---
 
 Créteil ne se contente pas d'écraser ses adversaires sur le terrain, avec déjà deux victoires 7-0 à domicile cette saison. Le club, propriété de **Xavier Niel**, est aussi celui qui compte le plus de **contrats fédéraux** en **National 1** (l'ancien National 2).

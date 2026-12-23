@@ -10,6 +10,7 @@ source:
   url: "https://www.allezpaillade.com/formation/mathis-chambon-selectionne-avec-lequipe-de-france-u17-generation-u18-pour-participer-a-la-coupe-du-monde-u17-2026-au-qatar/"
 themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 La formation française a rendez-vous avec le monde. **José Alcocer**, sélectionneur de l'équipe de France U17 (génération U18), a dévoilé la liste des **21 joueurs** retenus pour la **Coupe du monde U17 2026**, au Qatar.

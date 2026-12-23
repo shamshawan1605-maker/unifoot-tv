@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Permettre à un jeune footballeur d'évoluer avec des joueurs plus âgés peut accompagner sa progression sportive.

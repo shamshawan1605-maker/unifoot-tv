@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-qui-sont-les-64-clubs-qualifies-en-32e-de-finale-2/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 C'est le soir que tous les clubs amateurs attendent. Le **tirage au sort des 32es de finale** de la Coupe de France a lieu **ce lundi 30 novembre à 19h**, au **stade Bollaert-Delelis à Lens**, en direct sur **beIN Sports**.

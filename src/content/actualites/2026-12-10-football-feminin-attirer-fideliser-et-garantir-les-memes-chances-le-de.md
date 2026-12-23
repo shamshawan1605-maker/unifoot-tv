@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
 ---
 
 **Football féminin : attirer, fidéliser et garantir les mêmes chances, le défi des clubs amateurs**

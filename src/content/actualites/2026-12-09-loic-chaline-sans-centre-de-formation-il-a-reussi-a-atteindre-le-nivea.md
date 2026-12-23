@@ -8,6 +8,9 @@ credit: "Gab1pics"
 auteur: "Gabin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: hauts-de-france
+dept: "80"
 ---
 
 ## Explique-nous ton parcours

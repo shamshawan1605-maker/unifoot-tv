@@ -3,13 +3,17 @@ import Base from '~/layouts/Base.astro';
 import NewsCard from '~/components/NewsCard.astro';
 import NewsGrid from '~/components/NewsGrid.astro';
 import Icon from '~/components/Icon.astro';
-import { getNews } from '~/lib/news';
+import { getNews, miseEnAvant } from '~/lib/news';
+import RubNav from '~/components/RubNav.astro';
+import RegionsNav from '~/components/RegionsNav.astro';
 import { paginate } from '~/lib/content';
 import { links } from '@config/site';
 export const PER_PAGE = 18;
 const news = await getNews();
 const [first] = paginate(news, PER_PAGE);
-const [lead, ...rest] = first.items;
+// En grand : la même une que l'accueil, pas forcément le dernier article publié
+const lead = news.length ? miseEnAvant(news).une : undefined;
+const rest = first.items.filter((n) => n !== lead);
 const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités' }];
 ---
 <Base title="L'actu du football amateur" description="Les actualités du football amateur décryptées par UNIFOOT TV : clubs, formation, éducateurs, arbitrage, bénévoles et parents." breadcrumbs={crumbs} noindex={news.length === 0}>
@@ -18,7 +22,8 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités' }];
     <p>Ce qui se passe dans les clubs, et ce que ça change sur le terrain.</p>
     <p class="ac__ecrire"><a href="/contributeurs/">✍️ Tu veux écrire sur le foot amateur de ta région ? Deviens contributeur</a></p>
   </header>
-  <section class="wrap section" style="padding-top:0" aria-label="Actualités">
+  <RubNav actif="toutes" />
+  <section class="wrap section" style="padding-top:2rem" aria-label="Actualités">
     {lead ? (
       <>
         <div class="lead"><NewsCard news={lead} lead headingLevel="h2" /></div>
@@ -28,6 +33,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Actualités' }];
       <p class="empty">Les premiers articles arrivent très bientôt. En attendant, l'actu du jour est sur nos réseaux. <a class="btn btn--ghost" href={links.instagram} rel="noopener" target="_blank"><Icon name="instagram" size={18} />Suivre sur Instagram</a></p>
     )}
   </section>
+  <RegionsNav />
 </Base>
 <style>
   .lead { padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: var(--ligne); }

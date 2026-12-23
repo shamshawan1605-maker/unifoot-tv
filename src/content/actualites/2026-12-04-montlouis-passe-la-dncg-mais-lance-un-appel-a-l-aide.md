@@ -8,6 +8,9 @@ credit: "Photo La Nouvelle République"
 auteur: "Tom"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: centre-val-de-loire
+dept: "37"
 ---
 
 Mardi 1er décembre, la commission de contrôle des clubs de la DNCG a rendu ses décisions pour trois clubs de la région. L'US Orléans (L3) a vu son budget accepté en l'état. La Berrichonne de Châteauroux et le FC Montlouis, tous deux en N1, conservent un encadrement de leur masse salariale, sans retrait de points ni rétrogradation à ce stade. Ils ne peuvent pas dépasser un plafond de salaires, et chaque recrue ou revalorisation doit être validée par la DNCG.

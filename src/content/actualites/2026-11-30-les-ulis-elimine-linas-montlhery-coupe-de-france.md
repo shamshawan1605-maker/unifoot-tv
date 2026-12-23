@@ -10,6 +10,9 @@ source:
   url: "https://www.le-republicain.fr/football-les-ulis-souvre-les-portes-des-32es-de-finale-de-la-coupe-de-france/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: ile-de-france
+dept: "91"
 ---
 
 L'Île-de-France a aussi son exploit. Dimanche, au **stade Jean-Marc-Salinier**, le **CO Les Ulis**, club de **Régional 1**, a éliminé l'**ESA Linas-Montlhéry**, pensionnaire de **National 2**, au 8e tour de la Coupe de France : **1-0**.

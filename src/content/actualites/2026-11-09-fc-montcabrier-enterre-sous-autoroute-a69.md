@@ -10,6 +10,9 @@ source:
   url: "https://www.sofoot.com/articles/autoroute-a69-le-fc-montcabrier-enterre-sous-le-bitume"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: clubs
+region: occitanie
+dept: "81"
 ---
 
 Cette semaine, l'autoroute A69 entre Castres et Toulouse doit ouvrir entièrement. Quelque part sous ses 62 kilomètres de bitume, il y a un terrain de foot. Celui du **FC Montcabrier**, un petit club du Tarn qui n'existe plus.

@@ -6,8 +6,11 @@ image: /actualites/2026-12-07-benoit-wolff-des-terrains-du-vaucluse-a-l-arbitrag
 imageAlt: "Benoît Wolff : des terrains du Vaucluse à l’arbitrage international, la passion en héritage"
 credit: "Benoît Wolff"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [arbitrage]
 brouillon: false
+rubrique: arbitrage
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 **Benoît Wolff : des terrains du Vaucluse à l’arbitrage international, la passion en héritage**

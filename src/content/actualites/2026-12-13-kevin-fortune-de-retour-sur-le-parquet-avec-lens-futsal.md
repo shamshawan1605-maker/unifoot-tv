@@ -8,6 +8,9 @@ credit: "LaTribune_pics"
 auteur: "Marius ou LaTribune"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: futsal
+region: hauts-de-france
+dept: "62"
 ---
 
 ## Lens conserve sa place de leader

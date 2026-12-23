@@ -8,6 +8,9 @@ credit: "B.visual.studio"
 auteur: "Melvin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "51"
 ---
 
 Mon histoire dans le football n’a pas été un long fleuve tranquille. J’ai commencé tardivement, en U18, à l’Entente Sportive Viry-Noureil. Puis, pour des raisons professionnelles, j’ai dû mettre le football de côté pendant sept ans.

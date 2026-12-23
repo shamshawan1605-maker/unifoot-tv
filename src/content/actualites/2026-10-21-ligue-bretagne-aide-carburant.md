@@ -11,6 +11,8 @@ source:
 themes: [vie-des-clubs]
 video: "iHZSlV0-AF0"
 brouillon: false
+rubrique: clubs
+region: bretagne
 ---
 
 Bonne nouvelle pour les clubs bretons. Rémy Moulin, président de la Ligue de Bretagne de football, a annoncé le versement d'une aide carburant à tous les clubs amateurs de la région. Le montant total : 233 000 €. L'argent doit arriver dans les prochaines semaines.

@@ -8,6 +8,8 @@ credit: "Violaine photo pro"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: grand-est
 ---
 
 RÉGIONAL 1 HOMIRIS – POULE C : UNE 13E JOURNÉE AUX ENJEUX MULTIPLES DANS UN CHAMPIONNAT SERRÉ

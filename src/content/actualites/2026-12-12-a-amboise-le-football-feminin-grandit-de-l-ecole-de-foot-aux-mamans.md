@@ -8,6 +8,9 @@ credit: "Thomas Cédric"
 auteur: "Cédric"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: centre-val-de-loire
+dept: "37"
 ---
 
 On parle beaucoup de l'essor du foot féminin chez les pros. Sur les terrains amateurs, la réalité est différente : des effectifs justes, des filles qui jouent contre des garçons ou contre des joueuses plus âgées faute d'adversaires, peu de visibilité, des moyens limités. Et surtout, beaucoup de joueuses qui arrêtent à l'adolescence.

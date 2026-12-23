@@ -8,6 +8,8 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: provence-alpes-cote-d-azur
 ---
 
 ## Tournois engagés : quand le football méditerranéen joue la carte de la responsabilité

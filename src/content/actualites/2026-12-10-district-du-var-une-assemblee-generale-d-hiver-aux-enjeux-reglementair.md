@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: provence-alpes-cote-d-azur
+dept: "83"
 ---
 
 **District du Var : une assemblée générale d’hiver aux enjeux réglementaires et institutionnels

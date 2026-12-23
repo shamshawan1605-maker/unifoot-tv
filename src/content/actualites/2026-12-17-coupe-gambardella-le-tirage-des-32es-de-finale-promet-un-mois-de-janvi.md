@@ -6,8 +6,9 @@ image: /actualites/2026-12-17-coupe-gambardella-le-tirage-des-32es-de-finale-pro
 imageAlt: "Coupe Gambardella : le tirage des 32es de finale promet un mois de janvier explosif !"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 Le suspense a pris fin ce jeudi 17 décembre 2026. La Fédération française de football a procédé, à son siège parisien, au tirage au sort des 32es de finale de la Coupe Gambardella-Crédit Agricole 2026-2027.

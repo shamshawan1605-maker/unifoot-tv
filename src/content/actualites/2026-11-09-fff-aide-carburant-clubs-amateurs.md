@@ -10,6 +10,7 @@ source:
   url: "https://footcantal.fff.fr/simple/aide-au-carburant-pour-12-000-clubs/"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: clubs
 ---
 
 Les déplacements coûtent de plus en plus cher aux clubs amateurs. Pour les aider, la **Fédération française de football** lance une opération « **bons carburant** ».

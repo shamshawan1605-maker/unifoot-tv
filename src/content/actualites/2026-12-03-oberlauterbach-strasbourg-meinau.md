@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/coupe-de-france/coupe-de-france-oberlauterbach-strasbourg-va-bel-et-bien-se-jouer-a-la-meinau-967299"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: grand-est
+dept: "67"
 ---
 
 Le tirage des 32es de finale a offert à l'**US Oberlauterbach-Eberbach**, club de **Régional 2**, le match de ses rêves : le **RC Strasbourg (Ligue 1)**. Un vrai derby alsacien pour ce village d'environ **600 habitants**.

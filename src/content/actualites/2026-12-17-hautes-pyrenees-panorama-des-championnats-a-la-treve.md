@@ -8,6 +8,9 @@ credit: "Facebook Séméac"
 auteur: "Puk"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: occitanie
+dept: "65"
 ---
 
 ## National 1 : Tarbes revient bredouille de Vendée

@@ -36,7 +36,8 @@ const ld = { '@type': 'Person', name: nom, url: `https://unifoottv.fr/auteurs/${
   <section class="section">
     <div class="wrap">
       <div class="section-head"><h2>Ses articles</h2></div>
-      <div class="grid3">{articles.map((n) => <NewsCard news={n} />)}</div>
+      <div class="grid3">{articles.map((n, i) => <div class:list={['au__a', { 'au__a--plus': i >= 12 }]}><NewsCard news={n} /></div>)}</div>
+      {articles.length > 12 && <p class="au__voir"><button type="button" class="btn btn--ghost">Voir les {articles.length - 12} autres articles</button></p>}
     </div>
   </section>
   <section class="wrap au__cta">
@@ -44,6 +45,10 @@ const ld = { '@type': 'Person', name: nom, url: `https://unifoottv.fr/auteurs/${
   </section>
 </Base>
 <script>
+  document.querySelector('.au__voir button')?.addEventListener('click', (e) => {
+    document.querySelectorAll('.au__a--plus').forEach((x) => x.classList.remove('au__a--plus'));
+    (e.currentTarget as HTMLElement).parentElement!.remove();
+  });
   const box = document.querySelector<HTMLElement>('.au')!;
   const slug = box.dataset.slug!;
   fetch(`/api/espace.php?action=auteur&slug=${encodeURIComponent(slug)}`).then((r) => (r.ok ? r.json() : null)).then((p) => {
@@ -63,6 +68,14 @@ const ld = { '@type': 'Person', name: nom, url: `https://unifoottv.fr/auteurs/${
   .certif { display: inline-flex; vertical-align: -0.08em; margin-left: 0.3em; font-size: 0.8em; line-height: 1; }
 </style>
 <style>
+  .grid3 { display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  @media (max-width: 40rem) {
+    .grid3 { gap: 0; }
+    .au__a > :global(.nc) { grid-template-columns: 7.5rem 1fr; gap: 0.9rem; align-items: start; padding-block: 1rem; border-bottom: 1px solid var(--trait); }
+    .au__a > :global(.nc .nc__title) { font-size: 0.9375rem; }
+  }
+  .au__a--plus { display: none; }
+  .au__voir { margin: 2rem 0 0; text-align: center; }
   .au { display: flex; gap: 1.5rem; align-items: center; padding-block: 2.5rem 1rem; flex-wrap: wrap; }
   .au__photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: var(--marine); flex: none; }
   .au h1 { font-size: var(--t-xxl); margin: 0.3rem 0 0.5rem; }

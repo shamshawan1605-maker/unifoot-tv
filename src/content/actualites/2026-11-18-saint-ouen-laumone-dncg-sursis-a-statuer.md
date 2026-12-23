@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/dncg-18-novembre-un-club-de-national-2-en-sursis-a-statuer/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: ile-de-france
+dept: "95"
 ---
 
 Il y a quelques jours, **Saint-Ouen-l'Aumône** vivait la plus belle soirée de son histoire en éliminant **Boulogne-sur-Mer (Ligue 2)** au **7e tour de la Coupe de France** (1-0). Ce mercredi 18 novembre, le club du Val-d'Oise a reçu une nouvelle moins festive : la **DNCG** l'a placé en **sursis à statuer**.

@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/dncg-1er-decembre-ca-passe-pour-chateauroux-et-montlouis/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
 ---
 
 La **DNCG**, le gendarme financier du football français, a rendu ses décisions après les auditions du **mardi 1er décembre**. Bonne nouvelle pour plusieurs clubs de National 1 : pas de sanction lourde.

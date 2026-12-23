@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "06"
 ---
 
 Vainqueur du FC Ramatuellois (3-0), dimanche 13 décembre, à l’occasion de la dixième journée de Régional 2, le FC Mougins boucle son année civile en tête de la poule A. Une position qui récompense un début de saison convaincant et annonce une seconde partie de championnat particulièrement disputée.

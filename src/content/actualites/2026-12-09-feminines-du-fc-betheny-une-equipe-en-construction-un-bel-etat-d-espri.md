@@ -8,6 +8,9 @@ credit: "B.visual.studio"
 auteur: "Melvin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: feminines
+region: grand-est
+dept: "51"
 ---
 
 Les féminines du FC Bétheny poursuivent leur apprentissage en Régional 2

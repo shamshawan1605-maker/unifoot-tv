@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.letelegramme.fr/clubs/amicale-sportive-vitre/jai-eu-la-nausee-vole-debut-novembre-ce-club-de-foot-amateur-breton-retrouve-son-minibus-aux-pays-bas-7165598.php"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: histoires
+region: bretagne
+dept: "35"
 ---
 
 Un minibus de club, c'est sacré : il emmène les jeunes aux plateaux, les seniors en déplacement, les bénévoles partout. Alors quand celui de l'**AS Vitré** (National 2) a disparu, le club breton a pris un sacré coup.

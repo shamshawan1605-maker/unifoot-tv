@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 Une canette sur la pelouse, un match interrompu et une équipe qui ne reprend pas le jeu : le football bascule dans la tourmente disciplinaire.

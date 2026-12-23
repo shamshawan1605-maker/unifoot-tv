@@ -6,8 +6,10 @@ image: /actualites/2026-12-07-de-la-province-a-l-ile-de-france-dans-la-peau-d-un
 imageAlt: "De la province à l'Ile-de-France - Dans la peau d'un éducateur de football"
 credit: "BORROL AXEL"
 auteur: "Axel"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: ile-de-france
 ---
 
 L’Île-de-France, eldorado du football chez les jeunes, véritable vivier de pépites et de futures stars du football français… Mais qu’en est-il des éducateurs ? Peut-on réellement affirmer que cette région représente une opportunité davantage qu'une difficulté dans le parcours d’un éducateur ou d’un entraîneur ?

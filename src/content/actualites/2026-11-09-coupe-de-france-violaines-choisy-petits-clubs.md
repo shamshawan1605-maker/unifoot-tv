@@ -10,6 +10,7 @@ source:
   url: "https://www.lavoixdunord.fr/1753189/article/2026-11-08/football-d2-ils-le-meritent-le-geste-elegant-de-laventie-pour-violaines-heros-de"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 Le 7e tour de la Coupe de France, c'est le week-end prochain. Mais dans certains petits clubs, la fête a déjà commencé. Ce dimanche 8 novembre, deux histoires l'ont prouvé.

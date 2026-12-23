@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: provence-alpes-cote-d-azur
+dept: "13"
 ---
 
 Plus d’un siècle après sa création, l’Istres FC traverse une période particulièrement délicate. En difficulté sportive dans le groupe C de National 1, l’ancien pensionnaire de Ligue 1 voit son avenir menacé par une importante diminution annoncée du soutien financier municipal.

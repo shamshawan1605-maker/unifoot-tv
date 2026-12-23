@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 Leader de la poule B de Régional 2 après neuf journées, Saint-Didier Espérance Pernoise réalise une première partie de saison particulièrement convaincante. Sous la direction de Pierre Bernard, la formation vauclusienne affiche une solidité défensive remarquable et s’invite dans la course à l’accession en Régional 1.

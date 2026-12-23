@@ -10,6 +10,9 @@ source:
   url: "https://actu.fr/normandie/herouville-saint-clair_14327/il-marque-sur-lengagement-la-video-du-but-exceptionnel-en-regional-2-en-normandie_65087002.html"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: normandie
+dept: "14"
 ---
 
 Certains buts se racontent pendant des années au club-house. Celui de **Soumah Kabinet** en fait déjà partie. Samedi **21 novembre**, le défenseur du **SC Hérouville** (Calvados) a marqué **directement sur l'engagement**, en **Régional 2**, face à la **réserve de Deauville**.

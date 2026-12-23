@@ -8,6 +8,9 @@ credit: "@esthy.prod"
 auteur: "Olivier Piccirillo"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: ile-de-france
+dept: "78"
 ---
 
 Avant même le coup d’envoi, le ton était donné. La veille de la rencontre, lors d’une conférence de presse organisée par le média Dans la Surface, les protagonistes avaient affiché leurs ambitions. Du côté de Voisins FC, Boudou, défenseur central, annonçait avec assurance : « Nous gagnerons 3-1. » Une prédiction qui s’est révélée exacte. Au coup de sifflet final, il savourait la victoire avec une formule qui résume l’état d’esprit des Vicinois : « Un derby, ça ne se joue pas, ça se gagne. » 

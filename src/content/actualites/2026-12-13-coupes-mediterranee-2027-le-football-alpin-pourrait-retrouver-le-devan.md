@@ -8,6 +8,8 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: provence-alpes-cote-d-azur
 ---
 
 Après Cagnes-sur-Mer en 2026, les finales des Coupes Méditerranée pourraient prendre la direction du District des Alpes en 2027. Gap et Sisteron sont les deux villes évoquées pour accueillir ce grand rendez-vous du football régional, programmé le dimanche 23 mai.

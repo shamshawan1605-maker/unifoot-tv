@@ -6,8 +6,11 @@ image: /actualites/2026-12-14-liverpool-juventus-psg-carpentras-s-offre-un-plate
 imageAlt: "Liverpool, Juventus, PSG : Carpentras s’offre un plateau européen pour son 15ᵉ Tournoi international U13"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 Les 4, 5 et 6 juin 2027, le FC Carpentras accueillera la quinzième édition de son Tournoi international U13. Avec 24 équipes issues de sept pays et plusieurs institutions majeures du football européen, le rendez-vous vauclusien confirme sa place parmi les manifestations de référence du football de jeunes.

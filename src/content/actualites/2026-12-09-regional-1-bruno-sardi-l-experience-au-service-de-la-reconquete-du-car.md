@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "13"
 ---
 
 ## Régional 1 : Bruno Sardi, l’expérience au service de la reconquête du Carnoux FC

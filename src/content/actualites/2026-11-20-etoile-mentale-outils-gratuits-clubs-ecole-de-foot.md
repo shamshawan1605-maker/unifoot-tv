@@ -10,6 +10,9 @@ source:
   url: "https://www.actufoot.com/le-mental-ca-sentraine"
 themes: [formation, educateurs, parents]
 brouillon: false
+rubrique: jeunes
+region: provence-alpes-cote-d-azur
+dept: "06"
 ---
 
 « C'est mental. » Tous les éducateurs l'ont déjà dit à un joueur en difficulté. Mais derrière, le jeune et sa famille se demandent souvent : **concrètement, on fait quoi ?** C'est pour répondre à cette question que **Loïc Hetz** a créé **Étoile Mentale**, à Cannes.

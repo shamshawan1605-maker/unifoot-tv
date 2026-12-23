@@ -6,8 +6,9 @@ image: /actualites/2026-12-12-gopro-dans-le-football-amateur-demain-des-delegues
 imageAlt: "GoPro dans le football amateur : demain, des délégués également équipés ?"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [arbitrage]
 brouillon: false
+rubrique: arbitrage
 ---
 
 Les caméras embarquées offrent aux arbitres un outil supplémentaire de protection face aux violences. Leur éventuelle extension aux délégués officiels soulève cependant des questions réglementaires et juridiques qui dépassent largement le choix du matériel.

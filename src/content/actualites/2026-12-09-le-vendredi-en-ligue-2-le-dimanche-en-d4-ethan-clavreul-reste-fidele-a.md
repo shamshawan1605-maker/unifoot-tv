@@ -8,6 +8,9 @@ credit: "CS Courbeveille"
 auteur: "Tanguy"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: pays-de-la-loire
+dept: "53"
 ---
 
 Vendredi 4 décembre, Ethan Clavreul, 20 ans, faisait parler de lui sur les pelouses de Ligue 2. Entré en jeu à la 89e minute, le milieu du Stade Lavallois a égalisé dans le temps additionnel à Annecy (3-3), permettant aux Tango de ramener un point de leur déplacement de 800km au Parc des Sports d'Annecy. Deux jours plus tard, changement de décor. Le jeune professionnel retrouvait le CS Courbeveille, son club de village, pour accompagner ses joueurs vers une nouvelle victoire, 3-0 au Stade Municipal d'Athée, à 15km.

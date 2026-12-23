@@ -8,6 +8,9 @@ credit: "Louviot Romain"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: grand-est
+dept: "88"
 ---
 
 Dans une rencontre complètement folle, les Raonnais ont laissé échapper une victoire qui leur tendait pourtant les bras. Après avoir rapidement pris trois buts d’avance, les locaux ont vu les Alsaciens de Scherwiller revenir progressivement dans la partie pour finalement arracher le match nul (3-3). Un résultat qui n’arrange finalement personne.

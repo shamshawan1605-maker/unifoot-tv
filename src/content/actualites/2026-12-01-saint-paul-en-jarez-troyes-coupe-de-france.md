@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-les-affiches-des-trente-deuxiemes-de-finale-en-direct-2026/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: auvergne-rhone-alpes
+dept: "42"
 ---
 
 Le vœu a été exaucé. Le **FC Saint-Paul-en-Jarez**, club de **Régional 3** et dernier petit poucet de la Coupe de France, affrontera l'**ES Troyes AC**, club de **Ligue 1**, en 32es de finale.

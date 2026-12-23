@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-chambery-grenoble-le-jeudi-12-novembre-un-vrai-casse-tete-logistique/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 Le 7e tour de la Coupe de France approche, et pour les clubs amateurs, la semaine ressemble à un vrai casse-tête. Voici les coulisses qu'on a retenues.

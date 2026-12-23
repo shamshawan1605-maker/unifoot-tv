@@ -11,6 +11,9 @@ source:
 themes: [vie-des-clubs]
 video: "6R3dOf-3gMI"
 brouillon: false
+rubrique: clubs
+region: bretagne
+dept: "22"
 ---
 
 Au bord du terrain, une petite tribune et une buvette. Rien de plus. Pourtant, le Saint-Brandan-Quintin FC dispute cette saison le Régional 1, le plus haut échelon de la Ligue de Bretagne. Une première dans l'histoire du club.

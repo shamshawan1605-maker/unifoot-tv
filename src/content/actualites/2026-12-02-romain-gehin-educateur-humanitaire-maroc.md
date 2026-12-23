@@ -10,6 +10,9 @@ source:
   url: "https://www.vosgesmatin.fr/sport/2026/12/02/romain-gehin-si-ca-ne-tenait-qu-a-moi-je-serais-h24-en-voyage-pour-aider-les-gens"
 themes: [educateurs]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "88"
 ---
 
 Passé par l'**US Raon-l'Étape** et les **SR Saint-Dié**, aujourd'hui à l'**AS Saint-Nabord**, **Romain Géhin** a une autre passion que le foot : aider les autres. **Éducateur de métier**, il le résume simplement : dès qu'on peut tendre la main, on le fait.

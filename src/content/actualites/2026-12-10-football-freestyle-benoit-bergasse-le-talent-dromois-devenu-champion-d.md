@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: auvergne-rhone-alpes
+dept: "26"
 ---
 
 ## Football freestyle : Benoît Bergasse, le talent drômois devenu champion du monde

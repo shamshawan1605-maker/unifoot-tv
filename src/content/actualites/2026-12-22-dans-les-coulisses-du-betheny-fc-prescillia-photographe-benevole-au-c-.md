@@ -8,6 +8,9 @@ credit: "B_visual_studio"
 auteur: "Melvin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "51"
 ---
 
 À travers son objectif, elle accompagne les différentes équipes du club et contribue à immortaliser les nombreux moments qui rythment une saison de football. Des jeunes aux seniors, elle capture les rencontres, les émotions, les sourires et tous ces instants qui font la richesse de la vie associative et sportive.

@@ -6,8 +6,9 @@ image: /actualites/2026-12-22-delegue-de-district-le-match-commence-bien-avant-l
 imageAlt: "Délégué de district : le match commence bien avant le coup d’envoi"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [arbitrage]
 brouillon: false
+rubrique: arbitrage
 ---
 
 Pendant que les joueurs se préparent à entrer sur la pelouse, le délégué a déjà commencé son match.

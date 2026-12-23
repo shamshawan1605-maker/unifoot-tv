@@ -6,8 +6,11 @@ image: /actualites/2026-12-10-district-grand-vaucluse-le-football-des-enfants-ne
 imageAlt: "District Grand Vaucluse : le football des enfants ne doit pas devenir celui des frustrations des adultes"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 **District Grand Vaucluse : le football des enfants ne doit pas devenir celui des frustrations des adultes**

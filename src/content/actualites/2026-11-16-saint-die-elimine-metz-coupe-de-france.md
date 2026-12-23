@@ -10,6 +10,9 @@ source:
   url: "https://www.fff.fr/article/17780-les-principales-surprises-du-7e-tour.html"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: grand-est
+dept: "88"
 ---
 
 C'est **la plus grosse sensation du 7e tour**. Dimanche 15 novembre, le **SR Saint-Dié Kellermann**, club vosgien de **Régional 1**, a sorti le **FC Metz**, pensionnaire de Ligue 2. Score final : **1-0**. Quatre divisions séparent les deux clubs.

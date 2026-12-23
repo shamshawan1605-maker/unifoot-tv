@@ -10,6 +10,9 @@ source:
   url: "https://news.footeo.com/2026/11/25/le-coup-de-gueule-de-ce-club-amateur-sur-les-reseaux-apres-une-sanction-en-u13-18577"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: reglement
+region: normandie
+dept: "76"
 ---
 
 À une quinzaine de kilomètres du Havre, le **FC Rollevillais** est un tout petit club. Cette saison, il avait relancé une équipe **U13** pour faire revenir des jeunes sur les terrains. Résultat : une sanction du District qui fait très mal.

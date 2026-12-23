@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "13"
 ---
 
 Vainqueur de la réserve du Montpellier HSC (1-0), samedi 12 décembre 2026, le SC Berre confirme son remarquable début de saison. Promu à l’échelon national, le club provençal aborde la trêve hivernale en tête de son championnat, avec un bilan particulièrement convaincant.

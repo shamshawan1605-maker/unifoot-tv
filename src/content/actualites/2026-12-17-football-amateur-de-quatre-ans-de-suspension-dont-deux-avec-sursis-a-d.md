@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
 ---
 
 Une commission régionale d’appel de la Ligue Méditerranée de Football a considérablement réduit la sanction infligée à un jeune joueur initialement reconnu responsable d’un acte de brutalité envers un arbitre. 

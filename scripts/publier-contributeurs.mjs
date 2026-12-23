@@ -6,6 +6,8 @@
 import { writeFile, access, mkdir, appendFile, rm, readdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import heicConvert from 'heic-convert';
+import { classerRubrique, classerLieu } from '../src/lib/classer.mjs';
+import { rubriqueParSlug } from '../config/rubriques.mjs';
 // Lignes où le contributeur indique une photo à sa façon (« et photo3 », « [photo 4] et photo 5 », « ## Photo 2 »…)
 // → une ligne « [photo N] » par photo, seule entre deux paragraphes
 function marquesPhotos(texte) {
@@ -108,6 +110,8 @@ for (const a of d.articles || []) {
   }
   texteFinal = placerPhotos(texte, autres, a.titre);
   const titre = couper(a.titre, 118);
+  const rubrique = classerRubrique(titre, chapo, texte);
+  const lieu = classerLieu(titre, chapo, texte, a.region);
   const fm = [
     '---',
     `titre: ${yaml(titre)}`,
@@ -117,7 +121,10 @@ for (const a of d.articles || []) {
     image ? `imageAlt: ${yaml(titre)}` : null,
     credit ? `credit: ${yaml(credit)}` : null,
     `auteur: ${yaml(a.auteur)}`,
-    'themes: [vie-des-clubs]',
+    `themes: [${rubriqueParSlug.get(rubrique).themes[0]}]`,
+    `rubrique: ${rubrique}`,
+    lieu.region ? `region: ${lieu.region}` : null,
+    lieu.dept ? `dept: "${lieu.dept}"` : null,
     'brouillon: false',
     '---',
     '',

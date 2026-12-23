@@ -8,6 +8,9 @@ credit: "Tom Bonnin"
 auteur: "Tom"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: centre-val-de-loire
+dept: "45"
 ---
 
 Lundi 30 novembre au soir, lors du tirage au sort, les supporters de l'agglomération orléanaise ont vite fait le calcul. Aucune autre affiche de ce tour ne réunit deux clubs aussi proches : entre 6 et 7 km à vol d'oiseau séparent le Grand Clos, stade de Saint-Pryvé-Saint-Hilaire, du stade de la Source, stade de l’US Orléans. Seul Riviera FC - AS Monaco s'en approche.

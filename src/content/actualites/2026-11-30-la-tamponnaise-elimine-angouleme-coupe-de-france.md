@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-la-tamponnaise-soffre-le-scalp-dangouleme/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: outre-mer
+dept: "974"
 ---
 
 L'exploit du dimanche est venu de l'océan Indien. **La Tamponnaise**, club de **Régional 1 de La Réunion**, a éliminé **Angoulême Charente FC**, leader de son groupe de **National 1**, au 8e tour de la Coupe de France : **2-1**.

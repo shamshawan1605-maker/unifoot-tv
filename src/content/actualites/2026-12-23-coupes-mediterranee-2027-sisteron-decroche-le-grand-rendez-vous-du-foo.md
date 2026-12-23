@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: provence-alpes-cote-d-azur
+dept: "04"
 ---
 
 Cinq ans après avoir accueilli la première édition des Coupes Méditerranée, Sisteron retrouvera les grandes finales régionales les 22 et 23 mai 2027.

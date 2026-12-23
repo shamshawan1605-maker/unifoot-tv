@@ -10,6 +10,9 @@ source:
   url: "https://www.horizonactu.fr/actualite-50661-coupe-de-france-saint-omer-elimine-caen-et-file-en-32es-de-finale"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: hauts-de-france
+dept: "62"
 ---
 
 Le premier gros coup du 8e tour est venu du Pas-de-Calais. Vendredi 27 novembre, au stade **Gaston-Bonnet**, l'**US Pays de Saint-Omer**, club de **Régional 1**, a battu le **SM Caen**, pensionnaire de **Ligue 3**, **1-0**.

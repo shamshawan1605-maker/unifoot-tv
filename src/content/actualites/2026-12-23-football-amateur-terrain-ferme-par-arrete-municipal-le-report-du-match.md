@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 Les intempéries peuvent conduire les municipalités à interdire l'utilisation de leurs installations sportives. Si cette décision doit être respectée, elle ne dispense pas les clubs de leurs obligations envers les instances organisatrices des compétitions.

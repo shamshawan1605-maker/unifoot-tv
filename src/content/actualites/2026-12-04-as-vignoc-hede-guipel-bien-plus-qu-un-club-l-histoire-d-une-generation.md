@@ -6,8 +6,11 @@ image: /actualites/2026-12-04-as-vignoc-hede-guipel-bien-plus-qu-un-club-l-histo
 imageAlt: "AS Vignoc Hédé Guipel : bien plus qu'un club, l'histoire d'une génération"
 credit: "Gueven MACE"
 auteur: "Rémi"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: bretagne
+dept: "35"
 ---
 
 ## Un club, une identité, une passion

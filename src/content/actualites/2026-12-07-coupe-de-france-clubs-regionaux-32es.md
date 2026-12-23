@@ -10,6 +10,7 @@ source:
   url: "https://www.foot-national.com/coupe-de-france/oberlauterbach-et-reipertswiller-sur-leur-nuage-le-petit-poucet-en-danger-les-resultats-des-clubs-regionaux-encore-en-lice-en-coupe-de-france-968053"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
 ---
 
 Avant de défier les pros, il faut tenir en championnat. Ce week-end, les **clubs régionaux** encore qualifiés pour les **32es de finale** ont retrouvé leur quotidien. Bilan contrasté.

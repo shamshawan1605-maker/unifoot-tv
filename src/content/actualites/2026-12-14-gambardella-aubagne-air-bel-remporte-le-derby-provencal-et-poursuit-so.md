@@ -6,8 +6,11 @@ image: /actualites/2026-12-14-gambardella-aubagne-air-bel-remporte-le-derby-prov
 imageAlt: "Gambardella : Aubagne Air Bel remporte le derby provençal et poursuit son aventure nationale"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [formation]
 brouillon: false
+rubrique: jeunes
+region: provence-alpes-cote-d-azur
+dept: "13"
 ---
 
 Le SC Aubagne Air Bel a décroché son billet pour les 32es de finale de la Coupe Gambardella Crédit Agricole en s’imposant sur la pelouse de Gardanne Biver (1-0), ce dimanche 13 décembre 2026. Une qualification qui récompense le travail de formation du club et lui permet de poursuivre son parcours sur la scène nationale.

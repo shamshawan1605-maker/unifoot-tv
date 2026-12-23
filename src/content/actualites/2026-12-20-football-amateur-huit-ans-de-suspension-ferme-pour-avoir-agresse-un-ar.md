@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: grand-est
+dept: "52"
 ---
 
 Le District Haute-Marne de Football a annoncé, le 20 novembre 2026, une suspension ferme de huit ans à l'encontre d'un joueur impliqué dans une agression physique sur un arbitre officiel. 

@@ -10,6 +10,7 @@ source:
   url: "https://footamateur.ouest-france.fr/fff-ligues-et-districts-pourraient-bloquer-l-assemblee-federale/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
 ---
 
 C'est un rendez-vous qui peut paraître lointain pour un club de district. Pourtant, il touche directement la voix du foot amateur. **Mardi 8 et mercredi 9 décembre**, la FFF organise une **assemblée fédérale extraordinaire à distance**.

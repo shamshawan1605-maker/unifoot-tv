@@ -6,8 +6,10 @@ image: /actualites/2026-12-09-les-arbitres-equipes-d-une-gopro-les-hauts-de-fran
 imageAlt: "Les arbitres équipés d'une GoPro, les Hauts-de-France mauvais élève ?"
 credit: "Radio France"
 auteur: "Mathieu"
-themes: [vie-des-clubs]
+themes: [arbitrage]
 brouillon: false
+rubrique: arbitrage
+region: hauts-de-france
 ---
 
 Sur un semestre, l'**Observatoire des comportements de la Fédération Francaise de Football **a recensé 1088 arbitres victimes soit de violences verbales (insultes, menaces...) ou alors de violence physiques (coups et blessures). 

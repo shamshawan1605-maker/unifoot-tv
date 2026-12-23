@@ -8,6 +8,9 @@ credit: "Violaine Photo pro"
 auteur: "ROMAIN LOUVIOT"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: grand-est
+dept: "88"
 ---
 
 ## Les SRDK renversent Lunéville et s'imposent avec autorité (5-2) !

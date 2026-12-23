@@ -8,6 +8,9 @@ credit: "Lulu_sport_photo"
 auteur: "Melvin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: grand-est
+dept: "51"
 ---
 
 ## Rania, secrétaire du Bétheny FC : 18 ans de passion et d’engagement

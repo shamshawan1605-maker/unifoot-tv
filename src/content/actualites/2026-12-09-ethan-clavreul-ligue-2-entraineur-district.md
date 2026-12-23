@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/a-20-ans-ethan-clavreul-joue-en-ligue-2-et-entraine-en-district/"
 themes: [educateurs]
 brouillon: true
+rubrique: histoires
+region: pays-de-la-loire
+dept: "53"
 ---
 
 Le week-end, il joue en **Ligue 2**. En semaine, le soir, il entraîne en **Départemental 4**. À 20 ans, **Ethan Clavreul** mène une double vie peu commune.

@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
 ---
 
 En Seine-Maritime et en Savoie, deux rencontres interrompues dans un contexte de violences ou d’incivilités ont donné lieu à des décisions distinctes.

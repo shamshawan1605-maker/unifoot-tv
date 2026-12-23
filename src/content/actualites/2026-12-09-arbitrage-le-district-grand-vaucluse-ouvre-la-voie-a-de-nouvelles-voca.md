@@ -6,8 +6,11 @@ image: /actualites/2026-12-09-arbitrage-le-district-grand-vaucluse-ouvre-la-voie
 imageAlt: "Arbitrage : le District Grand Vaucluse ouvre la voie à de nouvelles vocations"
 credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [arbitrage]
 brouillon: false
+rubrique: arbitrage
+region: provence-alpes-cote-d-azur
+dept: "84"
 ---
 
 ## Arbitrage : le District Grand Vaucluse ouvre la voie à de nouvelles vocations

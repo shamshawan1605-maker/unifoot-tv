@@ -8,6 +8,9 @@ credit: "Betheny Fc"
 auteur: "Melvin"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: clubs
+region: grand-est
+dept: "51"
 ---
 
 Antoine Tissier, président du Bétheny FC : la formation au cœur du projet

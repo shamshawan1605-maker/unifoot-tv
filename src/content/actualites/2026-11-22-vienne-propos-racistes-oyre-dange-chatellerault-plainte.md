@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/foot-amateur-de-nouveaux-incidents-racistes-en-d1-les-deux-clubs-portent-plainte-965407"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: nouvelle-aquitaine
+dept: "86"
 ---
 
 Encore un week-end sali par le racisme. Dans la **Vienne**, le match de **Départemental 1** entre **Oyré-Dangé** et les **Portugais de Châtellerault**, samedi **21 novembre**, a été marqué par des **propos racistes** venus des tribunes.

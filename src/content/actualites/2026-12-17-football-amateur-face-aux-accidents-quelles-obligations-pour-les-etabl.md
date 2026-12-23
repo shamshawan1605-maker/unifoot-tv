@@ -8,6 +8,7 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: reglement
 ---
 
 La sécurité des pratiquants ne concerne pas uniquement les rencontres officielles. Le Code du sport impose aux établissements sportifs des obligations précises concernant l'organisation des secours, les équipements de premiers soins et le signalement des accidents graves.

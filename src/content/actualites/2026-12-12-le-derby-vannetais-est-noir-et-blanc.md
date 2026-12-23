@@ -8,6 +8,9 @@ credit: "SPORTY BREIZH"
 auteur: "SPORTY BREIZH"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: bretagne
+dept: "56"
 ---
 
 Le derby vannetais a tourné à l'avantage du Vannes Olympique Club. Comme l'équipe première la veille, la réserve du VOC s'est imposée 2-0 face à l'AS Ménimur, dans un match de bonne qualité.

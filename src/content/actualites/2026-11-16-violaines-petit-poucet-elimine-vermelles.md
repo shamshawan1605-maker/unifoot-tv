@@ -10,6 +10,9 @@ source:
   url: "https://www.horizonactu.fr/actualite-50478-coupe-de-france-vermelles-met-fin-au-beau-parcours-du-petit-poucet-violaines-et-file-au-8e-tour"
 themes: [vie-des-clubs, benevoles]
 brouillon: false
+rubrique: coupes
+region: hauts-de-france
+dept: "62"
 ---
 
 L'aventure de l'**AS Violaines** s'est arrêtée ce dimanche 15 novembre. Le club du Pas-de-Calais, qui évolue en **Départemental 2**, était le **Petit Poucet** de la Coupe de France. Il a été éliminé au 7e tour par son voisin, l'**US Vermelles** (Régional), sur le plus petit des scores : **0-1**.

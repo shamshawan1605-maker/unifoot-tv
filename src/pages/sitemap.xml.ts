@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { episodes, activeShows, activeThemes, episodesOfShow, contentOfTheme, shorts, paginate, videoPath, thumbSrcset, excerpt, store, isDemo } from '~/lib/content';
 import { abs } from '~/lib/seo';
-import { getNews, newsPath } from '~/lib/news';
+import { getNews, newsPath, rubriquesActives, regionsActives, rubriqueHref, regionHref } from '~/lib/news';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -29,6 +29,8 @@ export const GET: APIRoute = async () => {
     }
     if (news.length) add('/actualites/', news[0].data.date.toISOString());
     paginate(news, 18).slice(1).forEach((p) => add(`/actualites/page/${p.page}/`));
+    for (const r of rubriquesActives(news)) if (r.n >= 3) add(rubriqueHref(r.slug));
+    for (const r of regionsActives(news)) if (r.n >= 3) add(regionHref(r.slug));
     for (const n of news) add(newsPath(n), n.data.date.toISOString());
     for (const v of episodes) {
       if (v.thin) continue;

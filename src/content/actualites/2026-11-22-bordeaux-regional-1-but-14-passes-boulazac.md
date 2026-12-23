@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/foot-amateur/bordeaux-le-but-made-in-fc-barcelone-des-girondins-en-regional-1-965392"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: nouvelle-aquitaine
+dept: "33"
 ---
 
 Le niveau a beau être le **Régional 1**, le but avait un parfum de Liga. Samedi **21 novembre**, les **Girondins de Bordeaux** ont battu **Boulazac** (**3-2**) et inscrit au passage un but collectif qui tourne en boucle sur les réseaux.

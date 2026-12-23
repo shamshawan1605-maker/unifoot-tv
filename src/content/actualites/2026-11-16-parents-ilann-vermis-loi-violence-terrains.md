@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/sebastien-vermis-on-veut-faire-perdurer-la-memoire-dilann/"
 themes: [formation, educateurs, parents]
 brouillon: false
+rubrique: violences
+region: nouvelle-aquitaine
+dept: "33"
 ---
 
 En **juin 2025**, **Ilann Vermis**, 15 ans, est mort après avoir été percuté par un adversaire lors d'un tournoi organisé par le **SA Mérignac**, en Gironde. Un drame qui avait bouleversé tout le football français.

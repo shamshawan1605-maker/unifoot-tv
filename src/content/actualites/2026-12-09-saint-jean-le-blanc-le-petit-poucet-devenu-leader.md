@@ -8,6 +8,9 @@ credit: "Saint-Jean-le-Blanc"
 auteur: "Tom"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: centre-val-de-loire
+dept: "45"
 ---
 
 Sur la rive sud de la Loire, juste en face d'Orléans, Saint-Jean-le-Blanc n'a rien d'une place forte du football. Mais depuis la rentrée, la commune d'environ 9 500 habitants a une équipe qui fait parler d'elle. Au stade Lionel-Charbonnier, route de Saint-Cyr-en-Val, le FC Saint-Jean-le-Blanc (Loiret) enchaîne les bons résultats en National 2.

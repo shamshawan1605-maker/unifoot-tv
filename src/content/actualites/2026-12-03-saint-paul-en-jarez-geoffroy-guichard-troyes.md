@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/coupe-de-france/lidee-est-de-proposer-une-grande-fete-du-foot-saint-paul-en-jarez-veut-marquer-lhistoire-a-geoffroy-guichard-contre-troyes-en-coupe-de-france-967250"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: auvergne-rhone-alpes
+dept: "42"
 ---
 
 Le rêve devient réalité. Le **FC Saint-Paul-en-Jarez**, club de **Régional 3** et **Petit Poucet** de ces 32es de finale, recevra l'**ESTAC Troyes (Ligue 1)** au **stade Geoffroy-Guichard** de Saint-Étienne.

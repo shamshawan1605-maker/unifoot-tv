@@ -10,6 +10,9 @@ source:
   url: "https://my-angers.info/11/09/avalanche-de-buts-en-vendee-avec-une-victoire-ecrasante-sur-le-score-de-24-a-0/201047"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: pays-de-la-loire
+dept: "85"
 ---
 
 Il y a des dimanches où le compteur s'affole. Ce 8 novembre, à Fontenay-le-Comte, en Vendée, il a carrément explosé.

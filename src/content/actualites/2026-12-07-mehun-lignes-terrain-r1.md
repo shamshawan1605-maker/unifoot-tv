@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/un-match-de-regional-1-annule-car-les-lignes-n-etaient-pas-droites/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: championnats
+region: centre-val-de-loire
+dept: "18"
 ---
 
 C'est l'histoire insolite du week-end. Samedi 5 décembre, l'**Olympique Portugais Mehun-sur-Yèvre** recevait la **réserve de l'Union Foot Touraine** en **Régional 1 Centre-Val de Loire**. Un match capital entre les deux derniers du classement. Il n'a jamais eu lieu.

@@ -11,6 +11,7 @@ source:
 themes: [vie-des-clubs]
 video: "siI2YeAEPw8"
 brouillon: false
+rubrique: clubs
 ---
 
 Sur le papier, tout est en règle : une fiche de mission, des rendez-vous, un planning envoyé chaque mois. Dans les faits, le volontaire ne met jamais les pieds au club. Et il touche quand même son indemnité de service civique, environ 620 € nets par mois, pendant six à douze mois.

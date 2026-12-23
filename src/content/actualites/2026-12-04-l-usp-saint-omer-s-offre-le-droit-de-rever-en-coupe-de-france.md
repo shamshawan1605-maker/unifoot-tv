@@ -8,6 +8,9 @@ credit: "Union Spotive du Pays de Saint Omer"
 auteur: "Mathieu"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: hauts-de-france
+dept: "62"
 ---
 
 C'est la belle histoire de cette 110ème édition de la Coupe de France Crédit Agricole ! **L'US Pays de Saint Omer**, entraîné par **Cyrille Strobbe**, coach réputé dans les Hauts-de-France pour sa folie et ses discours de motivation d'avant match s'est difficilement qualifié contre le Stade Malherbe Caen, **actuel 5ème de Ligue 3** 1 à 0, avec un but du jeune Enzo Hairion, né en 2005, à la 93ème minute de jeu.

@@ -8,6 +8,10 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: occitanie
+dept: "34"
+une: 2
 ---
 
 Ce qui devait être une rencontre de coupe entre le Racing Club de Saint-Georges-d’Orques et l’AS La Grande-Motte s’est terminé par l’hospitalisation d’un joueur.

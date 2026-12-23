@@ -8,6 +8,9 @@ credit: "Stéphane Ouahnich"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: ile-de-france
+dept: "77"
 ---
 
 Le District de Seine-et-Marne a décidé de suspendre temporairement ses championnats seniors de futsal D1 et D2, à la suite de la multiplication des incidents disciplinaires et des comportements violents.

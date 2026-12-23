@@ -8,6 +8,9 @@ credit: "Jordi Di Domenico"
 auteur: "Jordi"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: histoires
+region: occitanie
+dept: "31"
 ---
 
 Chaque vendredi soir, au complexe sportif de Capitany à Colomiers, les terrains se vident peu à peu de leurs occupants. Un seul restera éclairé jusqu’à 22h00… C’est là que va se dérouler une partie pour le moins singulière. Un jeu qui prête immédiatement à sourire, mais auquel ses irréductibles participants vont s’adonner avec le plus grand sérieux : le walking foot. 

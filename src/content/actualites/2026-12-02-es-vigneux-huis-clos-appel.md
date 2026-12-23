@@ -10,6 +10,9 @@ source:
   url: "https://www.foot-national.com/coupe-de-france/incident-du-couteau-en-coupe-de-france-sanctionne-de-matchs-a-huis-clos-les-vigneux-a-fait-appel-967052"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: violences
+region: ile-de-france
+dept: "91"
 ---
 
 Le **dimanche 25 octobre**, l'**ES Vigneux-de-Bretagne (R2)** recevait **Fontenay (N2)** au 6e tour de la Coupe de France. À la mi-temps, alors que le score était encore de 0-0, le match a failli être arrêté : **un homme armé d'un couteau** se trouvait dans les tribunes du stade municipal.

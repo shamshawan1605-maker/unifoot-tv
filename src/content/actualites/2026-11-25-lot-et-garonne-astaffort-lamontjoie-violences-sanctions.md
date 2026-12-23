@@ -10,6 +10,9 @@ source:
   url: "https://www.petitbleu.fr/2026/11/25/dechainement-de-violence-lors-dune-rencontre-de-football-amateur-en-lot-et-garonne-un-joueur-radie-des-terrains-a-vie-deux-autres-lourdement-13670801.php"
 themes: [vie-des-clubs, arbitrage]
 brouillon: false
+rubrique: violences
+region: nouvelle-aquitaine
+dept: "47"
 ---
 
 Le verdict est tombé. Deux mois après les violences survenues lors d'un match de **Départementale 3** dans le **Lot-et-Garonne**, la commission de discipline du District a frappé fort contre trois joueurs du **Sporting club astaffortais (Scaf)**.

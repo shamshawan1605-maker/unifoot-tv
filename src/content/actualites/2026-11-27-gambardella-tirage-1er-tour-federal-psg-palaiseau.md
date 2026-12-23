@@ -10,6 +10,7 @@ source:
   url: "https://www.fff.fr/article/17854-tous-les-matches-du-1er-tour-federal.html"
 themes: [formation]
 brouillon: false
+rubrique: jeunes
 ---
 
 C'est l'heure des grosses affiches pour les jeunes amateurs. Le tirage du **1er tour fédéral** de la **Coupe Gambardella**, la Coupe de France des **moins de 18 ans**, a eu lieu ce **jeudi 26 novembre** au siège de la FFF.

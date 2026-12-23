@@ -10,6 +10,9 @@ source:
   url: "https://footamateur.ouest-france.fr/coupe-de-france-les-affiches-des-trente-deuxiemes-de-finale-en-direct-2026/"
 themes: [vie-des-clubs]
 brouillon: false
+rubrique: coupes
+region: grand-est
+dept: "67"
 ---
 
 C'est sans doute l'affiche la plus folle du tirage. L'**US Reipertswiller**, club de **Régional 1** d'un village alsacien d'environ **800 habitants**, affrontera le **RC Lens**, tenant du titre, en 32es de finale de la Coupe de France.
