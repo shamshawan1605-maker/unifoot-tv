@@ -6,3 +6,5 @@ dist/
 !.env.example
 data/.tmp/
 promo-nouveaux.json
+public/actualites/mini/
+public/actualites/moyen/

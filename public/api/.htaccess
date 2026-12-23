@@ -1,8 +1,8 @@
-# Seuls les scripts form, photos (clé), vue (compteur) et espace (contributeurs) sont accessibles
+# Seuls les scripts form, photos (clé), vue (compteur), plus-lus (classement public) et espace (contributeurs) sont accessibles
 Options -Indexes
 <FilesMatch ".*">
   Require all denied
 </FilesMatch>
-<FilesMatch "^(form|photos|vue|espace)\.php$">
+<FilesMatch "^(form|photos|vue|plus-lus|espace)\.php$">
   Require all granted
 </FilesMatch>

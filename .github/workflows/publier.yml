@@ -16,7 +16,7 @@ concurrency:
 jobs:
   publier:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     env:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:
@@ -74,13 +74,15 @@ jobs:
       - name: Prévenir les contributeurs (statut « publié » + mail)
         if: steps.art.outputs.nouveaux == 'true'
         run: |
+          essais="1 2 3 4 5 6"
           for id in $(echo "${{ steps.art.outputs.ids }}" | tr ',' ' '); do
             ok=""
-            for essai in 1 2 3 4 5 6; do
+            for essai in $essais; do
               if curl -fsS -X POST -d "action=confirmer&id=$id" https://unifoottv.fr/api/espace.php; then ok=1; break; fi
               sleep 20
             done
-            [ -n "$ok" ] || echo "pas encore en ligne : $id (repris au prochain passage)"
+            # L'hébergeur bloque parfois GitHub (erreur 503) : inutile d'attendre 2 minutes de plus pour chaque article
+            [ -n "$ok" ] || { echo "pas encore en ligne : $id (repris au prochain passage)"; essais="1"; }
           done
           for id in $(echo "${{ steps.art.outputs.retires }}" | tr ',' ' '); do
             curl -fsS -X POST -d "action=confirmer_retrait&id=$id" https://unifoottv.fr/api/espace.php || echo "pas encore retiré : $id"
