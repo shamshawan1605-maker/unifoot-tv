@@ -64,7 +64,7 @@ const suggestions = ['Arbitrage', 'Formation', 'Parents', 'Ballon d’Or', 'Édu
   let data: (Item & { n: string })[] | null = null;
   const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, ' ');
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-  const groups: [Item['t'], string][] = [['g', 'Invités'], ['e', 'Émissions'], ['s', 'Extraits'], ['a', 'Actus']];
+  const groups: [Item['t'], string][] = [['a', 'Actus'], ['g', 'Invités'], ['e', 'Émissions'], ['s', 'Extraits']];
   const limits: Record<string, number> = {};
 
   async function load() {
