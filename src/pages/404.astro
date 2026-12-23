@@ -1,18 +1,22 @@
 ---
 import Base from '~/layouts/Base.astro';
-import EpisodeCard from '~/components/EpisodeCard.astro';
-import { episodes } from '~/lib/content';
+import NewsCard from '~/components/NewsCard.astro';
+import RubNav from '~/components/RubNav.astro';
+import { getNews, miseEnAvant } from '~/lib/news';
+const { une, fortes } = miseEnAvant(await getNews());
+const actus = [une, ...fortes].filter(Boolean).slice(0, 4);
 ---
 <Base title="Page introuvable" description="Cette page n'existe pas ou plus." noindex path="/404/">
-  <section class="wrap page-head" style="padding-block:3rem">
+  <section class="wrap page-head" style="padding-block:3rem 2rem">
     <h1>Hors-jeu : cette page n'existe pas</h1>
-    <p>Elle a peut-être été déplacée ou la vidéo n'est plus en ligne.</p>
-    <p><a class="btn" href="/emissions/kick-in-the-foot/">Voir les émissions</a></p>
+    <p>Elle a peut-être été déplacée ou retirée. L'actu du foot amateur, elle, continue :</p>
+    <p style="display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn" href="/actualites/">Voir l'actu</a><a class="btn btn--ghost" href="/emissions/kick-in-the-foot/">Voir les émissions</a></p>
   </section>
-  {episodes.length > 0 && (
-    <section class="wrap section" style="padding-top:0" aria-labelledby="l">
-      <h2 id="l" style="font-size:var(--t-xl);margin-bottom:1rem">Derniers épisodes</h2>
-      <div class="grid-16x9">{episodes.slice(0, 4).map((v) => <EpisodeCard video={v} />)}</div>
-    </section>
-  )}
+  <RubNav />
+  <section class="wrap section" style="padding-top:2rem" aria-labelledby="l">
+    <h2 id="l" style="font-size:var(--t-xl);margin-bottom:1rem">À la une</h2>
+    <div class="g4">{actus.map((n) => <NewsCard news={n} />)}</div>
+  </section>
 </Base>
+<style>.g4 { display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+@media (max-width: 40rem) { .g4 { gap: 0; } .g4 > :global(.nc) { grid-template-columns: 7.5rem 1fr; gap: 0.9rem; align-items: start; padding-block: 1rem; border-bottom: 1px solid var(--trait); } .g4 > :global(.nc .nc__title) { font-size: 0.9375rem; } }</style>

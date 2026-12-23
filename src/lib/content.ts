@@ -205,3 +205,6 @@ export function fr(text: string): string {
     .replace(/\s+([?!:;»])/g, '\u00a0$1')
     .replace(/«\s+/g, '«\u00a0');
 }
+
+/** « YACINE HAMENED » → « Yacine Hamened » : seulement si tout est en majuscules */
+export const nomPropre = (s: string) => (s.length > 4 && s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()) : s);

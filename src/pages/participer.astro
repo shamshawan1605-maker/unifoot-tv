@@ -311,6 +311,13 @@ const profils = ['Éducateur', 'Entraîneur', 'Joueur', 'Ancien pro', 'Dirigeant
   .st__info strong { color: #fff; }
 
   /* Carte du formulaire */
+  @media (max-width: 63.99rem) {
+    .pa__intro { display: contents; }
+    .pa__intro > * { order: 0; margin-block: 0; }
+    .pa__wrap { gap: 0.9rem; }
+    .pa__wrap > .pa__card { order: 1; margin-top: 0.75rem; }
+    .pa__intro > .pa__paris { order: 2; margin-top: 0.75rem; }
+  }
   .pa__card { position: relative; border-radius: 24px; padding: clamp(1.25rem, 0.8rem + 2vw, 2.25rem); min-height: 34rem; overflow: hidden; box-shadow: 0 30px 60px -20px rgb(10 12 44 / 0.45); background:
     radial-gradient(120% 80% at 100% 0%, rgb(34 195 211 / 0.18), transparent 55%),
     radial-gradient(90% 60% at 0% 100%, rgb(34 195 211 / 0.08), transparent 60%), var(--marine); }

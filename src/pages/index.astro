@@ -171,7 +171,10 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
         <div class="section-head"><h2 id="news-title">Le fil de l'actu</h2><a class="more" href="/actualites/">Toute l'actu</a></div>
         <div class="fa__g">{filActu.map((n) => <NewsCard news={n} />)}</div>
       </div>
-      <PlusLus max={5} />
+      <div class="fa__c">
+        <PlusLus max={5} />
+        <a class="cm" hidden><span class="cm__k">🏆 Correspondant du mois</span><strong></strong><small>Le contributeur le plus lu du mois dernier</small></a>
+      </div>
     </section>
   )}
 
@@ -269,6 +272,17 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
   }
 </script>
 
+<script>
+  // Le n°1 du mois précédent (le classement des correspondants commence en décembre 2026)
+  const cm = document.querySelector<HTMLAnchorElement>('.cm');
+  if (cm) fetch('/api/espace.php?action=classement').then((r) => (r.ok ? r.json() : null)).then((c) => {
+    const g = c?.gagnant_precedent;
+    if (!g?.slug || !(c.mois_precedent >= '2026-12')) return;
+    cm.href = `/auteurs/${g.slug}/`;
+    cm.querySelector('strong')!.textContent = g.nom;
+    cm.hidden = false;
+  }).catch(() => {});
+</script>
 <style>
   /* ---- L'actu à la une ---- */
   .tt { display: grid; gap: 1.25rem; padding-top: 1.25rem; }
@@ -301,6 +315,12 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
 
   /* ---- Fil de l'actu ---- */
   .fa { display: grid; gap: 2.5rem; align-items: start; }
+  .fa__c { display: grid; gap: 1rem; }
+  .cm { display: grid; gap: 0.3rem; padding: 1rem 1.1rem; border-radius: var(--r-m); background: var(--marine); color: #fff; text-decoration: none; }
+  .cm[hidden] { display: none; }
+  .cm__k { font: 800 0.75rem/1.2 var(--f-info); color: var(--menthe); }
+  .cm strong { font: 800 1.25rem/1.2 var(--f-titre); }
+  .cm small { color: #c3c8e2; }
   .fa__g { display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
   @media (min-width: 64rem) { .fa { grid-template-columns: minmax(0, 2.6fr) minmax(19rem, 1fr); } .fa__g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 40rem) {

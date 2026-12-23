@@ -36,13 +36,6 @@ const etapes = [
   { t: 'On relit', d: 'Corrections, vérification des faits et des crédits photo.' },
   { t: 'On publie', d: 'Signé de ton nom, relayé en post et en story.' },
 ];
-const regles = [
-  'Des faits vérifiés, avec au moins une source, et jamais de copier-coller d’un autre média.',
-  'Uniquement tes photos, ou celles d’un photographe d’accord, toujours créditées. Pour les mineurs, l’accord des parents.',
-  'Pas d’affaire judiciaire impliquant un mineur, pas de rumeur : les faits et les décisions officielles.',
-  'Si tu écris sur ton propre club, tu le signales.',
-  'C’est à ton rythme : aucun quota, aucune obligation.',
-];
 ---
 <Base title="Deviens contributeur : écris sur le foot amateur de ta région" description="UNIFOOT TV cherche des correspondants partout en France : étudiants en journalisme, photographes de match, passionnés. Tes articles signés de ton nom, relayés sur nos réseaux." breadcrumbs={crumbs} fond="gris">
   <div class="papier ct">
@@ -67,6 +60,21 @@ const regles = [
       </ul>
     </section>
 
+    <section class="wrap ct__sec" aria-labelledby="comment">
+      <h2 id="comment">Comment ça marche</h2>
+      <ol class="ct__steps">
+        {etapes.map((e, i) => <li><span class="ct__n">{i + 1}</span><strong>{e.t}</strong><span>{e.d}</span></li>)}
+      </ol>
+    </section>
+
+    <section class="wrap ct__sec" aria-labelledby="argent">
+      <h2 id="argent">Ta cagnotte et comment tu es payé</h2>
+      <ul class="ct__list">
+        {argent.map((g) => <li><strong>{g.t}</strong><span>{g.d}</span></li>)}
+      </ul>
+      <p class="ct__note">Déjà contributeur ? <a href="/espace/">Connecte-toi à ton espace</a> pour voir tes vues et ta cagnotte.</p>
+    </section>
+
     <section class="wrap ct__sec" aria-labelledby="paliers">
       <h2 id="paliers">Monte en grade</h2>
       <ol class="ct__steps">
@@ -81,26 +89,14 @@ const regles = [
       <p class="ct__note ct__cl-vide">Le premier classement arrive avec les premiers articles de nos correspondants. La place de n°1 est libre : à toi de la prendre.</p>
     </section>
 
-    <section class="wrap ct__sec" aria-labelledby="argent">
-      <h2 id="argent">Ta cagnotte et comment tu es payé</h2>
-      <ul class="ct__list">
-        {argent.map((g) => <li><strong>{g.t}</strong><span>{g.d}</span></li>)}
-      </ul>
-      <p class="ct__note">Déjà contributeur ? <a href="/espace/">Connecte-toi à ton espace</a> pour voir tes vues et ta cagnotte.</p>
-    </section>
-
-    <section class="wrap ct__sec" aria-labelledby="comment">
-      <h2 id="comment">Comment ça marche</h2>
-      <ol class="ct__steps">
-        {etapes.map((e, i) => <li><span class="ct__n">{i + 1}</span><strong>{e.t}</strong><span>{e.d}</span></li>)}
-      </ol>
-    </section>
-
     <section class="wrap ct__sec" aria-labelledby="regles">
       <h2 id="regles">Pour que ton article soit publié</h2>
+      <p class="ct__note ct__note--top">En résumé : du foot amateur, du vrai terrain, tes mots, tes photos et des faits vérifiés.</p>
+      <details class="ct__plus"><summary>Lire toutes les règles</summary>
       <ul class="ct__charte">{charte.map((r) => <li><span aria-hidden="true">{r.e}</span><div><strong>{r.t}</strong><p>{r.d}</p></div></li>)}</ul>
       <h3 class="ct__refus-t">Ce qui fait refuser un article</h3>
       <ul class="ct__rules">{refus.map((r) => <li>{r}</li>)}</ul>
+      </details>
       <p class="ct__note">Chaque article est relu avant publication. Si quelque chose ne va pas, on te dit précisément quoi corriger. C'est à ton rythme : aucun quota, aucune obligation.</p>
       <p class="ct__note">Tout est détaillé dans l'<a href="/contributeurs/accord/">accord de contribution</a>, que tu acceptes en ligne avant ton premier article.</p>
     </section>
@@ -137,7 +133,8 @@ const regles = [
   .ct__cl :global(small) { color: var(--texte-2); }
   .ct__cl :global(.ct__r) { font-weight: 800; text-align: center; }
   .ct { padding-bottom: 4rem; }
-  .ct__hero { padding-block: clamp(2rem, 4vw, 3.5rem) 1rem; max-width: 52rem; }
+  .ct__hero { padding-block: clamp(2rem, 4vw, 3.5rem) 1rem; }
+  .ct__hero h1 { max-width: 24ch; }
   .ct__kicker { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; font: 800 0.75rem/1 var(--f-info); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
   .ct__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--menthe); }
   .ct__hero h1 { font-size: var(--t-xxl); line-height: 1.1; margin: 0 0 1rem; }
@@ -166,5 +163,21 @@ const regles = [
   .ct__charte li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 1rem; border-radius: 14px; background: #fff; border: 1px solid #e3e6ec; }
   .ct__charte span { font-size: 1.5rem; line-height: 1; }
   .ct__charte p { margin: 0.25rem 0 0; color: #444; }
+  .ct__plus { margin-top: 1rem; }
+  .ct__plus summary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 1.5px solid var(--marine); border-radius: 99px; font: 700 0.9375rem/1 var(--f-info); cursor: pointer; list-style: none; }
+  .ct__plus summary::-webkit-details-marker { display: none; }
+  .ct__plus[open] summary { margin-bottom: 1.25rem; }
+  @media (max-width: 40rem) {
+    .ct__sec { padding-block: 1.25rem; }
+    .ct__grid { grid-template-columns: 1fr; gap: 0.5rem; }
+    .ct__card { grid-template-columns: 2.2rem 1fr; column-gap: 0.6rem; padding: 0.8rem 0.9rem; }
+    .ct__card .ct__e { grid-row: 1 / 3; }
+    .ct__list { gap: 0; background: var(--fond); border-left: 3px solid var(--menthe); }
+    .ct__list li { border-left: 0; border-radius: 0; padding: 0.7rem 0.9rem; }
+    .ct__list li + li { border-top: 1px solid var(--trait); }
+    .ct__steps { gap: 0.5rem; }
+    .ct__steps li { grid-template-columns: 2rem 1fr; column-gap: 0.75rem; padding: 0.8rem 0.9rem; }
+    .ct__steps .ct__n { grid-row: 1 / 3; }
+  }
   .ct__refus-t { margin: 1.5rem 0 0.5rem; }
 </style>

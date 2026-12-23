@@ -1,10 +1,11 @@
 ---
+import PlusLus from '~/components/PlusLus.astro';
 import Base from '~/layouts/Base.astro';
 import YouTubePlayer from '~/components/YouTubePlayer.astro';
 import ListenLinks from '~/components/ListenLinks.astro';
 import EpisodeCard from '~/components/EpisodeCard.astro';
 import Icon from '~/components/Icon.astro';
-import { episodes, showOf, videoPath, watchUrl, related, neighbours, themeBySlug, formatDate, durationLabel, formatDuration, metaDescription, descriptionHtml, excerpt, thumbSrcset, fr } from '~/lib/content';
+import { nomPropre, episodes, showOf, videoPath, watchUrl, related, neighbours, themeBySlug, formatDate, durationLabel, formatDuration, metaDescription, descriptionHtml, excerpt, thumbSrcset, fr } from '~/lib/content';
 import { videoLd, podcastEpisodeLd, podcastSeriesLd, abs } from '~/lib/seo';
 import { links } from '@config/site';
 import SponsorSlot from '~/components/SponsorSlot.astro';
@@ -55,7 +56,7 @@ const titleTag = video.title.length > 58 ? video.title : `${video.title} (${show
           <span>{durationLabel(video.durationSec)}</span>
         </p>
         <h1 class="ep__title">{fr(video.title)}</h1>
-        {video.guest && <p class="ep__guest">Invité : {video.guest}</p>}
+        {video.guest && <p class="ep__guest">Invité : {nomPropre(video.guest)}</p>}
 
         <div class="ep__actions">
           <a class="btn" href={watchUrl(video)} data-play={video.id}><Icon name="play" size={20} />Regarder</a>
@@ -89,7 +90,8 @@ const titleTag = video.title.length > 58 ? video.title : `${video.title} (${show
         {video.description.trim() && (
           <section class="ep__block" aria-labelledby="description">
             <h2 id="description" class="ep__h2">Description</h2>
-            <div class="prose ep__desc" set:html={descriptionHtml(video)} />
+            <div class="prose ep__desc" id="ep-desc" set:html={descriptionHtml(video)} />
+            <button type="button" class="btn btn--ghost btn--sm ep__suite" aria-controls="ep-desc" aria-expanded="false" hidden>Lire toute la description</button>
           </section>
         )}
       </div>
@@ -126,9 +128,22 @@ const titleTag = video.title.length > 58 ? video.title : `${video.title} (${show
       </div>
     </section>
   )}
+  <div class="wrap ep__pl"><PlusLus max={4} large /></div>
 </Base>
 
+<script>
+  // Longue description : repliée, avec un bouton (sans JavaScript, tout reste visible)
+  const d = document.querySelector<HTMLElement>('.ep__desc');
+  const b = document.querySelector<HTMLButtonElement>('.ep__suite');
+  if (d && b && d.scrollHeight > 560) {
+    d.classList.add('is-court'); b.hidden = false;
+    b.addEventListener('click', () => { d.classList.remove('is-court'); b.remove(); });
+  }
+</script>
 <style>
+  .ep__desc.is-court { max-height: 25rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .ep__suite { margin-top: 0.75rem; }
+  .ep__pl { padding-block: 2.5rem; }
   .ep__player { padding-top: 1.25rem; max-width: 64rem; }
   @media (max-width: 47.99rem) { .ep__player { padding-inline: 0; } .ep__player :global(.yt) { border-radius: 0; } }
   .ep__grid { display: grid; gap: 2.5rem; padding-block: 1.5rem 3rem; max-width: 64rem; }

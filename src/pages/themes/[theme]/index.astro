@@ -35,7 +35,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Thèmes', href: '/theme
   {themeNews.length > 0 && (
     <section class="section" style="padding-top:0" aria-labelledby="t-news">
       <div class="wrap">
-        <div class="section-head"><h2 id="t-news">L'actu</h2><a class="more" href="/actualites/">Toute l'actu</a></div>
+        <div class="section-head"><h2 id="t-news">L'actu</h2><a class="more" href={({ arbitrage: '/actualites/rubrique/arbitrage/', formation: '/actualites/rubrique/jeunes/', 'vie-des-clubs': '/actualites/rubrique/clubs/' } as Record<string, string>)[theme.slug] ?? '/actualites/'}>Toute l'actu</a></div>
         <div class="tn">{themeNews.map((n) => <NewsCard news={n} />)}</div>
       </div>
     </section>
@@ -58,4 +58,9 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Thèmes', href: '/theme
 </Base>
 <style>.tsp { margin-top: 1.5rem; max-width: 56rem; }
 .tn { display: grid; gap: 2rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+@media (max-width: 40rem) {
+  .tn { gap: 0; }
+  .tn > :global(.nc) { grid-template-columns: 7.5rem 1fr; gap: 0.9rem; align-items: start; padding-block: 1rem; border-bottom: 1px solid var(--trait); }
+  .tn > :global(.nc .nc__title) { font-size: 0.9375rem; }
+}
 .others { font: 700 1.125rem/1.2 var(--f-info); color: var(--texte-2); margin-bottom: 0.9rem; }</style>

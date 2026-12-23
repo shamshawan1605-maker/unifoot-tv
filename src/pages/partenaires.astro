@@ -310,6 +310,7 @@ const slots = [
   .slots { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
   .slots li { position: relative; padding: 1.2rem 1.2rem 1.4rem; border-radius: 20px; border: 1px solid var(--trait); background: var(--fond); transition: transform .25s ease, box-shadow .25s ease; }
   .slots li:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgb(10 12 44 / 0.35); }
+  @media (max-width: 40rem) { .slots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gouttiere)); padding-inline: var(--gouttiere); scroll-padding-inline: var(--gouttiere); scrollbar-width: none; } .slots li { scroll-snap-align: start; } }
   .slots__n { font: 800 0.8125rem/1 var(--f-info); color: var(--accent); letter-spacing: 0.08em; }
   .slots h3 { font: 800 1.125rem/1.25 var(--f-titre); margin-top: 0.4rem; }
   .slots p { color: var(--texte-2); font-size: var(--t-s); margin: 0.4rem 0 0; line-height: 1.5; }
