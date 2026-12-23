@@ -11,7 +11,8 @@ export async function getNews(): Promise<News[]> {
   const now = Date.now();
   const keep = (e: { data: { brouillon: boolean; date: Date } }) => !e.data.brouillon && e.data.date.getTime() <= now;
   const all = (isDemo ? await getCollection('actualitesDemo', keep) : await getCollection('actualites', keep)) as News[];
-  return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  // Même heure : on départage par le nom, sinon l'ordre change à chaque construction et des pages sont renvoyées pour rien
+  return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || (a.id < b.id ? 1 : -1));
 }
 
 export const newsPath = (n: News) => `/actualites/${n.id}/`;
