@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { episodes, activeShows, activeThemes, episodesOfShow, contentOfTheme, shorts, paginate, videoPath, thumbSrcset, excerpt, store, isDemo } from '~/lib/content';
 import { abs } from '~/lib/seo';
+import { slugNom } from '~/lib/slug';
 import { getNews, newsPath, rubriquesActives, regionsActives, rubriqueHref, regionHref } from '~/lib/news';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -15,7 +16,7 @@ export const GET: APIRoute = async () => {
     add('/', episodes[0]?.publishedAt || lastmod);
     if (shorts.length) add('/extraits/', shorts[0]?.publishedAt);
     if (activeThemes.length) add('/themes/');
-    for (const p of ['/participer/', '/equipe/', '/partenaires/', '/contact/']) add(p);
+    for (const p of ['/participer/', '/contributeurs/', '/equipe/', '/partenaires/', '/contact/']) add(p);
     for (const s of activeShows) {
       const eps = episodesOfShow(s.slug);
       add(`/emissions/${s.slug}/`, eps[0]?.publishedAt);
@@ -31,6 +32,8 @@ export const GET: APIRoute = async () => {
     paginate(news, 18).slice(1).forEach((p) => add(`/actualites/page/${p.page}/`));
     for (const r of rubriquesActives(news)) if (r.n >= 3) add(rubriqueHref(r.slug));
     for (const r of regionsActives(news)) if (r.n >= 3) add(regionHref(r.slug));
+    // Pages des auteurs : un contributeur qui cherche son nom sur Google doit tomber sur ses articles
+    for (const a of new Set(news.map((n) => slugNom(n.data.auteur)))) add(`/auteurs/${a}/`);
     for (const n of news) add(newsPath(n), n.data.date.toISOString());
     for (const v of episodes) {
       if (v.thin) continue;
