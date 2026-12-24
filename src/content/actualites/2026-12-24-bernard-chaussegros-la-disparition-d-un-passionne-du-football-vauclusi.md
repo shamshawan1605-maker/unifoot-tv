@@ -6,8 +6,8 @@ image: /actualites/2026-12-24-bernard-chaussegros-la-disparition-d-un-passionne-
 imageAlt: "Bernard Chaussegros, la disparition d’un passionné du football vauclusien"
 credit: "Alain Navarro"
 auteur: "Stéphane"
-themes: [benevoles]
-rubrique: histoires
+themes: [vie-des-clubs]
+rubrique: clubs
 region: provence-alpes-cote-d-azur
 dept: "84"
 brouillon: false
