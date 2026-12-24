@@ -11,6 +11,7 @@ config.json (exemple : assets/story_podcast_bruno_v1.json)
   micro   facultatif : contour de la bonnette du micro (liste de points), pour qu'elle reste bien éclairée
   cadre   [x0, y0, largeur] du recadrage dans la photo ; hauteur calculée (980 x 505)
   voisin  facultatif : true pour assombrir le bord droit quand on voit la personne d'à côté
+  ombre   facultatif : contour de la personne d'à côté (liste de points), fondue dans le noir ; plus précis que voisin
   audio   facultatif : fichier son + "debut" et "fin" en secondes pour dessiner la vraie onde ; sinon "onde" (liste)
   nom, titre, sous, duree  textes ; titre = le titre court déjà utilisé sur la story de 13h
 """
@@ -67,6 +68,12 @@ def photo(c, cw, ph):
     if c.get('voisin'):
         o *= 1 - (1 - mic) * .80 * ss((X - .80) / .14)
         o *= 1 - (1 - mic) * .85 * ss((X - .835) / .05) * ss((Y - .50) / .10)
+    if c.get('ombre'):
+        v = np.zeros(im.shape[:2], np.float32)
+        cv2.fillPoly(v, [np.array(c['ombre'], np.int32)], 1)
+        v = cv2.GaussianBlur(v, (0, 0), 14)[..., None]
+        bruno = np.clip(m - mic, 0, 1)
+        o *= 1 - .90 * v * (1 - np.maximum(mic, bruno))
     o = np.clip(o, 0, 255).astype(np.uint8)
     x0, y0, w = c['cadre']
     z = o[y0:y0 + int(round(w * ph / cw)), x0:x0 + w]
