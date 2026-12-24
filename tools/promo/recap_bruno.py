@@ -32,7 +32,7 @@ def lignes(d,t,f,w):
     if len(o)==2:                      # deux lignes equilibrees, pas de mot seul
         m=t.split(); o=list(min(((' '.join(m[:k]),' '.join(m[k:])) for k in range(1,len(m)) if d.textlength(' '.join(m[:k]),font=f)<=w and d.textlength(' '.join(m[k:]),font=f)<=w and m[k-1] not in (':','de','du','le','la','et','un')),key=lambda q:max(d.textlength(q[0],font=f),d.textlength(q[1],font=f))))
     return o
-def couverture(src,out,x0=262,w=864):
+def couverture(src,out,x0=262,w=864,glisse=True):
     p=Image.open(src).convert('RGB').crop((x0,0,x0+w,1080)).resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,60,2))
     a=np.asarray(p).astype(np.float32); yy=np.mgrid[0:H,0:W][0]/H
     g=np.clip((yy-.50)/.17,0,1)**1.2*.98; top=np.clip((.17-yy)/.17,0,1)**1.2*.55
@@ -40,7 +40,7 @@ def couverture(src,out,x0=262,w=864):
     im=Image.fromarray(np.clip(a,0,255).astype(np.uint8)); logos(im); d=ImageDraw.Draw(im); X=86; d.rectangle([56,820,64,1142],fill=TEAL)
     tracked(d,(X,818),'LA SEMAINE AVEC',FN('ExtraBold',30),TEAL,4); tracked(d,(X-2,858),'BRUNO',FN('ExtraBold',72),(255,255,255),-1); tracked(d,(X-4,928),'DURAND',FN('ExtraBold',150),(255,255,255),-4)
     d.text((X,1106),"Son parcours fou, son modèle de jeu et l'Arabie saoudite.",font=FN('SemiBold',31),fill=(255,255,255))
-    barre(d,1186,-1); pied(d,'3 ÉPISODES  •  YOUTUBE ET SPOTIFY','FAIS GLISSER  →'); im.save(out,quality=94,subsampling=0)
+    barre(d,1186,-1); pied(d,'3 ÉPISODES  •  YOUTUBE ET SPOTIFY','FAIS GLISSER  →' if glisse else None); im.save(out,quality=94,subsampling=0)
 def episode(i,vig,per,titre,sujet,out,fond):
     v=Image.open(vig).convert('RGB'); b=v.crop(fond).resize((W,H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(40)); yy=(np.mgrid[0:H,0:W][0]/H)[...,None]
     k=.62-.52*np.clip((yy-.25)/.45,0,1); im=Image.fromarray(np.clip(np.asarray(b).astype(np.float32)*k+NAVY*(1-k),0,255).astype(np.uint8)); logos(im)
@@ -55,6 +55,7 @@ def episode(i,vig,per,titre,sujet,out,fond):
     d.rectangle([56,y0+2,64,y-4],fill=TEAL); barre(d,1186,i); pied(d,'ÉPISODE %d/3  •  DISPO SUR YOUTUBE ET SPOTIFY'%(i+1),'→' if i<2 else None); im.save(out,quality=94,subsampling=0); print(out,len(L),len(S),y)
 if __name__=='__main__':
     couverture(sys.argv[1] if len(sys.argv)>1 else 'rec_1663.5.png','recap_1.jpg')
+    couverture(sys.argv[1] if len(sys.argv)>1 else 'rec_1663.5.png','recap_facebook.jpg',glisse=False)   # Facebook : une seule image
     episode(0,P+'bruno_v1_vignette.jpg','PREMIÈRE PÉRIODE',"Il part en Espagne sans|prévenir ses parents","20 euros en poche, et son père qui|débarque à Madrid pour le ramener.",'recap_2.jpg',(560,0,1280,300))
     episode(1,P+'bruno_v2_vignette.jpg','DEUXIÈME PÉRIODE',"Modèle de jeu : c'est quoi|et comment le construire ?","Comment des U17 derniers du championnat|ont gagné la Coupe de Paris.",'recap_3.jpg',(640,0,1280,300))
     episode(2,'vignette.png','PROLONGATIONS',"Arabie saoudite :|l'argent facile, vrai ou faux ?","Salaires, contrats, passeport :|ce qu'il a vraiment vécu à Riyad.",'recap_4.jpg',(0,0,200,420))
