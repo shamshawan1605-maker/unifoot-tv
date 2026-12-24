@@ -8,6 +8,8 @@ credit: "Sandra Prieur"
 auteur: "Sndra Photo"
 themes: [vie-des-clubs]
 rubrique: championnats
+region: bourgogne-franche-comte
+dept: "58"
 brouillon: false
 ---
 

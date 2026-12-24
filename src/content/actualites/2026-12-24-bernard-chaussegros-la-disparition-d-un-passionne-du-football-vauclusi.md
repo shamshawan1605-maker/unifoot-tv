@@ -8,6 +8,8 @@ credit: "Alain Navarro"
 auteur: "Stéphane"
 themes: [benevoles]
 rubrique: histoires
+region: provence-alpes-cote-d-azur
+dept: "84"
 brouillon: false
 ---
 

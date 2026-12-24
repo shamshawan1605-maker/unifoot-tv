@@ -7,7 +7,7 @@ imageAlt: "R1 féminine : Ploërmel et Pluvigner dos à dos dans le derby du Mor
 credit: "Sporty Breizh"
 auteur: "SPORTY BREIZH"
 themes: [vie-des-clubs]
-rubrique: championnats
+rubrique: feminines
 region: bretagne
 dept: "56"
 brouillon: false

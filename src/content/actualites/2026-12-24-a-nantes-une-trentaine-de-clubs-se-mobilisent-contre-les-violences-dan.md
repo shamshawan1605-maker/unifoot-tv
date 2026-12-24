@@ -8,6 +8,8 @@ credit: "Thiago Sepulveda / Pexels"
 auteur: "Stéphane"
 themes: [arbitrage]
 rubrique: violences
+region: pays-de-la-loire
+dept: "44"
 brouillon: false
 ---
 
