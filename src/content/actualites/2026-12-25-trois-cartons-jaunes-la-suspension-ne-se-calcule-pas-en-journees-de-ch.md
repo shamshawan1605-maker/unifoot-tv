@@ -7,7 +7,7 @@ imageAlt: "Trois cartons jaunes : la suspension ne se calcule pas en journées d
 credit: "planet_fox / Pixabay"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: championnats
+rubrique: reglement
 brouillon: false
 ---
 

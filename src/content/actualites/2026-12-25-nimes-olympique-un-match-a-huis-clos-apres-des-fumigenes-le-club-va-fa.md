@@ -9,6 +9,7 @@ auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: coupes
 region: occitanie
+dept: "30"
 brouillon: false
 ---
 

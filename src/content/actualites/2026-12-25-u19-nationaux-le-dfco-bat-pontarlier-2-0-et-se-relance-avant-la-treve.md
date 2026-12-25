@@ -9,6 +9,7 @@ auteur: "Steven"
 themes: [formation]
 rubrique: jeunes
 region: bourgogne-franche-comte
+dept: "21"
 brouillon: false
 ---
 
@@ -30,5 +31,5 @@ Malgré quelques frayeurs en fin de rencontre, les Dijonnais ont conservé leur 
 
 À noter également : le penalty arrêté en fin de match par Malo Boleda, qui garde ainsi sa cage inviolée !
 
-## Une belle victoire 2-0 pour les jeunes du DFCO !
+Une belle victoire 2-0 pour les jeunes du DFCO !
 

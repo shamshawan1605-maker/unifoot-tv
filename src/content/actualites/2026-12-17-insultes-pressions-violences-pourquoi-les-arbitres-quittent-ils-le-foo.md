@@ -8,7 +8,6 @@ credit: "Illustration générée par IA"
 auteur: "Mathieu"
 themes: [arbitrage]
 rubrique: violences
-region: hauts-de-france
 brouillon: false
 ---
 
