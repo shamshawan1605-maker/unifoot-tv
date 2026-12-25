@@ -13,7 +13,7 @@ dept: "30"
 brouillon: false
 ---
 
-Nîmes Olympique, pensionnaire de National 2, a écopé d'un match à huis clos après l'utilisation d'engins pyrotechniques en Coupe de France. 
+Nîmes Olympique, pensionnaire de National 1, a écopé d'un match à huis clos après l'utilisation d'engins pyrotechniques en Coupe de France. 
 Le club gardois entend exercer un recours : l'issue de cette affaire reste ouverte.
 
 ## Une décision disciplinaire contestée
@@ -24,7 +24,7 @@ En cause : une dizaine de fumigènes utilisés lors de la réception de Grenoble
 
 La direction du club a confirmé au média son intention de contester la sanction, qu'elle considère trop sévère.
 
-Selon ICI Gard, cet appel devrait être suspensif. Le derby de Coupe de France contre Montpellier, attendu en janvier, ne serait donc pas menacé.
+Selon Objectif Sud et ICI Gard, cet appel devrait être suspensif. La réception de Montpellier, vendredi 8 janvier en 16es de finale de la Coupe de France, ne serait donc pas menacée.
 
 ## Une procédure qui reste ouverte
 
