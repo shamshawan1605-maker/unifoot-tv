@@ -9,6 +9,8 @@ auteur: "Stéphane"
 themes: [arbitrage]
 rubrique: violences
 brouillon: false
+region: bretagne
+dept: "56"
 ---
 
 Des propos à caractère raciste auraient été tenus en marge d'une rencontre de football U13 dans le Morbihan, conduisant un club à écarter des parents des enceintes sportives jusqu'à la fin de la saison. 

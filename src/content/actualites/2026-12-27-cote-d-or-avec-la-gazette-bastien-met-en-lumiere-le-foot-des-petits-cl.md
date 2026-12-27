@@ -7,7 +7,7 @@ imageAlt: "Côte-d’Or : avec « La Gazette », Bastien met en lumière le foot
 credit: "La gazette"
 auteur: "Steven"
 themes: [vie-des-clubs]
-rubrique: championnats
+rubrique: histoires
 region: bourgogne-franche-comte
 dept: "21"
 brouillon: false

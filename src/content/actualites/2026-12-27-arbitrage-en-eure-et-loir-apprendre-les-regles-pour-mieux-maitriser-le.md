@@ -7,7 +7,7 @@ imageAlt: "Arbitrage : en Eure-et-Loir, apprendre les règles pour mieux maîtri
 credit: "nmr hrd / Pexels"
 auteur: "Stéphane"
 themes: [educateurs]
-rubrique: reglement
+rubrique: arbitrage
 region: centre-val-de-loire
 dept: "28"
 brouillon: false

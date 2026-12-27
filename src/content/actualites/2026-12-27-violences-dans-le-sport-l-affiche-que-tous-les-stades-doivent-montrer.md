@@ -7,7 +7,7 @@ imageAlt: "Violences dans le sport : l’affiche que tous les stades doivent mon
 credit: "Ivan S / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: clubs
+rubrique: violences
 region: ile-de-france
 dept: "75"
 brouillon: false

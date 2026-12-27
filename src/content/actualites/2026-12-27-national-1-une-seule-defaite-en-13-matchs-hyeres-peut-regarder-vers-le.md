@@ -9,6 +9,8 @@ auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: championnats
 brouillon: false
+region: provence-alpes-cote-d-azur
+dept: "83"
 ---
 
 Porté par sa solidité défensive et la continuité du travail de Lilian Compan, le club varois aborde 2027 avec de légitimes ambitions.

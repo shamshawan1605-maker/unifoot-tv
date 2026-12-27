@@ -9,6 +9,8 @@ auteur: "Stéphane"
 themes: [arbitrage]
 rubrique: violences
 brouillon: false
+region: bourgogne-franche-comte
+dept: "39"
 ---
 
 Les violences liées au football peuvent se prolonger dans les conversations numériques, bien après la fin des entraînements ou des rencontres. Dans le Jura, une initiative éducative rappelle l’intérêt de sensibiliser les licenciés aux usages responsables des outils de communication.

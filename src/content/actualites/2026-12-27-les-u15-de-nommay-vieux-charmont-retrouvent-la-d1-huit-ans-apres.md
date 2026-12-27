@@ -9,6 +9,8 @@ auteur: "Léo"
 themes: [formation]
 rubrique: jeunes
 brouillon: false
+region: bourgogne-franche-comte
+dept: "25"
 ---
 
 Nous avons repris cette catégorie en septembre 2024 pour recréer un pôle formation solide au sein du club et redevenir un modèle de formation dans le département. La catégorie comptait quelques joueurs présents au club depuis un certain temps (générations 2010 et 2011), avec un gros travail technique et tactique à mener. Après beaucoup de recherches et d’efforts, nous avons réussi à remodeler une équipe, en foot à 8 d’abord, puis en foot à 11 au printemps 2025.
