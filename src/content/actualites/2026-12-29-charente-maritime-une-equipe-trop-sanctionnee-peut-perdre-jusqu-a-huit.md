@@ -4,10 +4,10 @@ date: 2026-12-29T07:26:41.550Z
 chapo: "Sur 84 équipes de D1, D2 et D3, deux sont pour l'instant sous la menace d'un retrait de points à cause de leur comportement. Le compte définitif sera fait en fin de saison."
 image: /actualites/2026-12-29-charente-maritime-une-equipe-trop-sanctionnee-peut-perdre-jusqu-a-huit.webp
 imageAlt: "Charente-Maritime : une équipe trop sanctionnée peut perdre jusqu'à huit points"
-credit: "Zyn Aly/Pexels"
+credit: "Zyn Aly / Pexels"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
-rubrique: championnats
+themes: [educateurs]
+rubrique: reglement
 region: nouvelle-aquitaine
 dept: "17"
 brouillon: false

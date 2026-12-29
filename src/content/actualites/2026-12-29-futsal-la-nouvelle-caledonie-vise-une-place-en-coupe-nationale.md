@@ -7,9 +7,8 @@ imageAlt: "Futsal : la Nouvelle-Calédonie vise une place en Coupe nationale"
 credit: "Illustration générée par IA"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: coupes
+rubrique: futsal
 region: outre-mer
-dept: "974"
 brouillon: false
 ---
 

@@ -4,7 +4,7 @@ date: 2026-12-29T07:26:38.109Z
 chapo: "Le District de la Manche sépare la discipline et les litiges. Les réserves, les réclamations et les évocations des clubs vont maintenant à une nouvelle Commission Règlements et Contentieux."
 image: /actualites/2026-12-29-manche-reserves-et-reclamations-ont-desormais-leur-propre-commission.webp
 imageAlt: "Manche : réserves et réclamations ont désormais leur propre commission"
-credit: "FROET/PEXELS"
+credit: "Froet / Pexels"
 auteur: "Stéphane"
 themes: [educateurs]
 rubrique: reglement

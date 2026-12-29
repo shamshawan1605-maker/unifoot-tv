@@ -4,10 +4,11 @@ date: 2026-12-29T07:26:38.556Z
 chapo: "Une formation sur la responsabilité des clubs à Septèmes le 16 janvier, une autre sur les U6 à U11 le 30, un stage à pourvoir à Sisteron et un championnat de futnet ouvert dès les U14 : le point avant la reprise."
 image: /actualites/2026-12-29-formations-stage-futnet-ce-qui-attend-les-clubs-de-paca-en-janvier.webp
 imageAlt: "Formations, stage, futnet : ce qui attend les clubs de Paca en janvier"
-credit: "Omar Ramadan/PEXELS"
+credit: "Omar Ramadan / Pexels"
 auteur: "Stéphane"
-themes: [formation]
-rubrique: jeunes
+themes: [vie-des-clubs]
+rubrique: clubs
+region: provence-alpes-cote-d-azur
 brouillon: false
 ---
 

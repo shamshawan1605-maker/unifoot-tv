@@ -8,6 +8,8 @@ credit: "Illustration générée par IA"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: clubs
+region: auvergne-rhone-alpes
+dept: "69"
 brouillon: false
 ---
 

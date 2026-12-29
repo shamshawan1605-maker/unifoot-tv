@@ -4,10 +4,10 @@ date: 2026-12-29T07:26:40.324Z
 chapo: "En D5, un joueur peut devenir arbitre assistant à la pause, et inversement. De la D1 à la D4, c'est interdit, et l'erreur fait perdre le match."
 image: /actualites/2026-12-29-en-maine-et-loire-un-joueur-de-d5-peut-prendre-le-drapeau-a-la-mi-temp.webp
 imageAlt: "En Maine-et-Loire, un joueur de D5 peut prendre le drapeau à la mi-temps"
-credit: "Liviu Gorincioi/PEXELS"
+credit: "Liviu Gorincioi / Pexels"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
-rubrique: championnats
+themes: [educateurs]
+rubrique: reglement
 region: pays-de-la-loire
 dept: "49"
 brouillon: false

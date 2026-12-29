@@ -4,10 +4,12 @@ date: 2026-12-29T07:26:42.461Z
 chapo: "La magie de Noël était au rendez-vous au Bétheny FC, à l'occasion du goûter organisé pour la catégorie U6-U7."
 image: /actualites/2026-12-29-betheny-fc-le-pere-noel-s-invite-au-gouter-des-u6-u7.webp
 imageAlt: "Bétheny FC : le Père Noël s'invite au goûter des U6-U7"
-credit: "Betheny Fc"
+credit: "Bétheny FC"
 auteur: "Melvin"
 themes: [formation]
 rubrique: jeunes
+region: grand-est
+dept: "51"
 brouillon: false
 ---
 
@@ -17,7 +19,7 @@ Après l’effort, place au réconfort ! Les enfants ont ensuite pu profiter d�
 
 Entre football, gourmandises et moments de partage, tous les ingrédients étaient réunis pour offrir aux U6-U7 une journée placée sous le signe de la convivialité et de la bonne humeur.
 
-<figure class="art__fig art__fig--in"><img src="/actualites/2026-12-29-betheny-fc-le-pere-noel-s-invite-au-gouter-des-u6-u7-2.webp" alt="Bétheny FC : le Père Noël s'invite au goûter des U6-U7" width="1067" height="1600" loading="lazy" /><figcaption>Photo : Betheny Fc</figcaption></figure>
+<figure class="art__fig art__fig--in"><img src="/actualites/2026-12-29-betheny-fc-le-pere-noel-s-invite-au-gouter-des-u6-u7-2.webp" alt="Bétheny FC : le Père Noël s'invite au goûter des U6-U7" width="1067" height="1600" loading="lazy" /><figcaption>Photo : Bétheny FC</figcaption></figure>
 
 Cette initiative rappelle que le football amateur ne se résume pas uniquement aux résultats sportifs. Il est aussi et surtout une formidable école de la vie, où se construisent les premières amitiés, où l’on apprend les valeurs du collectif et où chaque moment partagé contribue à faire grandir les jeunes joueurs.
 

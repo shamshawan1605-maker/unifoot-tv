@@ -4,11 +4,12 @@ date: 2026-12-29T07:26:38.873Z
 chapo: "Rendez-vous lundi 11 janvier, de 18h à 20h30, au stade Jean-Matthieu de Saint-Mihiel. Sont attendus les responsables des équipes de jeunes engagées en Ligue du Grand Est et des U13 interdistricts."
 image: /actualites/2026-12-29-meuse-reunion-obligatoire-le-11-janvier-pour-les-equipes-de-jeunes-de-.webp
 imageAlt: "Meuse : réunion obligatoire le 11 janvier pour les équipes de jeunes de Ligue"
-credit: "Omar R/PEXELS"
+credit: "Illustration générée par IA"
 auteur: "Stéphane"
 themes: [formation]
 rubrique: jeunes
 region: grand-est
+dept: "55"
 brouillon: false
 ---
 

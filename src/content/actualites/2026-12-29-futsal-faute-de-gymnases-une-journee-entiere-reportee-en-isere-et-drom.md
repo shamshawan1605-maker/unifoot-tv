@@ -7,7 +7,9 @@ imageAlt: "Futsal : faute de gymnases, une journée entière reportée en Isère
 credit: "Illustration générée par IA"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: championnats
+rubrique: futsal
+region: auvergne-rhone-alpes
+dept: "38"
 brouillon: false
 ---
 

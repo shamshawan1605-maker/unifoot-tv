@@ -4,7 +4,7 @@ date: 2026-12-29T07:26:40.635Z
 chapo: "Non. Même s'il a purgé sa suspension entre-temps, un joueur suspendu lors du premier match n'a pas le droit de disputer le match rejoué. S'il joue, son club perd la rencontre, même sans réserve de l'adversaire."
 image: /actualites/2026-12-29-match-a-rejouer-suspendu-la-premiere-fois-un-joueur-peut-il-jouer-la-s.webp
 imageAlt: "Match à rejouer : suspendu la première fois, un joueur peut-il jouer la seconde ?"
-credit: "Mateo Franciosi/PEXELS"
+credit: "Mateo Franciosi / Pexels"
 auteur: "Stéphane"
 themes: [educateurs]
 rubrique: reglement

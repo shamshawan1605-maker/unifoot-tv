@@ -4,12 +4,10 @@ date: 2026-12-29T07:26:43.263Z
 chapo: "Coups, menaces, insultes : depuis le 23 août, au moins dix-sept affaires ont visé des arbitres amateurs, dont dix avec des violences physiques. La liste, date par date."
 image: /actualites/2026-12-29-violences-contre-les-arbitres-17-affaires-recensees-depuis-aout.webp
 imageAlt: "Violences contre les arbitres : 17 affaires recensées depuis août"
-credit: "Boys in Bristol Photography/Pexels"
+credit: "Boys in Bristol Photography / Pexels"
 auteur: "Stéphane"
 themes: [arbitrage]
 rubrique: violences
-region: outre-mer
-dept: "976"
 brouillon: false
 ---
 
@@ -52,5 +50,3 @@ L'article L. 223-2 du Code du sport considère les arbitres comme chargés d'une
 Chaque agression peut pousser un arbitre à arrêter, décourager un futur candidat ou inquiéter la famille d'un jeune qui débute. Joueurs, éducateurs, dirigeants, parents et supporters ont tous leur part de responsabilité.
 
 Une décision contestée ne justifiera jamais un coup.
-
-*Article écrit par un membre du club.*

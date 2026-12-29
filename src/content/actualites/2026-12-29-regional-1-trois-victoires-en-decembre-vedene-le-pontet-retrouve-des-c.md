@@ -8,6 +8,8 @@ credit: "Illustration générée par IA"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: championnats
+region: provence-alpes-cote-d-azur
+dept: "84"
 brouillon: false
 ---
 

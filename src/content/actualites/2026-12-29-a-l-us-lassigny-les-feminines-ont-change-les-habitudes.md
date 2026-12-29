@@ -4,11 +4,12 @@ date: 2026-12-29T07:26:43.945Z
 chapo: "Il y a quelques saisons, à l'US Lassigny, les seniors, c'étaient les hommes. Le dimanche, les femmes étaient autour du terrain, dans les tribunes. Aujourd'hui, elles sont sur le terrain, en vert, et ce sont elles qui font le plus de bruit dans le vestiaire après les matchs."
 image: /actualites/2026-12-29-a-l-us-lassigny-les-feminines-ont-change-les-habitudes.webp
 imageAlt: "À l'US Lassigny, les féminines ont changé les habitudes"
-credit: "Us Lassigny"
+credit: "US Lassigny"
 auteur: "Thibaut"
 themes: [vie-des-clubs]
 rubrique: feminines
 region: hauts-de-france
+dept: "60"
 brouillon: false
 ---
 
@@ -28,7 +29,7 @@ Le club fait aussi partie de « Toutes en jeu », la campagne de la FFF pour él
 
 Frédéric a son idée : diviser le football féminin à 8 en deux, une partie plus compétition et une partie plus loisirs, pour que chacune y trouve son compte. Pourquoi pas aussi une Coupe de France à 8 ? Et côté visibilité, il faudrait mettre les joueuses professionnelles davantage en avant dans la communication, au même titre que les joueurs professionnels.
 
-<figure class="art__fig art__fig--in"><img src="/actualites/2026-12-29-a-l-us-lassigny-les-feminines-ont-change-les-habitudes-2.webp" alt="À l'US Lassigny, les féminines ont changé les habitudes" width="971" height="1062" loading="lazy" /><figcaption>Photo : Us Lassigny</figcaption></figure>
+<figure class="art__fig art__fig--in"><img src="/actualites/2026-12-29-a-l-us-lassigny-les-feminines-ont-change-les-habitudes-2.webp" alt="À l'US Lassigny, les féminines ont changé les habitudes" width="971" height="1062" loading="lazy" /><figcaption>Photo : US Lassigny</figcaption></figure>
 
 La vraie question, maintenant, c'est la suite. Une section tient souvent à quelques personnes. Si les joueuses d'aujourd'hui ne deviennent pas les éducatrices et les dirigeantes de demain, l'élan peut retomber aussi vite qu'il est venu. La montée en niveau 1 est une belle récompense, mais est-ce la meilleure des publicités ? Est-ce le résultat qui compte, ou la façon dont les sections féminines vivent dans le club ?
 

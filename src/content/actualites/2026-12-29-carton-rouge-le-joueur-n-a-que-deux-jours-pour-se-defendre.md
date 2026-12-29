@@ -4,7 +4,7 @@ date: 2026-12-29T07:26:42.719Z
 chapo: "Après une exclusion, la commission peut juger l'affaire sans convoquer le joueur. Il a alors deux jours, week-end compris, pour envoyer ses explications ou demander à être entendu."
 image: /actualites/2026-12-29-carton-rouge-le-joueur-n-a-que-deux-jours-pour-se-defendre.webp
 imageAlt: "Carton rouge : le joueur n'a que deux jours pour se défendre"
-credit: "Thiago Sepulveda/PEXELS"
+credit: "Thiago Sepulveda / Pexels"
 auteur: "Stéphane"
 themes: [educateurs]
 rubrique: reglement

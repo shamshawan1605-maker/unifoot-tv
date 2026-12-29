@@ -4,10 +4,10 @@ date: 2026-12-29T07:26:39.513Z
 chapo: "En coupe, une équipe finistérienne peut commettre trois fautes cumulables sans conséquence. À la quatrième, l'adversaire tire à dix mètres. Mais toutes les fautes sifflées ne comptent pas."
 image: /actualites/2026-12-29-futsal-u15-et-u18-dans-le-finistere-la-quatrieme-faute-coute-un-tir-a-.webp
 imageAlt: "Futsal U15 et U18 : dans le Finistère, la quatrième faute coûte un tir à dix mètres"
-credit: "Franco Monsalvo/PEXELS"
+credit: "Franco Monsalvo / Pexels"
 auteur: "Stéphane"
-themes: [formation]
-rubrique: jeunes
+themes: [vie-des-clubs]
+rubrique: futsal
 region: bretagne
 dept: "29"
 brouillon: false

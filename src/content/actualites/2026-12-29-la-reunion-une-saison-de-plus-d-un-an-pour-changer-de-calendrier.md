@@ -6,8 +6,8 @@ image: /actualites/2026-12-29-la-reunion-une-saison-de-plus-d-un-an-pour-changer
 imageAlt: "La Réunion : une saison de plus d'un an pour changer de calendrier"
 credit: "Illustration générée par IA"
 auteur: "Stéphane"
-themes: [educateurs]
-rubrique: reglement
+themes: [vie-des-clubs]
+rubrique: championnats
 region: outre-mer
 dept: "974"
 brouillon: false
