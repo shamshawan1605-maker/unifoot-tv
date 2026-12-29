@@ -3,18 +3,18 @@
 
 export const audienceUpdatedAt = '2026-12';
 
-// Vues : Instagram + Facebook + YouTube sur les 30 derniers jours (Metricool, 27 déc. 2026)
+// Vues : Instagram + Facebook + YouTube sur les 30 derniers jours (Metricool, 28 déc. 2026)
 export const audienceHighlights = [
   { value: '10,4 M', label: 'vues par mois sur nos réseaux' },
   { value: '226 K', label: 'abonnés sur nos réseaux' },
 ];
 
-// Abonnés par réseau (source : Metricool, 27 déc. 2026)
+// Abonnés par réseau (source : Metricool, 28 déc. 2026)
 export const audienceByNetwork = [
   { network: 'TikTok', value: '118 K' },
   { network: 'Facebook', value: '56 K' },
   { network: 'Instagram', value: '28 K' },
   { network: 'YouTube', value: '18 K' },
-  { network: 'X', value: '3,4 K' },
-  { network: 'LinkedIn', value: '1,1 K' },
+  { network: 'X', value: '3,5 K' },
+  { network: 'LinkedIn', value: '1,2 K' },
 ];
