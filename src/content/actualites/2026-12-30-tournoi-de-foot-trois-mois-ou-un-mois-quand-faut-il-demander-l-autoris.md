@@ -3,13 +3,11 @@ titre: "Tournoi de foot : trois mois ou un mois, quand faut-il demander l'autori
 date: 2026-12-30T06:47:30.826Z
 chapo: "Avant d'inviter des équipes, un club doit faire autoriser son tournoi. Le délai et l'interlocuteur changent selon les participants. Exemple en Méditerranée, où l'on passe de trois mois à un mois selon l'instance."
 image: /actualites/2026-12-30-tournoi-de-foot-trois-mois-ou-un-mois-quand-faut-il-demander-l-autoris.webp
-imageAlt: "Tournoi de foot : trois mois ou un mois, quand faut-il demander l'autorisation ?"
-credit: "Martin Boháč/PEXELS"
+imageAlt: "Des enfants se disputent le ballon pendant un tournoi de foot"
+credit: "Martin Boháč / Pexels"
 auteur: "Stéphane"
-themes: [formation]
-rubrique: jeunes
-region: provence-alpes-cote-d-azur
-dept: "84"
+themes: [educateurs]
+rubrique: reglement
 brouillon: false
 ---
 

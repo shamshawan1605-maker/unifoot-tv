@@ -3,11 +3,13 @@ titre: "Val-d'Oise : 17 arbitres reçus sur 30 candidats, le district veut maint
 date: 2026-12-30T06:47:32.035Z
 chapo: "Dix-sept candidats sur trente ont réussi la deuxième formation de la saison, et six femmes attendent leur examen pratique. Reste le plus dur : leur donner envie de continuer. Le point avec les chiffres du district."
 image: /actualites/2026-12-30-val-d-oise-17-arbitres-recus-sur-30-candidats-le-district-veut-mainten.webp
-imageAlt: "Val-d'Oise : 17 arbitres reçus sur 30 candidats, le district veut maintenant les garder"
-credit: "SHOX ART/PEXELS"
+imageAlt: "Une arbitre assistante vue de dos, drapeau en main, au bord d'un terrain"
+credit: "Shox Art / Pexels"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
-rubrique: clubs
+themes: [arbitrage]
+rubrique: arbitrage
+region: ile-de-france
+dept: "95"
 brouillon: false
 ---
 

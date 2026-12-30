@@ -3,11 +3,12 @@ titre: "Endoume-Lyon, Festival U13, futsal : les rendez-vous de janvier en Médi
 date: 2026-12-30T06:47:31.712Z
 chapo: "Le 8 janvier à Martigues, Endoume, club de Régional 1, défie Lyon en Coupe de France. Deux jours avant, 96 équipes U13 lancent leur festival en Provence. Le calendrier des coupes, date par date."
 image: /actualites/2026-12-30-endoume-lyon-festival-u13-futsal-les-rendez-vous-de-janvier-en-mediter.webp
-imageAlt: "Endoume-Lyon, Festival U13, futsal : les rendez-vous de janvier en Méditerranée"
+imageAlt: "Des joueurs fêtent un but près du poteau de corner devant une tribune pleine, avec les collines de Marseille au fond"
 credit: "Illustration générée par IA"
 auteur: "Stéphane"
-themes: [formation]
-rubrique: jeunes
+themes: [vie-des-clubs]
+rubrique: coupes
+region: provence-alpes-cote-d-azur
 brouillon: false
 ---
 
@@ -21,7 +22,7 @@ Chaque équipe joue deux matchs de 35 minutes. Seul le premier de chaque groupe 
 
 ## 8 janvier : Endoume défie Lyon
 
-C'est l'affiche du mois. Endoume, club marseillais de Régional 1, reçoit l'Olympique Lyonnais en seizièmes de finale de la Coupe de France. Le match se joue à Martigues.
+C'est l'affiche du mois. Endoume, club marseillais de Régional 1, [reçoit l'Olympique Lyonnais](/actualites/2026-12-23-coupe-de-france-endoume-renonce-au-velodrome-mais-le-reve-continue-a-m/) en seizièmes de finale de la Coupe de France. Le match se joue à Martigues.
 
 Les 9 et 10 janvier, les joueuses de Rousset, en Division 3, reçoivent Toulouse, club de Première Ligue, en Coupe de France féminine.
 

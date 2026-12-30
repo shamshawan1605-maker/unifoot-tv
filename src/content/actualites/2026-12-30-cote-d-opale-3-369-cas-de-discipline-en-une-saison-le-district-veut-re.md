@@ -3,12 +3,13 @@ titre: "Côte d'Opale : 3 369 cas de discipline en une saison, le district veut 
 date: 2026-12-30T06:47:32.306Z
 chapo: "Violence physique, menace, intimidation : le district a retenu trois motifs pour mieux suivre ce qui se passe sur ses terrains. La saison dernière, sa commission de discipline s'est réunie 67 fois et 112 dossiers sont partis en instruction."
 image: /actualites/2026-12-30-cote-d-opale-3-369-cas-de-discipline-en-une-saison-le-district-veut-re.webp
-imageAlt: "Côte d'Opale : 3 369 cas de discipline en une saison, le district veut repérer les violences"
+imageAlt: "Un arbitre vu de dos lève les deux bras pour arrêter un match de foot amateur"
 credit: "Illustration générée par IA"
 auteur: "Stéphane"
 themes: [arbitrage]
 rubrique: violences
 region: hauts-de-france
+dept: "62"
 brouillon: false
 ---
 
@@ -25,6 +26,8 @@ Le travail ne manque pas. En 2025-2026, la commission de discipline du district 
 Cette saison, le rythme reste soutenu. Sur trois séances de novembre, les relevés montrent 96 suspensions fermes : 24 le 7 novembre, 46 le 14 et 26 le 21. Certaines vont jusqu'à douze matchs.
 
 Attention à ne pas tout mélanger : ces chiffres comptent toutes les sanctions, pas seulement les violences. C'est bien pour cela qu'il faut un suivi à part.
+
+Le sujet dépasse la région : depuis août, UNIFOOT TV a recensé [17 affaires de violences contre des arbitres](/actualites/2026-12-29-violences-contre-les-arbitres-17-affaires-recensees-depuis-aout/) en France.
 
 ## Un district déjà mobilisé
 

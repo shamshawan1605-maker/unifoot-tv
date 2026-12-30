@@ -3,13 +3,12 @@ titre: "Outre-mer : La Tamponnaise fait trembler Montpellier, Tahiti ira au Mond
 date: 2026-12-30T06:47:31.404Z
 chapo: "À la Mosson, le club réunionnais a ouvert le score, puis est revenu à 3-2 avant de s'incliner 4-2 en Coupe de France. À Tahiti, l'académie nationale forme 34 jeunes, et huit de ses joueurs ont aidé à décrocher le Mondial U20."
 image: /actualites/2026-12-30-outre-mer-la-tamponnaise-fait-trembler-montpellier-tahiti-ira-au-mondi.webp
-imageAlt: "Outre-mer : La Tamponnaise fait trembler Montpellier, Tahiti ira au Mondial U20"
+imageAlt: "Un terrain de foot entouré de palmiers et de montagnes"
 credit: "Illustration générée par IA"
 auteur: "Stéphane"
-themes: [formation]
-rubrique: jeunes
+themes: [vie-des-clubs]
+rubrique: coupes
 region: outre-mer
-dept: "974"
 brouillon: false
 ---
 
@@ -17,7 +16,7 @@ Deux îles, deux histoires, et la même idée : pour progresser loin de la métr
 
 ## La Tamponnaise sort la tête haute
 
-Le 19 décembre, La Tamponnaise a joué son trente-deuxième de finale de Coupe de France contre Montpellier, au stade de la Mosson. Face à cette équipe de Ligue 2, le club de La Réunion a ouvert le score grâce à Loïc Rivière.
+Le 19 décembre, La Tamponnaise a joué son trente-deuxième de finale de Coupe de France contre Montpellier, [au stade de la Mosson](/actualites/2026-12-02-la-tamponnaise-montpellier-mosson/). Face à cette équipe de Ligue 2, le club de La Réunion a ouvert le score grâce à Loïc Rivière.
 
 Mehdi Haddadou l'a même ramené à 3-2 à un quart d'heure de la fin, avant le quatrième but montpelliérain. Score final : 4-2.
 
