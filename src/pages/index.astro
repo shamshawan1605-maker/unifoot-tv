@@ -64,6 +64,7 @@ const monthAgo = Date.now() - 30 * 86_400_000;
 const talked = shorts
   .filter((v) => (v.commentCount ?? 0) > 0 && new Date(v.publishedAt).getTime() >= monthAgo)
   .sort((a, b) => (b.commentCount ?? 0) - (a.commentCount ?? 0) || (b.viewCount ?? 0) - (a.viewCount ?? 0));
+const derniersShorts = [...shorts].sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0, 3);
 const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slice(0, 12);
 ---
 <Base
@@ -163,6 +164,12 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
               </li>
             ))}
           </ol>
+        </div>
+      )}
+      {derniersShorts.length > 0 && (
+        <div class="side-shorts">
+          <div class="side-shorts__h"><p class="onair__h">Les derniers extraits</p><a class="more side-shorts__more" href="/extraits/">Tout voir</a></div>
+          <div class="side-shorts__g">{derniersShorts.map((v) => <ShortCard video={v} />)}</div>
         </div>
       )}
     </aside>
@@ -376,6 +383,14 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
   @media (max-width: 63.99rem) { .onair { display: none; } }
   .une__side { border-radius: var(--r-m); padding: 1.25rem 1.25rem 1.45rem; display: grid; gap: 1.5rem; align-content: start; }
   .onair__h { font: 700 0.9375rem/1 var(--f-info); color: #fff; margin: 0 0 0.4rem; }
+  .side-shorts__h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+  .side-shorts__h .onair__h { margin: 0; }
+  .side-shorts__more { color: var(--menthe); }
+  .side-shorts__g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .side-shorts__g :global(.short) { color: #fff; text-decoration: none; display: grid; gap: 0.45rem; align-content: start; }
+  .side-shorts__g :global(.short .thumb) { border-radius: 10px; }
+  .side-shorts__g :global(.short__title) { font: 600 0.75rem/1.25 var(--f-info); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 63.99rem) { .side-shorts { display: none; } }
   /* Fil du match : 4 sorties de la semaine comme le déroulé d'un match */
   .fil { list-style: none; margin: 0.6rem 0 0; padding: 0; position: relative; }
   .fil li { position: relative; display: grid; grid-template-columns: 2.75rem 1fr; gap: 0.85rem; padding-bottom: 1rem; }
