@@ -19,7 +19,7 @@ import { audienceHighlights } from '@config/audience';
 import { invites } from '@config/invites';
 // Nombre d'invités reçus, arrondi à la dizaine inférieure (« 50+ »)
 const invitesLabel = `${Math.floor(invites.length / 10) * 10}+`;
-import { latestEpisode, episodes, shorts, episodesOfShow, videoPath, showOf, formatDate, formatShortDate, durationLabel, fr, watchUrl } from '~/lib/content';
+import { latestEpisode, episodes, shorts, episodesOfShow, videoPath, showOf, formatDate, formatShortDate, durationLabel, fr, watchUrl, hasCustomPhoto } from '~/lib/content';
 import { podcastSeriesLd } from '~/lib/seo';
 import { allShows } from '@config/shows';
 import { sansDiffusion } from '@config/semaine';
@@ -64,6 +64,10 @@ const monthAgo = Date.now() - 30 * 86_400_000;
 const talked = shorts
   .filter((v) => (v.commentCount ?? 0) > 0 && new Date(v.publishedAt).getTime() >= monthAgo)
   .sort((a, b) => (b.commentCount ?? 0) - (a.commentCount ?? 0) || (b.viewCount ?? 0) - (a.viewCount ?? 0));
+// Les 4 dernières émissions complètes (mises à jour à chaque sortie YouTube)
+const derniersEps = mainEps.slice().sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0, 4);
+// Partie de l'émission d'après le jour de sortie (mer. avant-match, jeu. 1re, ven. 2e, sam. à mar. prolongations)
+const partDay = (v: { publishedAt: string }) => { const d = parisDay(v.publishedAt).getDay(); return d === 3 || d === 4 || d === 5 ? d : 6; };
 const derniersShorts = [...shorts].sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).slice(0, 3);
 const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slice(0, 12);
 ---
@@ -133,34 +137,20 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
 
     <aside class="une__side sombre" aria-label="Le rendez-vous de la semaine">
       <Scoreboard />
-      {week.length > 0 && (
+      {derniersEps.length > 0 && (
         <div class="onair">
-          <p class="onair__h">{weekIsCurrent ? `Cette semaine dans ${allShows[0].name}` : `${allShows[0].name}, semaine du ${weekLabel}`}</p>
-          <ol class="fil">
-            {week.map((w) => (
-              <li class:list={{ 'fil__now': w.video?.id === hero?.id, 'fil__off': !w.video }}>
-                <span class="fil__min" aria-hidden="true">
-                  <span class="fil__num">{partMinutes[w.day]}</span>
-                  {w.video && (
-                    <svg class="fil__sifflet" viewBox="0 0 32 32" width="26" height="26">
-                      <g class="fil__ondes" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 7.5 20.5 3.5" /><path d="M23.5 9 27 6" /><path d="M25 13.5h4" /></g>
-                      <path d="M11 11h14.5a2 2 0 0 1 2 2v2.6a2 2 0 0 1-2 2h-5.1A8 8 0 1 1 11 11Z" fill="currentColor" />
-                      <circle cx="11.5" cy="19" r="2.6" fill="var(--marine)" />
-                    </svg>
-                  )}
-                </span>
-                {w.video ? (
-                  <a class="fil__txt" href={videoPath(w.video)}>
-                    <span class="fil__part">{partNames[w.day]} <span class="fil__day">/ {dayNames[w.video ? parisDay(w.video.publishedAt).getDay() : w.day]}</span></span>
-                    <span class="fil__t">{fr(w.video.title)}</span>
-                    {w.video.id === hero?.id && <span class="fil__badge">À la une</span>}
-                  </a>
-                ) : (
-                  <div class="fil__txt">
-                    <span class="fil__part">{partNames[w.day]} <span class="fil__day">/ {dayNames[w.day]}</span></span>
-                    <span class="fil__t">{weekSkipped.includes(w.day) ? 'Pas de diffusion cette semaine' : weekIsCurrent ? `À venir, ${dayNames[w.day].toLowerCase()} à 18h` : 'Pas de diffusion'}</span>
-                  </div>
-                )}
+          <p class="onair__h">Les dernières émissions</p>
+          <ol class="eps">
+            {derniersEps.map((v) => (
+              <li>
+                <a class="eps__a" href={videoPath(v)}>
+                  <Thumb video={v} custom={hasCustomPhoto(v)} sizes="9rem" />
+                  <span class="eps__txt">
+                    <span class="fil__part">{partNames[partDay(v)]} <span class="fil__day">/ {formatShortDate(v.publishedAt)}</span></span>
+                    <span class="fil__t">{fr(v.title)}</span>
+                    {v.id === hero?.id && <span class="fil__badge">À la une</span>}
+                  </span>
+                </a>
               </li>
             ))}
           </ol>
@@ -392,6 +382,11 @@ const topShorts = [...talked, ...shorts.filter((v) => !talked.includes(v))].slic
   .side-shorts__g :global(.short__title) { font: 600 0.75rem/1.25 var(--f-info); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   @media (max-width: 63.99rem) { .side-shorts { display: none; } }
   /* Fil du match : 4 sorties de la semaine comme le déroulé d'un match */
+  .eps { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+  .eps__a { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.8rem; align-items: center; text-decoration: none; }
+  .eps__a :global(.thumb) { border-radius: 8px; }
+  .eps__txt { display: grid; gap: 0.2rem; justify-items: start; }
+  .eps__a:hover .fil__t { color: var(--menthe); }
   .fil { list-style: none; margin: 0.6rem 0 0; padding: 0; position: relative; }
   .fil li { position: relative; display: grid; grid-template-columns: 2.75rem 1fr; gap: 0.85rem; padding-bottom: 1rem; }
   .fil li:last-child { padding-bottom: 0; }
