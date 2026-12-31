@@ -3,19 +3,18 @@ titre: "Foot féminin : 17 jeunes joueuses d'Outre-mer en stage à Clairefontain
 date: 2026-12-31T10:51:00.097Z
 chapo: "Du 10 au 14 décembre, la FFF a réuni des joueuses U14 et U15 venues de six territoires. Sept viennent de La Réunion, contre trois l'an dernier. Pour elles, le travail continue maintenant dans les clubs."
 image: /actualites/2026-12-31-foot-feminin-17-jeunes-joueuses-d-outre-mer-en-stage-a-clairefontaine.webp
-imageAlt: "Foot féminin : 17 jeunes joueuses d'Outre-mer en stage à Clairefontaine"
-credit: "Franco Monsalvo/PEXELS"
+imageAlt: "Deux joueuses se disputent le ballon pendant un match"
+credit: "Franco Monsalvo / Pexels"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [formation]
 rubrique: feminines
 region: outre-mer
-dept: "974"
 brouillon: false
 ---
 
 Certaines ont traversé la moitié du monde pour venir. Du 10 au 14 décembre, dix-sept joueuses d'Outre-mer ont passé cinq jours à Clairefontaine, au Centre national du football.
 
-Elles venaient de six territoires : La Réunion, Mayotte, la Guyane, la Guadeloupe, la Martinique et Tahiti.
+Elles venaient de six territoires : La Réunion, Mayotte, la Guyane, la Guadeloupe, la Martinique et [Tahiti](/actualites/2026-12-30-outre-mer-la-tamponnaise-fait-trembler-montpellier-tahiti-ira-au-mondi/).
 
 ## Cinq jours de travail
 

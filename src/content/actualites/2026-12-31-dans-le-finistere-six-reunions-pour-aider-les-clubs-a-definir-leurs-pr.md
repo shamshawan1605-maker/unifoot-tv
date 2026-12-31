@@ -3,8 +3,8 @@ titre: "Dans le Finistère, six réunions pour aider les clubs à définir leurs
 date: 2026-12-31T10:50:58.727Z
 chapo: "Du 12 au 27 janvier, le district présente le « Projet Club » dans six communes. L'idée : aider les dirigeants, les éducateurs et les bénévoles à choisir leurs priorités, puis les accompagner dans la durée. Toutes les dates."
 image: /actualites/2026-12-31-dans-le-finistere-six-reunions-pour-aider-les-clubs-a-definir-leurs-pr.webp
-imageAlt: "Dans le Finistère, six réunions pour aider les clubs à définir leurs priorités"
-credit: "Mateo Franciosi/PEXELS"
+imageAlt: "Le pied d'un joueur posé sur un ballon"
+credit: "Mateo Franciosi / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: clubs
@@ -34,7 +34,7 @@ Pendant la réunion, le district présentera la démarche, les accompagnateurs e
 
 ## Partir des vrais problèmes
 
-Chaque club a les siens. Un club qui grandit vite doit partager les créneaux entre ses équipes. Un autre manque de bénévoles et doit mieux accueillir les nouveaux. Un troisième veut éviter les tensions et préciser qui fait quoi les jours de match.
+Chaque club a les siens. Un club qui grandit vite doit partager les créneaux entre ses équipes. Un autre [manque de bénévoles](/actualites/2026-12-30-herault-le-district-veut-un-vrai-statut-pour-les-benevoles-et-interpel/) et doit mieux accueillir les nouveaux. Un troisième veut éviter les tensions et préciser qui fait quoi les jours de match.
 
 Un bon projet peut rester simple : un objectif raisonnable, une personne responsable et une date. Ensuite, on vérifie si c'est fait.
 

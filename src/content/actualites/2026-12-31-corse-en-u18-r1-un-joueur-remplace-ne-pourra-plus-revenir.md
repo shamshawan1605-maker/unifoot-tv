@@ -3,8 +3,8 @@ titre: "Corse : en U18 R1, un joueur remplacé ne pourra plus revenir"
 date: 2026-12-31T10:50:59.569Z
 chapo: "À partir du 9 janvier, les six équipes de la poule U18 R1 jouent avec les règles du niveau national : 16 joueurs sur la feuille, cinq changements en trois temps et aucun retour possible. C'est un test, avec un bilan prévu en juin."
 image: /actualites/2026-12-31-corse-en-u18-r1-un-joueur-remplace-ne-pourra-plus-revenir.webp
-imageAlt: "Corse : en U18 R1, un joueur remplacé ne pourra plus revenir"
-credit: "Franco Monsalvo/PEXELS"
+imageAlt: "Un jeune joueur vu de dos conduit le ballon sur un terrain synthétique"
+credit: "Franco Monsalvo / Pexels"
 auteur: "Stéphane"
 themes: [formation]
 rubrique: jeunes

@@ -3,11 +3,11 @@ titre: "Var : futsal, Challenge U15, Festival U13 féminin, les rendez-vous de j
 date: 2026-12-31T10:50:59.156Z
 chapo: "Les affiches de la Coupe du Var futsal sont connues. Les U15 commencent leur Challenge la semaine du 11 janvier. Et 16 équipes de filles U12-U13 ont rendez-vous le 23 janvier, à Trans-en-Provence et à Puget-sur-Argens."
 image: /actualites/2026-12-31-var-futsal-challenge-u15-festival-u13-feminin-les-rendez-vous-de-janvi.webp
-imageAlt: "Var : futsal, Challenge U15, Festival U13 féminin, les rendez-vous de janvier"
-credit: "Anastasia Shuraeva/PEXELS"
+imageAlt: "Des joueurs assis dans l'herbe autour d'un ballon"
+credit: "Anastasia Shuraeva / Pexels"
 auteur: "Stéphane"
 themes: [formation]
-rubrique: jeunes
+rubrique: futsal
 region: provence-alpes-cote-d-azur
 dept: "83"
 brouillon: false
@@ -47,4 +47,6 @@ Pour ces joueuses, c'est l'occasion de rencontrer des équipes qu'elles ne crois
 ## Un mois à préparer dès maintenant
 
 Gymnases à réserver, déplacements à organiser, joueurs et joueuses à prévenir : les clubs engagés dans plusieurs compétitions ont intérêt à s'y prendre tôt.
+
+Pour les coupes et les autres départements de la région, toutes les dates sont dans notre article sur [les rendez-vous de janvier en Méditerranée](/actualites/2026-12-30-endoume-lyon-festival-u13-futsal-les-rendez-vous-de-janvier-en-mediter/).
 

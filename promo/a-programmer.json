@@ -4469,11 +4469,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-31-en-ille-et-vilaine-le-foot-des-enfants-se-travaille-aussi-du-cote-des-/post.jpg",
   "ajoute": "2026-12-31T10:51:02Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "À QUOI RESSEMBLE LE PLATEAU U7-U9 IDÉAL ?",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-31-en-ille-et-vilaine-le-foot-des-enfants-se-travaille-aussi-du-cote-des-/post-titre.jpg",
+  "programme_le": "2027-01-03T16:30:00+01:00"
  },
  {
   "slug": "2026-12-31-dans-le-finistere-six-reunions-pour-aider-les-clubs-a-definir-leurs-pr",
@@ -4485,11 +4488,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-31-dans-le-finistere-six-reunions-pour-aider-les-clubs-a-definir-leurs-pr/post.jpg",
   "ajoute": "2026-12-31T10:51:02Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "SIX RÉUNIONS POUR PRÉPARER L'AVENIR DE TON CLUB",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-31-dans-le-finistere-six-reunions-pour-aider-les-clubs-a-definir-leurs-pr/post-titre.jpg",
+  "programme_le": "2027-01-05T15:30:00+01:00"
  },
  {
   "slug": "2026-12-31-var-futsal-challenge-u15-festival-u13-feminin-les-rendez-vous-de-janvi",
@@ -4501,11 +4507,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-31-var-futsal-challenge-u15-festival-u13-feminin-les-rendez-vous-de-janvi/post.jpg",
   "ajoute": "2026-12-31T10:51:03Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "VAR : LES DATES DE JANVIER",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-31-var-futsal-challenge-u15-festival-u13-feminin-les-rendez-vous-de-janvi/post-titre.jpg",
+  "programme_le": "2027-01-07T19:30:00+01:00"
  },
  {
   "slug": "2026-12-31-corse-en-u18-r1-un-joueur-remplace-ne-pourra-plus-revenir",
@@ -4517,11 +4526,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-31-corse-en-u18-r1-un-joueur-remplace-ne-pourra-plus-revenir/post.jpg",
   "ajoute": "2026-12-31T10:51:03Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "REMPLACÉ, TU NE REVIENS PLUS",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-31-corse-en-u18-r1-un-joueur-remplace-ne-pourra-plus-revenir/post-titre.jpg",
+  "programme_le": "2027-01-06T19:00:00+01:00"
  },
  {
   "slug": "2026-12-31-foot-feminin-17-jeunes-joueuses-d-outre-mer-en-stage-a-clairefontaine",
@@ -4533,15 +4545,18 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-31-foot-feminin-17-jeunes-joueuses-d-outre-mer-en-stage-a-clairefontaine/post.jpg",
   "ajoute": "2026-12-31T10:51:03Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "17 JOUEUSES D'OUTRE-MER À CLAIREFONTAINE",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-31-foot-feminin-17-jeunes-joueuses-d-outre-mer-en-stage-a-clairefontaine/post-titre.jpg",
+  "programme_le": "2027-01-04T15:30:00+01:00"
  },
  {
   "slug": "2026-12-31-agression-en-futsal-la-ligue-vote-une-journee-blanche-le-fc-moun-perd-",
-  "titre": "Agression en futsal : la Ligue vote une « journée blanche », le FC Moun perd ses deux salles",
+  "titre": "Futsal : une « journée blanche » après l'agression d'un joueur, le FC Moun perd ses deux salles",
   "chapo": "Le 23 novembre, le capitaine de l'Union Charentes a été retrouvé blessé devant le gymnase de Mont-de-Marsan. La Ligue de Nouvelle-Aquitaine a arrêté une journée de championnat. Et le FC Moun, privé de gymnase, craint pour son avenir.",
   "auteur": "Lucas",
   "lien": "https://unifoottv.fr/actualites/2026-12-31-agression-en-futsal-la-ligue-vote-une-journee-blanche-le-fc-moun-perd-/",
@@ -4549,11 +4564,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-31-agression-en-futsal-la-ligue-vote-une-journee-blanche-le-fc-moun-perd-/post.jpg",
   "ajoute": "2026-12-31T10:51:04Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "LE FC MOUN PRIVÉ DE SALLES",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-31-agression-en-futsal-la-ligue-vote-une-journee-blanche-le-fc-moun-perd-/post-titre.jpg",
+  "programme_le": "2027-01-02T18:05:00+01:00"
  },
  {
   "slug": "2026-12-31-le-rapport-de-l-arbitre-peut-il-etre-conteste-devant-la-commission",
@@ -4565,10 +4583,13 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2026-12-31-le-rapport-de-l-arbitre-peut-il-etre-conteste-devant-la-commission/post.jpg",
   "ajoute": "2026-12-31T10:51:04Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "LE RAPPORT DE L'ARBITRE PEUT-IL ÊTRE CONTESTÉ ?",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2026-12-31-le-rapport-de-l-arbitre-peut-il-etre-conteste-devant-la-commission/post-titre.jpg",
+  "programme_le": "2027-01-03T12:30:00+01:00"
  }
 ]

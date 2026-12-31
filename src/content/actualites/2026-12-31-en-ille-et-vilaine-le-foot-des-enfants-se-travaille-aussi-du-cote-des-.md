@@ -3,8 +3,8 @@ titre: "En Ille-et-Vilaine, le foot des enfants se travaille aussi du côté des
 date: 2026-12-31T10:50:58.243Z
 chapo: "Mercredi 30 décembre, à Saint-Grégoire, le district a invité tous ceux qui font vivre les plateaux à regarder un vrai plateau U7-U9. Observer d'abord, échanger ensuite : une méthode simple pour mieux accueillir les plus petits."
 image: /actualites/2026-12-31-en-ille-et-vilaine-le-foot-des-enfants-se-travaille-aussi-du-cote-des-.webp
-imageAlt: "En Ille-et-Vilaine, le foot des enfants se travaille aussi du côté des adultes"
-credit: "Robo Michalec/PEXELS"
+imageAlt: "Un jeune gardien vu de dos regarde le jeu depuis sa cage"
+credit: "Robo Michalec / Pexels"
 auteur: "Stéphane"
 themes: [formation]
 rubrique: jeunes
@@ -29,7 +29,7 @@ Un plateau est souvent l'une des premières expériences du foot en équipe. L'e
 
 - donner des consignes courtes, plutôt que de parler sans arrêt pendant le jeu ;
 - préparer les rotations, pour que les enfants attendent le moins possible ;
-- expliquer le déroulement aux parents avant le début ;
+- expliquer le déroulement aux parents avant le début, comme en Côte-d'Or, où [un « permis de supporter »](/actualites/2026-12-27-en-cote-d-or-un-permis-de-supporter-pour-apprendre-a-encourager-sans-v/) invite le public à réfléchir à son comportement ;
 - dire clairement qui accueille les équipes et vers qui se tourner en cas de problème.
 
 ## Et après ?

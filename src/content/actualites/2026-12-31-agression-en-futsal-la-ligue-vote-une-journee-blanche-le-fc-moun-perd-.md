@@ -1,20 +1,21 @@
 ---
-titre: "Agression en futsal : la Ligue vote une « journée blanche », le FC Moun perd ses deux salles"
+titre: "Futsal : une « journée blanche » après l'agression d'un joueur, le FC Moun perd ses deux salles"
 date: 2026-12-31T10:51:00.425Z
 chapo: "Le 23 novembre, le capitaine de l'Union Charentes a été retrouvé blessé devant le gymnase de Mont-de-Marsan. La Ligue de Nouvelle-Aquitaine a arrêté une journée de championnat. Et le FC Moun, privé de gymnase, craint pour son avenir."
 image: /actualites/2026-12-31-agression-en-futsal-la-ligue-vote-une-journee-blanche-le-fc-moun-perd-.webp
-imageAlt: "Agression en futsal : la Ligue vote une « journée blanche », le FC Moun perd ses deux salles"
+imageAlt: "Des joueurs de futsal et leurs encadrants posent ensemble dans un gymnase"
 credit: "FC Moun"
 auteur: "Lucas"
 themes: [vie-des-clubs]
-rubrique: championnats
+rubrique: violences
 region: nouvelle-aquitaine
+dept: "40"
 brouillon: false
 ---
 
 Lundi 23 novembre, le FC Moun recevait l'Union Charentes Futsal Club à Mont-de-Marsan, en Régional 1. À cinq minutes de la fin, le match a dégénéré. Des projectiles ont été lancés sur le terrain et les arbitres ont tout arrêté.
 
-Le pire est arrivé dehors. Le capitaine charentais, Jonathan Declercq, ne jouait pas ce soir-là, à cause d'une blessure. Il a été retrouvé devant le gymnase, désorienté et le visage en sang. Bilan : une fracture de la mâchoire et une commotion cérébrale.
+Le pire est arrivé dehors. Le capitaine charentais, Jonathan Declercq, ne jouait pas ce soir-là, à cause d'une blessure. Il a été [retrouvé devant le gymnase](/actualites/2026-11-27-r1-futsal-mont-de-marsan-capitaine-agresse/), désorienté et le visage en sang. Bilan : une fracture de la mâchoire et une commotion cérébrale.
 
 ## Une journée de championnat arrêtée
 
