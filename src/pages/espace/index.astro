@@ -923,7 +923,7 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
   });
 
   // ---------- Admin ----------
-  let filtreCand = 'repondre', filtreSoum = 'relire', ongletAdm = 'demandes', typeCand = '', chercheCand = '', selCand = '', dmOuvert = false;
+  let filtreCand = 'traiter', filtreSoum = 'relire', ongletAdm = 'demandes', typeCand = '', chercheCand = '', selCand = '', dmOuvert = false;
   try { ongletAdm = sessionStorage.getItem('uftv_onglet') || 'demandes'; } catch {}
   const montrerOnglet = (o: string) => { ongletAdm = o; try { sessionStorage.setItem('uftv_onglet', o); } catch {} document.querySelectorAll<HTMLElement>('[data-panneau]').forEach((p) => { p.hidden = p.dataset.panneau !== o; }); document.querySelectorAll<HTMLElement>('[data-onglet]').forEach((b) => { b.classList.toggle('is-on', b.dataset.onglet === o); b.setAttribute('aria-pressed', String(b.dataset.onglet === o)); }); if (o === 'mails') messagerie(); if (o === 'messages') dmListe(); };
   document.querySelectorAll<HTMLElement>('[data-onglet]').forEach((b) => b.addEventListener('click', () => montrerOnglet(b.dataset.onglet!)));
@@ -1050,13 +1050,14 @@ const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Espace contributeur' }]
     const TYPES: Record<string, string> = { sujet: '💡 J’ai un sujet', temoignage: '🎙️ Je veux témoigner', topbut: '⚽ J’ai un top but', photo: '📷 J’ai une photo', invite: '🙋 Je propose un invité', contributeur: '✍️ Je veux écrire pour le site', chroniqueur: '🤝 Je veux rejoindre l’équipe' };
     const nouv = (x: any) => x.statut === 'nouvelle' && !aRep(x) && !(x.reponses || []).length;
     const FILTRES: [string, string, (x: any) => boolean][] = [
+      ['traiter', '📥 À traiter', (x) => aRep(x) || nouv(x)],
       ['repondre', '💬 Ils t’ont répondu', (x) => aRep(x)],
       ['nouvelle', '🆕 Nouvelles', (x) => nouv(x)],
       ['attente', '⏳ En attente de leur réponse', (x) => (x.reponses || []).length > 0 && !aRep(x) && !fini(x)],
       ['terminees', '🗂️ Terminées', (x) => fini(x)],
       ['tout', 'Tout', () => true],
     ];
-    if (!FILTRES.find(([k]) => k === filtreCand)) filtreCand = 'repondre';
+    if (!FILTRES.find(([k]) => k === filtreCand)) filtreCand = 'traiter';
     const chips = $('.es__cand-chips');
     chips.replaceChildren(...FILTRES.map(([k, lab, f]) => {
       const n = cands.filter(f).length;
