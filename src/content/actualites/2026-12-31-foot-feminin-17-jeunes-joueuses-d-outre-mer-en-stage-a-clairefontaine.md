@@ -1,6 +1,6 @@
 ---
 titre: "Foot féminin : 17 jeunes joueuses d'Outre-mer en stage à Clairefontaine"
-date: 2026-12-31T10:51:00.097Z
+date: 2026-12-31T10:51:00.425Z
 chapo: "Du 10 au 14 décembre, la FFF a réuni des joueuses U14 et U15 venues de six territoires. Sept viennent de La Réunion, contre trois l'an dernier. Pour elles, le travail continue maintenant dans les clubs."
 image: /actualites/2026-12-31-foot-feminin-17-jeunes-joueuses-d-outre-mer-en-stage-a-clairefontaine.webp
 imageAlt: "Deux joueuses se disputent le ballon pendant un match"

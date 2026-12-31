@@ -1,6 +1,6 @@
 ---
 titre: "Futsal : une « journée blanche » après l'agression d'un joueur, le FC Moun perd ses deux salles"
-date: 2026-12-31T10:51:00.425Z
+date: 2026-12-31T10:51:00.097Z
 chapo: "Le 23 novembre, le capitaine de l'Union Charentes a été retrouvé blessé devant le gymnase de Mont-de-Marsan. La Ligue de Nouvelle-Aquitaine a arrêté une journée de championnat. Et le FC Moun, privé de gymnase, craint pour son avenir."
 image: /actualites/2026-12-31-agression-en-futsal-la-ligue-vote-une-journee-blanche-le-fc-moun-perd-.webp
 imageAlt: "Des joueurs de futsal et leurs encadrants posent ensemble dans un gymnase"
