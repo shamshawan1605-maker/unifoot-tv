@@ -2,9 +2,9 @@
 titre: "Futsal : faute de gymnases, une journée entière reportée en Isère et Drôme-Ardèche"
 date: 2026-12-29T07:26:39.775Z
 chapo: "La dixième journée du championnat est décalée à la mi-janvier, parce que de nombreuses salles sont indisponibles pendant les fêtes. En Corrèze, c'est même le gymnase libre qui décide où se joue une demi-finale de coupe."
-image: /actualites/2026-12-29-futsal-faute-de-gymnases-une-journee-entiere-reportee-en-isere-et-drom.webp
-imageAlt: "Futsal : faute de gymnases, une journée entière reportée en Isère et Drôme-Ardèche"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-29-futsal-faute-de-gymnases-une-journee-entiere-reportee-en-isere-et-drom-photo.webp
+imageAlt: "Un gardien de futsal vu de dos, à travers le filet de son but"
+credit: "Sergio Geller / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: futsal

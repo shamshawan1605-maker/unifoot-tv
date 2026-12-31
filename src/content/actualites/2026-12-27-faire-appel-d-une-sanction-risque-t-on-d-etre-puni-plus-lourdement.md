@@ -2,9 +2,9 @@
 titre: "Faire appel d’une sanction : risque-t-on d’être puni plus lourdement ?"
 date: 2026-12-27T11:14:21.947Z
 chapo: "Faire appel, c’est prendre le risque d’une sanction plus lourde ? Pas toujours : le règlement de la FFF protège le licencié quand lui ou son club est seul à contester la décision."
-image: /actualites/2026-12-27-faire-appel-d-une-sanction-risque-t-on-d-etre-puni-plus-lourdement.webp
-imageAlt: "Faire appel d’une sanction : risque-t-on d’être puni plus lourdement ?"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-27-faire-appel-d-une-sanction-risque-t-on-d-etre-puni-plus-lourdement-photo.webp
+imageAlt: "Des dossiers noirs posés les uns sur les autres"
+credit: "Sora Shimazaki / Pexels"
 auteur: "Stéphane"
 themes: [educateurs]
 rubrique: reglement

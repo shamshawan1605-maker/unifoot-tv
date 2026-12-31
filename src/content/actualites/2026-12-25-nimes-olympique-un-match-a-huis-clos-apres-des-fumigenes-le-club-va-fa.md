@@ -2,9 +2,8 @@
 titre: "Nîmes Olympique : un match à huis clos après des fumigènes, le club va faire appel"
 date: 2026-12-25T18:32:57.039Z
 chapo: "La commission fédérale de discipline a révoqué le sursis du club gardois après l'usage de fumigènes face à Grenoble, en Coupe de France. Nîmes juge la sanction trop sévère et annonce un recours."
-image: /actualites/2026-12-25-nimes-olympique-un-match-a-huis-clos-apres-des-fumigenes-le-club-va-fa.webp
-imageAlt: "Nîmes Olympique : un match à huis clos après des fumigènes, le club va faire appel"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-25-nimes-olympique-un-match-a-huis-clos-apres-des-fumigenes-le-club-va-fa-photo.webp
+imageAlt: "Des tribunes vides, en noir et blanc"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: coupes

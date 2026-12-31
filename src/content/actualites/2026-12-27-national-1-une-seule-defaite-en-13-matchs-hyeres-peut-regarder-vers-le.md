@@ -2,9 +2,9 @@
 titre: "National 1 : une seule défaite en 13 matchs, Hyères peut regarder vers le haut"
 date: 2026-12-27T11:14:24.264Z
 chapo: "Troisième de son groupe de National 1 à la trêve, le Hyères FC s’appuie sur la force du collectif et la stabilité. Les hommes de Lilian Compan n’ont perdu qu’une seule fois cette saison en championnat."
-image: /actualites/2026-12-27-national-1-une-seule-defaite-en-13-matchs-hyeres-peut-regarder-vers-le.webp
-imageAlt: "National 1 : une seule défaite en 13 matchs, Hyères peut regarder vers le haut"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-27-national-1-une-seule-defaite-en-13-matchs-hyeres-peut-regarder-vers-le-photo.webp
+imageAlt: "Un joueur en jaune et rouge avance avec le ballon lors d'un match en nocturne"
+credit: "Diego Santacruz / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: championnats

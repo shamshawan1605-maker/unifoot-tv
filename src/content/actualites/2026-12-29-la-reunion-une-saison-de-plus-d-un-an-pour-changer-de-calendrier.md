@@ -2,9 +2,9 @@
 titre: "La Réunion : une saison de plus d'un an pour changer de calendrier"
 date: 2026-12-29T07:26:40.061Z
 chapo: "Les licences sont ouvertes depuis le 23 décembre pour une saison de transition prévue de mars 2027 à mai 2028. Aussi dans ce tour de l'outre-mer : Mayotte, Tahiti et la Nouvelle-Calédonie."
-image: /actualites/2026-12-29-la-reunion-une-saison-de-plus-d-un-an-pour-changer-de-calendrier.webp
-imageAlt: "La Réunion : une saison de plus d'un an pour changer de calendrier"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-29-la-reunion-une-saison-de-plus-d-un-an-pour-changer-de-calendrier-photo.webp
+imageAlt: "Un gardien de but dégage le ballon au pied devant un attaquant en rouge"
+credit: "Bechir Lachiheb / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: championnats

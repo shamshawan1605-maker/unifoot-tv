@@ -2,9 +2,9 @@
 titre: "Vannes : des parents exclus des terrains jusqu’à la fin de saison après des propos racistes en U13"
 date: 2026-12-27T11:14:24.630Z
 chapo: "Le 28 novembre, un match U13 entre Saint-Avé et le Groupement féminin Vannes Agglomération a été marqué par des propos racistes attribués à des parents. Ils sont exclus des espaces sportifs jusqu’à la fin de la saison, et une plainte a été déposée."
-image: /actualites/2026-12-27-vannes-des-parents-exclus-des-terrains-jusqu-a-la-fin-de-saison-apres-.webp
-imageAlt: "Vannes : des parents exclus des terrains jusqu’à la fin de saison après des propos racistes en U13"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-27-vannes-des-parents-exclus-des-terrains-jusqu-a-la-fin-de-saison-apres--photo.webp
+imageAlt: "Gros plan sur les jambes d'un joueur qui frappe le ballon"
+credit: "BOOM Photography / Pexels"
 auteur: "Stéphane"
 themes: [arbitrage]
 rubrique: violences

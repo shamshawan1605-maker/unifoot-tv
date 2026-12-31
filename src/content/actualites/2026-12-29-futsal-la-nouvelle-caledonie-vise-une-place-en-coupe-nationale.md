@@ -2,9 +2,9 @@
 titre: "Futsal : la Nouvelle-Calédonie vise une place en Coupe nationale"
 date: 2026-12-29T07:26:40.918Z
 chapo: "La fédération calédonienne discute avec la FFF pour que le vainqueur de sa coupe futsal puisse un jour jouer la Coupe nationale. À Tahiti, deux tournois de beach soccer sont fixés pour 2027, et La Réunion a récompensé ses champions."
-image: /actualites/2026-12-29-futsal-la-nouvelle-caledonie-vise-une-place-en-coupe-nationale.webp
-imageAlt: "Futsal : la Nouvelle-Calédonie vise une place en Coupe nationale"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-29-futsal-la-nouvelle-caledonie-vise-une-place-en-coupe-nationale-photo.webp
+imageAlt: "Un ballon bleu et blanc posé sur le sable"
+credit: "Ludovic Delot / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: futsal

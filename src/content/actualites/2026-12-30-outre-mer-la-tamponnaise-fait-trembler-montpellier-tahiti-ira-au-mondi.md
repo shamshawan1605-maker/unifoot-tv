@@ -2,9 +2,9 @@
 titre: "Outre-mer : La Tamponnaise fait trembler Montpellier, Tahiti ira au Mondial U20"
 date: 2026-12-30T06:47:31.404Z
 chapo: "À la Mosson, le club réunionnais a ouvert le score, puis est revenu à 3-2 avant de s'incliner 4-2 en Coupe de France. À Tahiti, l'académie nationale forme 34 jeunes, et huit de ses joueurs ont aidé à décrocher le Mondial U20."
-image: /actualites/2026-12-30-outre-mer-la-tamponnaise-fait-trembler-montpellier-tahiti-ira-au-mondi.webp
-imageAlt: "Un terrain de foot entouré de palmiers et de montagnes"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-30-outre-mer-la-tamponnaise-fait-trembler-montpellier-tahiti-ira-au-mondi-photo.webp
+imageAlt: "Un joueur en maillot noir frappe le ballon devant un adversaire et l'arbitre"
+credit: "Sebastian Angarita / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: coupes

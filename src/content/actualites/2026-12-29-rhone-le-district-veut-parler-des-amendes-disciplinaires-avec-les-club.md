@@ -2,9 +2,9 @@
 titre: "Rhône : le district veut parler des amendes disciplinaires avec les clubs"
 date: 2026-12-29T07:26:41.173Z
 chapo: "Le District de Lyon et du Rhône veut créer un groupe de travail avec des clubs pour étudier le poids des amendes. Rien ne change pour l'instant : les sanctions actuelles s'appliquent toujours."
-image: /actualites/2026-12-29-rhone-le-district-veut-parler-des-amendes-disciplinaires-avec-les-club.webp
-imageAlt: "Rhône : le district veut parler des amendes disciplinaires avec les clubs"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-29-rhone-le-district-veut-parler-des-amendes-disciplinaires-avec-les-club-photo.webp
+imageAlt: "Un ballon posé sur la pelouse, près d'une ligne blanche"
+credit: "Pixabay"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: clubs

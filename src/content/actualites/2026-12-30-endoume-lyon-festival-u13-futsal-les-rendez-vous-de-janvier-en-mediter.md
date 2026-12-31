@@ -2,9 +2,9 @@
 titre: "Endoume-Lyon, Festival U13, futsal : les rendez-vous de janvier en Méditerranée"
 date: 2026-12-30T06:47:31.712Z
 chapo: "Le 8 janvier à Martigues, Endoume, club de Régional 1, défie Lyon en Coupe de France. Deux jours avant, 96 équipes U13 lancent leur festival en Provence. Le calendrier des coupes, date par date."
-image: /actualites/2026-12-30-endoume-lyon-festival-u13-futsal-les-rendez-vous-de-janvier-en-mediter.webp
-imageAlt: "Des joueurs fêtent un but près du poteau de corner devant une tribune pleine, avec les collines de Marseille au fond"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-30-endoume-lyon-festival-u13-futsal-les-rendez-vous-de-janvier-en-mediter-photo.webp
+imageAlt: "Un joueur en maillot rouge arme sa frappe lors d'un match"
+credit: "Franco Monsalvo"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: coupes

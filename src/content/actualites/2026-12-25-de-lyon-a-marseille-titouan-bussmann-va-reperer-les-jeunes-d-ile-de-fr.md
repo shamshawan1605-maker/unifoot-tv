@@ -2,9 +2,8 @@
 titre: "De Lyon à Marseille : Titouan Bussmann va repérer les jeunes d'Île-de-France pour l'OM"
 date: 2026-12-25T18:32:56.354Z
 chapo: "De Lyon à Marseille, Titouan Bussmann ouvre un nouveau chapitre de sa carrière en rejoignant la cellule de recrutement de l’OM. Sa mission : dénicher les talents de demain au cœur de l’exceptionnel vivier du football francilien."
-image: /actualites/2026-12-25-de-lyon-a-marseille-titouan-bussmann-va-reperer-les-jeunes-d-ile-de-fr.webp
-imageAlt: "De Lyon à Marseille : Titouan Bussmann va repérer les jeunes d'Île-de-France pour l'OM"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-25-de-lyon-a-marseille-titouan-bussmann-va-reperer-les-jeunes-d-ile-de-fr-photo.webp
+imageAlt: "Un centre sportif et ses terrains, entourés d'arbres, vus de loin"
 auteur: "Stéphane"
 themes: [formation]
 rubrique: jeunes

@@ -2,9 +2,8 @@
 titre: "Hérault : le district veut un vrai statut pour les bénévoles et interpelle les politiques"
 date: 2026-12-30T06:47:31.106Z
 chapo: "Préfète, parlementaires, candidats à la présidentielle : le président du district, David Blattes, leur demande de créer un statut du bénévole. Formation, assurance, retraite : plusieurs pistes sont sur la table. Rien n'est encore décidé."
-image: /actualites/2026-12-30-herault-le-district-veut-un-vrai-statut-pour-les-benevoles-et-interpel.webp
-imageAlt: "Deux bénévoles préparent les ballons et les chasubles dans le local matériel d'un club"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-30-herault-le-district-veut-un-vrai-statut-pour-les-benevoles-et-interpel-photo.webp
+imageAlt: "Des personnes mangent à table devant un comptoir, sous le panneau « Buvette principale »"
 auteur: "Stéphane"
 themes: [benevoles]
 rubrique: clubs

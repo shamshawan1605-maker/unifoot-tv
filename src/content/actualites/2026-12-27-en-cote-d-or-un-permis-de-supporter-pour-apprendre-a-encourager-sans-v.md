@@ -2,9 +2,9 @@
 titre: "En Côte-d'Or, un permis de supporter pour apprendre à encourager sans violence"
 date: 2026-12-27T11:14:22.729Z
 chapo: "Être supporter, c'est aussi savoir se comporter. En Côte-d'Or, la prévention commence dès l'entrée du stade."
-image: /actualites/2026-12-27-en-cote-d-or-un-permis-de-supporter-pour-apprendre-a-encourager-sans-v.webp
-imageAlt: "En Côte-d'Or, un permis de supporter pour apprendre à encourager sans violence"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-27-en-cote-d-or-un-permis-de-supporter-pour-apprendre-a-encourager-sans-v-photo.webp
+imageAlt: "Un grand stade plein vu des tribunes, pendant un match en nocturne"
+credit: "Pixabay"
 auteur: "Stéphane"
 themes: [arbitrage]
 rubrique: violences

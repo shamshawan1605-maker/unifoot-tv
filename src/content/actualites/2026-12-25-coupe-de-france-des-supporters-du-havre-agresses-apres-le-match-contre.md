@@ -2,9 +2,9 @@
 titre: "Coupe de France : des supporters du Havre agressés après le match contre le Racing"
 date: 2026-12-25T18:32:56.690Z
 chapo: "Samedi 19 décembre à Poissy, la qualification du Havre face au Racing Club de France a été suivie de violences contre des supporters normands, selon plusieurs médias. La sécurité ne s'arrête pas à la sortie du stade."
-image: /actualites/2026-12-25-coupe-de-france-des-supporters-du-havre-agresses-apres-le-match-contre.webp
-imageAlt: "Coupe de France : des supporters du Havre agressés après le match contre le Racing"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-25-coupe-de-france-des-supporters-du-havre-agresses-apres-le-match-contre-photo.webp
+imageAlt: "Les tourniquets à l'entrée d'un stade"
+credit: "Din Aziz / Pexels"
 auteur: "Stéphane"
 themes: [arbitrage]
 rubrique: violences

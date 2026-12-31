@@ -2,9 +2,8 @@
 titre: "Bernard Chaussegros, la disparition d’un passionné du football vauclusien"
 date: 2026-12-24T06:22:42.373Z
 chapo: "Du football professionnel à l’ambitieux projet de l’US Pertuis, Bernard Chaussegros avait fait de sa passion un engagement durable. Sa disparition laisse le football vauclusien orphelin de l’un de ses dirigeants."
-image: /actualites/2026-12-24-bernard-chaussegros-la-disparition-d-un-passionne-du-football-vauclusi.webp
-imageAlt: "Bernard Chaussegros, la disparition d’un passionné du football vauclusien"
-credit: "Alain Navarro"
+image: /actualites/2026-12-24-bernard-chaussegros-la-disparition-d-un-passionne-du-football-vauclusi-photo.webp
+imageAlt: "Portrait de Bernard Chaussegros, souriant, en costume"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: clubs

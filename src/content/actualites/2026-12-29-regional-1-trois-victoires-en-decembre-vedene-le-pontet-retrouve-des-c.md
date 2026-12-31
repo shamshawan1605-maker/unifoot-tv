@@ -2,9 +2,9 @@
 titre: "Régional 1 : trois victoires en décembre, Vedène-Le Pontet retrouve des couleurs"
 date: 2026-12-29T07:26:43.009Z
 chapo: "Septième avec 17 points en douze matchs, l'AC Vedène-Le Pontet a fini l'année sur trois victoires 1-0. Le bas du classement n'est pas si loin, et la reprise commence en Coupe à Saint-Tropez."
-image: /actualites/2026-12-29-regional-1-trois-victoires-en-decembre-vedene-le-pontet-retrouve-des-c.webp
-imageAlt: "Régional 1 : trois victoires en décembre, Vedène-Le Pontet retrouve des couleurs"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-29-regional-1-trois-victoires-en-decembre-vedene-le-pontet-retrouve-des-c-photo.webp
+imageAlt: "Un joueur au maillot blanc et rouge contrôle le ballon devant des adversaires en rouge"
+credit: "Franco Monsalvo / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: championnats

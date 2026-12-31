@@ -2,9 +2,9 @@
 titre: "Peut-on jouer deux matchs officiels le même week-end ?"
 date: 2026-12-25T18:32:55.385Z
 chapo: "Deux matchs rapprochés ne se contrôlent pas seulement à l'heure près. Avant d'aligner un joueur, vérifiez ses participations effectives et les jours de compétition."
-image: /actualites/2026-12-25-peut-on-jouer-deux-matchs-officiels-le-meme-week-end.webp
-imageAlt: "Peut-on jouer deux matchs officiels le même week-end ?"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-25-peut-on-jouer-deux-matchs-officiels-le-meme-week-end-photo.webp
+imageAlt: "Un duel aérien pendant un match amateur, sous les yeux de l'arbitre"
+credit: "Zsolt Bodnár / Pexels"
 auteur: "Stéphane"
 themes: [educateurs]
 rubrique: reglement

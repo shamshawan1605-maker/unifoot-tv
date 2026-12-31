@@ -2,9 +2,8 @@
 titre: "Dans les Yvelines, le manque de fair-play peut doubler ou tripler les amendes des clubs"
 date: 2026-12-25T18:32:55.718Z
 chapo: "Le respect des règles ne se mesure plus uniquement sur le terrain. Dans les Yvelines, les mauvais comportements peuvent aussi peser lourdement sur les finances des clubs."
-image: /actualites/2026-12-25-dans-les-yvelines-le-manque-de-fair-play-peut-doubler-ou-tripler-les-a.webp
-imageAlt: "Dans les Yvelines, le manque de fair-play peut doubler ou tripler les amendes des clubs"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-25-dans-les-yvelines-le-manque-de-fair-play-peut-doubler-ou-tripler-les-a-photo.webp
+imageAlt: "Une main écrit sur un carnet, à côté d'une calculatrice et de pièces de monnaie"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: clubs

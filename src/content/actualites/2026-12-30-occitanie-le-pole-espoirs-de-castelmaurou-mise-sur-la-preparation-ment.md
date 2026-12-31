@@ -2,9 +2,9 @@
 titre: "Occitanie : le pôle Espoirs de Castelmaurou mise sur la préparation mentale des jeunes"
 date: 2026-12-30T06:47:30.060Z
 chapo: "La Ligue d'Occitanie s'associe cette saison à Coach Plus et à son application Mindtrain. Émotions, concentration, confiance : le mental entre dans la formation. Avec une limite à garder en tête : ne pas ajouter de pression aux jeunes."
-image: /actualites/2026-12-30-occitanie-le-pole-espoirs-de-castelmaurou-mise-sur-la-preparation-ment.webp
-imageAlt: "Un jeune joueur assis sur un banc regarde l'entraînement au coucher du soleil"
-credit: "Illustration générée par IA"
+image: /actualites/2026-12-30-occitanie-le-pole-espoirs-de-castelmaurou-mise-sur-la-preparation-ment-photo.webp
+imageAlt: "Un joueur en blanc vient de frapper le ballon lors d'un match"
+credit: "Davide Gargiulo / Pexels"
 auteur: "Stéphane"
 themes: [formation]
 rubrique: jeunes
