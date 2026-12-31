@@ -278,7 +278,7 @@ $cle = (string) ($_GET['k'] ?? ($_POST['k'] ?? ''));
 $admin = $cle !== '' && hash_equals(CLE_SHA256, hash('sha256', $cle));
 if ($cle !== '' && !$admin) sortie(['ok' => false], 403);
 // Admin connecté par son lien e-mail : mode admin sans clé, seulement pour les actions d'admin
-$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot', 'github_config', 'publier_maintenant', 'candidature_suppr', 'discussions', 'discussion_voir', 'discussion_ecrire', 'ia_config', 'ia_reponse'];
+$actionsAdmin = ['liste', 'photo_voir', 'contributeur', 'rpm', 'paiement', 'soumissions', 'statut', 'candidatures', 'candidature', 'candidature_fichier', 'repondre', 'importer', 'brouillon', 'mail_etat', 'mail_config', 'messages', 'message', 'message_pj', 'messages_de', 'fils', 'message_repondre', 'message_ecrire', 'message_classer', 'soum_modifier', 'soum_avis', 'soum_photo', 'soum_photo_suppr', 'soum_photos_retirees', 'soum_photo_remettre', 'identite_voir', 'identite_decision', 'soum_supprimer', 'jeton_depot', 'github_config', 'publier_maintenant', 'candidature_suppr', 'discussions', 'discussion_voir', 'discussion_ecrire', 'ia_config', 'ia_reponse'];
 if (!$admin && $connecte && in_array($session['email'], ADMINS, true) && (in_array($action, $actionsAdmin, true) || ($action === 'moi' && isset($_GET['as'])))) $admin = true;
 // Boîte mail contact@ (lecture, réponses, classement) : voir messages.inc.php
 if ($admin) require __DIR__ . '/messages.inc.php';
@@ -358,7 +358,7 @@ if ($admin && $action === 'soum_photo') {
     if (!move_uploaded_file($f['tmp_name'], "$dir/$nom")) sortie(['ok' => false, 'message' => 'Enregistrement impossible'], 500);
     // Photo recadrée par la rédaction : elle remplace l'originale à la même place, avec le même crédit
     $rempl = (string) ($_POST['remplace'] ?? ''); $idx = $rempl !== '' ? array_search($rempl, array_column($x['photos'] ?? [], 'f'), true) : false;
-    if ($idx !== false) { $old = $x['photos'][$idx]; $x['photos'][$idx] = ['f' => $nom, 'credit' => $old['credit'] ?? '', 'recadree' => true]; @unlink("$dir/" . basename((string) $old['f'])); }
+    if ($idx !== false) { $old = $x['photos'][$idx]; $x['photos'][$idx] = ['f' => $nom, 'credit' => $old['credit'] ?? '', 'recadree' => true]; $x['photos_retirees'][] = $old; }
     else array_unshift($x['photos'], ['f' => $nom, 'credit' => mb_substr(trim((string) ($_POST['credit'] ?? '')), 0, 120) ?: 'UNIFOOT TV', 'redaction' => true]);
     ecrire("$data/soumissions/{$x['id']}.json", $x); sortie(['ok' => true, 'soumission' => $x]);
 }
@@ -366,7 +366,37 @@ if ($admin && $action === 'soum_photo_suppr') {
     $x = soumission((string) ($_POST['id'] ?? ''));
     if (!$x) sortie(['ok' => false, 'message' => 'article introuvable'], 404);
     $f = basename((string) ($_POST['f'] ?? ''));
+    // La photo retirée reste sur le serveur, avec son crédit, pour pouvoir être remise
+    foreach ($x['photos'] ?? [] as $p) if ($p['f'] === $f) $x['photos_retirees'][] = $p;
     $x['photos'] = array_values(array_filter($x['photos'] ?? [], fn($p) => $p['f'] !== $f));
+    ecrire("$data/soumissions/{$x['id']}.json", $x); sortie(['ok' => true, 'soumission' => $x]);
+}
+// Photos envoyées par les contributeurs puis retirées par la rédaction : elles sont encore sur le serveur
+if ($admin && $action === 'soum_photos_retirees') {
+    $res = [];
+    foreach (glob("$data/soumissions/*.json") ?: [] as $fj) {
+        $x = lire($fj); $id = (string) ($x['id'] ?? ''); if (!idValide($id)) continue;
+        $la = array_column($x['photos'] ?? [], 'f'); $credits = array_column($x['photos_retirees'] ?? [], 'credit', 'f');
+        foreach (glob("$data/soumissions/$id/*") ?: [] as $p) {
+            $f = basename($p); if (in_array($f, $la, true)) continue;
+            $res[$id][] = ['f' => $f, 'octets' => (int) filesize($p), 'date' => date('c', (int) filemtime($p)), 'credit' => $credits[$f] ?? ''];
+        }
+    }
+    sortie(['ok' => true, 'photos' => $res]);
+}
+// Remettre la photo du contributeur en premier, à la place de celle(s) ajoutée(s) par la rédaction
+if ($admin && $action === 'soum_photo_remettre' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $x = soumission((string) ($_POST['id'] ?? ''));
+    if (!$x) sortie(['ok' => false, 'message' => 'article introuvable'], 404);
+    $f = basename((string) ($_POST['f'] ?? ''));
+    if ($f === '' || !is_file("$data/soumissions/{$x['id']}/$f")) sortie(['ok' => false, 'message' => 'photo introuvable'], 404);
+    $credits = array_column($x['photos_retirees'] ?? [], 'credit', 'f');
+    $credit = mb_substr(trim((string) ($_POST['credit'] ?? '')), 0, 120) ?: ($credits[$f] ?? '');
+    foreach ($x['photos'] ?? [] as $p) if (!empty($p['redaction']) && $p['f'] !== $f) $x['photos_retirees'][] = $p;
+    $x['photos'] = array_values(array_filter($x['photos'] ?? [], fn($p) => $p['f'] !== $f && empty($p['redaction'])));
+    array_unshift($x['photos'], ['f' => $f, 'credit' => $credit]);
+    $x['photos_retirees'] = array_values(array_filter($x['photos_retirees'] ?? [], fn($p) => $p['f'] !== $f));
+    $x['historique'][] = ['date' => date('c'), 'statut' => 'photo_du_contributeur_remise'];
     ecrire("$data/soumissions/{$x['id']}.json", $x); sortie(['ok' => true, 'soumission' => $x]);
 }
 // Suppression définitive d'un article non publié (test, refusé, brouillon abandonné)
