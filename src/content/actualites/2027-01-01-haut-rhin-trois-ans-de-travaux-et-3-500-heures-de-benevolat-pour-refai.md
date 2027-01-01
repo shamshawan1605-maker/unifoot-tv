@@ -1,10 +1,10 @@
 ---
 titre: "Haut-Rhin : trois ans de travaux et 3 500 heures de bénévolat pour refaire leur club-house"
-date: 2027-01-01T19:21:23.644Z
+date: 2027-01-01T19:21:33.000Z
 chapo: "À Helfrantzkirch, les bénévoles de l'ASCCO ont rénové le club-house et les vestiaires, en faisant eux-mêmes une grande partie des travaux. Un chantier commencé fin 2023, qui s'est achevé en décembre."
 image: /actualites/2027-01-01-haut-rhin-trois-ans-de-travaux-et-3-500-heures-de-benevolat-pour-refai.webp
-imageAlt: "Haut-Rhin : trois ans de travaux et 3 500 heures de bénévolat pour refaire leur club-house"
-credit: "Polina T/PEXELS"
+imageAlt: "Un banc en bois devant des casiers de vestiaire"
+credit: "Polina T / Pexels"
 auteur: "Stéphane"
 themes: [benevoles]
 rubrique: histoires

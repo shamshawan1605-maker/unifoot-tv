@@ -1,13 +1,15 @@
 ---
 titre: "Vienne : trois clubs saccagés juste avant Noël, 800 euros rien que pour une porte"
-date: 2027-01-01T19:21:24.754Z
+date: 2027-01-01T19:21:37.000Z
 chapo: "Entre le 22 et le 24 décembre, trois petits clubs du sud de la Vienne ont été vandalisés. À Jouhet, c'est au moins la sixième fois de l'année. Les bénévoles réparent, encore, et pensent à installer des caméras."
 image: /actualites/2027-01-01-vienne-trois-clubs-saccages-juste-avant-noel-800-euros-rien-que-pour-u.webp
-imageAlt: "Vienne : trois clubs saccagés juste avant Noël, 800 euros rien que pour une porte"
-credit: "Magda Ehlers/PEXELS"
+imageAlt: "Une porte fermée par un verrou en métal, en noir et blanc"
+credit: "Magda Ehlers / Pexels"
 auteur: "Stéphane"
 themes: [benevoles]
-rubrique: histoires
+rubrique: clubs
+region: nouvelle-aquitaine
+dept: "86"
 brouillon: false
 ---
 

@@ -1,13 +1,15 @@
 ---
 titre: "National 1 : pas payés, les joueurs de Montlouis refusent de reprendre l'entraînement"
-date: 2027-01-01T19:21:21.819Z
+date: 2027-01-01T19:21:38.000Z
 chapo: "À quelques jours de la reprise du championnat, les joueurs du FC Montlouis ont refusé de s'entraîner. Ils attendent leurs salaires. Le nouveau président avait promis un paiement pour le 31 décembre."
 image: /actualites/2027-01-01-national-1-pas-payes-les-joueurs-de-montlouis-refusent-de-reprendre-l-.webp
-imageAlt: "National 1 : pas payés, les joueurs de Montlouis refusent de reprendre l'entraînement"
-credit: "Itiel Cd /PEXELS"
+imageAlt: "Un ballon et des coupelles sur un terrain synthétique"
+credit: "Itiel Cd / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: championnats
+rubrique: clubs
+region: centre-val-de-loire
+dept: "37"
 brouillon: false
 ---
 

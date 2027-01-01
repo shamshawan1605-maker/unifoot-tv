@@ -1,13 +1,14 @@
 ---
 titre: "Foot féminin : Saint-Didier Pernes joue deux matchs en quatre jours, Rousset reçoit Toulouse"
-date: 2027-01-01T19:21:23.313Z
+date: 2027-01-01T19:21:35.000Z
 chapo: "En Régional 1, les joueuses de Saint-Didier Pernes reprennent dès le 3 janvier contre Carros, avant d'aller à Monteux le 6. Le 10, Rousset (Division 3) reçoit Toulouse, club de première division, en Coupe de France."
 image: /actualites/2027-01-01-foot-feminin-saint-didier-pernes-joue-deux-matchs-en-quatre-jours-rous.webp
-imageAlt: "Foot féminin : Saint-Didier Pernes joue deux matchs en quatre jours, Rousset reçoit Toulouse"
-credit: "Ronnell M/PEXELS"
+imageAlt: "Un but et son filet au coucher du soleil"
+credit: "Ronnell M / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: feminines
+region: provence-alpes-cote-d-azur
 brouillon: false
 ---
 

@@ -4602,11 +4602,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-yonne-a-magny-des-agriculteurs-travaillent-aux-couleurs-de-leur-club-d/post.jpg",
   "ajoute": "2027-01-01T19:21:28Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "AUX CHAMPS AVEC LE LOGO DU CLUB",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-yonne-a-magny-des-agriculteurs-travaillent-aux-couleurs-de-leur-club-d/post-titre.jpg",
+  "programme_le": "2027-01-05T20:30:00+01:00"
  },
  {
   "slug": "2027-01-01-endoume-lyon-4-000-billets-partis-en-dix-minutes-mais-le-match-coute-c",
@@ -4618,11 +4621,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-endoume-lyon-4-000-billets-partis-en-dix-minutes-mais-le-match-coute-c/post.jpg",
   "ajoute": "2027-01-01T19:21:29Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "4 000 BILLETS EN DIX MINUTES",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-endoume-lyon-4-000-billets-partis-en-dix-minutes-mais-le-match-coute-c/post-titre.jpg",
+  "programme_le": "2027-01-02T08:45:00+01:00"
  },
  {
   "slug": "2027-01-01-national-1-pas-payes-les-joueurs-de-montlouis-refusent-de-reprendre-l-",
@@ -4634,11 +4640,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-national-1-pas-payes-les-joueurs-de-montlouis-refusent-de-reprendre-l-/post.jpg",
   "ajoute": "2027-01-01T19:21:29Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "PAS PAYÉS, ILS REFUSENT DE S'ENTRAÎNER",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-national-1-pas-payes-les-joueurs-de-montlouis-refusent-de-reprendre-l-/post-titre.jpg",
+  "programme_le": "2027-01-02T20:30:00+01:00"
  },
  {
   "slug": "2027-01-01-coupe-de-bigorre-les-petits-peuvent-ils-faire-tomber-les-gros",
@@ -4650,11 +4659,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-coupe-de-bigorre-les-petits-peuvent-ils-faire-tomber-les-gros/post.jpg",
   "ajoute": "2027-01-01T19:21:29Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "LES PETITS PEUVENT-ILS BATTRE LES GROS ?",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-coupe-de-bigorre-les-petits-peuvent-ils-faire-tomber-les-gros/post-titre.jpg",
+  "programme_le": "2027-01-08T12:30:00+01:00"
  },
  {
   "slug": "2027-01-01-foot-feminin-saint-didier-pernes-joue-deux-matchs-en-quatre-jours-rous",
@@ -4666,11 +4678,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-foot-feminin-saint-didier-pernes-joue-deux-matchs-en-quatre-jours-rous/post.jpg",
   "ajoute": "2027-01-01T19:21:29Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "SAINT-DIDIER PERNES : DEUX MATCHS EN QUATRE JOURS",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-foot-feminin-saint-didier-pernes-joue-deux-matchs-en-quatre-jours-rous/post-titre.jpg",
+  "programme_le": "2027-01-02T13:15:00+01:00"
  },
  {
   "slug": "2027-01-01-haut-rhin-trois-ans-de-travaux-et-3-500-heures-de-benevolat-pour-refai",
@@ -4682,11 +4697,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-haut-rhin-trois-ans-de-travaux-et-3-500-heures-de-benevolat-pour-refai/post.jpg",
   "ajoute": "2027-01-01T19:21:30Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "3 500 HEURES POUR REFAIRE LEUR CLUB-HOUSE",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-haut-rhin-trois-ans-de-travaux-et-3-500-heures-de-benevolat-pour-refai/post-titre.jpg",
+  "programme_le": "2027-01-08T15:30:00+01:00"
  },
  {
   "slug": "2027-01-01-d3-feminine-clermont-en-tete-a-la-treve-le-choc-contre-rodez-arrive-de",
@@ -4698,11 +4716,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-d3-feminine-clermont-en-tete-a-la-treve-le-choc-contre-rodez-arrive-de/post.jpg",
   "ajoute": "2027-01-01T19:21:30Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "CLERMONT - RODEZ : LE CHOC DU 17 JANVIER",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-d3-feminine-clermont-en-tete-a-la-treve-le-choc-contre-rodez-arrive-de/post-titre.jpg",
+  "programme_le": "2027-01-08T09:30:00+01:00"
  },
  {
   "slug": "2027-01-01-outre-mer-le-stade-de-cavani-ferme-huit-mois-a-mayotte-suspense-en-reg",
@@ -4714,11 +4735,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-outre-mer-le-stade-de-cavani-ferme-huit-mois-a-mayotte-suspense-en-reg/post.jpg",
   "ajoute": "2027-01-01T19:21:30Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "MAYOTTE : LE STADE DE CAVANI FERME HUIT MOIS",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-outre-mer-le-stade-de-cavani-ferme-huit-mois-a-mayotte-suspense-en-reg/post-titre.jpg",
+  "programme_le": "2027-01-09T10:30:00+01:00"
  },
  {
   "slug": "2027-01-01-vienne-trois-clubs-saccages-juste-avant-noel-800-euros-rien-que-pour-u",
@@ -4730,11 +4754,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-vienne-trois-clubs-saccages-juste-avant-noel-800-euros-rien-que-pour-u/post.jpg",
   "ajoute": "2027-01-01T19:21:30Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "TROIS CLUBS SACCAGÉS AVANT NOËL",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-vienne-trois-clubs-saccages-juste-avant-noel-800-euros-rien-que-pour-u/post-titre.jpg",
+  "programme_le": "2027-01-06T20:45:00+01:00"
  },
  {
   "slug": "2027-01-01-deux-sevres-cables-coupes-au-stade-d-amailloux-plus-de-foot-le-soir-po",
@@ -4746,11 +4773,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-deux-sevres-cables-coupes-au-stade-d-amailloux-plus-de-foot-le-soir-po/post.jpg",
   "ajoute": "2027-01-01T19:21:31Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "CÂBLES COUPÉS : PLUS DE FOOT LE SOIR",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-deux-sevres-cables-coupes-au-stade-d-amailloux-plus-de-foot-le-soir-po/post-titre.jpg",
+  "programme_le": "2027-01-04T20:30:00+01:00"
  },
  {
   "slug": "2027-01-01-le-match-est-termine-l-arbitre-peut-il-encore-sortir-un-carton-rouge",
@@ -4762,11 +4792,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-le-match-est-termine-l-arbitre-peut-il-encore-sortir-un-carton-rouge/post.jpg",
   "ajoute": "2027-01-01T19:21:31Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "MATCH TERMINÉ : ENCORE UN CARTON ROUGE POSSIBLE ?",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-le-match-est-termine-l-arbitre-peut-il-encore-sortir-un-carton-rouge/post-titre.jpg",
+  "programme_le": "2027-01-09T15:30:00+01:00"
  },
  {
   "slug": "2027-01-01-suspension-saisir-le-cnosf-permet-il-de-rejouer-tout-de-suite",
@@ -4778,11 +4811,14 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-suspension-saisir-le-cnosf-permet-il-de-rejouer-tout-de-suite/post.jpg",
   "ajoute": "2027-01-01T19:21:31Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "SUSPENDU : PEUT-IL REJOUER TOUT DE SUITE ?",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-suspension-saisir-le-cnosf-permet-il-de-rejouer-tout-de-suite/post-titre.jpg",
+  "programme_le": "2027-01-10T10:30:00+01:00"
  },
  {
   "slug": "2027-01-01-horgues-odos-a-noel-la-plus-belle-victoire-se-joue-en-dehors-des-terra",
@@ -4794,10 +4830,13 @@
   "image": "https://unifoottv.fr/promo/contributeurs/2027-01-01-horgues-odos-a-noel-la-plus-belle-victoire-se-joue-en-dehors-des-terra/post.jpg",
   "ajoute": "2027-01-01T19:21:31Z",
   "instagram": false,
-  "facebook_story": false,
+  "facebook_story": true,
   "snapchat": false,
-  "facebook_post": false,
-  "x_post": false,
-  "linkedin_post": false
+  "facebook_post": true,
+  "x_post": true,
+  "linkedin_post": true,
+  "titre_visuel": "HORGUES ODOS FÊTE NOËL EN FAMILLE",
+  "visuel": "https://unifoottv.fr/promo/contributeurs/2027-01-01-horgues-odos-a-noel-la-plus-belle-victoire-se-joue-en-dehors-des-terra/post-titre.jpg",
+  "programme_le": "2027-01-03T20:30:00+01:00"
  }
 ]

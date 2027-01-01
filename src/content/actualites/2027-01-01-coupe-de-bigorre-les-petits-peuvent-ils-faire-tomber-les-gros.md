@@ -1,14 +1,15 @@
 ---
 titre: "Coupe de Bigorre : les petits peuvent-ils faire tomber les gros ?"
-date: 2027-01-01T19:21:22.959Z
+date: 2027-01-01T19:21:36.000Z
 chapo: "La Coupe de Bigorre reprend ses droits les 9 et 10 janvier avec des huitièmes de finale qui promettent quelques belles oppositions. Huit équipes départementales défient huit équipes régionales, avec l'espoir de bousculer la hiérarchie et de priver le FC Lourdes d'un cinquième titre de suite."
 image: /actualites/2027-01-01-coupe-de-bigorre-les-petits-peuvent-ils-faire-tomber-les-gros.webp
-imageAlt: "Coupe de Bigorre : les petits peuvent-ils faire tomber les gros ?"
+imageAlt: "Une équipe en maillot rouge pose avec son trophée sur la pelouse"
 credit: "Facebook : Lourdes XI"
 auteur: "Puk"
 themes: [vie-des-clubs]
 rubrique: coupes
 region: occitanie
+dept: "65"
 brouillon: false
 ---
 
@@ -20,7 +21,7 @@ Les rencontres sont programmées, sous réserve de modifications, le week-end de
 
 ## Nestes face à Soues, l'affiche à suivre
 
-Parmi les confrontations proposées, celle entre le FC Nestes et Soues retient particulièrement l'attention. Leaders de Départemental 1 à la trêve hivernale, les Nestois ont affiché de solides arguments depuis le début de saison. Leur régularité et leur dynamique leur permettent d'aborder ce rendez-vous avec des ambitions légitimes.
+Parmi les confrontations proposées, celle entre le FC Nestes et Soues retient particulièrement l'attention. [Leaders de Départemental 1 à la trêve hivernale](/actualites/2026-12-17-hautes-pyrenees-panorama-des-championnats-a-la-treve/), les Nestois ont affiché de solides arguments depuis le début de saison. Leur régularité et leur dynamique leur permettent d'aborder ce rendez-vous avec des ambitions légitimes.
 
 Mais face à eux se présentera une formation de Soues évoluant deux divisions au-dessus, en Régional 2. Un adversaire habitué à un niveau de compétition plus élevé, qui partira avec l'avantage théorique de la hiérarchie.
 
@@ -42,7 +43,7 @@ Les quatre autres affiches mettront aux prises des formations de Départemental 
 
 Le Marquisat accueillera le FC Pyrénées Vallées des Gaves, formation qui a occupé la tête de sa poule de R3 avant de céder sa première place à la suite de sa lourde défaite à Séméac en décembre. Pour les joueurs du Marquisat, l'objectif sera de profiter de cette confrontation pour mettre en difficulté une équipe habituée à évoluer à l'échelon supérieur.
 
-Aureilhan recevra Juillan dans une opposition entre deux clubs qui se connaissent bien. Une affiche qui pourrait se jouer sur la capacité des locaux à répondre à l'intensité d'une formation  de niveau régional. Un échelon que l'ASCA aspire à retrouver dans les saisons à venir.
+Aureilhan recevra Juillan dans une opposition entre deux clubs qui se connaissent bien. Une affiche qui pourrait se jouer sur la capacité des locaux à répondre à l'intensité d'une formation de niveau régional. Un échelon que l'ASCA aspire à retrouver dans les saisons à venir.
 
 L'US Tarbaise Nouvelle Vague aura elle aussi un beau morceau au menu avec la réception du Quand Même Orleix, neuvième de sa poule de R3 à la trêve. En décembre, Nouvelle Vague avait tenu en échec la troisième équipe du Tarbes Pyrénées Football (0-0).
 

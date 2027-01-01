@@ -1,12 +1,12 @@
 ---
 titre: "Le match est terminé : l'arbitre peut-il encore sortir un carton rouge ?"
-date: 2027-01-01T19:21:25.434Z
+date: 2027-01-01T19:21:29.000Z
 chapo: "Oui. Après le coup de sifflet final, l'arbitre peut encore avertir ou exclure un licencié, tant qu'il se trouve sur le terrain ou juste autour. Et ce carton entraîne une suspension, comme pendant le match."
 image: /actualites/2027-01-01-le-match-est-termine-l-arbitre-peut-il-encore-sortir-un-carton-rouge.webp
-imageAlt: "Le match est terminé : l'arbitre peut-il encore sortir un carton rouge ?"
-credit: "BOOM Photography/PEXELS"
+imageAlt: "Une personne vue de dos lève un carton rouge"
+credit: "BOOM Photography / Pexels"
 auteur: "Stéphane"
-themes: [educateurs]
+themes: [arbitrage]
 rubrique: reglement
 brouillon: false
 ---

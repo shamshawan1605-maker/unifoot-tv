@@ -1,13 +1,15 @@
 ---
 titre: "D3 féminine : Clermont en tête à la trêve, le choc contre Rodez arrive dès la reprise"
-date: 2027-01-01T19:21:23.960Z
+date: 2027-01-01T19:21:34.000Z
 chapo: "Le Clermont Foot compte trois points d'avance sur Rodez après neuf journées. Les deux équipes se retrouvent le 17 janvier, pour la reprise du championnat. Seule la première place permet de monter en Seconde Ligue."
 image: /actualites/2027-01-01-d3-feminine-clermont-en-tete-a-la-treve-le-choc-contre-rodez-arrive-de.webp
-imageAlt: "D3 féminine : Clermont en tête à la trêve, le choc contre Rodez arrive dès la reprise"
-credit: "Laura R/PEXELS"
+imageAlt: "Une joueuse vue de dos, numéro 10, devant des tribunes presque vides"
+credit: "Laura R / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: championnats
+rubrique: feminines
+region: auvergne-rhone-alpes
+dept: "63"
 brouillon: false
 ---
 

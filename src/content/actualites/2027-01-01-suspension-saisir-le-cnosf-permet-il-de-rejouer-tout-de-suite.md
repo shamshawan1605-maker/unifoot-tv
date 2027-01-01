@@ -1,10 +1,10 @@
 ---
 titre: "Suspension : saisir le CNOSF permet-il de rejouer tout de suite ?"
-date: 2027-01-01T19:21:25.816Z
+date: 2027-01-01T19:21:28.000Z
 chapo: "Non. Envoyer une demande au CNOSF ne suffit pas pour rejouer. La suspension n'est mise en pause qu'à un moment précis, et la règle est différente en cas de violences. Une erreur peut faire perdre le match au club."
 image: /actualites/2027-01-01-suspension-saisir-le-cnosf-permet-il-de-rejouer-tout-de-suite.webp
-imageAlt: "Suspension : saisir le CNOSF permet-il de rejouer tout de suite ?"
-credit: "Ryutaro T/PEXELS"
+imageAlt: "Une main tient un stylo au-dessus d'une feuille"
+credit: "Ryutaro T / Pexels"
 auteur: "Stéphane"
 themes: [educateurs]
 rubrique: reglement

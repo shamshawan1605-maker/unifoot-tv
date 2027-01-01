@@ -1,10 +1,10 @@
 ---
 titre: "Deux-Sèvres : câbles coupés au stade d'Amailloux, plus de foot le soir pour deux équipes"
-date: 2027-01-01T19:21:25.119Z
+date: 2027-01-01T19:21:31.000Z
 chapo: "Dans la nuit du 28 au 29 décembre, les câbles de l'éclairage du stade municipal ont été coupés. Les deux équipes masculines ne peuvent plus s'entraîner ni jouer le soir. La mairie a porté plainte."
 image: /actualites/2027-01-01-deux-sevres-cables-coupes-au-stade-d-amailloux-plus-de-foot-le-soir-po.webp
-imageAlt: "Deux-Sèvres : câbles coupés au stade d'Amailloux, plus de foot le soir pour deux équipes"
-credit: "Siarhei Nester/PEXELS"
+imageAlt: "Un grand stade éclairé par des projecteurs, la nuit"
+credit: "Siarhei Nester / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: clubs
@@ -25,7 +25,7 @@ En plein hiver, c'est un vrai problème. La nuit tombe tôt, et beaucoup de joue
 
 Pour la commune, l'acte est volontaire. Elle a déposé plainte à la gendarmerie et une enquête est ouverte. La maire, Nathalie Brescia, explique que c'est la première fois que cela arrive depuis qu'elle est en poste.
 
-On ne sait pas qui a fait ça, ni pourquoi.
+On ne sait pas qui a fait ça, ni pourquoi. Juste avant Noël, [trois clubs de la Vienne](/actualites/2027-01-01-vienne-trois-clubs-saccages-juste-avant-noel-800-euros-rien-que-pour-u/) avaient eux aussi été touchés. Aucun lien n'est établi entre les deux affaires.
 
 ## Combien de temps sans lumière ?
 

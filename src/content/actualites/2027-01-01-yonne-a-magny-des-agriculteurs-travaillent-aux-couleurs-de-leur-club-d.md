@@ -1,13 +1,13 @@
 ---
 titre: "Yonne : à Magny, des agriculteurs travaillent aux couleurs de leur club de foot"
-date: 2027-01-01T19:21:20.714Z
+date: 2027-01-01T19:21:40.000Z
 chapo: "Dans ce village de 863 habitants, des agriculteurs ont fait faire des combinaisons de travail avec le logo de l'AS Magny. Sur le terrain, le club est premier de Départemental 1 et vient de créer une équipe féminine."
 image: /actualites/2027-01-01-yonne-a-magny-des-agriculteurs-travaillent-aux-couleurs-de-leur-club-d.webp
-imageAlt: "Yonne : à Magny, des agriculteurs travaillent aux couleurs de leur club de foot"
-credit: "Connor Martin/PEXELS"
+imageAlt: "Un vieux tracteur dans un champ, au coucher du soleil"
+credit: "Connor Martin / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: feminines
+rubrique: histoires
 region: bourgogne-franche-comte
 dept: "89"
 brouillon: false
@@ -31,7 +31,7 @@ Pour l'instant, le pari est réussi : à la fin de l'année 2026, l'équipe est 
 
 ## 27 joueuses dès la première saison
 
-L'autre nouveauté, c'est l'équipe féminine à huit, lancée cette saison. Elles sont déjà 27. Pour un village de cette taille, c'est énorme.
+L'autre nouveauté, c'est l'équipe féminine à huit, lancée cette saison. Elles sont déjà 27. Pour un village de cette taille, c'est énorme. À [Lassigny](/actualites/2026-12-29-a-l-us-lassigny-les-feminines-ont-change-les-habitudes/), dans l'Oise, l'arrivée des joueuses avait aussi changé la vie du club.
 
 Le club fait tout cela avec environ 200 licenciés et un budget de 30 000 euros.
 

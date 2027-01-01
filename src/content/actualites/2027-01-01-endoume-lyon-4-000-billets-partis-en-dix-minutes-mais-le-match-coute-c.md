@@ -1,13 +1,15 @@
 ---
 titre: "Endoume-Lyon : 4 000 billets partis en dix minutes, mais le match coûte cher au club"
-date: 2027-01-01T19:21:21.053Z
+date: 2027-01-01T19:21:39.000Z
 chapo: "Vendredi 8 janvier à Martigues, Endoume, club de Régional 1, reçoit l'Olympique Lyonnais en Coupe de France. Le stade sera plein. Mais organiser ce match coûte cher, et la sécurité est surveillée de près."
 image: /actualites/2027-01-01-endoume-lyon-4-000-billets-partis-en-dix-minutes-mais-le-match-coute-c.webp
-imageAlt: "Endoume-Lyon : 4 000 billets partis en dix minutes, mais le match coûte cher au club"
-credit: "Gergely B/PEXELS"
+imageAlt: "Des supporters chantent au milieu d'une fumée verte"
+credit: "Gergely B / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: coupes
+region: provence-alpes-cote-d-azur
+dept: "13"
 brouillon: false
 ---
 

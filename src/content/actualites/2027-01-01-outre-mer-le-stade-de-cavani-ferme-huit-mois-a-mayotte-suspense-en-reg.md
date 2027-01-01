@@ -1,13 +1,13 @@
 ---
 titre: "Outre-mer : le stade de Cavani ferme huit mois à Mayotte, suspense en Régional 2 en Martinique"
-date: 2027-01-01T19:21:24.403Z
+date: 2027-01-01T19:21:32.000Z
 chapo: "À Mayotte, le stade de Cavani ferme le 11 janvier pour de gros travaux et les clubs doivent trouver d'autres terrains. En Martinique, une soixantaine de futurs arbitres ont été formés, et les deux leaders de Régional 2 n'ont que deux points d'avance."
 image: /actualites/2027-01-01-outre-mer-le-stade-de-cavani-ferme-huit-mois-a-mayotte-suspense-en-reg.webp
-imageAlt: "Outre-mer : le stade de Cavani ferme huit mois à Mayotte, suspense en Régional 2 en Martinique"
-credit: "Hong S/PEXELS"
+imageAlt: "Un terrain de foot entouré d'arbres, vu du ciel"
+credit: "Hong S / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: championnats
+rubrique: clubs
 region: outre-mer
 brouillon: false
 ---
