@@ -1,13 +1,14 @@
 ---
 titre: "District des Alpes : pour 2027, le président veut des clubs solides et la fin des violences"
-date: 2027-01-02T14:39:14.058Z
+date: 2027-01-02T14:39:49.000Z
 chapo: "Patrick Bel Abbes dirige le football des Alpes-de-Haute-Provence et des Hautes-Alpes depuis 2020. Ses vœux tiennent en deux idées : des clubs en bonne santé, et des matchs qui se terminent normalement."
 image: /actualites/2027-01-02-district-des-alpes-pour-2027-le-president-veut-des-clubs-solides-et-la.webp
-imageAlt: "District des Alpes : pour 2027, le président veut des clubs solides et la fin des violences"
-credit: "Werner Pfennig/PEXELS"
+imageAlt: "Un homme en costume répond à deux journalistes, photo d'illustration"
+credit: "Werner Pfennig / Pexels (photo d'illustration)"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: clubs
+region: provence-alpes-cote-d-azur
 brouillon: false
 ---
 

@@ -1,10 +1,10 @@
 ---
 titre: "Martinique : le Golden Lion fait tomber le leader et rejoint la tête de la Régional 1"
-date: 2027-01-02T14:39:18.093Z
+date: 2027-01-02T14:39:56.000Z
 chapo: "Une victoire contre une équipe invaincue depuis plus de deux ans, puis un 5-0 en jouant à dix. Le Golden Lion a très bien fini l'année 2026. À la trêve, trois clubs ont 36 points."
 image: /actualites/2027-01-02-martinique-le-golden-lion-fait-tomber-le-leader-et-rejoint-la-tete-de-.webp
-imageAlt: "Martinique : le Golden Lion fait tomber le leader et rejoint la tête de la Régional 1"
-credit: "Pew N/PEXELS"
+imageAlt: "Un but sur un terrain en herbe, entouré de cocotiers"
+credit: "Pew N / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: championnats

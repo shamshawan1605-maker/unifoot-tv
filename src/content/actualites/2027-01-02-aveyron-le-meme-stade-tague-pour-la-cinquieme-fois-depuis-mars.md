@@ -1,10 +1,10 @@
 ---
 titre: "Aveyron : le même stade tagué pour la cinquième fois depuis mars"
-date: 2027-01-02T14:39:16.240Z
+date: 2027-01-02T14:39:53.000Z
 chapo: "Dans la nuit de Noël, les vestiaires du stade et la salle des fêtes de Saint-Georges-de-Luzençon ont encore été couverts de tags. La commune a porté plainte et prévoit des caméras en 2027."
 image: /actualites/2027-01-02-aveyron-le-meme-stade-tague-pour-la-cinquieme-fois-depuis-mars.webp
-imageAlt: "Aveyron : le même stade tagué pour la cinquième fois depuis mars"
-credit: "Attie Heunis — Pexels"
+imageAlt: "Un but sur un terrain de foot, dans la brume"
+credit: "Attie Heunis / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: clubs

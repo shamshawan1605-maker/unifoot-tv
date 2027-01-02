@@ -1,14 +1,13 @@
 ---
 titre: "Premier à enfiler ses crampons… alors pourquoi a-t-il manqué l’entraînement ?"
-date: 2027-01-02T14:39:13.115Z
+date: 2027-01-02T14:39:50.000Z
 chapo: "Un joueur qui arrive en retard ou qui manque l’entraînement avait peut-être attendu ce moment toute la semaine. Parfois, il lui manquait juste quelqu’un pour l’emmener…"
 image: /actualites/2027-01-02-premier-a-enfiler-ses-crampons-alors-pourquoi-a-t-il-manque-l-entraine.webp
-imageAlt: "Premier à enfiler ses crampons… alors pourquoi a-t-il manqué l’entraînement ?"
+imageAlt: "Un éducateur et de jeunes joueurs marchent vers le terrain, vus de dos"
 credit: "Sophia"
 auteur: "Sophia"
-themes: [formation]
+themes: [parents, educateurs]
 rubrique: jeunes
-region: occitanie
 brouillon: false
 ---
 

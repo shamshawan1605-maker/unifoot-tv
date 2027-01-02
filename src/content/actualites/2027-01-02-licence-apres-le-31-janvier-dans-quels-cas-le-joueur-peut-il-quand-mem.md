@@ -1,12 +1,12 @@
 ---
 titre: "Licence après le 31 janvier : dans quels cas le joueur peut-il quand même jouer ?"
-date: 2027-01-02T14:39:13.585Z
+date: 2027-01-02T14:39:48.000Z
 chapo: "Recruter un renfort en février, c'est possible. Le faire jouer en match officiel, beaucoup moins. Voici la règle de la FFF, et les cas où elle ne s'applique pas."
 image: /actualites/2027-01-02-licence-apres-le-31-janvier-dans-quels-cas-le-joueur-peut-il-quand-mem.webp
-imageAlt: "Licence après le 31 janvier : dans quels cas le joueur peut-il quand même jouer ?"
-credit: "Muhammed Ali Ö/PEXELS"
+imageAlt: "Les chaussures jaunes d'un joueur, au bord du terrain"
+credit: "Muhammed Ali Ö / Pexels"
 auteur: "Stéphane"
-themes: [educateurs]
+themes: [vie-des-clubs]
 rubrique: reglement
 brouillon: false
 ---

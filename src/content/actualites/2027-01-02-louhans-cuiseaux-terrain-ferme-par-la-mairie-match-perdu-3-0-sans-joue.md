@@ -1,14 +1,15 @@
 ---
 titre: "Louhans-Cuiseaux : terrain fermé par la mairie, match perdu 3-0 sans jouer"
-date: 2027-01-02T14:39:19.108Z
+date: 2027-01-02T14:39:59.000Z
 chapo: "Le 16e de finale de la Coupe Bourgogne-Franche-Comté contre Is-Selongey n'aura pas lieu. La Ligue reproche à Louhans-Cuiseaux de ne pas avoir trouvé d'autre terrain. Le club a fait appel."
 image: /actualites/2027-01-02-louhans-cuiseaux-terrain-ferme-par-la-mairie-match-perdu-3-0-sans-joue.webp
-imageAlt: "Louhans-Cuiseaux : terrain fermé par la mairie, match perdu 3-0 sans jouer"
-credit: "Jef KoeleWijn — Pexels"
+imageAlt: "Un but vide sur un terrain de foot en herbe, sous un ciel bleu"
+credit: "Jef KoeleWijn / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: clubs
+rubrique: coupes
 region: bourgogne-franche-comte
+dept: "71"
 brouillon: false
 ---
 

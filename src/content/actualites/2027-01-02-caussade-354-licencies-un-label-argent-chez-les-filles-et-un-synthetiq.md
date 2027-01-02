@@ -1,13 +1,15 @@
 ---
 titre: "Caussade : 354 licenciés, un label argent chez les filles et un synthétique en projet"
-date: 2027-01-02T14:39:14.597Z
+date: 2027-01-02T14:39:51.000Z
 chapo: "Le Stade caussadais a fait le point en assemblée générale. L'équipe 2 est montée, le club compte 214 jeunes, et il veut maintenant créer une équipe féminine senior à onze."
 image: /actualites/2027-01-02-caussade-354-licencies-un-label-argent-chez-les-filles-et-un-synthetiq.webp
-imageAlt: "Caussade : 354 licenciés, un label argent chez les filles et un synthétique en projet"
-credit: "Nguyễn Hoàng Văn — Pexels"
+imageAlt: "Un but et la surface de réparation d'un terrain, vus d'en haut"
+credit: "Nguyễn Hoàng Văn / Pexels"
 auteur: "Stéphane"
-themes: [educateurs]
-rubrique: reglement
+themes: [vie-des-clubs]
+rubrique: clubs
+region: occitanie
+dept: "82"
 brouillon: false
 ---
 

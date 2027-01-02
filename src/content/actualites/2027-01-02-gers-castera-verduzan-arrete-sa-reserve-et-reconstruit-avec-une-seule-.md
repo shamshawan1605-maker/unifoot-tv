@@ -1,13 +1,15 @@
 ---
 titre: "Gers : Castéra-Verduzan arrête sa réserve et reconstruit avec une seule équipe"
-date: 2027-01-02T14:39:16.746Z
+date: 2027-01-02T14:39:54.000Z
 chapo: "Après une saison compliquée, le FCCV a préféré une équipe solide à deux équipes fragiles. À la trêve, il est sixième de son championnat et repart le 9 janvier par un match de coupe."
 image: /actualites/2027-01-02-gers-castera-verduzan-arrete-sa-reserve-et-reconstruit-avec-une-seule-.webp
-imageAlt: "Gers : Castéra-Verduzan arrête sa réserve et reconstruit avec une seule équipe"
-credit: "Chris L — Pexels"
+imageAlt: "Un joueur s'apprête à frapper un ballon noir et blanc"
+credit: "Chris L / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
-rubrique: coupes
+rubrique: clubs
+region: occitanie
+dept: "32"
 brouillon: false
 ---
 

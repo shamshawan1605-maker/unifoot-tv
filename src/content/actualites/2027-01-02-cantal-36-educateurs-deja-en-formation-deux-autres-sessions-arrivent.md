@@ -1,12 +1,12 @@
 ---
 titre: "Cantal : 36 éducateurs déjà en formation, deux autres sessions arrivent"
-date: 2027-01-02T14:39:17.155Z
+date: 2027-01-02T14:39:55.000Z
 chapo: "Qui s'occupe des plus petits au foot ? Dans le Cantal, le District forme les éducateurs des U6 aux U13. La prochaine session commence le vendredi 22 janvier."
 image: /actualites/2027-01-02-cantal-36-educateurs-deja-en-formation-deux-autres-sessions-arrivent.webp
-imageAlt: "Cantal : 36 éducateurs déjà en formation, deux autres sessions arrivent"
-credit: "Franco M/PEXELS"
+imageAlt: "Trois ballons et une coupelle orange sur la pelouse"
+credit: "Franco M / Pexels"
 auteur: "Stéphane"
-themes: [formation]
+themes: [formation, educateurs]
 rubrique: jeunes
 region: auvergne-rhone-alpes
 dept: "15"

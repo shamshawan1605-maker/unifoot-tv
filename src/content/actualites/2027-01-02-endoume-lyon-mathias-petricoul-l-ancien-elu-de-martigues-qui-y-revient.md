@@ -1,13 +1,15 @@
 ---
 titre: "Endoume-Lyon : Mathias Petricoul, l'ancien élu de Martigues qui y revient avec son club"
-date: 2027-01-02T14:39:18.585Z
+date: 2027-01-02T14:39:57.000Z
 chapo: "Il a été conseiller municipal d'opposition à Martigues. Vendredi 8 janvier, c'est dans cette ville que le président d'Endoume reçoit l'Olympique Lyonnais en Coupe de France. Portrait d'un dirigeant qui a repris un club en difficulté."
 image: /actualites/2027-01-02-endoume-lyon-mathias-petricoul-l-ancien-elu-de-martigues-qui-y-revient.webp
-imageAlt: "Endoume-Lyon : Mathias Petricoul, l'ancien élu de Martigues qui y revient avec son club"
-credit: "Mustafa F/PEXELS"
+imageAlt: "Un ballon posé sur une pelouse synthétique, sous la lumière des projecteurs"
+credit: "Mustafa F / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: coupes
+region: provence-alpes-cote-d-azur
+dept: "13"
 brouillon: false
 ---
 

@@ -1,10 +1,10 @@
 ---
 titre: "Tarn-et-Garonne : les unes visent la montée, les « Daronnes de Garonne » jouent pour le plaisir"
-date: 2027-01-02T14:39:17.582Z
+date: 2027-01-02T14:39:58.000Z
 chapo: "Au FC Garonne Gascogne, l'équipe féminine senior a fini première ex æquo et va jouer la montée en Régional 2. À côté, il y a une équipe loisir toute neuve, avec un nom qu'on n'oublie pas."
 image: /actualites/2027-01-02-tarn-et-garonne-les-unes-visent-la-montee-les-daronnes-de-garonne-joue.webp
-imageAlt: "Tarn-et-Garonne : les unes visent la montée, les « Daronnes de Garonne » jouent pour le plaisir"
-credit: "Anastasia S/PEXELS"
+imageAlt: "Une joueuse enfile ses chaussettes, assise sur le banc du vestiaire"
+credit: "Anastasia S / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: feminines

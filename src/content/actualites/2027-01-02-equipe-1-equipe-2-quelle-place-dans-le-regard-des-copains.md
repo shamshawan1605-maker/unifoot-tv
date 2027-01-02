@@ -1,14 +1,13 @@
 ---
 titre: "Équipe 1, équipe 2 : quelle place dans le regard des copains ?"
-date: 2027-01-02T14:39:11.305Z
+date: 2027-01-02T14:39:45.000Z
 chapo: "« Si je progresse, est-ce que ça se voit, même quand je reste en équipe 2 ? » Quand une absence en équipe 1 ouvre une place pour un match, la confiance des copains et le regard du coach comptent autant, pour un enfant, que son nom sur la liste."
 image: /actualites/2027-01-02-equipe-1-equipe-2-quelle-place-dans-le-regard-des-copains.webp
-imageAlt: "Équipe 1, équipe 2 : quelle place dans le regard des copains ?"
+imageAlt: "Les pieds de jeunes joueurs autour d'un ballon"
 credit: "Sophia"
 auteur: "Sophia"
-themes: [formation]
+themes: [educateurs, parents]
 rubrique: jeunes
-region: occitanie
 brouillon: false
 ---
 

@@ -1,13 +1,13 @@
 ---
 titre: "Ouvrir une section de football adapté : par où commencer ?"
-date: 2027-01-02T14:39:10.843Z
+date: 2027-01-02T14:39:43.000Z
 chapo: "Un terrain, des éducateurs et de la bonne volonté, c'est un bon début. Mais pour accueillir des joueurs en situation de handicap, il y a quelques étapes à connaître. Voici les principales."
 image: /actualites/2027-01-02-ouvrir-une-section-de-football-adapte-par-ou-commencer.webp
-imageAlt: "Ouvrir une section de football adapté : par où commencer ?"
-credit: "Chris wade N/PEXELS"
+imageAlt: "Des joueurs amputés d'une jambe disputent un match avec des béquilles"
+credit: "Chris wade N / Pexels"
 auteur: "Stéphane"
-themes: [formation]
-rubrique: jeunes
+themes: [vie-des-clubs, educateurs]
+rubrique: clubs
 brouillon: false
 ---
 

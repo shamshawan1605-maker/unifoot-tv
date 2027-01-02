@@ -1,13 +1,15 @@
 ---
 titre: "Bétheny FC : Lucas et Guénaël, deux gardiens pour une seule place chez les U16"
-date: 2027-01-02T14:39:15.804Z
+date: 2027-01-02T14:39:52.000Z
 chapo: "En U16 District, le Bétheny FC a deux gardiens et aucun numéro un. Lucas et Guénaël se partagent les matchs, se poussent à progresser et restent, avant tout, des coéquipiers."
 image: /actualites/2027-01-02-betheny-fc-lucas-et-guenael-deux-gardiens-pour-une-seule-place-chez-le.webp
-imageAlt: "Bétheny FC : Lucas et Guénaël, deux gardiens pour une seule place chez les U16"
+imageAlt: "Lucas et Guénaël, les deux gardiens U16 du Bétheny FC, sourient dans le vestiaire"
 credit: "B.visual.studio"
 auteur: "Melvin"
-themes: [formation]
-rubrique: jeunes
+themes: [vie-des-clubs]
+rubrique: histoires
+region: grand-est
+dept: "51"
 brouillon: false
 ---
 
@@ -17,7 +19,7 @@ Dans le football, le poste de gardien est à part. Il n’y a qu’une place, et
 
 La règle est claire : aucun des deux n’est titulaire à coup sûr, et chacun joue autant que l’autre. C’est assez rare à ce poste. Le club préfère que les deux prennent de l’expérience et montrent ce qu’ils savent faire sur le terrain.
 
-<figure class="art__fig art__fig--in"><img src="/actualites/2027-01-02-betheny-fc-lucas-et-guenael-deux-gardiens-pour-une-seule-place-chez-le-2.webp" alt="Bétheny FC : Lucas et Guénaël, deux gardiens pour une seule place chez les U16" width="567" height="423" loading="lazy" /><figcaption>Photo : B.visual.studio</figcaption></figure>
+<figure class="art__fig art__fig--in"><img src="/actualites/2027-01-02-betheny-fc-lucas-et-guenael-deux-gardiens-pour-une-seule-place-chez-le-2.webp" alt="Un des deux gardiens du Bétheny FC, en veste violette, de profil" width="567" height="423" loading="lazy" /><figcaption>Photo : B.visual.studio</figcaption></figure>
 
 ## Concurrents, pas rivaux
 
@@ -25,7 +27,7 @@ Ce partage ne marcherait pas sans leur état d’esprit. Lucas et Guénaël ont 
 
 À l’entraînement comme en match, chacun sait qu’il doit continuer à travailler. Les bonnes performances de l’un poussent l’autre à se dépasser. Et quand l’un est dans les buts, l’autre l’encourage.
 
-<figure class="art__fig art__fig--in"><img src="/actualites/2027-01-02-betheny-fc-lucas-et-guenael-deux-gardiens-pour-une-seule-place-chez-le-3.webp" alt="Bétheny FC : Lucas et Guénaël, deux gardiens pour une seule place chez les U16" width="899" height="1352" loading="lazy" /><figcaption>Photo : B.visual.studio</figcaption></figure>
+<figure class="art__fig art__fig--in"><img src="/actualites/2027-01-02-betheny-fc-lucas-et-guenael-deux-gardiens-pour-une-seule-place-chez-le-3.webp" alt="Un gardien du Bétheny FC en maillot rose, devant son but" width="899" height="1352" loading="lazy" /><figcaption>Photo : B.visual.studio</figcaption></figure>
 
 ## Grandir ensemble
 
@@ -33,10 +35,8 @@ Cette façon de faire permet aux deux jeunes de vivre pleinement leur saison et 
 
 Avoir deux gardiens motivés, c’est une chance. Les faire progresser ensemble, dans le respect, c’est un vrai travail. C’est cet esprit que le Bétheny FC veut mettre en avant.
 
-<figure class="art__fig art__fig--in"><img src="/actualites/2027-01-02-betheny-fc-lucas-et-guenael-deux-gardiens-pour-une-seule-place-chez-le-4.webp" alt="Bétheny FC : Lucas et Guénaël, deux gardiens pour une seule place chez les U16" width="1352" height="899" loading="lazy" /><figcaption>Photo : B.visual.studio</figcaption></figure>
+<figure class="art__fig art__fig--in"><img src="/actualites/2027-01-02-betheny-fc-lucas-et-guenael-deux-gardiens-pour-une-seule-place-chez-le-4.webp" alt="Un gardien du Bétheny FC en maillot vert, au moment de relancer" width="1352" height="899" loading="lazy" /><figcaption>Photo : B.visual.studio</figcaption></figure>
 
 Deux gardiens, un temps de jeu partagé, aucune place garantie et un seul objectif : défendre au mieux les couleurs violettes et noires du Bétheny FC. De la compétition, du respect, et surtout un esprit d’équipe.
-
-## *Article écrit par un membre du club.*
 
 *Article écrit par un membre du club.*

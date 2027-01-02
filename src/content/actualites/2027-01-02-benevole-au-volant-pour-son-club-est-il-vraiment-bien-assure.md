@@ -1,13 +1,13 @@
 ---
 titre: "Bénévole au volant pour son club : est-il vraiment bien assuré ?"
-date: 2027-01-02T14:39:11.784Z
+date: 2027-01-02T14:39:44.000Z
 chapo: "Chaque week-end, des parents et des dirigeants emmènent des équipes au match avec leur propre voiture. Quelques vérifications simples évitent de découvrir un problème le jour de l'accident."
 image: /actualites/2027-01-02-benevole-au-volant-pour-son-club-est-il-vraiment-bien-assure.webp
-imageAlt: "Bénévole au volant pour son club : est-il vraiment bien assuré ?"
-credit: "Daniel A/PEXELS"
+imageAlt: "Une clé de voiture posée à côté du levier de vitesse"
+credit: "Daniel A / Pexels"
 auteur: "Stéphane"
-themes: [benevoles]
-rubrique: histoires
+themes: [benevoles, parents]
+rubrique: clubs
 brouillon: false
 ---
 

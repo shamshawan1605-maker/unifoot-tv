@@ -1,10 +1,10 @@
 ---
 titre: "Suspension avec sursis : une nouvelle faute suffit-elle à tout faire tomber ?"
-date: 2027-01-02T14:39:10.401Z
+date: 2027-01-02T14:39:42.000Z
 chapo: "Quatre matchs dont deux avec sursis, puis une nouvelle faute quelques mois plus tard. Beaucoup pensent que l'ancienne sanction revient toute seule. C'est faux : la commission doit d'abord vérifier trois conditions."
 image: /actualites/2027-01-02-suspension-avec-sursis-une-nouvelle-faute-suffit-elle-a-tout-faire-tom.webp
-imageAlt: "Suspension avec sursis : une nouvelle faute suffit-elle à tout faire tomber ?"
-credit: "Aubin K/PEXELS"
+imageAlt: "Une tribune vide derrière un but"
+credit: "Aubin K / Pexels"
 auteur: "Stéphane"
 themes: [educateurs]
 rubrique: reglement

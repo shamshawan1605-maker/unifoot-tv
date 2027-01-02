@@ -1,13 +1,15 @@
 ---
 titre: "Vienne : buvette, buts, abris, le stade de Saint-Romain couvert de tags"
-date: 2027-01-02T14:39:12.647Z
+date: 2027-01-02T14:39:46.000Z
 chapo: "Vendredi 11 décembre, ce village de moins de 400 habitants a découvert son terrain de foot tagué à la bombe. La mairie a porté plainte. La remise en état est prévue en janvier."
 image: /actualites/2027-01-02-vienne-buvette-buts-abris-le-stade-de-saint-romain-couvert-de-tags.webp
-imageAlt: "Vienne : buvette, buts, abris, le stade de Saint-Romain couvert de tags"
-credit: "Clement Lepetit — Pexels"
+imageAlt: "Le filet d'un but en gros plan"
+credit: "Clement Lepetit / Pexels"
 auteur: "Stéphane"
 themes: [vie-des-clubs]
 rubrique: clubs
+region: nouvelle-aquitaine
+dept: "86"
 brouillon: false
 ---
 

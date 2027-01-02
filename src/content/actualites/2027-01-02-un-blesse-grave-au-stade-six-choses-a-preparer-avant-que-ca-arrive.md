@@ -1,12 +1,12 @@
 ---
 titre: "Un blessé grave au stade : six choses à préparer avant que ça arrive"
-date: 2027-01-02T14:39:12.263Z
+date: 2027-01-02T14:39:47.000Z
 chapo: "La trousse de secours est obligatoire. Mais le jour où un joueur est gravement blessé, il faut aussi savoir quoi dire au téléphone, qui va au portail et qui a la clé de la barrière."
 image: /actualites/2027-01-02-un-blesse-grave-au-stade-six-choses-a-preparer-avant-que-ca-arrive.webp
-imageAlt: "Un blessé grave au stade : six choses à préparer avant que ça arrive"
-credit: "Marta B/PEXELS"
+imageAlt: "Du matériel de premiers secours posé sur une table blanche"
+credit: "Marta B / Pexels"
 auteur: "Stéphane"
-themes: [vie-des-clubs]
+themes: [vie-des-clubs, benevoles]
 rubrique: clubs
 brouillon: false
 ---
